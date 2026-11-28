@@ -7710,6 +7710,28 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend',
   },
   {
+    requisito_id: 'UNI-REQ-0554',
+    titulo: 'Num pedido de configuração, a falta de uma resposta obrigatória é recusada e nunca assumida',
+    enunciado:
+      'Num pedido de configuração, a falta de uma resposta obrigatória — sim ou não, número, data, lista ou texto — é recusada junto com as demais recusas do pedido (UNI-REQ-0429), e cada recusa indica o campo que faltou. O sistema nunca assume uma resposta no lugar: a falta não vira "não", zero, data inicial nem lista vazia, e nada é gravado com o pedido recusado. Enviar o campo em branco tem o mesmo efeito de não enviá-lo. A lista vazia é uma resposta: declara que não há nenhum item, e só é aceita onde a regra do próprio pedido admite nenhum. Onde "não informado" tem significado próprio de negócio, esse significado é declarado de forma explícita, e a falta do campo continua recusada.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0014',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'should',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O pedido de configuração sem uma resposta obrigatória de sim ou não é recusado com a indicação do campo e não grava a resposta como "não"; o sem número obrigatório é recusado e não grava zero; o sem data obrigatória é recusado e não grava a data inicial; o sem lista obrigatória é recusado, e a lista vazia enviada de propósito é aceita onde "nenhum" é válido e passa a declarar que não há nenhum item; o pedido com vários campos obrigatórios ausentes devolve uma recusa para cada um, junto com as demais recusas do pedido, cada uma com o campo; o campo enviado em branco recebe a mesma recusa que o campo omitido; o pedido recusado não grava nada.',
+    verificacao:
+      'Testes automatizados, para cada pedido de configuração que declara respostas obrigatórias (tipo de ato publicado, tipo de fase, taxa de inscrição, Fator de Atenuação das Desigualdades de Acesso, classificação, prova presencial, cadastro de reserva, opções de curso, formulário, etapas e cronograma), de cada resposta obrigatória ausente e em branco, e de que nenhuma é gravada como "não", zero, data inicial ou lista vazia (uniplus-api#3126; o tipo de fase também na uniplus-api#3119).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
+  },
+  {
     requisito_id: 'UNI-REQ-0345',
     titulo: 'Regras da habilitação vêm da versão vigente do edital em cada chamada',
     enunciado:
