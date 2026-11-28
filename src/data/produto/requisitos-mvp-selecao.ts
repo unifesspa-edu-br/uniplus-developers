@@ -166,6 +166,28 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend',
   },
   {
+    requisito_id: 'UNI-REQ-0562',
+    titulo: 'Toda modalidade de concorrência tem nome obrigatório, mostrado sempre junto do código',
+    enunciado:
+      'Toda modalidade de concorrência tem um nome, obrigatório, que diz quem concorre a ela, além do código. O nome tem até 200 caracteres, não repete o nome de outra modalidade ativa e pode ser alterado depois do cadastro; o código é fixo e nunca muda. O código é termo oficial, que consta do edital e do texto da lei, e por isso aparece sempre junto do nome, na forma "código — nome", em toda tela, mensagem e lista, inclusive nas listas publicadas. O nome é guardado no processo seletivo junto com a modalidade quando ela é vinculada ao edital e consta do documento publicado: depois da publicação, renomear a modalidade no cadastro não muda o processo (UNI-REQ-0141 trata da natureza da modalidade, que congela do mesmo modo). A descrição continua opcional.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0011',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O cadastro e a atualização de modalidade recusam o pedido sem nome, o que inclui o nome ausente, vazio ou só com espaços; espaços no início e no fim são ignorados; o nome com mais de 200 caracteres é recusado, e a conta é feita depois de ignorar os espaços das pontas; o nome igual ao de outra modalidade ativa é recusado, no cadastro e na atualização, com comparação exata, letra por letra (só diferença de espaços nas pontas conta como igual); a modalidade removida libera o nome, e na atualização a própria modalidade pode manter o seu nome; as recusas do nome, inclusive a do nome repetido, saem junto das outras recusas do mesmo pedido, na mesma resposta e cada uma com o seu campo: o pedido com código repetido e nome repetido devolve as duas recusas, e o nome repetido é conferido mesmo quando outro campo do pedido foi recusado; como a atualização substitui a modalidade inteira, o nome é enviado também quando não muda; o nome pode ser alterado, e o código não; nas 12 modalidades do catálogo legal fixo, o nome pode ser alterado junto da descrição e da base legal, e o resto da estrutura continua protegido por lei; a consulta da modalidade devolve código, nome e descrição (opcional), e o contrato marca o nome como obrigatório; as 12 modalidades do catálogo legal fixo já nascem com nome; a modalidade guardada no processo e a do documento publicado trazem o nome, e renomear no cadastro depois da publicação não altera o processo; a mensagem de recusa que cita modalidade do quadro de vagas cita "código — nome" e não cita identificador interno; telas, mensagens e listas, inclusive as publicadas, mostram "código — nome", nunca o código sozinho. A modalidade é dado institucional, sem dado pessoal (classificação: público; LGPD inaplicável), e a permissão necessária é a que já permite gerir modalidades na Configuração; nenhum nome de exemplo, mensagem ou recusa traz dado pessoal. Exemplo: Diogo, da gestão do cadastro de modalidades, cadastra a modalidade ZZ_TESTE com o nome "Modalidade de teste Alfa", e a tela, a mensagem de recusa e a lista publicada mostram "ZZ_TESTE — Modalidade de teste Alfa". Ao tentar cadastrar ZZ_OUTRA com o mesmo nome, ele recebe a recusa do nome repetido. Um processo publicado com a modalidade ZZ_TESTE continua mostrando "Modalidade de teste Alfa" mesmo que Diogo renomeie a modalidade para "Modalidade de teste Beta" no cadastro.',
+    verificacao:
+      'Testes automatizados da API (uniplus-api#3122 e uniplus-api#3123) do nome ausente, vazio, só com espaços, acima de 200 caracteres e repetido, inclusive em gravações simultâneas, da acumulação com outras recusas (a do nome e a do código repetidos junto das demais, cada uma no seu campo, planejada na uniplus-api#3196), da atualização sem nome, da edição do nome sem mudar o código, da modalidade do catálogo legal fixo, do contrato publicado, da base com os 12 nomes, do nome no processo e no documento publicado depois de renomear no cadastro e da mensagem do quadro de vagas com "código — nome". A exibição de "código — nome" nas telas e nas listas é verificada nas tarefas de exibição da web e das listas publicadas (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
     requisito_id: 'UNI-REQ-0014',
     titulo: 'Configuração do Processo Seletivo',
     enunciado:
