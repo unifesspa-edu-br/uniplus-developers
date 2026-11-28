@@ -1729,7 +1729,7 @@
     {
       "codigo": "uniplus.configuracao.modalidade.estrutura_protegida_nao_editavel",
       "status": 422,
-      "titulo": "A modalidade legal fixa admite alteração apenas de descrição e base legal"
+      "titulo": "A modalidade legal fixa admite alteração apenas de nome, descrição e base legal"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.nao_encontrada",
@@ -1745,6 +1745,21 @@
       "codigo": "uniplus.configuracao.modalidade.natureza_remanejamento_incoerente",
       "status": 422,
       "titulo": "Regra de remanejamento incoerente com a natureza legal da modalidade"
+    },
+    {
+      "codigo": "uniplus.configuracao.modalidade.nome_ja_existe",
+      "status": 409,
+      "titulo": "Já existe uma modalidade ativa com este nome"
+    },
+    {
+      "codigo": "uniplus.configuracao.modalidade.nome_obrigatorio",
+      "status": 422,
+      "titulo": "Nome da modalidade é obrigatório"
+    },
+    {
+      "codigo": "uniplus.configuracao.modalidade.nome_tamanho",
+      "status": 422,
+      "titulo": "Tamanho do nome da modalidade inválido"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.origem_apenas_para_retirada_de_outra_modalidade",
@@ -3334,7 +3349,7 @@
     {
       "codigo": "uniplus.formulario_portavel.instante_do_envio_fora_do_calendario",
       "status": 422,
-      "titulo": "O instante do envio simulado está ausente ou fora do calendário que os limites da faixa de data alcançam"
+      "titulo": "O instante do envio simulado fica fora do calendário que os limites da faixa de data alcançam"
     },
     {
       "codigo": "uniplus.formulario_portavel.obrigatoriedade_invalida",
@@ -4169,7 +4184,7 @@
     {
       "codigo": "uniplus.selecao.atendimento_especializado.condicao_nao_encontrada",
       "status": 422,
-      "titulo": "Condição de atendimento não encontrada ou não está mais viva"
+      "titulo": "Condição de atendimento não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.atendimento_especializado.recurso_duplicado",
@@ -4179,7 +4194,7 @@
     {
       "codigo": "uniplus.selecao.atendimento_especializado.recurso_nao_encontrado",
       "status": 422,
-      "titulo": "Recurso de acessibilidade não encontrado ou não está mais vivo"
+      "titulo": "Recurso de acessibilidade não encontrado no cadastro ou removido"
     },
     {
       "codigo": "uniplus.selecao.atendimento_especializado.tipo_deficiencia_duplicado",
@@ -4189,7 +4204,7 @@
     {
       "codigo": "uniplus.selecao.atendimento_especializado.tipo_deficiencia_nao_encontrado",
       "status": 422,
-      "titulo": "Tipo de deficiência não encontrado ou não está mais vivo"
+      "titulo": "Tipo de deficiência não encontrado no cadastro ou removido"
     },
     {
       "codigo": "uniplus.selecao.atendimento_especializado.tipo_deficiencia_sem_condicao_pcd",
@@ -4762,11 +4777,6 @@
       "titulo": "A resolução de Pesos por Área declarada não tem nenhum grupo de área congelado"
     },
     {
-      "codigo": "uniplus.selecao.configuracao_classificacao.regra_arredondamento_versao_obrigatoria",
-      "status": 422,
-      "titulo": "Versão da regra de arredondamento é obrigatória quando o código é informado"
-    },
-    {
       "codigo": "uniplus.selecao.configuracao_classificacao.regra_nao_encontrada",
       "status": 422,
       "titulo": "Regra não encontrada no catálogo de regras"
@@ -4874,7 +4884,7 @@
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.modalidade_nao_encontrada",
       "status": 422,
-      "titulo": "Modalidade não encontrada ou não está mais viva"
+      "titulo": "Modalidade não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.modalidades_federais_incompletas",
@@ -4889,7 +4899,7 @@
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.oferta_curso_nao_encontrada",
       "status": 422,
-      "titulo": "Oferta de curso não encontrada ou não está mais viva"
+      "titulo": "Oferta de curso não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.par_cruzado_nao_reciproco",
@@ -4954,7 +4964,7 @@
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.referencia_demografica_nao_encontrada",
       "status": 422,
-      "titulo": "Referência de reserva demográfica não encontrada ou não está mais viva"
+      "titulo": "Referência de reserva demográfica não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.referencia_demografica_obrigatoria",
@@ -5554,7 +5564,7 @@
     {
       "codigo": "uniplus.selecao.documento_exigido.condicional_vazia_determina_resultado",
       "status": 422,
-      "titulo": "Exigência CONDICIONAL sem condição viva que determina resultado nunca seria cobrada de ninguém"
+      "titulo": "Exigência CONDICIONAL sem condição ativa que determina resultado nunca seria cobrada de ninguém"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.consequencia_do_descumprimento_invalida",
@@ -5639,7 +5649,7 @@
     {
       "codigo": "uniplus.selecao.documento_exigido.tipo_documento_nao_encontrado",
       "status": 422,
-      "titulo": "Tipo de documento não encontrado ou não está mais vivo"
+      "titulo": "Tipo de documento não encontrado no cadastro ou removido"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido_base_legal.abrangencia_obrigatoria",
@@ -5874,7 +5884,7 @@
     {
       "codigo": "uniplus.selecao.fase_cronograma.fase_canonica_nao_encontrada",
       "status": 422,
-      "titulo": "Fase canônica não encontrada ou não está mais viva"
+      "titulo": "Tipo de fase não encontrado no catálogo ou removido"
     },
     {
       "codigo": "uniplus.selecao.fase_cronograma.fase_iniciada_nao_sai_do_cronograma",
@@ -5924,7 +5934,7 @@
     {
       "codigo": "uniplus.selecao.fase_cronograma.unidade_responsavel_nao_encontrada",
       "status": 422,
-      "titulo": "Unidade responsável da fase não encontrada ou não está mais viva"
+      "titulo": "Unidade responsável da fase não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.fato_coletado.classificacao_protecao_invalida",
@@ -6175,6 +6185,41 @@
       "codigo": "uniplus.selecao.homologacao_das_inscricoes.resultado_nao_declarado",
       "status": 422,
       "titulo": "A regra de homologação das inscrições não aponta um resultado da fase"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.em_inscricao_pelo_sistema",
+      "status": 422,
+      "titulo": "Importação declarada em processo com inscrição pelo sistema"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.por_declarar",
+      "status": 422,
+      "titulo": "A importação do resultado não está declarada"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.primeira_fase_fora_do_cronograma",
+      "status": 422,
+      "titulo": "Primeira fase depois da importação fora do cronograma"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.primeira_fase_por_declarar",
+      "status": 422,
+      "titulo": "Primeira fase depois da importação não declarada"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.relatorio_repetido",
+      "status": 422,
+      "titulo": "Relatório repetido"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.relatorio_sem_leiaute",
+      "status": 422,
+      "titulo": "Relatório sem leiaute"
+    },
+    {
+      "codigo": "uniplus.selecao.importacao_resultado.sem_relatorio",
+      "status": 422,
+      "titulo": "A importação não declara relatório"
     },
     {
       "codigo": "uniplus.selecao.inscricao.aceite_de_outra_versao",
@@ -6919,7 +6964,7 @@
     {
       "codigo": "uniplus.selecao.obrigatoriedade_legal.modalidade_nao_encontrada",
       "status": 422,
-      "titulo": "Modalidade não encontrada entre as vivas do cadastro"
+      "titulo": "Modalidade não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.obrigatoriedade_legal.modalidades_minimas_vazia",
@@ -6964,12 +7009,12 @@
     {
       "codigo": "uniplus.selecao.obrigatoriedade_legal.tipo_deficiencia_nao_encontrada",
       "status": 422,
-      "titulo": "Tipo de deficiência não encontrado entre os vivos do cadastro"
+      "titulo": "Tipo de deficiência não encontrado no cadastro ou removido"
     },
     {
       "codigo": "uniplus.selecao.obrigatoriedade_legal.tipo_documento_nao_encontrado",
       "status": 422,
-      "titulo": "Tipo de documento não encontrado entre os vivos do cadastro"
+      "titulo": "Tipo de documento não encontrado no cadastro ou removido"
     },
     {
       "codigo": "uniplus.selecao.obrigatoriedade_legal.tipo_etapa_nao_encontrado_ou_inativo",
@@ -7129,17 +7174,17 @@
     {
       "codigo": "uniplus.selecao.processo_seletivo.cascata_fora_do_regime_federal",
       "status": 422,
-      "titulo": "Uma modalidade SegueCascata está numa oferta que não usa regra de distribuição do ramo federal (Lei 12.711)"
+      "titulo": "Uma modalidade com a regra 'Segue a ordem de remanejamento' está numa oferta que não usa regra de distribuição do ramo federal (Lei 12.711)"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.cascata_origem_ausente",
       "status": 422,
-      "titulo": "Uma modalidade SegueCascata não tem sequência de destinos declarada na cascata do processo"
+      "titulo": "Uma modalidade com a regra 'Segue a ordem de remanejamento' não tem sequência de destinos declarada na cascata do processo"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.cascata_origem_nao_segue_cascata",
       "status": 422,
-      "titulo": "A cascata declara origem que nenhuma oferta do processo marca como SegueCascata"
+      "titulo": "A cascata declara origem que nenhuma oferta do processo marca com a regra 'Segue a ordem de remanejamento'"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.condicao_atendimento_referenciada_por_exigencia_viva",
@@ -7769,7 +7814,7 @@
     {
       "codigo": "uniplus.selecao.processo_seletivo.unidade_administradora_nao_encontrada",
       "status": 422,
-      "titulo": "Unidade administradora não encontrada ou não está mais viva"
+      "titulo": "Unidade administradora não encontrada no cadastro ou removida"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.unidade_administradora_sem_cidade",
@@ -8134,7 +8179,7 @@
     {
       "codigo": "uniplus.selecao.regra_eliminacao.area_e_minimo_obrigatorios",
       "status": 422,
-      "titulo": "AreaCodigo e Minimo são obrigatórios para a regra ELIMINACAO_CORTE_EM_AREA"
+      "titulo": "Informe a área e o mínimo na eliminação por corte em área e retire a etapa e a nota mínima"
     },
     {
       "codigo": "uniplus.selecao.regra_eliminacao.area_invalida",
@@ -8144,12 +8189,12 @@
     {
       "codigo": "uniplus.selecao.regra_eliminacao.etapa_ref_e_nota_minima_obrigatorios",
       "status": 422,
-      "titulo": "EtapaRef e NotaMinima são obrigatórios para a regra ELIMINACAO_NOTA_MINIMA_ETAPA"
+      "titulo": "Informe a etapa e a nota mínima na eliminação por nota mínima e retire o mínimo e a área"
     },
     {
       "codigo": "uniplus.selecao.regra_eliminacao.etapa_ref_obrigatorio",
       "status": 422,
-      "titulo": "EtapaRef é obrigatório para a regra ELIMINACAO_AUSENCIA_NA_ETAPA"
+      "titulo": "Informe a etapa na eliminação por ausência e retire a nota mínima, o mínimo e a área"
     },
     {
       "codigo": "uniplus.selecao.regra_eliminacao.minimo_invalido",
@@ -8164,7 +8209,7 @@
     {
       "codigo": "uniplus.selecao.regra_eliminacao.parametros_incompativeis_com_regra",
       "status": 422,
-      "titulo": "Os parâmetros informados não correspondem à regra referenciada"
+      "titulo": "A regra de eliminação escolhida não recebe parâmetros: retire os que foram informados"
     },
     {
       "codigo": "uniplus.selecao.regra_eliminacao.regra_nao_encontrada",
