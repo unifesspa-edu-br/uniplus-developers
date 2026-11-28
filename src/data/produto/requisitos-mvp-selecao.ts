@@ -7691,7 +7691,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0553',
     titulo: 'A leitura da configuração já gravada mostra todas as recusas de uma vez',
     enunciado:
-      'Quando o sistema lê a configuração já gravada de um processo seletivo ou de um formulário, por exemplo ao retificar o processo publicado, e encontra mais de um problema, a resposta traz todas as recusas que não dependem umas das outras, como a gravação e a publicação já fazem (UNI-REQ-0429). O problema de uma página, de um termo, de uma regra de cálculo, de um grupo ou de um dado coletado não esconde os problemas dos demais itens nem os da estrutura do formulário. Só deixa de ser conferido o que depende do item recusado, porque não há como verificá-lo. Cada recusa indica o campo e a posição do item recusado.',
+      'Quando o sistema lê a configuração já gravada de um processo seletivo ou de um formulário, por exemplo ao retificar o processo publicado, e encontra mais de um problema, a resposta traz todas as recusas que não dependem umas das outras, como a gravação e a publicação já fazem (UNI-REQ-0429). O problema de uma página, de um termo, de uma regra de cálculo, de um grupo ou de um dado coletado não esconde os problemas dos demais itens nem os da estrutura do formulário. Dentro de um grupo de campos que se repetem, o campo recusado também não esconde as recusas do próprio grupo, como o código, a ordem e a quantidade de ocorrências. Só deixa de ser conferido o que depende do item recusado, porque não há como verificá-lo. Cada recusa indica o campo e a posição do item recusado.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7703,9 +7703,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A leitura da configuração gravada com problemas em duas páginas devolve as recusas das duas, cada uma com o campo e a posição da página; um problema numa página não impede a conferência dos termos, das regras de cálculo, dos grupos e dos dados coletados dos outros itens; a página recusada não esconde as recusas da estrutura do formulário, como o código ou a ordem repetidos; só é pulada a verificação que depende do item recusado; a leitura de uma configuração sem problemas não devolve recusa.',
+      'A leitura da configuração gravada com problemas em duas páginas devolve as recusas das duas, cada uma com o campo e a posição da página; um problema numa página não impede a conferência dos termos, das regras de cálculo, dos grupos e dos dados coletados dos outros itens; a página recusada não esconde as recusas da estrutura do formulário, como o código ou a ordem repetidos; só é pulada a verificação que depende do item recusado; o grupo com um campo recusado e o código, a ordem ou a quantidade de ocorrências do próprio grupo também recusados devolve todas as recusas na mesma resposta, cada uma com o campo; o grupo com só o campo recusado devolve uma única recusa; a leitura de uma configuração sem problemas não devolve recusa.',
     verificacao:
-      'Testes automatizados da leitura da configuração gravada com problemas em mais de um item (página, termo, regra de cálculo, grupo e dado coletado) e com a estrutura do formulário também recusada (uniplus-api#2931, uniplus-api#2932, uniplus-api#2933, uniplus-api#2934, uniplus-api#2935, uniplus-api#3121 e uniplus-api#3125).',
+      'Testes automatizados da leitura da configuração gravada com problemas em mais de um item (página, termo, regra de cálculo, grupo e dado coletado) e com a estrutura do formulário também recusada (uniplus-api#2931, uniplus-api#2932, uniplus-api#2933, uniplus-api#2934, uniplus-api#2935, uniplus-api#3121, uniplus-api#3125 e uniplus-api#3128).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -7728,6 +7728,28 @@ export const requisitosMvpSelecao: Requisito[] = [
       'O pedido de configuração sem uma resposta obrigatória de sim ou não é recusado com a indicação do campo e não grava a resposta como "não"; o sem número obrigatório é recusado e não grava zero; o sem data obrigatória é recusado e não grava a data inicial; o sem lista obrigatória é recusado, e a lista vazia enviada de propósito é aceita onde "nenhum" é válido e passa a declarar que não há nenhum item; o pedido com vários campos obrigatórios ausentes devolve uma recusa para cada um, junto com as demais recusas do pedido, cada uma com o campo; o campo enviado em branco recebe a mesma recusa que o campo omitido; o pedido recusado não grava nada.',
     verificacao:
       'Testes automatizados, para cada pedido de configuração que declara respostas obrigatórias (tipo de ato publicado, tipo de fase, taxa de inscrição, Fator de Atenuação das Desigualdades de Acesso, classificação, prova presencial, cadastro de reserva, opções de curso, formulário, etapas e cronograma), de cada resposta obrigatória ausente e em branco, e de que nenhuma é gravada como "não", zero, data inicial ou lista vazia (uniplus-api#3126; o tipo de fase também na uniplus-api#3119).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0555',
+    titulo: 'A gravação das exigências de documentos mostra juntas as recusas de exigências diferentes',
+    enunciado:
+      'Quem configura o processo seletivo grava as exigências de documentos de uma vez. Quando há mais de uma recusa, a resposta traz todas as que não dependem umas das outras, de qualquer assunto: a fase em que a exigência é cobrada, a etapa, o formulário em que o documento é apresentado (UNI-REQ-0144), a repetição da exigência, as datas de referência, o reenvio e o tipo de documento desativado no catálogo, como o UNI-REQ-0429 já pede para o resto da configuração. Cada recusa indica o campo da exigência recusada. Uma exigência só deixa de ser conferida por um assunto quando a conferência dependeria de um dado dela que já foi recusado: a exigência cuja fase não existe no cronograma não recebe também a recusa de formulário de outra fase, que seria só consequência. Corrigir uma exigência nunca revela uma recusa de outra que já existia.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0014',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'should',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Gravar duas exigências, uma com fase fora do cronograma e outra com formulário que o processo não tem, devolve as duas recusas na mesma resposta, cada uma com o campo da exigência a que se refere; gravar duas exigências com fase fora do cronograma devolve as duas recusas; a exigência com fase fora do cronograma não recebe também a recusa de formulário de outra fase; gravar uma exigência só com a fase fora do cronograma devolve apenas a recusa da fase; as recusas de etapa, de repetição, de datas de referência, de reenvio e de tipo de documento desativado de exigências diferentes também saem juntas; o código e o texto de cada recusa continuam os mesmos; gravar exigências sem problema continua aceito.',
+    verificacao:
+      'Testes automatizados da gravação das exigências com recusas de assuntos diferentes em exigências diferentes e da exigência cuja fase não existe (uniplus-api#3129).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
