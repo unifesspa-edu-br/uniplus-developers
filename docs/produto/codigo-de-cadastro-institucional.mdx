@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: Código de cadastro institucional
-description: Como escolher o código de um cadastro institucional do Uni+ — formato canônico, por que ele é fechado, quem o informa, o que acontece ao editá-lo e as variações por cadastro.
+description: Como escolher o código de um cadastro institucional do Uni+ — formato padrão, por que ele é fechado, quem o informa, o que acontece ao editá-lo e as variações por cadastro.
 fonte_canonica: "código mergeado no uniplus-api para o formato aceito por cada cadastro; esta página é a síntese da convenção"
 ---
 
@@ -15,7 +15,7 @@ ela existir. Ela **não** descreve todos os cadastros existentes: alguns são
 anteriores à convenção e ainda aceitam texto livre, e a tabela de variações mais
 abaixo diz quais são.
 
-## Formato canônico
+## Formato padrão
 
 ```
 ^[A-Z][A-Z0-9_]{1,49}$
@@ -28,7 +28,7 @@ hífen, sem caractere de pontuação.
 | Exemplo | Resultado | Por quê |
 |---|---|---|
 | `RG` | aceito | mínimo de dois caracteres |
-| `LAUDO_MEDICO` | aceito | grafia canônica |
+| `LAUDO_MEDICO` | aceito | grafia padrão |
 | `DECLARACAO_IRPF_2025` | aceito | dígito depois da inicial |
 | `LEI_12711` | aceito | número da lei faz parte do nome |
 | `01` | **recusado** | começa com dígito |
@@ -115,18 +115,18 @@ cada cadastro novo, e a fonte por cadastro é a entrada correspondente do
 
 ## Variações por cadastro
 
-Nem todos os cadastros aplicam o formato canônico. As diferenças abaixo são
+Nem todos os cadastros aplicam o formato padrão. As diferenças abaixo são
 conhecidas e valem enquanto não forem unificadas:
 
 | Cadastro | Formato aceito | Tamanho | Diferença |
 |---|---|---|---|
-| Condição de atendimento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | canônico |
-| Fato do candidato | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | canônico, mas o cadastro é somente leitura |
-| Tipo de deficiência | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | canônico |
-| Categoria de documento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | canônico |
-| Tipo de documento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | canônico |
+| Condição de atendimento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | padrão |
+| Fato do candidato | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | padrão, mas o cadastro é somente leitura |
+| Tipo de deficiência | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | padrão |
+| Categoria de documento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | padrão |
+| Tipo de documento | `^[A-Z][A-Z0-9_]{1,49}$` | 2 a 50 | padrão |
 | Tipo de banca | — | — | **conjunto fechado de códigos**, lido exatamente como enviado, sem formato próprio |
-| Fase canônica | `^[A-Z_]+$` | até 60 | sem dígito, e **conjunto fechado de códigos** |
+| Tipo de fase | `^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$` | até 60 | **conjunto fechado de 14 códigos**, além do formato |
 | Modalidade | `^[A-Z0-9_]+$` | até 60 | **aceita dígito como primeiro caractere** |
 | Tipo de processo | — | até 64 | **texto livre**, sem formato fechado |
 | Tipo de etapa | — | até 64 | **texto livre**, sem formato fechado |
@@ -136,20 +136,20 @@ Três leituras importantes desta tabela:
 
 - Nos formatos legados, **a expressão não expressa o limite de tamanho** —
   ele existe à parte, em 60 caracteres. Um código de 61 caracteres que casa com
-  `^[A-Z_]+$` ainda assim é recusado.
-- Em tipo de banca e fase canônica, **o código não é livre**: esses dois aceitam
+  `^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$` ainda assim é recusado.
+- Em tipo de banca e tipo de fase, **o código não é livre**: esses dois aceitam
   apenas os códigos de um conjunto fechado, definido pelo vocabulário do domínio.
   O tipo de banca não tem formato próprio: qualquer código fora do conjunto, como
-  `MINHA_BANCA`, é recusado, e a fase canônica confere o conjunto além do formato.
-  Os conjuntos estão nas páginas `codigo_fora_do_conjunto_canonico` de cada um.
+  `MINHA_BANCA`, é recusado, e o tipo de fase confere o conjunto além do formato.
+  Os conjuntos estão nas páginas de erro de código fora do conjunto de cada cadastro.
 - Os três últimos cadastros **não têm formato fechado**: aceitam minúscula,
   acento e espaço. Não é permissão, é dívida — são anteriores à convenção.
 
-Ao cadastrar em tipo de banca ou fase canônica, portanto, `LEI_12711` seria
+Ao cadastrar em tipo de banca ou tipo de fase, portanto, `LEI_12711` seria
 recusado: nenhum dos dois conjuntos a contém. Já a modalidade aceita um
-código começando por dígito, o que o formato canônico não permite.
+código começando por dígito, o que o formato padrão não permite.
 
-Quem estiver implementando um cadastro **novo** deve adotar o formato canônico.
+Quem estiver implementando um cadastro **novo** deve adotar o formato padrão.
 Todas as variações acima são anteriores à convenção, não alternativas a ela.
 
 ## Onde o erro aparece
@@ -159,7 +159,7 @@ escrita com código de erro próprio — `uniplus.configuracao.<cadastro>.codigo
 —, distinguível do erro de código ausente e do de código já existente.
 
 Têm página publicada no [catálogo de erros](/erros/) os de condição de
-atendimento, fase canônica, modalidade, tipo de deficiência e
+atendimento, tipo de fase, modalidade, tipo de deficiência e
 tipo de documento.
 
 Os cadastros de texto livre não emitem esse erro, mas nem por isso aceitam
