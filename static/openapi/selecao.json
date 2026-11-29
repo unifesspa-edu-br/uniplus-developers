@@ -20149,29 +20149,13 @@
       },
       "DocumentoDaConfiguracaoEtapasRecursoDaEtapa": {
         "title": "Recurso da etapa",
-        "description": "Recurso que a etapa admite: o evento que inicia o prazo e as mesmas propriedades de prazos, efeito suspensivo e guarda da vaga do recurso da fase. Quando o evento que inicia o prazo \u00E9 PUBLICACAO_DO_ATO, o ato de refer\u00EAncia \u00E9 um ato preliminar da pr\u00F3pria etapa.",
+        "description": "Recurso que a etapa admite, com as mesmas propriedades de prazos, efeito suspensivo e guarda da vaga do recurso da fase. O prazo corre da divulga\u00E7\u00E3o do resultado preliminar: o ato de refer\u00EAncia \u00E9 um resultado preliminar da pr\u00F3pria etapa.",
         "type": "object",
         "allOf": [
           {
             "$ref": "#/components/schemas/DocumentoDaConfiguracaoComunsPropriedadesDoRecurso"
           }
         ],
-        "properties": {
-          "eventoInicialDoPrazo": {
-            "title": "Evento que inicia o prazo",
-            "description": "De onde o prazo corre: da publica\u00E7\u00E3o do ato (PUBLICACAO_DO_ATO) ou da ci\u00EAncia individual do candidato (CIENCIA_INDIVIDUAL).",
-            "enum": [
-              "PUBLICACAO_DO_ATO",
-              "CIENCIA_INDIVIDUAL"
-            ]
-          },
-          "eventoInicialDoPrazoRotulo": {
-            "title": "R\u00F3tulo do evento que inicia o prazo",
-            "description": "R\u00F3tulo do evento que inicia o prazo do recurso. Campo s\u00F3 de leitura: ignorado na importa\u00E7\u00E3o; a refer\u00EAncia \u00E9 o c\u00F3digo.",
-            "type": "string",
-            "readOnly": true
-          }
-        },
         "unevaluatedProperties": false
       },
       "DocumentoDaConfiguracaoExigencias": {
@@ -20241,8 +20225,7 @@
         "additionalProperties": false,
         "required": [
           "chave",
-          "obrigatorio",
-          "abrePrazoParaReenvio"
+          "obrigatorio"
         ],
         "properties": {
           "id": {
@@ -20350,11 +20333,6 @@
           "obrigatorio": {
             "title": "Obrigat\u00F3rio",
             "description": "Se a entrega do documento \u00E9 obrigat\u00F3ria. \u00C9 obrigat\u00F3rio informar: ausente, o documento \u00E9 recusado, e n\u00E3o vale falso.",
-            "type": "boolean"
-          },
-          "abrePrazoParaReenvio": {
-            "title": "Prazo para reenvio",
-            "description": "Indica se ser\u00E1 aberto prazo para reenvio. \u00C9 obrigat\u00F3rio informar: ausente, o documento \u00E9 recusado, e n\u00E3o vale falso.",
             "type": "boolean"
           },
           "consequenciaDoDescumprimento": {
@@ -21741,11 +21719,6 @@
             "type": "integer",
             "minimum": 1
           },
-          "abrePrazoParaReenvio": {
-            "title": "Prazo para reenvio",
-            "description": "Indica se o indeferimento abre prazo para reenvio dos documentos. O grupo de itens declara a escolha; a regra de documento a deixa ausente, pois o reenvio \u00E9 da exig\u00EAncia do documento.",
-            "type": "boolean"
-          },
           "consequenciaDoDescumprimento": {
             "title": "Consequ\u00EAncia",
             "description": "Consequ\u00EAncia quando a regra n\u00E3o \u00E9 cumprida.",
@@ -22927,29 +22900,6 @@
           }
         }
       },
-      "EventoInicialDoPrazo": {
-        "required": [
-          "codigo",
-          "rotulo"
-        ],
-        "type": "object",
-        "properties": {
-          "codigo": {
-            "$ref": "#/components/schemas/EventoInicialDoPrazoCodigo"
-          },
-          "rotulo": {
-            "type": "string"
-          }
-        }
-      },
-      "EventoInicialDoPrazoCodigo": {
-        "enum": [
-          "PUBLICACAO_DO_ATO",
-          "CIENCIA_INDIVIDUAL"
-        ],
-        "type": "string",
-        "description": "- \u0060PUBLICACAO_DO_ATO\u0060: Publica\u00E7\u00E3o do ato \u2014 O prazo conta da publica\u00E7\u00E3o do ato e vale igual para todos os candidatos (UNI-REQ-0115).\n- \u0060CIENCIA_INDIVIDUAL\u0060: Ci\u00EAncia individual do candidato \u2014 O prazo conta da data em que cada candidato toma ci\u00EAncia da decis\u00E3o que o alcan\u00E7a."
-      },
       "ExibicaoDoValorDoItem": {
         "required": [
           "codigo",
@@ -23085,7 +23035,7 @@
           "origemId",
           "origemData",
           "agrupaEtapas",
-          "permiteComplementacao",
+          "permitePedidoDeReenvio",
           "coletaInscricao",
           "coletaSolicitacaoIsencao",
           "organizadaEmChamadas"
@@ -23102,7 +23052,7 @@
           "agrupaEtapas": {
             "type": "boolean"
           },
-          "permiteComplementacao": {
+          "permitePedidoDeReenvio": {
             "type": "boolean"
           },
           "coletaInscricao": {
@@ -23159,7 +23109,7 @@
           "fim",
           "coletaInscricao",
           "coletaSolicitacaoIsencao",
-          "permiteComplementacao"
+          "permitePedidoDeReenvio"
         ],
         "type": "object",
         "properties": {
@@ -23190,7 +23140,7 @@
           "coletaSolicitacaoIsencao": {
             "type": "boolean"
           },
-          "permiteComplementacao": {
+          "permitePedidoDeReenvio": {
             "type": "boolean"
           }
         }
@@ -24691,25 +24641,16 @@
             "items": {
               "$ref": "#/components/schemas/BaseLegalDto"
             }
-          },
-          "abrePrazoParaReenvio": {
-            "type": "boolean",
-            "default": false
           }
         }
       },
       "IndeferimentoDoDocumentoInput": {
         "required": [
-          "obrigatorio",
-          "abrePrazoParaReenvio"
+          "obrigatorio"
         ],
         "type": "object",
         "properties": {
           "obrigatorio": {
-            "type": "boolean",
-            "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
-          },
-          "abrePrazoParaReenvio": {
             "type": "boolean",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
           },
@@ -24756,10 +24697,6 @@
             "items": {
               "$ref": "#/components/schemas/BaseLegalDto"
             }
-          },
-          "abrePrazoParaReenvio": {
-            "type": "boolean",
-            "default": false
           }
         }
       },
@@ -24784,12 +24721,6 @@
             "items": {
               "$ref": "#/components/schemas/BaseLegalInput"
             }
-          },
-          "abrePrazoParaReenvio": {
-            "type": [
-              "null",
-              "boolean"
-            ]
           }
         }
       },
@@ -29594,7 +29525,6 @@
       "RecursoDaEtapaDto": {
         "required": [
           "id",
-          "ancora",
           "regra",
           "parametros",
           "produtoAncoraId",
@@ -29606,9 +29536,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "ancora": {
-            "$ref": "#/components/schemas/EventoInicialDoPrazo"
           },
           "regra": {
             "$ref": "#/components/schemas/ReferenciaRegraDto"
@@ -29636,20 +29563,16 @@
       },
       "RecursoDaEtapaInput": {
         "required": [
-          "ancora",
           "regraCodigo",
           "regraVersao",
           "prazoValor",
           "prazoUnidade",
           "admiteInstanciaSuperior",
-          "efeitoSuspensivo"
+          "efeitoSuspensivo",
+          "atoAncoraCodigo"
         ],
         "type": "object",
         "properties": {
-          "ancora": {
-            "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422).",
-            "$ref": "#/components/schemas/EventoInicialDoPrazoCodigo"
-          },
           "regraCodigo": {
             "type": "string",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
@@ -29676,10 +29599,8 @@
             "$ref": "#/components/schemas/EfeitoSuspensivoCodigo"
           },
           "atoAncoraCodigo": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string",
+            "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
           },
           "prazoSegundaInstanciaValor": {
             "type": [

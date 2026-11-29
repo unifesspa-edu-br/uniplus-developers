@@ -3879,21 +3879,6 @@
       ]
     },
     {
-      "codigo": "uniplus.configuracao.fase_canonica.complementacao_apenas_fases_permitidas",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "O sinalizador **permite complementação** (campo `permiteComplementacao`) foi\nenviado como verdadeiro numa fase cujo código não é\n`HOMOLOGACAO_INSCRICOES`.",
-        "A legislação permite complementação/reenvio documental só na homologação das\ninscrições — a habilitação é deliberadamente excluída (o SiSU veda\ncomplementação nessa fase). A complementação durante o recurso acontece na\nfase de origem do ato recorrido, pela permissão do tipo dessa fase; não há\nfase de recursos."
-      ],
-      "comoResolver": [
-        "Envie `permiteComplementacao: false`, ou — se a intenção é mesmo permitir\ncomplementação — isso só é válido na fase de código\n`HOMOLOGACAO_INSCRICOES`."
-      ],
-      "ondeAparece": [
-        "Criação de uma fase canônica, quando o código não é HOMOLOGACAO_INSCRICOES",
-        "Atualização de uma fase canônica, quando o código não é HOMOLOGACAO_INSCRICOES"
-      ]
-    },
-    {
       "codigo": "uniplus.configuracao.fase_canonica.descricao_tamanho",
       "requisitos": [],
       "oQueAconteceu": [
@@ -18796,7 +18781,7 @@
         "A consequência do documento não é reconhecida. Os valores aceitos são `ELIMINA_DO_PROCESSO`, `RETIRA_A_MODALIDADE` e `RETIRA_O_ACRESCIMO`. A declaração é opcional."
       ],
       "comoResolver": [
-        "Informe uma consequência válida ou omita o campo. Para abrir prazo de reenvio, use a propriedade `abrePrazoParaReenvio`."
+        "Informe uma consequência válida ou omita o campo."
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo"
@@ -18826,7 +18811,7 @@
       "oQueAconteceu": [
         "Um documento exigido declara a fase em que é exigido e, opcionalmente, a etapa em que é\ncoletado, e a etapa tem de acontecer na mesma fase da exigência. Isso deixou de valer em uma\ndestas situações:",
         "- na definição dos documentos exigidos, a etapa indicada acontece em outra fase. A recusa aponta o campo `regrasDeComprovacao[a].documento.momento.etapaId` (ou `regrasDeComprovacao[a].itens[b].documento.momento.etapaId`, no item de um grupo), e a mensagem de detalhe cita a etapa pelo nome e a fase pela citação do cronograma, sem identificadores;\n- na definição das etapas do processo, uma etapa que já é citada por uma exigência foi movida\n  para outra fase. A mensagem de detalhe cita a etapa, o documento e a fase da exigência, e diz\n  que a etapa não pode passar para outra fase sem antes reconfigurar a exigência.",
-        "Na definição dos documentos, o sistema confere o vínculo de cada exigência: a fase, a etapa no processo (ver\n[`etapa_nao_pertence_ao_processo`](/erros/uniplus.selecao.documento_exigido.etapa_nao_pertence_ao_processo)) e a etapa na fase. Esta última só é conferida quando a fase e a etapa existem no processo: a exigência de fase fora do cronograma não recebe esta recusa. Cada exigência com defeito vira uma recusa própria, e as recusas de todas as exigências, e dos demais assuntos da definição (formulário, repetição por grupo, datas de referência e reenvio), saem juntas em `errors`, junto com as recusas da montagem das outras exigências.",
+        "Na definição dos documentos, o sistema confere o vínculo de cada exigência: a fase, a etapa no processo (ver\n[`etapa_nao_pertence_ao_processo`](/erros/uniplus.selecao.documento_exigido.etapa_nao_pertence_ao_processo)) e a etapa na fase. Esta última só é conferida quando a fase e a etapa existem no processo: a exigência de fase fora do cronograma não recebe esta recusa. Cada exigência com defeito vira uma recusa própria, e as recusas de todas as exigências, e dos demais assuntos da definição (formulário, repetição por grupo e datas de referência), saem juntas em `errors`, junto com as recusas da montagem das outras exigências.",
         "Ao reler a configuração congelada da versão publicada (na retificação em ato único e nas demais operações que leem essa versão), o sistema confere de cada exigência só a fase e a etapa, na ordem das exigências e, em cada uma, nesta ordem: a fase no cronograma, a etapa no processo e a etapa na fase. Essa leitura para na primeira recusa, que sai sozinha e sem campo. O formulário da exigência é conferido depois, e a recusa dele tem outro código ([`envelope_malformado`](/erros/uniplus.selecao.envelope_codec.envelope_malformado))."
       ],
       "comoResolver": [
@@ -18880,7 +18865,7 @@
         "Todo documento exigido é exigido numa fase do cronograma do processo. A fase indicada para a exigência não está no cronograma deste processo. A exigência sem fase, ou com o identificador da fase vazio, não recebe este código: recebe `uniplus.validacao.obrigatorio`, no mesmo campo, com a mensagem de que a exigência deve indicar a fase do cronograma em que o documento é exigido.",
         "Na gravação dos documentos, o campo é `regrasDeComprovacao[a].documento.momento.faseId` ou, para o documento de um item de grupo, `regrasDeComprovacao[a].itens[b].documento.momento.faseId`, com a posição da regra e a do item no corpo enviado. No diagnóstico do rascunho já gravado, o campo é o ponteiro `/documentosExigidos/exigencias/{n}/faseChave`, tanto para a fase ausente quanto para a que o cronograma não tem. Cada exigência com defeito vira uma recusa própria, e as recusas de todas as exigências saem juntas em `errors`. A mensagem diz que a fase da exigência deve ser uma das fases do cronograma do processo e não traz o identificador da fase.",
         "Ao reler a configuração congelada da versão publicada (na retificação em ato único e nas demais operações que leem essa versão), o sistema confere de cada exigência só a fase e a etapa, na ordem das exigências e, em cada uma, nesta ordem: a fase no cronograma, a etapa no processo e a etapa na fase. Essa leitura para na primeira recusa, que sai sozinha e sem campo. O formulário da exigência é conferido depois, e a recusa dele tem outro código ([`envelope_malformado`](/erros/uniplus.selecao.envelope_codec.envelope_malformado)).",
-        "Na definição, as recusas dos demais assuntos saem na mesma resposta, sem esperar a correção desta: o vínculo com a fase e a etapa, o formulário, a repetição por grupo, as datas de referência e o reenvio, nessa ordem, e em cada assunto pela posição da exigência. A exigência de fase fora do cronograma não recebe a recusa de etapa que não acontece na fase nem a de formulário de outra fase, porque não há fase para comparar. Na definição, o formulário que o processo ainda não tem não é recusado: só a publicação e a retificação o recusam. As recusas da montagem de cada exigência (tipo de documento, modelo, forma da condição) saem na mesma resposta, primeiro as da montagem, depois as de vínculo novo com o catálogo e por fim as dos assuntos acima. A exigência recusada na montagem, e o grupo que tem um item recusado, não recebem as conferências seguintes; as demais exigências recebem todas."
+        "Na definição, as recusas dos demais assuntos saem na mesma resposta, sem esperar a correção desta: o vínculo com a fase e a etapa, o formulário, a repetição por grupo e as datas de referência, nessa ordem, e em cada assunto pela posição da exigência. A exigência de fase fora do cronograma não recebe a recusa de etapa que não acontece na fase nem a de formulário de outra fase, porque não há fase para comparar. Na definição, o formulário que o processo ainda não tem não é recusado: só a publicação e a retificação o recusam. As recusas da montagem de cada exigência (tipo de documento, modelo, forma da condição) saem na mesma resposta, primeiro as da montagem, depois as de vínculo novo com o catálogo e por fim as dos assuntos acima. A exigência recusada na montagem, e o grupo que tem um item recusado, não recebem as conferências seguintes; as demais exigências recebem todas."
       ],
       "comoResolver": [
         "Na definição, indique para cada exigência recusada uma fase que esteja no cronograma deste processo."
@@ -19020,22 +19005,6 @@
       "ondeAparece": [
         "Gravação do rascunho do processo seletivo",
         "Definição de documentos exigidos do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_exigido.pendencia_reenvio_exige_complementacao",
-      "requisitos": [
-        "UNI-REQ-0520"
-      ],
-      "oQueAconteceu": [
-        "Uma exigência ou grupo abre prazo para reenvio, mas a fase correspondente não permite complementação de documentos."
-      ],
-      "comoResolver": [
-        "Habilite a complementação na fase permitida e redefina o cronograma, desative a abertura de prazo no documento ou grupo, ou mova a exigência para uma fase que permita complementação. Se a declaração veio de um modelo de formulário, ajuste o modelo."
-      ],
-      "ondeAparece": [
-        "Definição de documentos exigidos do processo seletivo",
-        "Aplicação de modelo de formulário"
       ]
     },
     {
@@ -19368,23 +19337,6 @@
       ],
       "comoResolver": [
         "Preencha `carater` com um valor válido para classificatória, eliminatória ou ambas. Se a resposta trouxer mais de uma violação em `errors[]`, corrija todas antes de reenviar."
-      ],
-      "ondeAparece": [
-        "Definição de etapas do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.etapa_processo.ciencia_sem_parecer_individual",
-      "requisitos": [
-        "UNI-REQ-0115"
-      ],
-      "oQueAconteceu": [
-        "O prazo de recurso da etapa é contado a partir da **ciência individual** do candidato,\nmas a etapa não está marcada para emitir parecer individual.",
-        "A ciência individual é o momento em que cada candidato toma conhecimento da decisão\nque o alcança — por exemplo, o parecer que indefere um documento enviado —, sem que\nhaja publicação para todos. Se a etapa não promete esse parecer, não existe o que o\ncandidato receba, e o prazo não teria de onde correr."
-      ],
-      "comoResolver": [
-        "Conforme o que a etapa de fato faz:",
-        "- **A etapa comunica um parecer a cada candidato.** Marque a etapa para emitir parecer\n  individual e mantenha a ciência individual como início do prazo.\n- **A etapa só divulga um resultado para todos.** Conte o prazo a partir da publicação do\n  ato e indique o resultado preliminar da etapa. **Exceção: a etapa\n  cuja nota vem do ENEM** não aceita recurso contra ato publicado (veja\n  [a página desse erro](/erros/uniplus.selecao.processo_seletivo.etapa_nota_enem_com_produto_ou_recurso_em_ato)).\n  Nela, ou a etapa passa a emitir parecer individual, ou a regra de recurso da etapa é retirada,\n  e o recurso coletivo sobre a lista geral fica na regra de recurso da fase."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
@@ -19735,12 +19687,13 @@
         "UNI-REQ-0080"
       ],
       "oQueAconteceu": [
-        "A etapa declara dois prazos de recurso para o **mesmo fato recorrível**: ou dois\ncontados a partir do mesmo resultado preliminar, ou dois por ciência individual.",
-        "Uma etapa pode ter mais de um prazo — por exemplo, um para o gabarito preliminar e\noutro para o resultado preliminar da prova —, mas cada fato abre um só. Com dois\nprazos para o mesmo resultado, ninguém saberia qual deles vale para o candidato."
+        "A etapa declara dois prazos de recurso contados a partir do **mesmo resultado preliminar**.",
+        "Uma etapa pode ter mais de um prazo — por exemplo, um para o gabarito preliminar e\noutro para o resultado preliminar da prova —, mas cada resultado preliminar abre um só.\nCom dois prazos para o mesmo resultado, ninguém saberia qual deles vale para o candidato.",
+        "A recusa só considera os recursos cujo resultado preliminar foi aceito: o recurso que aponta\numa publicação fora dos resultados preliminares da etapa tem\n[recusa própria](/erros/uniplus.selecao.etapa_processo.ancora_nao_eh_produto_preliminar_da_etapa)."
       ],
       "comoResolver": [
-        "Mantenha um prazo por fato:",
-        "- **Os dois prazos eram para o mesmo resultado.** Mantenha o que o edital descreve e\n  remova o outro;\n- **Eram, na verdade, dois resultados diferentes.** Declare cada resultado como um\n  produto preliminar próprio da etapa e conte cada prazo a partir do seu resultado;\n- **Eram duas ciências individuais.** Mantenha uma: a ciência é uma só por etapa."
+        "Mantenha um prazo para cada resultado preliminar:",
+        "- **Os dois prazos eram para o mesmo resultado.** Mantenha o que o edital descreve e\n  remova o outro;\n- **Eram, na verdade, dois resultados diferentes.** Declare cada resultado como um\n  produto preliminar próprio da etapa e conte cada prazo a partir do seu resultado."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
@@ -19883,7 +19836,7 @@
       "codigo": "uniplus.selecao.fase_cronograma.fase_canonica_nao_encontrada",
       "requisitos": [],
       "oQueAconteceu": [
-        "Cada fase do cronograma do processo é uma cópia de um tipo de fase do catálogo do módulo Configuração: dele vêm o código da fase, a origem da data, se a fase coleta inscrição ou o pedido de isenção, se agrupa etapas e se permite complementação de documentos. O pedido de definição do cronograma (`PUT .../cronograma-fases`) indicou, em `fases[n].faseCanonicaId`, um tipo de fase que não existe no catálogo ou que foi removido. A mensagem não repete o identificador; o campo `fases[n].faseCanonicaId` indica a fase recusada.",
+        "Cada fase do cronograma do processo é uma cópia de um tipo de fase do catálogo do módulo Configuração: dele vêm o código da fase, a origem da data, se a fase coleta inscrição ou o pedido de isenção, se agrupa etapas e se permite pedir o reenvio de documento. O pedido de definição do cronograma (`PUT .../cronograma-fases`) indicou, em `fases[n].faseCanonicaId`, um tipo de fase que não existe no catálogo ou que foi removido. A mensagem não repete o identificador; o campo `fases[n].faseCanonicaId` indica a fase recusada.",
         "A recusa **interrompe a montagem do cronograma** na fase citada: sem o tipo de fase, não há de onde copiar nem como conferir o resto dessa fase. As fases\nanteriores da lista são montadas normalmente, e as violações que elas já tiveram\n(período, atos, bancas, por exemplo) saem na mesma resposta, no array `errors[]`; as\nfases seguintes não chegam a ser conferidas. Nada é gravado."
       ],
       "comoResolver": [
@@ -19948,21 +19901,6 @@
         "Dois caminhos, conforme o que a fase de fato faz:",
         "- **A fase decide sobre candidatos.** Declare, entre os produtos dela, o resultado\n  que ela publica, com o papel correspondente (preliminar ou definitivo). É esse\n  resultado que o parecer individual fundamenta.\n- **A fase não decide** — é de preparação, de divulgação ou de recebimento de\n  documentos. Desmarque o parecer individual: ele pertence à fase que publica o\n  resultado.",
         "Declarar um resultado **preliminar** abre um ciclo de recurso, e a fase passa a\nexigir que ela mesma publique o definitivo do mesmo tipo de ato. A falta do\ndefinitivo é\n[recusa própria](/erros/uniplus.selecao.processo_seletivo.fase_com_preliminar_sem_definitivo),\ne vale antecipá-la ao acrescentar o produto."
-      ],
-      "ondeAparece": [
-        "Definição do cronograma de fases do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.fase_cronograma.pendencia_reenvio_exige_complementacao",
-      "requisitos": [
-        "UNI-REQ-0520"
-      ],
-      "oQueAconteceu": [
-        "A fase deixaria de permitir complementação, mas uma exigência ou grupo nela ainda abre prazo para reenvio."
-      ],
-      "comoResolver": [
-        "Desative a abertura de prazo nas exigências e grupos da fase, mova-os para uma fase que permita complementação ou ajuste a permissão no cadastro da fase canônica."
       ],
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo"
@@ -24692,13 +24630,11 @@
         "UNI-REQ-0080"
       ],
       "oQueAconteceu": [
-        "Uma etapa cuja nota vem do ENEM declarou **produtos** (atos que ela publica) ou um\nprazo de recurso contado a partir da **publicação de um ato**.",
-        "Nessa etapa ninguém atribui a nota: ela é importada. O resultado é publicado pela\n**fase**, que divulga a lista geral, e o recurso coletivo sobre essa lista é o da\nregra de recurso da fase. Declarar produto ou recurso contra ato na etapa criaria uma\nsegunda publicação e um segundo prazo para o mesmo resultado, que poderiam divergir.",
-        "O que cabe na etapa é o recurso **por ciência individual**: o candidato que recebe um\nparecer individual sobre a sua situação conta o prazo do momento em que toma ciência."
+        "Uma etapa cuja nota vem do ENEM declarou **produtos** (atos que ela publica) ou um\nprazo de recurso.",
+        "Nessa etapa ninguém atribui a nota: ela é importada. O resultado é publicado pela\n**fase**, que divulga a lista geral, e o recurso sobre essa lista é o da configuração\ndo recurso da fase. Declarar produto ou recurso na etapa criaria uma segunda publicação\ne um segundo prazo para o mesmo resultado, que poderiam divergir."
       ],
       "comoResolver": [
-        "A mensagem da recusa nomeia a etapa. Dois caminhos:",
-        "- **O resultado e o recurso coletivo.** Remova os produtos e a regra de recurso contada\n  a partir de ato da etapa, e declare-os na fase que publica a lista geral.\n- **Um parecer individual a cada candidato.** Mantenha na etapa apenas o prazo\n  contado a partir da ciência individual, com a etapa marcada para emitir parecer individual."
+        "A mensagem da recusa nomeia a etapa. Remova da etapa os produtos e os recursos, e\ndeclare-os na fase que publica a lista geral."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo",
@@ -26883,7 +26819,7 @@
       ],
       "comoResolver": [
         "A mensagem da recusa cita pelo nome, sem o código, o tipo de ato declarado como evento que inicia o prazo do recurso. Aponte a regra\npara o resultado preliminar que a própria etapa publica.",
-        "Se esse resultado ainda não está entre os produtos da etapa, acrescente-o, com papel\npreliminar, e conte o prazo a partir dele. Se o prazo na verdade corre da comunicação do parecer ao\ncandidato, declare a ciência individual como início do prazo, em vez de um ato publicado."
+        "Se esse resultado ainda não está entre os produtos da etapa, acrescente-o, com papel\npreliminar, e conte o prazo a partir dele."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
@@ -26903,25 +26839,6 @@
       "comoResolver": [
         "A mensagem da recusa cita pelo nome, sem o código, o tipo de ato declarado como evento que inicia o prazo do recurso. Aponte a regra\npara o resultado preliminar que fundamenta aquele ato e que a **própria etapa**\npublica. Se ele ainda não está entre os produtos da etapa, acrescente-o, com papel\npreliminar, e conte o prazo a partir dele.",
         "Se quem publica esse resultado é outra fase ou etapa, a regra de recurso pertence a\nela: mova a regra para lá. O mesmo problema na fase tem\n[página própria](/erros/uniplus.selecao.regra_recurso_fase.ancora_em_ato_irreversivel)."
-      ],
-      "ondeAparece": [
-        "Definição de etapas do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.recurso_da_etapa.ancora_obrigatoria",
-      "requisitos": [
-        "UNI-REQ-0115"
-      ],
-      "oQueAconteceu": [
-        "Um prazo de recurso da etapa foi declarado sem dizer **de que instante o prazo\ncorre**. Sem essa resposta não há como saber quando o prazo do candidato começa,\ne, portanto, quando termina.",
-        "Há dois instantes possíveis:",
-        "- **a publicação do ato** — o resultado preliminar da etapa. É um instante só, igual\n  para todos os candidatos;\n- **a ciência individual** — o momento em que cada candidato toma ciência do parecer\n  que o alcança, sem que haja publicação. Só vale em etapa que emite parecer\n  individual.",
-        "O sistema não escolhe um dos dois por conta própria: o instante em que o prazo\ncomeça é decisão do edital."
-      ],
-      "comoResolver": [
-        "Releia o edital e escolha o instante que ele indica para aquela etapa:",
-        "- se o prazo corre da divulgação do resultado preliminar, declare a **publicação do\n  ato** e indique qual resultado preliminar da própria etapa inicia o prazo;\n- se corre da comunicação do parecer a cada candidato, declare a **ciência\n  individual** — e confirme que a etapa está marcada para emitir parecer individual,\n  o que tem [recusa própria](/erros/uniplus.selecao.etapa_processo.ciencia_sem_parecer_individual)."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
@@ -27032,8 +26949,7 @@
       ],
       "oQueAconteceu": [
         "A regra de recurso de uma etapa citou uma regra que **não é uma regra de prazo de\nrecurso do catálogo**. Isso acontece quando o código ou a versão informados não\nexistem no catálogo, quando existem mas são de outro tipo de regra, ou quando a\nregra de recurso citada não é a de prazo contado a partir de ato.",
-        "A regra da etapa não descreve o prazo por texto livre: ela referencia a regra do\ncatálogo institucional, que fixa como o prazo é entendido. Referenciar uma regra\nque não é de prazo de recurso deixaria a regra sem uma leitura confiável do prazo.",
-        "A regra é a mesma para os dois eventos que iniciam o prazo. Tanto a publicação do ato\ncomo a ciência individual do parecer usam a mesma regra de prazo de recurso contado\na partir de ato: ela diz como o prazo é contado, e o evento que o inicia é declarado\nà parte, na própria regra de recurso."
+        "A regra da etapa não descreve o prazo por texto livre: ela referencia a regra do\ncatálogo institucional, que fixa como o prazo é entendido. Referenciar uma regra\nque não é de prazo de recurso deixaria a regra sem uma leitura confiável do prazo."
       ],
       "comoResolver": [
         "A mensagem da recusa mostra o código e a versão recebidos. Três desfechos possíveis:",
@@ -27277,7 +27193,7 @@
         "A consequência informada para o grupo não é reconhecida. Na definição dos documentos exigidos, o campo da resposta indica a posição do item."
       ],
       "comoResolver": [
-        "Informe `ELIMINA_DO_PROCESSO`, `RETIRA_A_MODALIDADE` ou `RETIRA_O_ACRESCIMO`, ou omita a consequência. Para abrir prazo de reenvio, use `abrePrazoParaReenvio`."
+        "Informe `ELIMINA_DO_PROCESSO`, `RETIRA_A_MODALIDADE` ou `RETIRA_O_ACRESCIMO`, ou omita a consequência."
       ],
       "ondeAparece": [
         "Definição dos documentos exigidos do processo seletivo."
@@ -27593,22 +27509,6 @@
       ],
       "comoResolver": [
         "Retire a quantidade mínima."
-      ],
-      "ondeAparece": [
-        "Definição dos documentos exigidos do processo seletivo."
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.regra_de_comprovacao.reenvio_proibido_em_regra_de_documento",
-      "requisitos": [
-        "UNI-REQ-0520"
-      ],
-      "oQueAconteceu": [
-        "Uma regra de documento declarou `indeferimento.abrePrazoParaReenvio` como verdadeiro. A regra de documento não tem indeferimento próprio: o reenvio pertence à exigência do documento, em `documento.indeferimento.abrePrazoParaReenvio`, e o grupo de comprovação declara o reenvio no `indeferimento` dele. Sem a recusa, a declaração seria descartada e a leitura seguinte não a traria de volta.",
-        "O campo da resposta é `regrasDeComprovacao[i].indeferimento.abrePrazoParaReenvio`, com a posição da regra, e as demais recusas do pedido vêm na mesma resposta. Nada é gravado."
-      ],
-      "comoResolver": [
-        "Retire `abrePrazoParaReenvio` do `indeferimento` da regra de documento. Para abrir prazo de reenvio dessa exigência, declare `abrePrazoParaReenvio` em `documento.indeferimento`."
       ],
       "ondeAparece": [
         "Definição dos documentos exigidos do processo seletivo."
