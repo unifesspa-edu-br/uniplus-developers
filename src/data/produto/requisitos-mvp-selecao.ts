@@ -126,7 +126,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0139',
     titulo: 'Vocabulário fechado de fases canônicas e tipos de banca',
     enunciado:
-      'O sistema deve manter, no módulo Configuração, dois vocabulários fechados e correlatos do ciclo do processo seletivo: as fases canônicas do seu ciclo de vida e os tipos de banca que nele atuam. Cada fase e cada banca referencia um código do respectivo domínio fechado, validado em guarda de domínio, na aplicação e em CHECK constraint de banco; os demais atributos permanecem administráveis via CRUD — em tipo de banca, nome, fase típica orientativa, descrição, papel e as duas marcas (UNI-REQ-0476 e UNI-REQ-0478); em fase canônica, nome, descrição, agrupamento de etapas, permissão de complementação documental, base legal, coleta de inscrição, coleta de solicitação de isenção, origem da data e unidade sugerida; os resultados que a fase ou a etapa publica e o papel de cada um são declarados no cronograma do edital (UNI-REQ-0157). A fase típica de uma banca é informação orientativa em texto livre, sem vínculo estrutural (chave estrangeira) com o cadastro de fases. Ao criar ou alterar um tipo de fase, a pessoa informa sempre as cinco marcas de funcionamento dele: se agrupa etapas, se permite complementação documental, se coleta inscrição, se coleta solicitação de isenção e se é organizado em chamadas (UNI-REQ-0552). Nenhuma delas tem valor assumido quando falta, e a falta de qualquer uma é recusada com a indicação da marca que faltou.',
+      'O sistema deve manter, no módulo Configuração, dois vocabulários fechados e correlatos do ciclo do processo seletivo: as fases canônicas do seu ciclo de vida e os tipos de banca que nele atuam. Cada fase e cada banca referencia um código do respectivo domínio fechado, validado em guarda de domínio, na aplicação e em CHECK constraint de banco; os demais atributos permanecem administráveis via CRUD — em tipo de banca, nome, fase típica orientativa, descrição, papel e as duas marcas (UNI-REQ-0476 e UNI-REQ-0478); em fase canônica, nome, descrição, agrupamento de etapas, permissão de pedido de reenvio de documento, base legal, coleta de inscrição, coleta de solicitação de isenção, origem da data e unidade sugerida; os resultados que a fase ou a etapa publica e o papel de cada um são declarados no cronograma do edital (UNI-REQ-0157). A fase típica de uma banca é informação orientativa em texto livre, sem vínculo estrutural (chave estrangeira) com o cadastro de fases. Ao criar ou alterar um tipo de fase, a pessoa informa sempre as cinco marcas de funcionamento dele: se agrupa etapas, se permite pedido de reenvio de documento (UNI-REQ-0566), se coleta inscrição, se coleta solicitação de isenção e se é organizado em chamadas (UNI-REQ-0552). Nenhuma delas tem valor assumido quando falta, e a falta de qualquer uma é recusada com a indicação da marca que faltou.',
     grupo: 'dados',
     tipo: 'requisito_dados',
     nivel: 'requisito',
@@ -138,7 +138,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O conjunto de fases canônicas contém catorze códigos, em ordem cronológica aproximada do certame: INSCRICAO, SOLICITACAO_ISENCAO, HOMOLOGACAO_INSCRICOES, ENSALAMENTO, AVALIACAO, CLASSIFICACAO, RESULTADO_FINAL, HETEROIDENTIFICACAO, AVALIACAO_BIOPSICOSSOCIAL, HABILITACAO, MATRICULA, HOMOLOGACAO_RESULTADO_FINAL, LISTA_ESPERA e CHAMADA. Não há tipo de fase para o resultado preliminar nem para o recurso: toda fase que publica um resultado preliminar publica nela mesma o definitivo do mesmo tipo de ato (UNI-REQ-0157), e o recurso é configuração da fase ou da etapa (UNI-REQ-0080); a complementação de documentos durante o recurso acontece na fase de origem, pela permissão de complementação do tipo de fase, que hoje só a homologação das inscrições tem (decisão do líder técnico de 20/11/2026). O conjunto de tipos de banca é fechado e inclui análise documental, entrevista, correção de redações, análise de recursos, heteroidentificação, avaliação biopsicossocial, análise de recursos em 2ª instância (UNI-REQ-0454), homologação das inscrições (UNI-REQ-0338), importação das notas do INEP (UNI-REQ-0339) e importação de candidatos (UNI-REQ-0340); a lista dos códigos está nas páginas de erro e em GET /api/configuracao/vocabularios/tipos-banca. Cada tipo tem o papel (avalia o mérito, julga a 1ª instância, julga a 2ª instância ou importa dados) e duas marcas administráveis no cadastro, registrados na versão publicada: o papel, se exige duas ou mais bancas e se encerra o recurso na 1ª instância (UNI-REQ-0476 e UNI-REQ-0478); nenhuma regra decide pelo código do tipo. A fase HETEROIDENTIFICACAO é a fase típica orientativa da banca BANCA_HETEROIDENTIFICACAO; a fase AVALIACAO_BIOPSICOSSOCIAL é a fase típica orientativa da banca BANCA_BIOPSICOSSOCIAL. A fase AVALIACAO_BIOPSICOSSOCIAL tem origem de data própria, não coleta inscrição, não agrupa etapas, não permite complementação documental, e base legal Lei nº 13.146/2015 (Estatuto da Pessoa com Deficiência), art. 2º §1º (avaliação biopsicossocial por equipe multiprofissional e interdisciplinar) e art. 30 (atendimento em processo seletivo para ingresso no ensino superior), combinada com a Lei nº 12.711/2012 e a Lei nº 13.409/2016 (reserva de vagas para pessoas com deficiência). Nenhuma precedência obrigatória é definida para a nova fase por este requisito: ela fica disponível para configuração do grafo de precedências sem arestas predefinidas, no mesmo padrão do restante do vocabulário. Nenhum vínculo obrigatório (chave estrangeira) é criado entre tipo de banca e fase canônica. Criar ou alterar um tipo de fase sem informar alguma das cinco marcas (agrupar etapas, permitir complementação documental, coletar inscrição, coletar solicitação de isenção e ser organizado em chamadas), ou com uma delas em branco, é recusado: a resposta indica a marca que faltou e nenhum valor é assumido no lugar.',
+      'O conjunto de fases canônicas contém catorze códigos, em ordem cronológica aproximada do certame: INSCRICAO, SOLICITACAO_ISENCAO, HOMOLOGACAO_INSCRICOES, ENSALAMENTO, AVALIACAO, CLASSIFICACAO, RESULTADO_FINAL, HETEROIDENTIFICACAO, AVALIACAO_BIOPSICOSSOCIAL, HABILITACAO, MATRICULA, HOMOLOGACAO_RESULTADO_FINAL, LISTA_ESPERA e CHAMADA. Não há tipo de fase para o resultado preliminar nem para o recurso: toda fase que publica um resultado preliminar publica nela mesma o definitivo do mesmo tipo de ato (UNI-REQ-0157), e o recurso é configuração da fase ou da etapa (UNI-REQ-0080); o reenvio de documento pelo recurso segue a exigência documental própria do recurso (UNI-REQ-0271), e o pedido de reenvio feito por quem analisa vale em fase cujo tipo o permite, sem lista fixa (UNI-REQ-0566; decisão do líder técnico de 28/11/2026). O conjunto de tipos de banca é fechado e inclui análise documental, entrevista, correção de redações, análise de recursos, heteroidentificação, avaliação biopsicossocial, análise de recursos em 2ª instância (UNI-REQ-0454), homologação das inscrições (UNI-REQ-0338), importação das notas do INEP (UNI-REQ-0339) e importação de candidatos (UNI-REQ-0340); a lista dos códigos está nas páginas de erro e em GET /api/configuracao/vocabularios/tipos-banca. Cada tipo tem o papel (avalia o mérito, julga a 1ª instância, julga a 2ª instância ou importa dados) e duas marcas administráveis no cadastro, registrados na versão publicada: o papel, se exige duas ou mais bancas e se encerra o recurso na 1ª instância (UNI-REQ-0476 e UNI-REQ-0478); nenhuma regra decide pelo código do tipo. A fase HETEROIDENTIFICACAO é a fase típica orientativa da banca BANCA_HETEROIDENTIFICACAO; a fase AVALIACAO_BIOPSICOSSOCIAL é a fase típica orientativa da banca BANCA_BIOPSICOSSOCIAL. A fase AVALIACAO_BIOPSICOSSOCIAL tem origem de data própria, não coleta inscrição, não agrupa etapas, começa no cadastro inicial sem permitir pedido de reenvio de documento (o que pode ser mudado no cadastro, UNI-REQ-0566), e base legal Lei nº 13.146/2015 (Estatuto da Pessoa com Deficiência), art. 2º §1º (avaliação biopsicossocial por equipe multiprofissional e interdisciplinar) e art. 30 (atendimento em processo seletivo para ingresso no ensino superior), combinada com a Lei nº 12.711/2012 e a Lei nº 13.409/2016 (reserva de vagas para pessoas com deficiência). Nenhuma precedência obrigatória é definida para a nova fase por este requisito: ela fica disponível para configuração do grafo de precedências sem arestas predefinidas, no mesmo padrão do restante do vocabulário. Nenhum vínculo obrigatório (chave estrangeira) é criado entre tipo de banca e fase canônica. Criar ou alterar um tipo de fase sem informar alguma das cinco marcas (agrupar etapas, permitir pedido de reenvio de documento, coletar inscrição, coletar solicitação de isenção e ser organizado em chamadas), ou com uma delas em branco, é recusado: a resposta indica a marca que faltou e nenhum valor é assumido no lugar.',
     verificacao:
       'Testes de domínio do vocabulário fechado de tipos de banca (todos os tipos do catálogo, conferidos na gravação e na subida da aplicação) e de FaseCanonicaCatalogo.EhCanonico para os catorze códigos de fase, com os tipos de 2ª instância e de importação e as duas marcas; testes das CHECK constraints de tipo_banca, fase_canonica e precedencia_fase; teste da migration única regerada do módulo, que semeia as catorze fases (com AVALIACAO_BIOPSICOSSOCIAL e HOMOLOGACAO_INSCRICOES) e as quatro precedências, sem RESULTADO_PRELIMINAR e RECURSOS, e o teste de que um cronograma montado só com esse catálogo é publicável; teste do contrato OpenAPI publicado; testes da criação e da alteração do tipo de fase com cada uma das cinco marcas ausente ou em branco (uniplus-api#3119).',
     pagina_developers: '/produto/requisitos/',
@@ -252,6 +252,182 @@ export const requisitosMvpSelecao: Requisito[] = [
       'Na API (uniplus-api#3203): RecusasDoEditalPorCriterioEndpointTests: Publicar_DocumentoPrincipalComoAnexoEInicioAusente_RecusaAmbos, Publicar_QuantidadeExcedidaEAnexosDeOutroProcesso_RecusaTodos, Publicar_QuantidadeExcedidaEPeriodoInvertido_RecusaQuantidadeEPeriodo e Retificar_QuantidadeNomeRepeticaoEPeriodo_RecusaNaOrdem; RecusasDosAnexosEDoPeriodoNoEditalEndpointTests: Publicar_PeriodoInvertidoEAnexoRepetido_Retorna422ComAsDuasRecusas e Retificar_PeriodoInvertidoEAnexoRepetido_Retorna422ComAsDuasRecusas; RecusasDoEditalJuntasTests: Publicar_SomaQuantidadeAnexoRepeticaoEPeriodo, Publicar_DocumentoAusenteSaiAntesDaQuantidadeEDosAnexos, Publicar_AnexoRecusadoSomaARepeticaoDosAceitos, Publicar_AnexoSoComNomeInvalido_NaoEntraNaRepeticao e Retificar_SomaRepeticaoEPeriodo; ConferenciaDosAnexosDoEditalTests: AcimaDoLimite_SomaComAsRecusasDeCadaAnexo, AcimaDoLimite_TodosValidos_RecusaSoAQuantidade, DocumentosInexistentes_AcumulamUmaRecusaPorAnexo e DocumentoNaoConfirmadoENomeInvalido_SomamAsDuasRecusas; ResolucaoDoPeriodoDeInscricaoTests: SemFaseDeColeta_PeriodoAusente_RecusaOsDoisCampos, SemFaseDeColeta_FimAntesDoInicio_RecusaOFim, PeriodoDaFaseComInicioZerado_RecusaSemCampo e PeriodoDaFaseInvalido_FimInformado_SomaAsDuasRecusas.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0566',
+    titulo: 'O tipo de fase declara se permite pedir reenvio de documento, sem lista fixa',
+    enunciado:
+      'Cada tipo de fase declara se, nas fases desse tipo, quem analisa um documento pode pedir que a pessoa candidata o reenvie (UNI-REQ-0567). Qualquer tipo de fase pode permitir: não há lista fixa de fases que permitem ou não, e a permissão não depende do código da fase. A indicação é sempre informada ao criar ou alterar o tipo de fase, junto com as demais marcas dele (UNI-REQ-0139), e a falta dela é recusada no campo, sem valor assumido. A fase do cronograma do processo recebe a indicação do seu tipo de fase, e a versão publicada guarda o valor da publicação: mudar o cadastro do tipo de fase depois não muda processo publicado. O cadastro inicial liga a indicação só na homologação das inscrições; as demais fases a ligam por configuração. O reenvio pelo recurso não depende desta indicação: segue a exigência documental própria do recurso (UNI-REQ-0271). Esta configuração não tem dado pessoal. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Criar ou alterar um tipo de fase de qualquer código do cadastro com a indicação ligada é aceito; criar ou alterar sem a indicação é recusado no campo dela, sem valor assumido; criar sem as cinco marcas recusa as cinco, na ordem; a alteração recusada mantém os valores gravados; a fase do cronograma traz o valor do seu tipo de fase; desligar a indicação no cadastro depois da publicação não muda a fase do processo publicado; o cadastro inicial liga a indicação só na homologação das inscrições.',
+    verificacao:
+      'Na API (uniplus-api#3218): FaseCanonicaCoerenciaDosSinalizadoresTests: Criar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase e Atualizar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase, que aceitam a permissão em cada um dos tipos de fase do cadastro atual (a falta de lista fixa no código não tem teste próprio); FaseCanonicaSinalizadoresAusentesTests: ValidarOQueNaoDependeDoCodigo_PedidoDeReenvioAusente_Recusa e ValidarOQueNaoDependeDoCodigo_CincoSinalizadoresAusentes_RecusaNaOrdem, Criar_CincoSinalizadoresAusentes_RecusaNaOrdem e Atualizar_SinalizadorAusente_RecusaEMantemOsGravados; FaseCanonicaSinalizadoresEndpointTests: Criar_PermitePedidoDeReenvioAusente_Retorna422NoCampo; FaseCanonicaSinalizadoresPersistenceTests: PedidoDeReenvio_HabilitacaoGravaComAMarcaLigada; OrigemDoTipoDeFaseDoCadastroTests: De_LevaAPermissaoDePedidoDeReenvio e PedidoDeReenvioDesligadoDepois_NaoMudaAFaseCopiada; PedidoDeReenvioNoCronogramaTests: SerializarELerFase_PedidoDeReenvio_PreservaOValor; PedidoDeReenvioPublicadoEndpointTests: Publicar_TipoDeFaseAlterado_MantemPedidoDeReenvioNaVersao; CatalogoDeFasesCanonicasTests: Seed_PedidoDeReenvioSoNaHomologacaoDasInscricoes. O reenvio pelo recurso em fase sem a indicação é verificado com o pedido de reenvio (planejado, UNI-REQ-0567, uniplus-api#3220).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0567',
+    titulo: 'Quem analisa pede o reenvio de um documento, com data limite e motivo opcional',
+    enunciado:
+      'Quem analisa os documentos de uma inscrição pode pedir que a pessoa candidata reenvie um documento. O pedido tem três dados: o documento, obrigatório; a data limite para reenviar, obrigatória (UNI-REQ-0569); e o motivo, opcional, em texto livre. O pedido vale a qualquer momento antes do resultado final, desde que o tipo da fase em que o documento é analisado permita pedir reenvio (UNI-REQ-0566); em fase que não permite, o pedido é recusado. O pedido é para uma pessoa e um documento: não abre período de reenvio para as demais pessoas candidatas e, por si só, não gera consequência. O reenvio pelo recurso é outro caminho e segue como está (UNI-REQ-0271). Não confundir com a verificação automática do arquivo, que marca o arquivo ilegível sem analista, data limite nem motivo. O pedido é dado pessoal da pessoa candidata e tem a mesma proteção do documento a que se refere: só quem pode ler aquele documento vê o pedido. A base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão é a de analisar documentos na unidade responsável pela fase em que o documento é analisado, e quem não a tem é recusado antes de qualquer leitura do documento ou da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Ainda por definir: se o resultado final é o do processo ou o da fase em que o documento é analisado, e se quem fez o pedido pode retirá-lo antes do reenvio. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'funcional',
+    tipo: 'requisito_funcional',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Pedido com documento e data limite é aceito, com ou sem motivo, em fase que permite pedir reenvio e antes do resultado final; pedido sem documento ou sem data limite é recusado no campo que faltou; pedido em fase que não permite pedir reenvio é recusado; o pedido não alcança outras pessoas candidatas; quem não tem a permissão de analisar documentos na unidade responsável pela fase é recusado antes de qualquer leitura, sem dado pessoal na resposta; o recurso com exigência própria funciona em fase que não permite pedir reenvio.',
+    verificacao:
+      'Testes automatizados dos critérios de aceite, com relógio controlável, e da recusa de quem não tem a permissão antes da leitura (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0568',
+    titulo: 'A pessoa candidata é avisada do pedido de reenvio e vê os pedidos feitos para ela',
+    enunciado:
+      'Feito o pedido de reenvio (UNI-REQ-0567), a pessoa dona do documento é avisada no Portal do Candidato. O aviso traz o documento, a data limite e, só quando quem analisa o informou, o motivo; sem motivo, o aviso não menciona motivo. A pessoa candidata consulta no Portal os pedidos feitos para ela, e só os dela. O pedido recusado não gera aviso, e o novo pedido feito depois de um reenvio rejeitado (UNI-REQ-0573) avisa como o primeiro. O aviso e a consulta são dado pessoal da pessoa candidata, com a mesma proteção do pedido e do documento, e a base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A própria pessoa candidata lê os seus pedidos; outra pessoa só com a permissão de ler aquele documento, e quem não é a pessoa candidata nem tem a permissão é recusado antes de qualquer leitura. O aviso e a consulta não trazem CPF, telefone nem dado de outra pessoa, e o documento e o motivo nunca aparecem em registro técnico, métrica nem mensagem de erro. Exemplo: Fernanda Laura Nicole Drumond é avisada de que deve reenviar a certidão de nascimento até 15/12/2026, com o motivo que quem analisa escreveu. Ainda por definir: se o aviso também sai por e-mail. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'funcional',
+    tipo: 'requisito_funcional',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O pedido de reenvio gera aviso à pessoa dona do documento, com o documento, a data limite e o motivo quando houver; sem motivo, o aviso não traz motivo; o pedido recusado não gera aviso; o novo pedido depois de reenvio rejeitado também avisa; a consulta devolve à pessoa candidata só os pedidos feitos para ela; outra pessoa candidata, sem a permissão, é recusada antes de qualquer leitura, sem dado pessoal na resposta; o aviso e a consulta não trazem CPF, telefone nem dado de outra pessoa.',
+    verificacao:
+      'Testes automatizados do aviso com e sem motivo, do pedido recusado sem aviso, da consulta só dos próprios pedidos e da recusa antes da leitura (planejado, uniplus-api#3221).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0569',
+    titulo: 'A data limite do pedido de reenvio não passa do resultado final e não muda',
+    enunciado:
+      'A data limite do pedido de reenvio (UNI-REQ-0567) não pode ser anterior à data do pedido nem posterior ao resultado final, conferido pela data do resultado final no cronograma do processo; igual ao dia do resultado final é aceita. Ela vale até o fim do dia, no fuso da instituição (UNI-REQ-0111). Depois de feito o pedido, a data limite não muda por nenhuma operação. Passada a data limite sem reenvio, a pessoa candidata não pode mais enviar aquele documento por esse pedido (UNI-REQ-0571). Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Data limite depois do resultado final é recusada no campo dela; igual ao dia do resultado final é aceita; anterior à data do pedido é recusada; depois do pedido, a data limite não pode ser mudada; até o fim do dia da data limite, no fuso da instituição, o primeiro envio por aquele pedido é aceito, e depois dele é recusado.',
+    verificacao:
+      'Testes automatizados com relógio controlável dos limites da data e da recusa de mudança depois do pedido (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0570',
+    titulo: 'Não há dois pedidos de reenvio em aberto para o mesmo documento',
+    enunciado:
+      'Enquanto um pedido de reenvio de um documento está em aberto (UNI-REQ-0567), o segundo pedido do mesmo documento, feito por qualquer pessoa que analisa, é recusado, informando que já há pedido em aberto para esse documento. Dois pedidos ao mesmo tempo resultam em um pedido registrado e uma recusa. O pedido de outro documento da mesma pessoa candidata não é afetado. O pedido cujo reenvio foi rejeitado não está em aberto, e o novo pedido depois dele não é duplicado (UNI-REQ-0573). Ainda por definir: quando, além da rejeição, o pedido deixa de estar em aberto. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Segundo pedido do mesmo documento com o primeiro em aberto é recusado, seja da mesma pessoa que analisa ou de outra; dois pedidos simultâneos do mesmo documento resultam em um registrado e um recusado; pedido de outro documento da mesma pessoa candidata é aceito; o novo pedido depois de reenvio rejeitado não é recusado como duplicado.',
+    verificacao:
+      'Testes automatizados do pedido duplicado, dos pedidos simultâneos e do pedido de outro documento (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0571',
+    titulo: 'Sem reenvio até a data limite, vale o documento enviado antes',
+    enunciado:
+      'Se a pessoa candidata não reenvia o documento até a data limite (UNI-REQ-0569), vale o documento enviado antes, e a análise segue com ele. As consequências de uma reprovação são as declaradas para a exigência (UNI-REQ-0501) e são da pessoa candidata. Passada a data limite, o envio daquele documento por esse pedido é recusado, indicando que a data limite passou. Ainda por definir: se pode haver novo pedido quando a análise reprova o documento enviado antes, depois da data limite sem reenvio, e se a análise já pode usar esse documento antes da data limite. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Passada a data limite sem reenvio, o envio daquele documento pela pessoa candidata é recusado, e o documento enviado antes continua valendo para a análise; a reprovação produz só as consequências declaradas para a exigência; até a data limite, o primeiro envio por aquele pedido é aceito.',
+    verificacao:
+      'Testes automatizados com relógio controlável do envio depois da data limite e do documento anterior mantido (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0572',
+    titulo: 'Cada pedido de reenvio aceita um único envio',
+    enunciado:
+      'Cada pedido de reenvio (UNI-REQ-0567) aceita um único envio da pessoa candidata: depois que ela envia o documento, o sistema recusa outro envio por aquele pedido, mesmo que a data limite ainda não tenha passado, indicando que o pedido já recebeu o envio. O arquivo anterior fica guardado no histórico do documento quando o novo chega. Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O primeiro envio pelo pedido, até a data limite, é aceito; o segundo envio pelo mesmo pedido é recusado, mesmo antes da data limite; o arquivo anterior continua no histórico do documento.',
+    verificacao:
+      'Testes automatizados do primeiro e do segundo envio pelo mesmo pedido (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0573',
+    titulo: 'Reenvio rejeitado permite novo pedido, com nova data limite',
+    enunciado:
+      'Se o documento reenviado também é rejeitado por quem analisa, o pedido anterior fica marcado como rejeitado, e quem analisa pode fazer novo pedido de reenvio do mesmo documento, com nova data limite e as mesmas regras: data obrigatória, que não passa do resultado final e não muda depois do pedido (UNI-REQ-0569), e motivo opcional. O novo pedido não é duplicado, porque o anterior, rejeitado, não está em aberto (UNI-REQ-0570), e avisa a pessoa candidata como o primeiro (UNI-REQ-0568). A decisão de quem analisa de aprovar ou rejeitar o documento é de outro trabalho (uniplus-api#3222). Decisão do líder técnico em 28/11/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0016',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Rejeitado o documento reenviado, o pedido anterior fica marcado como rejeitado; o novo pedido do mesmo documento é aceito, com nova data limite sujeita às mesmas regras, e não é recusado como duplicado; o novo pedido com data limite depois do resultado final é recusado.',
+    verificacao:
+      'Testes automatizados da marca de rejeitado e do novo pedido, com o estado preparado enquanto a decisão de quem analisa não existe (planejado, uniplus-api#3220 e uniplus-api#3222).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
   },
   {
     requisito_id: 'UNI-REQ-0014',
@@ -956,7 +1132,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0171',
     titulo: 'Texto das consequências e conteúdo dos documentos no comprovante',
     enunciado:
-      'O texto da consequência de não atender um documento, no comprovante da inscrição (UNI-REQ-0029), depende do que o edital declara para ele: eliminação, "Sem o documento X, você será eliminado do processo seletivo."; retirada da modalidade, "Sem o documento X, você perderá a modalidade em questão e continuará na ampla concorrência."; perda somente do acréscimo, "Sem o documento X, você perderá o acréscimo." A possibilidade de reenvio é informada em frase própria, sem relação com a consequência, quando a exigência ou o grupo tem a opção de abrir prazo para reenvio ligada (UNI-REQ-0520): "Se for necessário reenviar o documento X, você poderá fazê-lo no prazo da fase." Com a opção desligada, ou no grupo sem indeferimento, o comprovante não traz essa frase. Documento sem consequência declarada não recebe texto de consequência: o comprovante não inventa uma. Fora de um grupo "um ou outro", vale a consequência da própria exigência. Dentro de um grupo "um ou outro", cuja própria consequência vale para o grupo e cujas alternativas indicam o que falta, o comprovante mostra a consequência do grupo mais externo, escrita sobre os documentos do grupo ("Sem os documentos exigidos (A, B), ..."), ou nenhum texto se o grupo não declarar; a consequência própria de uma alternativa não vale ali. O grupo "E" não carrega consequência. A alternativa de um grupo "um ou outro" que o candidato não precisou enviar, porque o grupo já está atendido, aparece como dispensada e sem consequência, para que o comprovante não contradiga a inscrição aceita: quem enviou a CNH não aparece como eliminado por não ter enviado o RG. Entram só as exigências da inscrição que se aplicam ao candidato; as de outra fase, como a habilitação, ficam de fora. Arquivo confirmado depois que o comprovante foi composto não consta dele: fica para o comprovante do envio seguinte. A lista de documentos faz parte do que o código de integridade do comprovante protege, e o comprovante de uma inscrição sem documentos exigidos não traz a seção de documentos. Decisão do LT em 21/10/2026, a confirmar pelo PO.',
+      'O texto da consequência de não atender um documento, no comprovante da inscrição (UNI-REQ-0029), depende do que o edital declara para ele: eliminação, "Sem o documento X, você será eliminado do processo seletivo."; retirada da modalidade, "Sem o documento X, você perderá a modalidade em questão e continuará na ampla concorrência."; perda somente do acréscimo, "Sem o documento X, você perderá o acréscimo." O comprovante não traz frase de reenvio: o reenvio é pedido depois, por quem analisa, documento a documento (UNI-REQ-0567). Documento sem consequência declarada não recebe texto de consequência: o comprovante não inventa uma. Fora de um grupo "um ou outro", vale a consequência da própria exigência. Dentro de um grupo "um ou outro", cuja própria consequência vale para o grupo e cujas alternativas indicam o que falta, o comprovante mostra a consequência do grupo mais externo, escrita sobre os documentos do grupo ("Sem os documentos exigidos (A, B), ..."), ou nenhum texto se o grupo não declarar; a consequência própria de uma alternativa não vale ali. O grupo "E" não carrega consequência. A alternativa de um grupo "um ou outro" que o candidato não precisou enviar, porque o grupo já está atendido, aparece como dispensada e sem consequência, para que o comprovante não contradiga a inscrição aceita: quem enviou a CNH não aparece como eliminado por não ter enviado o RG. Entram só as exigências da inscrição que se aplicam ao candidato; as de outra fase, como a habilitação, ficam de fora. Arquivo confirmado depois que o comprovante foi composto não consta dele: fica para o comprovante do envio seguinte. A lista de documentos faz parte do que o código de integridade do comprovante protege, e o comprovante de uma inscrição sem documentos exigidos não traz a seção de documentos. Decisão do LT em 21/10/2026, a confirmar pelo PO.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -968,9 +1144,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Cada exigência da inscrição aparece com a consequência por escrito quando o edital a declara, no texto próprio de eliminação, retirada da modalidade ou do acréscimo, e sem texto de consequência quando não declara; a possibilidade de reenvio é informada em frase própria quando a exigência ou o grupo tem a opção ligada, e não aparece quando a opção está desligada nem no grupo sem indeferimento, com ou sem consequência declarada; dentro de um grupo "um ou outro" vale a consequência do grupo mais externo, ou nenhuma se ele não declara, e nunca a da alternativa; fora dele, a da própria exigência; a alternativa dispensada por grupo já atendido aparece como dispensada, sem consequência; exigências de outra fase não aparecem; arquivo confirmado após a composição fica para o envio seguinte; alterar a lista de documentos altera o código de integridade; sem documentos exigidos, o comprovante não traz a seção.',
+      'Cada exigência da inscrição aparece com a consequência por escrito quando o edital a declara, no texto próprio de eliminação, retirada da modalidade ou do acréscimo, e sem texto de consequência quando não declara; o comprovante não traz frase de reenvio; dentro de um grupo "um ou outro" vale a consequência do grupo mais externo, ou nenhuma se ele não declara, e nunca a da alternativa; fora dele, a da própria exigência; a alternativa dispensada por grupo já atendido aparece como dispensada, sem consequência; exigências de outra fase não aparecem; arquivo confirmado após a composição fica para o envio seguinte; alterar a lista de documentos altera o código de integridade; sem documentos exigidos, o comprovante não traz a seção.',
     verificacao:
-      'Teste automatizado (texto por consequência, ausência de texto sem consequência declarada, frase de reenvio com a opção ligada e desligada, grupo atendido, integridade cobrindo a lista de documentos) (planejado).',
+      'Teste automatizado (texto por consequência, ausência de texto sem consequência declarada, ausência de frase de reenvio, grupo atendido, integridade cobrindo a lista de documentos) (planejado).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2959,21 +3135,21 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0520',
     titulo: 'Opção de prazo para reenvio sempre declarada, à parte da consequência',
     enunciado:
-      'Regra implementada (uniplus-api#3084). Quem configura declara sempre, à parte da consequência, se a exigência documental abre prazo para reenvio do documento: a opção fica no indeferimento da exigência, que a configuração sempre traz, e é informada ligada ou desligada. O grupo de alternativas que declara indeferimento declara a opção do mesmo modo; o indeferimento do grupo continua opcional (o grupo pode não determinar resultado) e, quando é enviado, traz a opção. A configuração que omite a opção, ou a envia vazia, é recusada e nada é gravado; só a opção desligada deixa a exigência, ou o grupo que declara indeferimento, sem prazo para reenvio (o grupo sem indeferimento não determina resultado e não abre prazo), e a falta da declaração nunca é lida como opção desligada. O reenvio não é uma consequência: a opção é declarada com ou sem consequência, e a consequência continua opcional (UNI-REQ-0501). Abrir o prazo (opção ligada) exige que a fase da exigência permita complementação de documentos. A configuração recusa a opção ligada em fase que não permite complementação e recusa também retirar a complementação da fase enquanto uma exigência ou grupo dela abre prazo para reenvio. A opção declarada, ligada ou desligada, é congelada na publicação (UNI-REQ-0071). A informação no comprovante da inscrição segue o UNI-REQ-0171, que traz só as exigências da inscrição aplicáveis à pessoa e deixa de fora as de outra fase.',
+      'Retirado: por decisão do líder técnico em 28/11/2026, não há período de reenvio aberto para todas as pessoas candidatas. A exigência documental e o grupo de alternativas não declaram mais reenvio, e a configuração que traz a opção antiga é recusada como campo desconhecido (uniplus-api#3219). O reenvio passa a ser pedido por quem analisa, documento a documento (UNI-REQ-0566 a UNI-REQ-0573). Registro anterior, mantido para rastreabilidade: Quem configura declara sempre, à parte da consequência, se a exigência documental abre prazo para reenvio do documento: a opção fica no indeferimento da exigência, que a configuração sempre traz, e é informada ligada ou desligada. O grupo de alternativas que declara indeferimento declara a opção do mesmo modo; o indeferimento do grupo continua opcional (o grupo pode não determinar resultado) e, quando é enviado, traz a opção. A configuração que omite a opção, ou a envia vazia, é recusada e nada é gravado; só a opção desligada deixa a exigência, ou o grupo que declara indeferimento, sem prazo para reenvio (o grupo sem indeferimento não determina resultado e não abre prazo), e a falta da declaração nunca é lida como opção desligada. O reenvio não é uma consequência: a opção é declarada com ou sem consequência, e a consequência continua opcional (UNI-REQ-0501). Abrir o prazo (opção ligada) exige que a fase da exigência permita complementação de documentos. A configuração recusa a opção ligada em fase que não permite complementação e recusa também retirar a complementação da fase enquanto uma exigência ou grupo dela abre prazo para reenvio. A opção declarada, ligada ou desligada, é congelada na publicação (UNI-REQ-0071). A informação no comprovante da inscrição segue o UNI-REQ-0171, que traz só as exigências da inscrição aplicáveis à pessoa e deixa de fora as de outra fase.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
     parent_id: 'UNI-REQ-0016',
     modulo: 'Seleção',
-    recorte: 'mvp',
-    status: 'aprovado',
+    recorte: 'fora_escopo',
+    status: 'historico',
     prioridade: 'must',
-    politica_backlog: 'implementavel',
-    tipo_issue_recomendado: 'Story',
+    politica_backlog: 'governanca',
+    tipo_issue_recomendado: 'None',
     criterios_aceite:
-      'Regra implementada (uniplus-api#3084). A opção de reenvio é sempre declarada na exigência documental e, quando o indeferimento do grupo é enviado, também no grupo, independente da consequência; opção omitida ou vazia é recusada, e nada é gravado; opção desligada informada de forma explícita é aceita e deixa a exigência sem prazo para reenvio; grupo sem indeferimento continua aceito e não determina resultado; consequência continua opcional, com ou sem a opção ligada; abrir prazo para reenvio em fase sem complementação é recusado; retirar a complementação de fase com exigência ou grupo que abre prazo para reenvio é recusado.',
+      'Registro anterior, mantido para rastreabilidade: Regra implementada (uniplus-api#3084). A opção de reenvio é sempre declarada na exigência documental e, quando o indeferimento do grupo é enviado, também no grupo, independente da consequência; opção omitida ou vazia é recusada, e nada é gravado; opção desligada informada de forma explícita é aceita e deixa a exigência sem prazo para reenvio; grupo sem indeferimento continua aceito e não determina resultado; consequência continua opcional, com ou sem a opção ligada; abrir prazo para reenvio em fase sem complementação é recusado; retirar a complementação de fase com exigência ou grupo que abre prazo para reenvio é recusado.',
     verificacao:
-      'Regra implementada (uniplus-api#3084). Testes automatizados, por HTTP, do bloco de indeferimento do documento omitido, da opção omitida, da opção enviada vazia e da opção desligada informada, na exigência e no grupo com indeferimento, no pedido do processo e na leitura do modelo de formulário; da aceitação do grupo sem indeferimento; do reenvio com e sem consequência; da recusa da opção ligada em fase sem complementação e da recusa ao retirar a complementação da fase.',
+      'Registro anterior, mantido para rastreabilidade: Regra implementada (uniplus-api#3084), retirada pela uniplus-api#3219. Testes automatizados, por HTTP, do bloco de indeferimento do documento omitido, da opção omitida, da opção enviada vazia e da opção desligada informada, na exigência e no grupo com indeferimento, no pedido do processo e na leitura do modelo de formulário; da aceitação do grupo sem indeferimento; do reenvio com e sem consequência; da recusa da opção ligada em fase sem complementação e da recusa ao retirar a complementação da fase.',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3047,7 +3223,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0071',
     titulo: 'Versão congelada conjunta autossuficiente de documentos exigidos',
     enunciado:
-      'A publicação congela uma versão congelada conjunta e autossuficiente de tudo que determina o resultado documental, de modo que o runtime nunca releia a configuração viva. A versão congelada reúne, por exigência, a versão congelada de dados, bindings, domínios, descrições, cardinalidade, origem, ponto de resolução e formatos (cobertura), e reúne o conjunto de regras de comprovação com conectores, cardinalidade por regra, chave de distinção e período, ocorrências esperadas, repetição por entidade e schemas de atributos, a consequência e a opção de abrir prazo para reenvio, ligada ou desligada, de cada exigência ou grupo com indeferimento, a base legal própria de cada regra que a carrega e a ordem de severidade (composição). A quantidade de instâncias e de apresentações permanece em runtime, fora da versão congelada. O conteúdo é único e versionado, com hash estável, e é a fonte de verdade que o contrato de runtime (UNI-REQ-0063) confere; alterar o catálogo vivo não afeta editais publicados.',
+      'A publicação congela uma versão congelada conjunta e autossuficiente de tudo que determina o resultado documental, de modo que o runtime nunca releia a configuração viva. A versão congelada reúne, por exigência, a versão congelada de dados, bindings, domínios, descrições, cardinalidade, origem, ponto de resolução e formatos (cobertura), e reúne o conjunto de regras de comprovação com conectores, cardinalidade por regra, chave de distinção e período, ocorrências esperadas, repetição por entidade e schemas de atributos, a consequência de cada exigência ou grupo com indeferimento, a base legal própria de cada regra que a carrega e a ordem de severidade (composição). A quantidade de instâncias e de apresentações permanece em runtime, fora da versão congelada. O conteúdo é único e versionado, com hash estável, e é a fonte de verdade que o contrato de runtime (UNI-REQ-0063) confere; alterar o catálogo vivo não afeta editais publicados.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -3059,9 +3235,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Versão congelada conjunta autossuficiente com a regra de documento por exigência (dados, bindings, domínios, descrições, cardinalidade, origem, ponto de resolução, formatos) e o conjunto de regras (conectores, cardinalidade por regra, chave de distinção e período, ocorrências esperadas, repetição por entidade e schemas, consequência por regra, opção de abrir prazo para reenvio por exigência ou grupo, base legal própria por regra, ordem de severidade); quantidades de instâncias/apresentações ficam em runtime; conteúdo único, versionado e com hash estável; alterar catálogo vivo (incluindo consequência, opção de reenvio, ocorrências esperadas ou ordem de severidade) não altera edital publicado; é a fonte única que UNI-REQ-0063 confere em runtime.',
+      'Versão congelada conjunta autossuficiente com a regra de documento por exigência (dados, bindings, domínios, descrições, cardinalidade, origem, ponto de resolução, formatos) e o conjunto de regras (conectores, cardinalidade por regra, chave de distinção e período, ocorrências esperadas, repetição por entidade e schemas, consequência por regra, base legal própria por regra, ordem de severidade); quantidades de instâncias/apresentações ficam em runtime; conteúdo único, versionado e com hash estável; alterar catálogo vivo (incluindo consequência, ocorrências esperadas ou ordem de severidade) não altera edital publicado; é a fonte única que UNI-REQ-0063 confere em runtime.',
     verificacao:
-      'Teste automatizado (autossuficiência e completude da versão congelada conjunta, com a opção de reenvio ligada e desligada; hash estável; imutabilidade a mudanças de catálogo, inclusive da opção de reenvio) (planejado).',
+      'Teste automatizado (autossuficiência e completude da versão congelada conjunta; hash estável; imutabilidade a mudanças de catálogo) (planejado).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7823,7 +7999,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0555',
     titulo: 'A gravação das exigências de documentos mostra juntas as recusas de exigências diferentes',
     enunciado:
-      'Quem configura o processo seletivo grava as exigências de documentos de uma vez. Quando há mais de uma recusa, a resposta traz todas as que não dependem umas das outras, de qualquer assunto: a fase em que a exigência é cobrada, a etapa, o formulário em que o documento é apresentado (UNI-REQ-0144), a repetição da exigência, as datas de referência, o reenvio e o tipo de documento desativado no catálogo, como o UNI-REQ-0429 já pede para o resto da configuração. Cada recusa indica o campo da exigência recusada. Uma exigência só deixa de ser conferida por um assunto quando a conferência dependeria de um dado dela que já foi recusado: a exigência cuja fase não existe no cronograma não recebe também a recusa de formulário de outra fase, que seria só consequência. Corrigir uma exigência nunca revela uma recusa de outra que já existia.',
+      'Quem configura o processo seletivo grava as exigências de documentos de uma vez. Quando há mais de uma recusa, a resposta traz todas as que não dependem umas das outras, de qualquer assunto: a fase em que a exigência é cobrada, a etapa, o formulário em que o documento é apresentado (UNI-REQ-0144), a repetição da exigência, as datas de referência e o tipo de documento desativado no catálogo, como o UNI-REQ-0429 já pede para o resto da configuração. Cada recusa indica o campo da exigência recusada. Uma exigência só deixa de ser conferida por um assunto quando a conferência dependeria de um dado dela que já foi recusado: a exigência cuja fase não existe no cronograma não recebe também a recusa de formulário de outra fase, que seria só consequência. Corrigir uma exigência nunca revela uma recusa de outra que já existia.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7835,7 +8011,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Gravar duas exigências, uma com fase fora do cronograma e outra com formulário que o processo não tem, devolve as duas recusas na mesma resposta, cada uma com o campo da exigência a que se refere; gravar duas exigências com fase fora do cronograma devolve as duas recusas; a exigência com fase fora do cronograma não recebe também a recusa de formulário de outra fase; gravar uma exigência só com a fase fora do cronograma devolve apenas a recusa da fase; as recusas de etapa, de repetição, de datas de referência, de reenvio e de tipo de documento desativado de exigências diferentes também saem juntas; o código e o texto de cada recusa continuam os mesmos; gravar exigências sem problema continua aceito.',
+      'Gravar duas exigências, uma com fase fora do cronograma e outra com formulário que o processo não tem, devolve as duas recusas na mesma resposta, cada uma com o campo da exigência a que se refere; gravar duas exigências com fase fora do cronograma devolve as duas recusas; a exigência com fase fora do cronograma não recebe também a recusa de formulário de outra fase; gravar uma exigência só com a fase fora do cronograma devolve apenas a recusa da fase; as recusas de etapa, de repetição, de datas de referência e de tipo de documento desativado de exigências diferentes também saem juntas; o código e o texto de cada recusa continuam os mesmos; gravar exigências sem problema continua aceito.',
     verificacao:
       'Testes automatizados da gravação das exigências com recusas de assuntos diferentes em exigências diferentes e da exigência cuja fase não existe (uniplus-api#3129).',
     pagina_developers: '/produto/regras-negocio/',
@@ -9782,7 +9958,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0501',
     titulo: 'Consequência configurada por condição ou ação na habilitação',
     enunciado:
-      'O administrador pode declarar a consequência de cada exigência documental ou grupo, da ausência em banca de fase ou etapa e da falta de envio de formulário. As opções são `ELIMINA_DO_PROCESSO`, `RETIRA_A_MODALIDADE` e `RETIRA_O_ACRESCIMO`, e o conjunto é fechado: outro valor é recusado. Sem declaração, a falta não tem consequência própria. A opção de abrir prazo para reenvio não é consequência: na exigência documental ela é sempre declarada, com ou sem consequência (UNI-REQ-0520). Não há declaração geral para envio de documentos nem lista geral de ações. O sistema aplica qualquer uma das três consequências declaradas somente após o resultado definitivo dos recursos cabíveis, inclusive à pessoa da reserva. A modalidade em questão é a modalidade de vaga que exige a condição não comprovada e em que a pessoa concorre; ao perdê-la, ela continua na ampla concorrência. A perda do acréscimo segue UNI-REQ-0496. Decisão do líder técnico em 25/11/2026.',
+      'O administrador pode declarar a consequência de cada exigência documental ou grupo, da ausência em banca de fase ou etapa e da falta de envio de formulário. As opções são `ELIMINA_DO_PROCESSO`, `RETIRA_A_MODALIDADE` e `RETIRA_O_ACRESCIMO`, e o conjunto é fechado: outro valor é recusado. Sem declaração, a falta não tem consequência própria. O pedido de reenvio de documento feito por quem analisa não é consequência (UNI-REQ-0567). Não há declaração geral para envio de documentos nem lista geral de ações. O sistema aplica qualquer uma das três consequências declaradas somente após o resultado definitivo dos recursos cabíveis, inclusive à pessoa da reserva. A modalidade em questão é a modalidade de vaga que exige a condição não comprovada e em que a pessoa concorre; ao perdê-la, ela continua na ampla concorrência. A perda do acréscimo segue UNI-REQ-0496. Decisão do líder técnico em 25/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -9794,7 +9970,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Cada exigência documental ou grupo, banca de fase ou etapa e formulário pode declarar sua consequência, somente entre as três opções, e outro valor é recusado; sem declaração, a falta não tem consequência própria, e a opção de abrir prazo para reenvio vale só para a exigência documental e para o grupo que declara indeferimento, e é declarada com ou sem consequência (UNI-REQ-0520); consequências diferentes produzem os efeitos configurados para quem disputa a vaga e para quem está na reserva somente após o resultado definitivo dos recursos cabíveis; não há declaração geral para envio de documentos nem lista geral de ações; retirar a modalidade alcança a modalidade em questão e mantém a ampla concorrência; o efeito de retirar o acréscimo é o do UNI-REQ-0496.',
+      'Cada exigência documental ou grupo, banca de fase ou etapa e formulário pode declarar sua consequência, somente entre as três opções, e outro valor é recusado; sem declaração, a falta não tem consequência própria; o pedido de reenvio não é consequência (UNI-REQ-0567); consequências diferentes produzem os efeitos configurados para quem disputa a vaga e para quem está na reserva somente após o resultado definitivo dos recursos cabíveis; não há declaração geral para envio de documentos nem lista geral de ações; retirar a modalidade alcança a modalidade em questão e mantém a ampla concorrência; o efeito de retirar o acréscimo é o do UNI-REQ-0496.',
     verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
