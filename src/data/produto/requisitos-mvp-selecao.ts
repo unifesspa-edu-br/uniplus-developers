@@ -6854,7 +6854,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0270',
     titulo: 'Quem pode recorrer é definido em cada recurso do edital',
     enunciado:
-      'Cada recurso previsto no edital define quem pode recorrer, entre três opções: todos os que participaram do ato (exemplo: gabarito preliminar); cada candidato, contra o próprio resultado (exemplo: notas e classificação); ou apenas quem teve resultado desfavorável (exemplo: análise de banca e homologação das inscrições). O sistema não fixa a opção por tipo de fase ou de processo. Exemplo, na homologação das inscrições com recurso só de quem teve resultado desfavorável: Fernanda, homologada no preliminar, não pode recorrer; Marlene, não homologada, pode. Confirmado pelo PO em 10/11/2026.',
+      'Cada recurso previsto no edital define quem pode recorrer, entre três opções: todos os que participaram do ato (exemplo: gabarito preliminar); cada candidato, contra o próprio resultado (exemplo: notas e classificação); ou apenas quem teve resultado desfavorável (exemplo: análise de banca e homologação das inscrições). O sistema não fixa a opção por tipo de fase ou de processo. Exemplo, na homologação das inscrições com recurso só de quem teve resultado desfavorável: Fernanda, homologada no preliminar, não pode recorrer; Marlene, não homologada, pode. A opção é declarada em cada recurso da fase e da etapa e é obrigatória já ao gravar a configuração, sem valor padrão: a configuração sem a opção, ou com um valor que não é uma das três, é recusada no campo dela, e nada é gravado. A opção entra no processo publicado e no resumo de integridade da versão. Na conferência dos parâmetros do recurso, as recusas seguem esta ordem, e nenhuma interrompe as outras (UNI-REQ-0429): prazo de interposição; falta da indicação de instância superior; efeito suspensivo; quem pode recorrer; guarda da vaga; prazo da 2ª instância; e a escolha de não guardar a vaga em recurso que admite instância superior. Confirmado pelo PO em 10/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -6866,9 +6866,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A publicação exige a opção em todo recurso previsto; o recurso de quem não se enquadra na opção é recusado com erro nomeado; nas três opções, só recorre quem participou do ato.',
+      'A gravação da configuração do recurso, na fase e na etapa, exige a opção, sem valor padrão, e recusa valor fora das três opções, com o código de erro próprio da fase ou da etapa; a opção entra no processo publicado e no resumo de integridade da versão, e mudá-la muda o resumo; a recusa de quem pode recorrer sai depois da do efeito suspensivo e antes da da guarda da vaga, sem interromper as demais; o recurso de quem não se enquadra na opção é recusado com erro nomeado; nas três opções, só recorre quem participou do ato.',
     verificacao:
-      'Teste automatizado das três opções, com candidato que pode e que não pode recorrer (planejado).',
+      'Teste automatizado das três opções, com candidato que pode e que não pode recorrer (planejado). Testes automatizados da opção ausente e da desconhecida na fase e na etapa, das sete recusas dos parâmetros do recurso em sequência, da opção gravada e lida de volta do banco e do resumo de integridade que muda com a opção (planejado, uniplus-api#3225).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
