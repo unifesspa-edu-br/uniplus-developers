@@ -10902,4 +10902,26 @@ export const requisitosMvpSelecao: Requisito[] = [
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
+  {
+    requisito_id: 'UNI-REQ-0574',
+    titulo: 'A tela mostra o título do erro da API ou a mensagem padrão quando não recebe esse erro',
+    enunciado:
+      'Em todos os aplicativos (Seleção, Ingresso, Configuração e Portal do candidato), quando a resposta traz o corpo de erro da API, isto é, a resposta de erro que o próprio Uni+ escreve, com um título (problem details), a tela mostra no alerta o título recebido para qualquer status de erro, inclusive 500 ou maior. Isso também vale para os status 502, 503 ou 504 quando a resposta traz esse erro da API com um título. A tela mostra a mensagem padrão em dois casos: quando não chega resposta, por exemplo, por rede indisponível ou tempo de espera esgotado; ou quando chega uma resposta de erro, de qualquer status, sem o erro da API, por exemplo, uma página de um intermediário entre a pessoa e o Uni+ com status 502, 503 ou 504. A mensagem padrão é: "O servidor não está respondendo no momento. Tente de novo em alguns minutos." Na falha de um pedido à API, essa é a única mensagem fixa da parte do sistema que roda no navegador, igual em todos os aplicativos e mantida em um só lugar do código compartilhado; nenhuma tela escreve texto próprio para falha do servidor. Exemplo fictício: Helena tenta gravar um modelo e a API responde 500 com o título "Falha ao gravar o modelo"; a tela mostra esse título. Em outra tentativa de Helena, a rede está caída; a tela mostra "O servidor não está respondendo no momento. Tente de novo em alguns minutos." Decisão do líder técnico em 29/11/2026 (uniplus-developers#767).',
+    grupo: 'funcional',
+    tipo: 'requisito_funcional',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0002',
+    modulo: 'Compartilhado',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Dado um pedido, quando a API responde 422 com seu corpo de erro e um título, então o alerta mostra o título recebido; dado um pedido, quando a API responde 500 com seu corpo de erro e um título, então o alerta mostra o título recebido; dado um pedido, quando a resposta tem status 502, 503 ou 504 com o erro da API e um título, então o alerta mostra o título recebido; dado um pedido sem resposta por rede caída, quando a falha é identificada, então o alerta mostra "O servidor não está respondendo no momento. Tente de novo em alguns minutos."; dado um pedido, quando o tempo de espera se esgota, então o alerta mostra a mensagem padrão; dado um pedido, quando uma resposta de erro 502, 503 ou 504 não traz o erro da API, então o alerta mostra a mensagem padrão; dado um pedido, quando uma resposta de erro de outro status, por exemplo 404, não traz o erro da API, então o alerta mostra a mensagem padrão; dados os aplicativos Seleção, Ingresso, Configuração e Portal do candidato, quando cada um recebe um erro da API com título e enfrenta uma falha que exige a mensagem padrão, então cada um mostra o título recebido e a mensagem padrão nos respectivos casos; dado um alerta de erro, quando ele é apresentado, então é anunciado por leitor de tela e a mensagem padrão não traz dado pessoal.',
+    verificacao:
+      'Testes automatizados no código compartilhado para cada caso dos critérios de aceite; testes de ponta a ponta em uma tela de cada um dos quatro aplicativos, com a API respondendo erro com título e com a API sem responder; conferência de que a mensagem padrão está definida em um só lugar do código compartilhado (planejado, uniplus-web).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe frontend',
+  },
 ];
