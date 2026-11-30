@@ -2765,7 +2765,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     titulo:
       'Quando começa cada prazo de recurso: na divulgação do ato, na 1ª instância, e na publicação do indeferimento ao candidato pela presidência da banca, na 2ª',
     enunciado:
-      'O prazo de interposição da 1ª instância começa na divulgação do ato contra o qual se recorre, igual para todos os candidatos (UNI-REQ-0269): a publicação vale na divulgação, e o instante dela é gravado pelo sistema, uma só vez por ato, sem data informada por quem publica. A forma do início do prazo segue a convenção de contagem que o processo declara (UNI-REQ-0112). Na convenção **por exclusão do dia de início**, a contagem começa às 00:00 do primeiro dia útil posterior ao dia da divulgação e descarta a hora dela. Nas convenções **por horas úteis desde o evento que inicia o prazo** e **por avanço de data útil**, que preservam a hora da divulgação, o início do prazo é o instante dela, com o deslocamento em relação a UTC efetivamente aplicado. O dia civil é lido no fuso congelado na versão publicada, e a reprodução da contagem é garantida pela mesma versão das regras de fuso (UNI-REQ-0111). A data impressa no documento é a de emissão e não entra na contagem. O candidato pode apresentar o recurso desde a divulgação. A convenção declarada determina quando a contagem começa. O limite do prazo é exclusivo no fim, e o candidato nunca perde prazo por atraso de registro. O instante em que o registro foi gravado ou processado por outro caminho nunca substitui o instante da divulgação. O fechamento é o que a convenção declarada produz (UNI-REQ-0112) e é guardado como instante absoluto, como os demais períodos do cronograma, de modo que duas leituras do registro da configuração publicada cheguem ao mesmo resultado. A configuração do recurso não tem campo para o evento que inicia o prazo: o prazo da 1ª instância corre sempre da divulgação do resultado preliminar contra o qual se recorre, e nunca da ciência individual (a pessoa ter lido). O prazo da 2ª instância tem início próprio: o instante, gravado pelo sistema, em que a presidência da banca publica o indeferimento ao candidato, que não espera a leitura. Decisão do líder técnico em 20/11/2026.',
+      'O prazo da 1ª instância tem como referência a divulgação do resultado preliminar contra o qual se recorre, no instante registrado pelo sistema. A pessoa que publica não informa esse instante; a data impressa no documento não altera o prazo. A pessoa pode recorrer desde a divulgação. A contagem segue a convenção declarada no edital (UNI-REQ-0112): quando se exclui o dia inicial, começa à meia-noite do primeiro dia útil posterior; nas convenções por horas úteis e por avanço de data útil, preserva-se o horário da divulgação. Aplicam-se o fuso e as regras de fuso da versão publicada (UNI-REQ-0111). O fechamento é registrado como instante absoluto e o limite final é exclusivo. A pessoa não perde prazo por atraso de registro. A configuração não oferece escolha do evento que inicia o prazo nem início pela leitura individual. Na 2ª instância, a referência é a publicação do indeferimento ao candidato pela presidência da banca, registrada pelo sistema, sem esperar a leitura. Decisão do líder técnico de 20/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -2779,7 +2779,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Na convenção por exclusão do dia de início, dois atos divulgados no mesmo dia, qualquer que seja a hora da divulgação, têm a contagem começando no mesmo instante e, para prazos de igual duração, terminando no mesmo instante; nas convenções por horas úteis e por avanço de data útil, o início do prazo é o instante da divulgação gravado pelo sistema, com deslocamento explícito; nenhuma data de publicação é informada por quem publica o ato, e a data impressa no documento não altera a contagem; o candidato pode recorrer de cada ato desde a respectiva divulgação, e o limite do prazo é exclusivo; o fechamento é guardado como instante absoluto; a configuração do recurso não tem campo para o evento que inicia o prazo, e o campo antigo, que só o recurso da etapa tinha, é recusado como desconhecido; na 2ª instância, o prazo começa no instante, gravado pelo sistema, em que a presidência da banca publica o indeferimento ao candidato.',
     verificacao:
-      'Testes automatizados do evento que inicia o prazo e do fechamento nas três convenções, em dias úteis e em horas (planejado, uniplus-api#2326). O recurso da etapa sem campo para o evento que inicia o prazo, e a recusa do campo antigo como desconhecido, já têm teste na API (uniplus-api#3224): ReferenciasLocaisDoEsquemaDaConfiguracaoTests: RecursoDaEtapa_SemEventoQueIniciaOPrazo; EsquemaDoDocumentoDaConfiguracaoTests: RecursoDaEtapaComEventoInicialDoPrazo_RecusaComoCampoDesconhecido; RecursoDaEtapaNoEnvelopeTests: SerializarRecurso_NaoGravaOEventoQueIniciaOPrazo e Ler_RecursoComEventoQueIniciaOPrazo_RecusaAChaveDesconhecida.',
+      'Testes RecursoDaEtapaNoEnvelopeTests: SerializarRecurso_NaoGravaOEventoQueIniciaOPrazo e Ler_RecursoComEventoQueIniciaOPrazo_RecusaAChaveDesconhecida. Testes da abertura efetiva, do cálculo e do fechamento nas convenções e da 2ª instância (planejado, api#2326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -6832,7 +6832,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0269',
     titulo: 'Recurso se abre pela publicação de um ato ou resultado',
     enunciado:
-      'O recurso pode ser previsto no edital para uma fase ou para uma etapa do processo seletivo, e o seu período para apresentar recurso se abre sempre pela publicação de um ato ou resultado da fase ou da etapa, como o resultado preliminar da homologação das inscrições, o gabarito preliminar, as notas ou a análise de uma banca. Todos os casos levantados com o PO têm publicação; a única decisão comunicada só ao candidato é o indeferimento da 1ª instância em configuração do recurso que admite instância superior, publicado a ele no Uni+, e dessa publicação corre o prazo da 2ª instância (UNI-REQ-0451). A contagem pela ciência individual (a pessoa ter lido) não existe no recurso (UNI-REQ-0115). Confirmado pelo PO em 10/11/2026.',
+      'O edital pode prever recurso em uma fase ou etapa. O prazo da 1ª instância tem como referência a publicação do resultado preliminar indicado nessa configuração, como um gabarito ou resultado preliminar de homologação. Antes dessa publicação não se apresenta recurso. O prazo da 2ª instância tem como referência a publicação do indeferimento da 1ª instância ao candidato, quando houver instância superior (UNI-REQ-0451). A leitura individual não inicia prazo (UNI-REQ-0115). O recurso aparece somente para quem tem direito de recorrer segundo a opção definida no edital (UNI-REQ-0270).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -6846,7 +6846,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O edital configura o recurso numa fase ou numa etapa; a publicação do ato ou resultado dela inicia o prazo da 1ª instância (UNI-REQ-0111 a UNI-REQ-0116); antes da publicação, não há recurso.',
     verificacao:
-      'Teste automatizado da abertura do período para apresentar recurso pela publicação e da recusa antes dela (planejado).',
+      'Testes DefinirCronogramaFasesAncoraDoRecursoTests e DefinirEtapasAncoraDoRecursoTests validam a referência ao resultado preliminar da própria fase ou etapa. Testes da abertura e da contagem (planejado, api#2326); da recusa antes da publicação e da apresentação apenas a quem tem direito (planejado).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6854,7 +6854,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0270',
     titulo: 'Quem pode recorrer é definido em cada recurso do edital',
     enunciado:
-      'Cada recurso previsto no edital define quem pode recorrer, entre três opções: todos os que participaram do ato (exemplo: gabarito preliminar); cada candidato, contra o próprio resultado (exemplo: notas e classificação); ou apenas quem teve resultado desfavorável (exemplo: análise de banca e homologação das inscrições). O sistema não fixa a opção por tipo de fase ou de processo. Exemplo, na homologação das inscrições com recurso só de quem teve resultado desfavorável: Fernanda, homologada no preliminar, não pode recorrer; Marlene, não homologada, pode. A opção é declarada em cada recurso da fase e da etapa e é obrigatória já ao gravar a configuração, sem valor padrão: a configuração sem a opção, ou com um valor que não é uma das três, é recusada no campo dela, e nada é gravado. A opção entra no processo publicado e no resumo de integridade da versão. Na conferência dos parâmetros do recurso, as recusas seguem esta ordem, e nenhuma interrompe as outras (UNI-REQ-0429): prazo de interposição; falta da indicação de instância superior; efeito suspensivo; quem pode recorrer; guarda da vaga; prazo da 2ª instância; e a escolha de não guardar a vaga em recurso que admite instância superior. Confirmado pelo PO em 10/11/2026.',
+      'Cada recurso da fase ou da etapa define uma das três opções: todas as pessoas que participaram do ato; cada participante contra o próprio resultado; ou apenas quem participou e teve resultado desfavorável. O sistema não escolhe conforme o tipo de fase ou processo. A escolha deve ser informada ao gravar a configuração, sem valor padrão; a ausência ou uma opção inválida é recusada, sem gravar a configuração. A escolha integra a versão publicada. O recurso aparece apenas a quem se enquadra na escolha e participou do ato; o envio por quem não tem direito é recusado. Por exemplo, se só quem teve resultado desfavorável pode recorrer, quem foi homologado não pode e quem não foi homologado pode.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -6868,7 +6868,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A gravação da configuração do recurso, na fase e na etapa, exige a opção, sem valor padrão, e recusa valor fora das três opções, com o código de erro próprio da fase ou da etapa; a opção entra no processo publicado e no resumo de integridade da versão, e mudá-la muda o resumo; a recusa de quem pode recorrer sai depois da do efeito suspensivo e antes da da guarda da vaga, sem interromper as demais; o recurso de quem não se enquadra na opção é recusado com erro nomeado; nas três opções, só recorre quem participou do ato.',
     verificacao:
-      'Teste automatizado das três opções, com candidato que pode e que não pode recorrer (planejado). Testes automatizados da opção ausente e da desconhecida na fase e na etapa, das sete recusas dos parâmetros do recurso em sequência, da opção gravada e lida de volta do banco e do resumo de integridade que muda com a opção (planejado, uniplus-api#3225).',
+      'Teste QuemPodeRecorrerDosParametrosDoRecursoTests: QuemPodeRecorrerNaoDeclarado valida a escolha na configuração. Testes da apresentação e do envio apenas por quem tem direito (planejado).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6876,7 +6876,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0271',
     titulo: 'Formulário de recurso é configurado pelo administrador do processo',
     enunciado:
-      'O candidato recorre preenchendo um formulário de recurso criado pelo administrador do processo seletivo, sem modelo fixo, como os demais formulários do processo (UNI-REQ-0017). A justificativa do candidato é sempre obrigatória. Os documentos anexados seguem a exigência documental própria do recurso, configurada em regras de comprovação obrigatórias ou opcionais (UNI-REQ-0133). As respostas e os anexos ficam guardados no recurso, e não na inscrição (UNI-REQ-0132). Confirmado pelo PO em 10/11/2026.',
+      'Todo recurso indica um formulário criado pelo administrador do processo, sem modelo fixo. O formulário do recurso, que quem recorre preenche para protocolar o recurso, pertence à fase do recurso; para recurso de etapa, pertence à fase dessa etapa. Na publicação ou retificação, o sistema confere se o formulário foi indicado, existe no processo e pertence à fase correspondente, e se não está marcado para preenchimento por todos os candidatos da fase. A justificativa é exigida em todo recurso. Os documentos seguem as regras de comprovação próprias do recurso, que podem exigir ou dispensar anexos (UNI-REQ-0133). As respostas e os anexos ficam no recurso, sem alterar a inscrição (UNI-REQ-0132).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -6890,7 +6890,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Recurso sem justificativa é recusado; regra de comprovação obrigatória sem alternativa válida impede o envio e a opcional não; as respostas ficam no recurso e a inscrição não muda.',
     verificacao:
-      'Teste automatizado do envio com e sem justificativa e com anexos obrigatório e opcional (planejado).',
+      'Testes PublicacaoDoFormularioDoRecursoTests: Publicar_RecursoSemFormulario_RecusaNoCampo, Publicar_FormularioInexistente_RecusaNoCampo e Publicar_FormularioValido_Publica; FormulariosDosRecursosTests: Causas_FormularioSemFase_NaoJulgaFase. Testes do preenchimento, da justificativa, dos anexos e da guarda das respostas (planejado).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
