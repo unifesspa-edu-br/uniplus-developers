@@ -5167,6 +5167,11 @@
       "titulo": "O prazo do recurso precisa declarar dias úteis ou horas"
     },
     {
+      "codigo": "uniplus.selecao.configuracao_do_recurso_da_etapa.quem_pode_recorrer_nao_declarado",
+      "status": 422,
+      "titulo": "O recurso precisa declarar quem pode recorrer"
+    },
+    {
       "codigo": "uniplus.selecao.configuracao_do_recurso_da_fase.efeito_suspensivo_nao_declarado",
       "status": 422,
       "titulo": "O período de recurso precisa declarar um efeito suspensivo aceito"
@@ -5210,6 +5215,11 @@
       "codigo": "uniplus.selecao.configuracao_do_recurso_da_fase.prazo_sem_unidade_declaravel",
       "status": 422,
       "titulo": "O prazo do recurso precisa declarar dias úteis ou horas"
+    },
+    {
+      "codigo": "uniplus.selecao.configuracao_do_recurso_da_fase.quem_pode_recorrer_nao_declarado",
+      "status": 422,
+      "titulo": "O recurso precisa declarar quem pode recorrer"
     },
     {
       "codigo": "uniplus.selecao.configuracao_taxa_inscricao.fundamento_desconhecido",
@@ -5907,11 +5917,6 @@
       "titulo": "Fase com data fixada no edital exige início e término do período"
     },
     {
-      "codigo": "uniplus.selecao.fase_cronograma.parecer_individual_sem_resultado",
-      "status": 422,
-      "titulo": "A fase promete parecer individual e não publica nenhum resultado"
-    },
-    {
       "codigo": "uniplus.selecao.fase_cronograma.permutacao_de_ordem_nao_suportada",
       "status": 422,
       "titulo": "A redefinição do cronograma troca a Ordem entre fases já existentes formando um ciclo fechado, que não pode ser persistido em uma única chamada"
@@ -5990,6 +5995,26 @@
       "codigo": "uniplus.selecao.formatos_permitidos.tamanho_maximo_bytes_max_invalido",
       "status": 422,
       "titulo": "O tamanho máximo em bytes por formato, quando presente, deve ser maior que zero"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.de_outra_fase",
+      "status": 422,
+      "titulo": "O formulário do recurso é de outra fase"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.inexistente",
+      "status": 422,
+      "titulo": "O processo não tem o formulário indicado no recurso"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.nao_declarado",
+      "status": 422,
+      "titulo": "O recurso não indica o formulário que o candidato preenche"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.obrigatorio",
+      "status": 422,
+      "titulo": "O formulário do recurso não pode ser obrigatório"
     },
     {
       "codigo": "uniplus.selecao.formulario_processo.chamadas_sem_formulario_obrigatorio",
@@ -6075,6 +6100,21 @@
       "codigo": "uniplus.selecao.formulario_processo.pos_importacao_sem_formulario_obrigatorio",
       "status": 422,
       "titulo": "A primeira fase depois da importação não tem formulário obrigatório"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_comeca_antes_da_fase",
+      "status": 422,
+      "titulo": "O prazo de envio do formulário começa antes da fase"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_comeca_depois_do_fim",
+      "status": 422,
+      "titulo": "O prazo de envio do formulário começa depois de terminar"
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_termina_depois_da_fase",
+      "status": 422,
+      "titulo": "O prazo de envio do formulário termina depois da fase"
     },
     {
       "codigo": "uniplus.selecao.formulario_processo.remocao_de_formulario_com_exigencia",

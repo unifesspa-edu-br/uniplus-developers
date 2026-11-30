@@ -11010,13 +11010,13 @@
       ],
       "oQueAconteceu": [
         "Um grupo repetível com `incluiCandidato` verdadeiro, como a composição familiar, tem o próprio candidato como um dos membros (UNI-REQ-0146). A ocorrência dele é a que responde `PROPRIO_CANDIDATO` no campo de parentesco, e sem esse campo nenhuma resposta identificaria a ocorrência do candidato. O grupo enviado não cumpre uma destas condições, e a mensagem diz qual:",
-        "- o `minimo` de ocorrências é menor que 1 (`field` igual a `grupos[i].minimo`): o grupo tem ao menos uma ocorrência, a do próprio candidato;\n- nenhum campo é o fato `PARENTESCO` (`field` igual a `grupos[i].subitens`): o grupo pede o parentesco em cada ocorrência;\n- o campo `PARENTESCO` tem exibição condicional ou obrigatoriedade diferente de `SEMPRE` (`field` igual a `grupos[i].subitens[j]`): o parentesco é sempre exibido e obrigatório;\n- o campo `PARENTESCO` tem uma restrição de opções formadas pelas respostas anteriores, ou de opções permitidas sem uma entrada incondicional que contenha `PROPRIO_CANDIDATO` (`field` igual a `grupos[i].subitens[j].restricoes`): as opções de parentesco admitem sempre o próprio candidato.",
+        "- o `minimo` de ocorrências é menor que 1 (`field` igual a `grupos[i].minimo`): o grupo tem ao menos uma ocorrência, a do próprio candidato;\n- nenhum campo é o fato `PARENTESCO_MEMBRO_FAMILIA` (`field` igual a `grupos[i].subitens`): o grupo pede o parentesco em cada ocorrência;\n- o campo `PARENTESCO_MEMBRO_FAMILIA` tem exibição condicional ou obrigatoriedade diferente de `SEMPRE` (`field` igual a `grupos[i].subitens[j]`): o parentesco é sempre exibido e obrigatório;\n- o campo `PARENTESCO_MEMBRO_FAMILIA` tem uma restrição de opções formadas pelas respostas anteriores, ou de opções permitidas sem uma entrada incondicional que contenha `PROPRIO_CANDIDATO` (`field` igual a `grupos[i].subitens[j].restricoes`): as opções de parentesco admitem sempre o próprio candidato.",
         "Na criação e na atualização de um modelo de formulário o `field` começa por `conteudo.`. As recusas saem junto das demais recusas do grupo, e o campo cuja forma já foi recusada conta como conforme aqui, para que só a falta do parentesco seja apontada. Nada é gravado. Nos modelos, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Esta mesma conferência também roda na importação e na leitura da configuração publicada do processo seletivo, quando o sistema relê o documento congelado. Nesse caso a recusa vem na lista `errors[]` e se refere ao grupo no documento, em `gruposDosFormularios[i]`, não ao pedido enviado agora. Na leitura, o caminho é `gruposDosFormularios[i]` para o mínimo de ocorrências menor que 1, `gruposDosFormularios[i].subitens` para a falta do campo de parentesco, `gruposDosFormularios[i].subitens[j]` para o parentesco com exibição condicional ou obrigatoriedade diferente de `SEMPRE` e `gruposDosFormularios[i].subitens[j].restricoes` para as opções de parentesco sem o próprio candidato.",
         "A leitura reúne as recusas do mesmo grupo: o código, a ordem e as ocorrências do grupo saem na mesma resposta que a recusa de um campo do grupo recusado. Com um campo do grupo recusado, a conferência que depende dos campos (quantidade de campos, seção própria, impedimento do campo, regra que cita o grupo e candidato como membro) só roda depois que o campo é corrigido."
       ],
       "comoResolver": [
-        "Ajuste o grupo conforme a mensagem: declare `minimo` de ao menos 1, inclua o campo `PARENTESCO` com obrigatoriedade `SEMPRE` e sem exibição condicional, e, se ele restringe as opções, inclua `PROPRIO_CANDIDATO` numa entrada de opções permitidas sem condição. Se o grupo não deve ter o candidato como membro, envie `incluiCandidato` falso."
+        "Ajuste o grupo conforme a mensagem: declare `minimo` de ao menos 1, inclua o campo `PARENTESCO_MEMBRO_FAMILIA` com obrigatoriedade `SEMPRE` e sem exibição condicional, e, se ele restringe as opções, inclua `PROPRIO_CANDIDATO` numa entrada de opções permitidas sem condição. Se o grupo não deve ter o candidato como membro, envie `incluiCandidato` falso."
       ],
       "ondeAparece": [
         "Criação de um modelo de formulário",
@@ -17343,6 +17343,26 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.configuracao_do_recurso_da_etapa.quem_pode_recorrer_nao_declarado",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "A configuração do recurso de uma etapa não declara **quem pode recorrer**, ou declara uma opção que não é uma das aceitas. A declaração é obrigatória e não tem valor padrão (UNI-REQ-0270). A recusa sai com **422**, nada é gravado, e o campo recusado é `etapas[i].recursos[j].quemPodeRecorrer`, em que `i` é a posição da etapa e `j`, a do recurso na etapa.",
+        "A mensagem da resposta tem duas formas, e nenhuma repete o valor enviado:",
+        "- campo ausente: \"Declare quem pode recorrer: todos os que participaram do ato, cada candidato contra o próprio resultado ou só quem teve resultado desfavorável.\";\n- valor recusado: \"A opção de quem pode recorrer não é uma das aceitas: todos os que participaram do ato, cada candidato contra o próprio resultado ou só quem teve resultado desfavorável.\""
+      ],
+      "comoResolver": [
+        "Informe, em `quemPodeRecorrer`, um destes três códigos:",
+        "- `TODOS_OS_PARTICIPANTES_DO_ATO`: qualquer pessoa que participou do ato recorrido pode recorrer, como no gabarito preliminar;\n- `CADA_UM_CONTRA_O_PROPRIO_RESULTADO`: cada candidato só pode recorrer do resultado que lhe diz respeito, como nas notas e na classificação;\n- `SO_QUEM_TEVE_RESULTADO_DESFAVORAVEL`: só pode recorrer quem teve resultado desfavorável no ato, como na análise de banca e na homologação das inscrições.",
+        "A lista das opções, com rótulo e descrição, está em `GET /api/selecao/quem-pode-recorrer`."
+      ],
+      "ondeAparece": [
+        "Definição de etapas do processo seletivo",
+        "Leitura do documento de configuração do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.configuracao_do_recurso_da_fase.efeito_suspensivo_nao_declarado",
       "requisitos": [
         "UNI-REQ-0440"
@@ -17496,6 +17516,26 @@
       ],
       "comoResolver": [
         "Informe a unidade do prazo: `DIAS_UTEIS` ou `HORAS`. Dias corridos não são aceitos, e têm [causa própria](/erros/uniplus.selecao.configuracao_do_recurso_da_fase.prazo_em_dias_corridos)."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Leitura do documento de configuração do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.configuracao_do_recurso_da_fase.quem_pode_recorrer_nao_declarado",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "A configuração do recurso de uma fase não declara **quem pode recorrer**, ou declara uma opção que não é uma das aceitas. A declaração é obrigatória e não tem valor padrão (UNI-REQ-0270). A recusa sai com **422**, nada é gravado, e o campo recusado é `fases[i].regraRecurso.quemPodeRecorrer`, em que `i` é a posição da fase.",
+        "A mensagem da resposta tem duas formas, e nenhuma repete o valor enviado:",
+        "- campo ausente: \"Declare quem pode recorrer: todos os que participaram do ato, cada candidato contra o próprio resultado ou só quem teve resultado desfavorável.\";\n- valor recusado: \"A opção de quem pode recorrer não é uma das aceitas: todos os que participaram do ato, cada candidato contra o próprio resultado ou só quem teve resultado desfavorável.\""
+      ],
+      "comoResolver": [
+        "Informe, em `quemPodeRecorrer`, um destes três códigos:",
+        "- `TODOS_OS_PARTICIPANTES_DO_ATO`: qualquer pessoa que participou do ato recorrido pode recorrer, como no gabarito preliminar;\n- `CADA_UM_CONTRA_O_PROPRIO_RESULTADO`: cada candidato só pode recorrer do resultado que lhe diz respeito, como nas notas e na classificação;\n- `SO_QUEM_TEVE_RESULTADO_DESFAVORAVEL`: só pode recorrer quem teve resultado desfavorável no ato, como na análise de banca e na homologação das inscrições.",
+        "A lista das opções, com rótulo e descrição, está em `GET /api/selecao/quem-pode-recorrer`."
       ],
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
@@ -19867,7 +19907,7 @@
       "requisitos": [],
       "oQueAconteceu": [
         "Uma fase do cronograma foi declarada com `inicio` e `fim` e o `fim` é anterior ao\n`inicio`. O período com fim igual ao início é aceito; só o fim anterior ao início é\nrecusado. A recusa vem em `fases[n].fim`, e a mensagem diz que a data de término é anterior\nà data de início, sem citar a fase.",
-        "A conferência vale seja qual for a origem da data da fase: mesmo a fase cuja data\né definida na execução, e não no edital, não pode ser declarada com período\ninvertido. Ela é feita ao montar cada fase, junto com as outras violações da\nmesma fase (atos repetidos, parecer individual sem resultado, por exemplo), e\nsó para a fase cujos atos foram montados sem recusa; por isso uma violação nos\natos de uma fase pode esconder, até ser corrigida, o período invertido dela."
+        "A conferência vale seja qual for a origem da data da fase: mesmo a fase cuja data\né definida na execução, e não no edital, não pode ser declarada com período\ninvertido. Ela é feita ao montar cada fase, junto com as outras violações da\nmesma fase (atos repetidos, por exemplo), e\nsó para a fase cujos atos foram montados sem recusa; por isso uma violação nos\natos de uma fase pode esconder, até ser corrigida, o período invertido dela."
       ],
       "comoResolver": [
         "Corrija `inicio` e `fim` da fase para que o fim seja igual ou posterior ao início\n(confira o fuso e o dia, que costumam estar trocados) e repita a definição do\ncronograma. O período da fase também é conferido, depois, contra os das precedências\ne os das etapas da fase, que têm recusas próprias."
@@ -19885,22 +19925,6 @@
       ],
       "comoResolver": [
         "Informe `inicio` e `fim` da fase e repita a definição do cronograma. Se a data da\nfase não deveria ser fixada no edital, a origem da data é uma propriedade da fase\ncanônica no cadastro do módulo Configuração, e a mudança é de quem o gere; não se\ncorrige no cronograma do processo."
-      ],
-      "ondeAparece": [
-        "Definição do cronograma de fases do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.fase_cronograma.parecer_individual_sem_resultado",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "A fase do cronograma está marcada para emitir parecer individual, e nenhum dos\nprodutos que ela declara publicar tem papel de resultado — nem preliminar, nem\ndefinitivo.",
-        "O parecer individual é o que entrega ao candidato a fundamentação da decisão que o\nalcança, e é dele que sai a base para recorrer. Sem resultado publicado não existe\ndecisão a fundamentar nem prazo a correr: a promessa do edital ficaria sem objeto."
-      ],
-      "comoResolver": [
-        "Dois caminhos, conforme o que a fase de fato faz:",
-        "- **A fase decide sobre candidatos.** Declare, entre os produtos dela, o resultado\n  que ela publica, com o papel correspondente (preliminar ou definitivo). É esse\n  resultado que o parecer individual fundamenta.\n- **A fase não decide** — é de preparação, de divulgação ou de recebimento de\n  documentos. Desmarque o parecer individual: ele pertence à fase que publica o\n  resultado.",
-        "Declarar um resultado **preliminar** abre um ciclo de recurso, e a fase passa a\nexigir que ela mesma publique o definitivo do mesmo tipo de ato. A falta do\ndefinitivo é\n[recusa própria](/erros/uniplus.selecao.processo_seletivo.fase_com_preliminar_sem_definitivo),\ne vale antecipá-la ao acrescentar o produto."
       ],
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo"
@@ -20198,6 +20222,66 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.formulario_do_recurso.de_outra_fase",
+      "requisitos": [
+        "UNI-REQ-0271"
+      ],
+      "oQueAconteceu": [
+        "O formulário indicado pertence a outra fase."
+      ],
+      "comoResolver": [
+        "Ligue o formulário à fase do recurso ou indique outro."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.inexistente",
+      "requisitos": [
+        "UNI-REQ-0271"
+      ],
+      "oQueAconteceu": [
+        "O processo não tem o formulário indicado no recurso."
+      ],
+      "comoResolver": [
+        "Crie o formulário ou indique outro."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.nao_declarado",
+      "requisitos": [
+        "UNI-REQ-0271"
+      ],
+      "oQueAconteceu": [
+        "O recurso não indica o formulário que o candidato preenche."
+      ],
+      "comoResolver": [
+        "Indique o formulário do processo que o candidato preenche para recorrer."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_do_recurso.obrigatorio",
+      "requisitos": [
+        "UNI-REQ-0271"
+      ],
+      "oQueAconteceu": [
+        "O formulário indicado é obrigatório para todos os candidatos."
+      ],
+      "comoResolver": [
+        "Marque o formulário como não obrigatório ou indique outro."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.formulario_processo.chamadas_sem_formulario_obrigatorio",
       "requisitos": [
         "UNI-REQ-0144",
@@ -20478,6 +20562,51 @@
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
         "Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_comeca_antes_da_fase",
+      "requisitos": [
+        "UNI-REQ-0144"
+      ],
+      "oQueAconteceu": [
+        "O início do envio do formulário ocorre antes do início da fase."
+      ],
+      "comoResolver": [
+        "Ajuste o início do envio para o início da fase ou depois."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação da configuração do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_comeca_depois_do_fim",
+      "requisitos": [
+        "UNI-REQ-0144"
+      ],
+      "oQueAconteceu": [
+        "O início do envio do formulário ocorre depois do fim resolvido."
+      ],
+      "comoResolver": [
+        "Ajuste os extremos do envio; os extremos ausentes vêm da fase."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação da configuração do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.formulario_processo.prazo_de_envio_termina_depois_da_fase",
+      "requisitos": [
+        "UNI-REQ-0144"
+      ],
+      "oQueAconteceu": [
+        "O fim do envio do formulário ocorre depois do fim da fase."
+      ],
+      "comoResolver": [
+        "Ajuste o fim do envio para o fim da fase ou antes."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação da configuração do processo seletivo"
       ]
     },
     {
@@ -23130,7 +23259,7 @@
         "UNI-REQ-0174"
       ],
       "oQueAconteceu": [
-        "A estrutura do arquivo não corresponde ao leiaute escolhido: número de campos diferente, CPF, número de inscrição ou nota fora do formato, codificação que não é UTF-8, linha em branco no meio do arquivo, arquivo sem linhas, ou prova marcada como ausente com nota diferente de zero numa área. O arquivo é recusado inteiro, sem gravar nenhuma nota, para que a nota de uma área nunca seja gravada como se fosse de outra (UNI-REQ-0174). A mensagem de detalhe aponta a linha e a coluna, nunca o conteúdo, porque o arquivo traz dados pessoais."
+        "A estrutura do arquivo não corresponde ao leiaute escolhido: número de campos diferente, CPF, número de inscrição ou nota fora do formato, codificação que não é UTF-8, linha em branco no meio do arquivo, arquivo sem linhas, ou prova marcada como ausente com nota diferente de zero numa área. O arquivo é recusado inteiro, sem gravar nenhuma nota, para que a nota de uma área nunca seja gravada como se fosse de outra (UNI-REQ-0174). Quando a causa está numa linha, `errors[].posicaoNoArquivo` informa a linha e, para uma célula, a coluna. A mensagem também indica a posição; nenhum dos dois traz o conteúdo, porque o arquivo contém dados pessoais."
       ],
       "comoResolver": [
         "Confira se o leiaute escolhido é o do arquivo: o retorno de 20 campos vale para as edições a partir de 2024. Não edite o arquivo para fazê-lo passar. Se o INEP mudou o formato e o leiaute certo não está no catálogo, acione a equipe técnica. Quando a recusa é de prova ausente com nota, o arquivo está incoerente: o caminho é gerar de novo o arquivo com os CPFs, enviá-lo à plataforma do INEP e importar o retorno. Se o novo retorno continuar incoerente, acione a equipe técnica."
@@ -23175,7 +23304,7 @@
         "UNI-REQ-0174"
       ],
       "oQueAconteceu": [
-        "Uma das colunas de situação da prova traz um código diferente de presente (7) e ausente (6). Aceitá-lo poderia lançar como presente quem não fez a prova, ou o contrário, e a eliminação por falta depende dessa indicação. O arquivo é recusado inteiro, sem gravar nenhuma nota."
+        "Uma das colunas de situação da prova traz um código diferente de presente (7) e ausente (6). Aceitá-lo poderia lançar como presente quem não fez a prova, ou o contrário, e a eliminação por falta depende dessa indicação. O arquivo é recusado inteiro, sem gravar nenhuma nota. `errors[].posicaoNoArquivo` informa a linha e a coluna sem o conteúdo da célula."
       ],
       "comoResolver": [
         "Informe à equipe técnica a linha e a coluna da mensagem de detalhe, para que o significado do código seja confirmado com o CEPS e o leiaute seja atualizado. Não altere o arquivo."
@@ -26002,12 +26131,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.referencia_temporal_fatos_ausente",
       "requisitos": [],
       "oQueAconteceu": [
-        "Alguma regra do processo — a condição de uma exigência documental ou uma regra de\nformulário — cita a faixa etária do candidato, mas o processo não tem a\nreferência temporal dos fatos definida. Sem ela o sistema não sabe em que data\ncontar a idade do candidato, e não assume uma data por conta própria.",
-        "A referência temporal só é exigida quando alguma regra usa a faixa etária; sem\nessa regra, ela é opcional. A recusa acontece ao tentar congelar uma versão\n(publicação inicial ou retificação em ato único), e nada é congelado."
+        "Um dado citado depende de data e não há referência temporal na fase em que ele fica conhecido nem no processo.",
+        "A resposta identifica os códigos dos dados afetados; cada origem produz no máximo uma recusa."
       ],
       "comoResolver": [
-        "Defina a referência temporal dos fatos do processo, escolhendo de onde vem a data\nde contagem da idade: o fim da inscrição, o início ou o fim de uma fase do\ncronograma, ou uma data específica. Se nenhuma regra deveria usar a faixa\netária, remova a regra que a cita.",
-        "Em processo já publicado, a alteração é feita numa retificação. Depois, repita a\noperação recusada."
+        "Defina a referência temporal na fase ou no processo."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -26018,13 +26146,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.referencia_temporal_fatos_extremo_ausente",
       "requisitos": [],
       "oQueAconteceu": [
-        "A referência temporal dos fatos do processo conta a idade do candidato a partir\ndo início ou do fim de uma fase, mas essa fase não tem definida a data do\nextremo escolhido. Se a referência é o início da fase, falta o início; se é o\nfim, falta o fim. O sistema não assume outra data no lugar.",
-        "A conferência só vale quando alguma regra do processo cita a faixa etária do\ncandidato. A recusa acontece ao tentar congelar uma versão (publicação inicial ou retificação em ato único), e nada é congelado.\nA mensagem da resposta diz qual extremo falta."
+        "A referência temporal usada pelos dados citados aponta para um início ou fim de fase ainda não definido.",
+        "A resposta identifica os códigos dos dados afetados; cada origem produz no máximo uma recusa."
       ],
       "comoResolver": [
-        "Defina no cronograma a data de início ou de fim da fase escolhida como\nreferência, conforme o extremo que a referência usa. Alternativamente, defina de\nnovo a referência temporal dos fatos com outra fase ou outro tipo de referência.",
-        "Se nenhuma regra deveria usar a faixa etária, remover a regra que a cita também\nafasta a recusa.",
-        "Em processo já publicado, a alteração é feita numa retificação. Depois, repita a\noperação recusada."
+        "Defina o extremo da fase ou escolha outra referência temporal."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -26035,13 +26161,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.referencia_temporal_fatos_fase_inexistente",
       "requisitos": [],
       "oQueAconteceu": [
-        "A referência temporal dos fatos do processo conta a idade do candidato a partir\ndo início ou do fim de uma fase, mas essa fase não pertence (mais) ao cronograma\ndo processo. Isso acontece quando o cronograma é redefinido depois que a\nreferência foi escolhida e a fase escolhida sai dele.",
-        "A conferência só vale quando alguma regra do processo cita a faixa etária do\ncandidato. A recusa acontece ao tentar congelar uma versão (publicação inicial ou retificação em ato único), e nada é congelado."
+        "A referência temporal usada pelos dados citados aponta para uma fase fora do cronograma.",
+        "A resposta identifica os códigos dos dados afetados; cada origem produz no máximo uma recusa."
       ],
       "comoResolver": [
-        "Defina de novo a referência temporal dos fatos, escolhendo uma fase que esteja no\ncronograma atual, ou outro tipo de referência. Alternativamente, devolva ao\ncronograma a fase que servia de referência.",
-        "Se nenhuma regra deveria usar a faixa etária, remover a regra que a cita também\nafasta a recusa.",
-        "Em processo já publicado, a alteração é feita numa retificação. Depois, repita a\noperação recusada."
+        "Escolha uma fase do cronograma ou outro tipo de referência."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -26052,13 +26176,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.referencia_temporal_fatos_fim_inscricao_indisponivel",
       "requisitos": [],
       "oQueAconteceu": [
-        "A referência temporal dos fatos do processo conta a idade do candidato a partir\ndo fim da inscrição, mas o cronograma não tem nenhuma fase que colete inscrição\ncom a data de fim definida. Sem essa data o sistema não tem de onde tirar o dia\nde referência, e não assume outro.",
-        "A conferência só vale quando alguma regra do processo cita a faixa etária do\ncandidato. A recusa acontece ao tentar congelar uma versão (publicação inicial ou retificação em ato único), e nada é congelado."
+        "A referência temporal usada pelos dados citados é o fim da inscrição, mas nenhuma fase de coleta tem fim definido.",
+        "A resposta identifica os códigos dos dados afetados; cada origem produz no máximo uma recusa."
       ],
       "comoResolver": [
-        "Defina o fim do período de uma fase do cronograma que colete inscrição — ou\ninclua uma fase assim no cronograma. Alternativamente, defina de novo a\nreferência temporal dos fatos com outro tipo de referência.",
-        "Se nenhuma regra deveria usar a faixa etária, remover a regra que a cita também\nafasta a recusa.",
-        "Em processo já publicado, a alteração é feita numa retificação. Depois, repita a\noperação recusada."
+        "Defina o fim de uma fase de coleta ou escolha outra referência temporal."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
