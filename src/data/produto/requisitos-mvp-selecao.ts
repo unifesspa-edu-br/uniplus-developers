@@ -10176,9 +10176,9 @@ export const requisitosMvpSelecao: Requisito[] = [
   },
   {
     requisito_id: 'UNI-REQ-0513',
-    titulo: 'A sessão tem período máximo de 10 horas',
+    titulo: 'A sessão tem período máximo de 24 horas',
     enunciado:
-      'A sessão de quem usa o sistema vale no máximo 10 horas desde a entrada. Esse período não se estende: nem o uso contínuo nem o pedido de mais tempo (UNI-REQ-0548) o prolongam. Passado o período, a pessoa entra de novo e recebe o aviso do UNI-REQ-0510. Exemplo fictício: Kevin entra às 8 horas e usa o sistema sem parar; às 18 horas a sessão termina e ele entra de novo.',
+      'A sessão de quem usa o sistema vale no máximo 24 horas desde a entrada. Esse período não se estende: nem o uso contínuo nem o pedido de mais tempo (UNI-REQ-0548) o prolongam. O prazo de inatividade da sessão é de 30 minutos, contados conforme o UNI-REQ-0509. Passado o período, a pessoa entra de novo e recebe o aviso do UNI-REQ-0510. Exemplo fictício: Kevin entra às 8 horas e usa o sistema sem parar; às 8 horas do dia seguinte a sessão termina e ele entra de novo.',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'regra',
@@ -10190,17 +10190,17 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O servidor de identidade encerra a sessão 10 horas depois da entrada, mesmo com uso contínuo e depois de qualquer pedido de mais tempo.',
+      'O servidor de identidade encerra a sessão 24 horas (86400 segundos) depois da entrada, mesmo com uso contínuo e depois de qualquer pedido de mais tempo; o prazo de inatividade segue em 30 minutos.',
     verificacao:
-      'Verificação da configuração do servidor de identidade em cada ambiente e teste de que a sessão termina no período máximo (planejado).',
+      'Configuração do servidor de identidade com máximo de 86400 segundos e inatividade de 1800 segundos (uniplus-api#3258, commit d3127e7c4); configuração de 86400 segundos na web (commit 4ff5b1915); conferência em cada ambiente e teste do encerramento no período máximo (planejado, api#3258).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
   {
     requisito_id: 'UNI-REQ-0514',
-    titulo: 'A limitação do período máximo da sessão consta da declaração de acessibilidade',
+    titulo: 'A declaração de acessibilidade informa a limitação dos arquivos enviados por terceiros',
     enunciado:
-      'O critério 2.2.1 (tempo ajustável) das diretrizes de acessibilidade para conteúdo web pede que a pessoa possa desligar, ajustar ou prolongar um limite de tempo. O período máximo da sessão (UNI-REQ-0513) é uma limitação a esse critério, e a declaração de acessibilidade do sistema a registra.',
+      'A declaração de acessibilidade do portal do candidato registra somente a seguinte limitação: "Arquivos enviados por terceiros, como documentos em PDF publicados pelas unidades da universidade, podem não seguir todas essas diretrizes. Se você não conseguir ler um desses arquivos, peça uma versão acessível pelo canal indicado abaixo."',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'regra',
@@ -10212,9 +10212,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A declaração de acessibilidade do sistema registra que o período máximo de 10 horas da sessão limita o critério 2.2.1.',
+      'A declaração apresenta como única limitação conhecida o texto: "Arquivos enviados por terceiros, como documentos em PDF publicados pelas unidades da universidade, podem não seguir todas essas diretrizes. Se você não conseguir ler um desses arquivos, peça uma versão acessível pelo canal indicado abaixo." O canal indicado permite pedir uma versão acessível.',
     verificacao:
-      'Revisão da declaração de acessibilidade do sistema (planejado).',
+      'Página de acessibilidade e testes da declaração e do contato (uniplus-web#1723, commit 8339c834b); conferência do texto exato da limitação (planejado, web#1723).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10772,7 +10772,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0547',
     titulo: 'A pessoa é avisada 2 minutos antes de a sessão acabar',
     enunciado:
-      'A partir de 2 minutos antes do fim da sessão, no prazo que o sistema conhece, seja por inatividade (UNI-REQ-0509) ou pelo período máximo (UNI-REQ-0513), o sistema avisa a pessoa, em português claro, com o tempo que resta. O aviso é anunciado por leitor de tela, pode ser operado só pelo teclado e não depende só de cor para ser entendido. Isso responde ao critério 2.2.1 (tempo ajustável) das diretrizes de acessibilidade para conteúdo web, dentro do WCAG 2.1 AA e do e-MAG 3.1; a limitação do período máximo a esse critério continua registrada no UNI-REQ-0514. Exemplo fictício: faltando 2 minutos, Helena vê o aviso "Sua sessão está perto de acabar", com a frase "A sessão acaba em 2 minutos"; o leitor de tela que ela usa o anuncia e ela responde sem tirar as mãos do teclado.',
+      'A partir de 2 minutos antes do fim da sessão, no prazo que o sistema conhece, seja por inatividade (UNI-REQ-0509) ou pelo período máximo (UNI-REQ-0513), o sistema avisa a pessoa, em português claro, com o tempo que resta. O aviso é anunciado por leitor de tela, pode ser operado só pelo teclado e não depende só de cor para ser entendido. Isso responde ao critério 2.2.1 (tempo ajustável) das diretrizes de acessibilidade para conteúdo web, dentro do WCAG 2.1 AA e do e-MAG 3.1; o período máximo da sessão, de 24 horas, cabe na exceção de 20 horas desse critério (UNI-REQ-0513). Exemplo fictício: faltando 2 minutos, Helena vê o aviso "Sua sessão está perto de acabar", com a frase "A sessão acaba em 2 minutos"; o leitor de tela que ela usa o anuncia e ela responde sem tirar as mãos do teclado.',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'regra',
@@ -10786,7 +10786,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O aviso aparece a partir de 2 minutos antes do limite que vencer primeiro, quando o sistema consegue avaliar esse prazo, inatividade ou período máximo; está em português claro e mostra o tempo restante em minutos; é anunciado por leitor de tela; todas as opções funcionam só pelo teclado, com foco visível; não depende só de cor; não traz dado pessoal.',
     verificacao:
-      'Testes automatizados do momento do aviso para cada limite, do texto com o tempo restante e do anúncio por leitor de tela, e teste de acessibilidade do aviso (planejado).',
+      'Testes do aviso e da identificação do prazo (commit 31e2990d7, uniplus-web#1751); testes do momento do aviso para cada limite, do texto com o tempo restante, do anúncio por leitor de tela e da acessibilidade do aviso (planejado, web#1751).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe frontend',
   },
@@ -10816,7 +10816,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0549',
     titulo: 'Quando não é possível estender a sessão, o aviso orienta a gravar e oferece entrar de novo',
     enunciado:
-      'Quando o limite que vai acabar é o período máximo da sessão (UNI-REQ-0513), ou quando o pedido de mais tempo do UNI-REQ-0548 não estendeu a sessão, o aviso do UNI-REQ-0547 diz que não é possível estender, orienta a pessoa a gravar o que preencheu e oferece "Entrar de novo agora" e "Agora não". Antes do clique, o aviso diz que entrar de novo encerra a sessão em todas as páginas do Uni+ abertas neste navegador (Seleção, Ingresso e Portal) e que o que não foi gravado nelas se perde. "Entrar de novo agora" encerra a sessão no servidor de identidade e leva ao login, que começa uma sessão nova com período máximo novo, e depois dele de volta à mesma tela (UNI-REQ-0511); quando o sistema reconhece que outra página já recomeçou a sessão, apenas entra, aproveitando essa sessão, sem encerrá-la.  "Agora não" fecha o aviso. O sistema reconhece o período máximo pelo próprio prazo concedido à sessão desde o primeiro aviso, inclusive depois de recarregar a página perto do limite, e não depende de a pessoa ter pedido mais tempo antes (uniplus-web#1751). Abrir o aviso nesse caso não faz pedido de mais tempo, e nenhuma informação da sessão é guardada no navegador por causa disso. Exemplo fictício: Kevin está há quase 10 horas no sistema; o aviso diz que não é possível estender, que ele grave o que preencheu e que entrar de novo encerra a sessão em todas as páginas do Uni+ abertas no navegador; ele escolhe "Entrar de novo agora" e volta à mesma tela, com uma sessão nova.',
+      'Quando o limite que vai acabar é o período máximo da sessão (UNI-REQ-0513), ou quando o pedido de mais tempo do UNI-REQ-0548 não estendeu a sessão, o aviso do UNI-REQ-0547 diz que não é possível estender, orienta a pessoa a gravar o que preencheu e oferece "Entrar de novo agora" e "Agora não". Antes do clique, o aviso diz que entrar de novo encerra a sessão em todas as páginas do Uni+ abertas neste navegador (Seleção, Ingresso e Portal) e que o que não foi gravado nelas se perde. "Entrar de novo agora" encerra a sessão no servidor de identidade e leva ao login, que começa uma sessão nova com período máximo novo, e depois dele de volta à mesma tela (UNI-REQ-0511); quando o sistema reconhece que outra página já recomeçou a sessão, apenas entra, aproveitando essa sessão, sem encerrá-la.  "Agora não" fecha o aviso. O sistema reconhece o período máximo pelo próprio prazo concedido à sessão desde o primeiro aviso, inclusive depois de recarregar a página perto do limite, e não depende de a pessoa ter pedido mais tempo antes (uniplus-web#1751). Abrir o aviso nesse caso não faz pedido de mais tempo, e nenhuma informação da sessão é guardada no navegador por causa disso. Exemplo fictício: Kevin está há quase 24 horas no sistema; o aviso diz que não é possível estender, que ele grave o que preencheu e que entrar de novo encerra a sessão em todas as páginas do Uni+ abertas no navegador; ele escolhe "Entrar de novo agora" e volta à mesma tela, com uma sessão nova.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'regra',
