@@ -16,7 +16,7 @@ const TRANSVERSAIS = new Set([
   'endereco_referencia', 'erro_nao_mapeado', 'estrutura_formulario', 'formulario_portavel', 'grafo_formulario',
   'grupo_formulario', 'idempotency', 'internal', 'item_formulario',
   'nome_social', 'nota_final', 'paginacao', 'percentual', 'predicado_dnf',
-  'regra_derivacao', 'regras_derivacao_fato', 'requisicao', 'restricao_valor',
+  'regra_derivacao', 'regras_derivacao_dado', 'requisicao', 'restricao_valor',
   'termo_formulario', 'validacao', 'vinculo_catalogo',
 ]);
 
