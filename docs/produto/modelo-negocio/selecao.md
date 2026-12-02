@@ -14,7 +14,7 @@ Uni+ · Sistema Unificado Unifesspa · Módulo Seleção. Escopo da entrega atua
 
 ## Como ler este documento
 
-Este texto descreve o comportamento de negócio do sistema em linguagem corrente, sem termos de programação. As regras estão organizadas por assunto e, ao final, consolidadas em um catálogo. Cada regra aponta o requisito com código estável (`UNI-REQ-NNNN`, por exemplo `UNI-REQ-0046`) para facilitar referência futura em reuniões, editais e homologação. As situações são classificadas como Entrega atual (objeto desta entrega), Fundação (base estrutural) ou Etapa futura (planejada para etapas seguintes).
+Este texto descreve o comportamento de negócio do sistema em linguagem corrente, sem termos de programação. As regras estão organizadas por assunto e, ao final, consolidadas em um catálogo. Cada regra aponta o requisito com código estável (`UNI-REQ-NNNN`, por exemplo `UNI-REQ-0046`) para facilitar referência futura em reuniões, editais e homologação. As situações são classificadas como Entrega atual (objeto desta entrega), Fundação (base estrutural) ou Etapa futura (prevista para etapas seguintes).
 
 ## Questões em refinamento
 
@@ -141,7 +141,7 @@ Quando for implementada, a inscrição será possível quando existir um process
 | `UNI-REQ-0033` | Cancelar e refazer | O candidato pode cancelar a inscrição enviada enquanto as inscrições estiverem abertas, sabendo que, para voltar a participar, terá de fazer uma inscrição nova, do zero (seção 6.2). O cancelamento registra quem cancelou, a data e o motivo, que é opcional para o candidato. |
 | `UNI-REQ-0164` | Modalidades por opção de curso | As modalidades em que o candidato concorre são calculadas e registradas por opção de curso (seção 6.1); a segunda opção é opcional (`UNI-REQ-0024`). |
 | `UNI-REQ-0165` | Correção da inscrição enviada | Com as inscrições abertas, o candidato corrige a mesma inscrição, que gera novo comprovante a cada correção (seção 6.1). |
-| `UNI-REQ-0047` | Lista de espera | O candidato entra em lista de espera conforme a opção indicada no ato da inscrição. Etapa futura — capacidade planejada, ainda sem escopo na entrega atual. |
+| `UNI-REQ-0047` | Lista de espera | O candidato entra em lista de espera conforme a opção indicada no ato da inscrição. Etapa futura — capacidade planejada (uniplus-api#1618), ainda sem escopo na entrega atual. |
 
 **Definição posterior sobre nível de ensino.** O UNI-REQ-0031 ainda conserva a
 redação anterior que permite inscrições em níveis distintos. Posteriormente, o
