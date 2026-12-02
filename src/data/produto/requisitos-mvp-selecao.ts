@@ -257,7 +257,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0566',
     titulo: 'O tipo de fase declara se permite pedir reenvio de documento, sem lista fixa',
     enunciado:
-      'Cada tipo de fase declara se, nas fases desse tipo, quem analisa um documento pode pedir que a pessoa candidata o reenvie (UNI-REQ-0567). Qualquer tipo de fase pode permitir: não há lista fixa de fases que permitem ou não, e a permissão não depende do código da fase. A indicação é sempre informada ao criar ou alterar o tipo de fase, junto com as demais marcas dele (UNI-REQ-0139), e a falta dela é recusada no campo, sem valor assumido. A fase do cronograma do processo recebe a indicação do seu tipo de fase, e a versão publicada guarda o valor da publicação: mudar o cadastro do tipo de fase depois não muda processo publicado. O cadastro inicial liga a indicação só na homologação das inscrições; as demais fases a ligam por configuração. O reenvio pelo recurso não depende desta indicação: segue a exigência documental própria do recurso (UNI-REQ-0271). Esta configuração não tem dado pessoal. Decisão do líder técnico em 28/11/2026.',
+      'Cada tipo de fase declara se, nas fases desse tipo, quem analisa um documento pode pedir que a pessoa candidata o reenvie (UNI-REQ-0567). Qualquer tipo de fase pode permitir: não há lista fixa de fases que permitem ou não, e a permissão não depende do código da fase. A indicação é sempre informada ao criar ou alterar o tipo de fase, junto com as demais marcas dele (UNI-REQ-0139), e a falta dela é recusada no campo, sem valor assumido. A fase do cronograma do processo recebe a indicação do seu tipo de fase, e a versão publicada guarda o valor da publicação: mudar o cadastro do tipo de fase depois não muda processo publicado. O cadastro inicial deve ligar a indicação na homologação das inscrições e na habilitação; os demais tipos de fase podem ligá-la por configuração. A inclusão da habilitação segue a decisão da pessoa responsável pelo produto em 30/11/2026, repassada pelo líder técnico em 01/12/2026 (UNI-REQ-0581). O reenvio pelo recurso não depende desta indicação: segue a exigência documental própria do recurso (UNI-REQ-0271). Esta configuração não tem dado pessoal. Decisão do líder técnico em 28/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -269,9 +269,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Criar ou alterar um tipo de fase de qualquer código do cadastro com a indicação ligada é aceito; criar ou alterar sem a indicação é recusado no campo dela, sem valor assumido; criar sem as cinco marcas recusa as cinco, na ordem; a alteração recusada mantém os valores gravados; a fase do cronograma traz o valor do seu tipo de fase; desligar a indicação no cadastro depois da publicação não muda a fase do processo publicado; o cadastro inicial liga a indicação só na homologação das inscrições.',
+      'Criar ou alterar um tipo de fase de qualquer código do cadastro com a indicação ligada é aceito; criar ou alterar sem a indicação é recusado no campo dela, sem valor assumido; criar sem as cinco marcas recusa as cinco, na ordem; a alteração recusada mantém os valores gravados; a fase do cronograma traz o valor do seu tipo de fase; desligar a indicação no cadastro depois da publicação não muda a fase do processo publicado; o cadastro inicial liga a indicação na homologação das inscrições e na habilitação.',
     verificacao:
-      'Na API (uniplus-api#3218): TipoFaseCoerenciaDosSinalizadoresTests: Criar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase e Atualizar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase, que aceitam a permissão em cada um dos tipos de fase do cadastro atual (a falta de lista fixa no código não tem teste próprio); TipoFaseSinalizadoresAusentesTests: ValidarOQueNaoDependeDoCodigo_PedidoDeReenvioAusente_Recusa e ValidarOQueNaoDependeDoCodigo_CincoSinalizadoresAusentes_RecusaNaOrdem, Criar_CincoSinalizadoresAusentes_RecusaNaOrdem e Atualizar_SinalizadorAusente_RecusaEMantemOsGravados; TipoFaseSinalizadoresEndpointTests: Criar_PermitePedidoDeReenvioAusente_Retorna422NoCampo; TipoFaseSinalizadoresPersistenceTests: PedidoDeReenvio_HabilitacaoGravaComAMarcaLigada; OrigemDoTipoDeFaseDoCadastroTests: De_LevaAPermissaoDePedidoDeReenvio e PedidoDeReenvioDesligadoDepois_NaoMudaAFaseCopiada; PedidoDeReenvioNoCronogramaTests: SerializarELerFase_PedidoDeReenvio_PreservaOValor; PedidoDeReenvioPublicadoEndpointTests: Publicar_TipoDeFaseAlterado_MantemPedidoDeReenvioNaVersao; CatalogoDeTiposFaseTests: Seed_PedidoDeReenvioSoNaHomologacaoDasInscricoes. O reenvio pelo recurso em fase sem a indicação é verificado com o pedido de reenvio (planejado, UNI-REQ-0567, uniplus-api#3220).',
+      'Na API (uniplus-api#3218): TipoFaseCoerenciaDosSinalizadoresTests: Criar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase e Atualizar_PedidoDeReenvioPermitido_AceitaEmQualquerTipoDeFase, que aceitam a permissão em cada um dos tipos de fase do cadastro atual (a falta de lista fixa no código não tem teste próprio); TipoFaseSinalizadoresAusentesTests: ValidarOQueNaoDependeDoCodigo_PedidoDeReenvioAusente_Recusa e ValidarOQueNaoDependeDoCodigo_CincoSinalizadoresAusentes_RecusaNaOrdem, Criar_CincoSinalizadoresAusentes_RecusaNaOrdem e Atualizar_SinalizadorAusente_RecusaEMantemOsGravados; TipoFaseSinalizadoresEndpointTests: Criar_PermitePedidoDeReenvioAusente_Retorna422NoCampo; TipoFaseSinalizadoresPersistenceTests: PedidoDeReenvio_HabilitacaoGravaComAMarcaLigada; OrigemDoTipoDeFaseDoCadastroTests: De_LevaAPermissaoDePedidoDeReenvio e PedidoDeReenvioDesligadoDepois_NaoMudaAFaseCopiada; PedidoDeReenvioNoCronogramaTests: SerializarELerFase_PedidoDeReenvio_PreservaOValor; PedidoDeReenvioPublicadoEndpointTests: Publicar_TipoDeFaseAlterado_MantemPedidoDeReenvioNaVersao; CatalogoDeTiposFaseTests: Seed_PedidoDeReenvioSoNaHomologacaoDasInscricoes verifica a carga anterior à decisão de 30/11/2026; verificar a inclusão da habilitação na carga inicial (pendente). O reenvio pelo recurso em fase sem a indicação é verificado com o pedido de reenvio (planejado, UNI-REQ-0567, uniplus-api#3220).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -279,7 +279,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0567',
     titulo: 'Quem analisa pede o reenvio de um documento, com data limite e motivo opcional',
     enunciado:
-      'Quem analisa os documentos de uma inscrição pode pedir que a pessoa candidata reenvie um documento. O pedido tem três dados: o documento, obrigatório; a data limite para reenviar, obrigatória (UNI-REQ-0569); e o motivo, opcional, em texto livre. O pedido vale a qualquer momento antes do resultado final, desde que o tipo da fase em que o documento é analisado permita pedir reenvio (UNI-REQ-0566); em fase que não permite, o pedido é recusado. O pedido é para uma pessoa e um documento: não abre período de reenvio para as demais pessoas candidatas e, por si só, não gera consequência. O reenvio pelo recurso é outro caminho e segue como está (UNI-REQ-0271). Não confundir com a verificação automática do arquivo, que marca o arquivo ilegível sem analista, data limite nem motivo. O pedido é dado pessoal da pessoa candidata e tem a mesma proteção do documento a que se refere: só quem pode ler aquele documento vê o pedido. A base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão é a de analisar documentos na unidade responsável pela fase em que o documento é analisado, e quem não a tem é recusado antes de qualquer leitura do documento ou da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Ainda por definir: se o resultado final é o do processo ou o da fase em que o documento é analisado, e se quem fez o pedido pode retirá-lo antes do reenvio. Decisão do líder técnico em 28/11/2026.',
+      'Quem analisa os documentos de uma inscrição pode pedir que a pessoa candidata reenvie um documento. O pedido tem três dados: o documento, obrigatório; a data limite para reenviar, obrigatória (UNI-REQ-0569); e o motivo, opcional, em texto livre. O pedido vale antes do resultado final, observada a regra específica da habilitação (UNI-REQ-0581), desde que o tipo da fase em que o documento é analisado permita pedir reenvio (UNI-REQ-0566); em fase que não permite, o pedido é recusado. O pedido é para uma pessoa e um documento: não abre período de reenvio para as demais pessoas candidatas e, por si só, não gera consequência. O reenvio pelo recurso é outro caminho e segue como está (UNI-REQ-0271). Não confundir com a verificação automática do arquivo, que marca o arquivo ilegível sem analista, data limite nem motivo. O pedido é dado pessoal da pessoa candidata e tem a mesma proteção do documento a que se refere: só quem pode ler aquele documento vê o pedido. A base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão é a de analisar documentos na unidade responsável pela fase em que o documento é analisado, e quem não a tem é recusado antes de qualquer leitura do documento ou da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Ainda por definir: se o resultado final é o do processo ou o da fase em que o documento é analisado, e se quem fez o pedido pode retirá-lo antes do reenvio. Decisão do líder técnico em 28/11/2026.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -291,9 +291,31 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Pedido com documento e data limite é aceito, com ou sem motivo, em fase que permite pedir reenvio e antes do resultado final; pedido sem documento ou sem data limite é recusado no campo que faltou; pedido em fase que não permite pedir reenvio é recusado; o pedido não alcança outras pessoas candidatas; quem não tem a permissão de analisar documentos na unidade responsável pela fase é recusado antes de qualquer leitura, sem dado pessoal na resposta; o recurso com exigência própria funciona em fase que não permite pedir reenvio.',
+      'Pedido com documento e data limite é aceito, com ou sem motivo, em fase que permite pedir reenvio e antes do resultado final, respeitado o fim do prazo de envio quando a fase é a habilitação (UNI-REQ-0581); pedido sem documento ou sem data limite é recusado no campo que faltou; pedido em fase que não permite pedir reenvio é recusado; o pedido não alcança outras pessoas candidatas; quem não tem a permissão de analisar documentos na unidade responsável pela fase é recusado antes de qualquer leitura, sem dado pessoal na resposta; o recurso com exigência própria funciona em fase que não permite pedir reenvio.',
     verificacao:
       'Testes automatizados dos critérios de aceite, com relógio controlável, e da recusa de quem não tem a permissão antes da leitura (planejado, uniplus-api#3220).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0581',
+    titulo: 'Pedido de reenvio durante o prazo de envio da habilitação',
+    enunciado:
+      'Durante o prazo de envio da habilitação, quem analisa acompanha os documentos que cada pessoa candidata já enviou e pode pedir o reenvio de um deles, com data limite e motivo opcional (UNI-REQ-0567). A permissão de pedir reenvio é configurável por tipo de fase; a carga inicial traz essa permissão ligada para a habilitação, e o pedido depende de a fase publicada permitir (UNI-REQ-0566). O pedido deve ser feito dentro do prazo de envio da habilitação, e a pessoa candidata deve reenviar dentro desse prazo e até a data limite do pedido. A data limite não pode ultrapassar o fim do prazo de envio e também respeita o limite do resultado final e as demais regras do UNI-REQ-0569. Decisão da pessoa responsável pelo produto em 30/11/2026, repassada pelo líder técnico em 01/12/2026 (uniplus-api#3217).',
+    grupo: 'funcional',
+    tipo: 'requisito_funcional',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0567',
+    modulo: 'Seleção; Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Dado o prazo de envio da habilitação aberto, uma fase publicada que permite o pedido e um documento enviado, quando quem analisa acompanha os documentos e pede o reenvio com data limite e motivo, então o pedido é aceito e a pessoa candidata pode reenviar até a data limite, dentro do prazo de envio; dado o prazo de envio encerrado, quando quem analisa pede reenvio, então o pedido é recusado; dado o prazo de envio aberto, quando a data limite do pedido ultrapassa o fim desse prazo, então o pedido é recusado; dado um pedido aceito, quando a pessoa candidata tenta reenviar após a data limite ou após o fim do prazo de envio, então o reenvio é recusado. A data limite também respeita o UNI-REQ-0569.',
+    verificacao:
+      'Testes dos pedidos e reenvios dentro e fora do prazo de envio, da data limite e do acompanhamento dos documentos (planejados, uniplus-api#3217); configuração da permissão por tipo de fase (uniplus-api#3218) e verificação da habilitação na carga inicial (pendente).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -323,7 +345,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0569',
     titulo: 'A data limite do pedido de reenvio não passa do resultado final e não muda',
     enunciado:
-      'A data limite do pedido de reenvio (UNI-REQ-0567) não pode ser anterior à data do pedido nem posterior ao resultado final, conferido pela data do resultado final no cronograma do processo; igual ao dia do resultado final é aceita. Ela vale até o fim do dia, no fuso da instituição (UNI-REQ-0111). Depois de feito o pedido, a data limite não muda por nenhuma operação. Passada a data limite sem reenvio, a pessoa candidata não pode mais enviar aquele documento por esse pedido (UNI-REQ-0571). Decisão do líder técnico em 28/11/2026.',
+      'A data limite do pedido de reenvio (UNI-REQ-0567) não pode ser anterior à data do pedido nem posterior ao resultado final, conferido pela data do resultado final no cronograma do processo; igual ao dia do resultado final é aceita, desde que, na habilitação, respeite o fim do prazo de envio (UNI-REQ-0581). Na habilitação, a data limite também não pode passar do fim do prazo de envio (UNI-REQ-0581). Ela vale até o fim do dia, no fuso da instituição (UNI-REQ-0111), respeitado o fim do prazo de envio da habilitação. Depois de feito o pedido, a data limite não muda por nenhuma operação. Passada a data limite sem reenvio, a pessoa candidata não pode mais enviar aquele documento por esse pedido (UNI-REQ-0571). Decisão do líder técnico em 28/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -335,7 +357,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Data limite depois do resultado final é recusada no campo dela; igual ao dia do resultado final é aceita; anterior à data do pedido é recusada; depois do pedido, a data limite não pode ser mudada; até o fim do dia da data limite, no fuso da instituição, o primeiro envio por aquele pedido é aceito, e depois dele é recusado.',
+      'Data limite depois do resultado final é recusada no campo dela; igual ao dia do resultado final é aceita, desde que, na habilitação, respeite o fim do prazo de envio (UNI-REQ-0581); anterior à data do pedido é recusada; depois do pedido, a data limite não pode ser mudada; até o fim do dia da data limite, no fuso da instituição, o primeiro envio por aquele pedido é aceito, respeitado o fim do prazo de envio quando a fase é a habilitação (UNI-REQ-0581), e depois dele é recusado.',
     verificacao:
       'Testes automatizados com relógio controlável dos limites da data e da recusa de mudança depois do pedido (planejado, uniplus-api#3220).',
     pagina_developers: '/produto/regras-negocio/',
@@ -379,7 +401,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Passada a data limite sem reenvio, o envio daquele documento pela pessoa candidata é recusado, e o documento enviado antes continua valendo para a análise; a reprovação produz só as consequências declaradas para a exigência; até a data limite, o primeiro envio por aquele pedido é aceito.',
+      'Passada a data limite sem reenvio, o envio daquele documento pela pessoa candidata é recusado, e o documento enviado antes continua valendo para a análise; a reprovação produz só as consequências declaradas para a exigência; até a data limite, o primeiro envio por aquele pedido é aceito, respeitado o fim do prazo de envio quando a fase é a habilitação (UNI-REQ-0581).',
     verificacao:
       'Testes automatizados com relógio controlável do envio depois da data limite e do documento anterior mantido (planejado, uniplus-api#3220).',
     pagina_developers: '/produto/regras-negocio/',
@@ -401,7 +423,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O primeiro envio pelo pedido, até a data limite, é aceito; o segundo envio pelo mesmo pedido é recusado, mesmo antes da data limite; o arquivo anterior continua no histórico do documento.',
+      'O primeiro envio pelo pedido, até a data limite, é aceito, respeitado o fim do prazo de envio quando a fase é a habilitação (UNI-REQ-0581); o segundo envio pelo mesmo pedido é recusado, mesmo antes da data limite; o arquivo anterior continua no histórico do documento.',
     verificacao:
       'Testes automatizados do primeiro e do segundo envio pelo mesmo pedido (planejado, uniplus-api#3220).',
     pagina_developers: '/produto/regras-negocio/',
