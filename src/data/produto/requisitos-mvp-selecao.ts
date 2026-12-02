@@ -7903,7 +7903,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Uma chamada só é publicada com convocados e período de envio; a agenda das bancas é opcional; chamadas do mesmo processo podem ter períodos diferentes; só a unidade responsável pela fase conduz a chamada; a publicação registra o ato correspondente; a banca só começa depois do fim do período de envio (UNI-REQ-0550), o período é o mesmo para todos os convocados da chamada (UNI-REQ-0551) e o formulário de habilitação com o envio dos documentos é obrigatório para todos os convocados (UNI-REQ-0552).',
-    verificacao: 'Testes automatizados da publicação da chamada (planejado).',
+    verificacao: 'Testes automatizados da publicação da chamada (planejado, api#2249 e api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7925,7 +7925,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A chamada com período de envio de 29/01 a 02/02 e banca em 03/02 é publicada; com banca em 02/02 ou em 31/01 a publicação é recusada com erro próprio e a chamada continua sem publicação; com bancas em 03/02, 04/02 e 02/02 a publicação é recusada; a chamada sem agenda de bancas é publicada.',
     verificacao:
-      'Testes automatizados da publicação da chamada com banca no dia seguinte ao fim do período, no último dia, antes do fim, com uma banca fora de ordem entre várias e sem banca (planejados).',
+      'Testes automatizados da publicação da chamada com banca no dia seguinte ao fim do período, no último dia, antes do fim, com uma banca fora de ordem entre várias e sem banca (planejados, api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7947,7 +7947,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A chamada tem um único período de envio, que vale para todos os convocados, com ou sem banca; o sistema não oferece período maior para uma modalidade; chamadas diferentes podem ter períodos diferentes, cada um valendo para os convocados da sua chamada.',
     verificacao:
-      'Testes automatizados do período igual para convocados com e sem banca, da ausência de período por modalidade e de chamadas com períodos diferentes (planejados).',
+      'Testes automatizados do período igual para convocados com e sem banca, da ausência de período por modalidade e de chamadas com períodos diferentes (planejados, api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7969,7 +7969,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Todo convocado, com ou sem banca, tem o formulário de habilitação e o envio dos documentos exigidos para ele; o processo com fase marcada como organizada em chamadas e sem formulário obrigatório nela é salvo como rascunho com a falta apontada no diagnóstico e no painel de conformidade, com a fase indicada, e é recusado ao publicar e ao retificar; sem os documentos exigidos não há homologação como habilitado nem matrícula; o documento já aceito, sem exigência nova ou alterada, não é reenviado, e o formulário da chamada é enviado em toda chamada; a chamada sem a confirmação da convocação e das bancas no formulário é publicada e o envio continua obrigatório; quem não tem a permissão de leitura dos documentos é recusado antes da leitura, sem dado pessoal na resposta.',
     verificacao:
-      'Testes automatizados do formulário e do envio para convocado sem banca, da falta de documento exigido sem habilitação nem matrícula, do documento já aceito não reenviado, da publicação sem a confirmação recomendada e da recusa antes da leitura, sem dado pessoal, para quem não tem a permissão (planejados); a recusa da fase organizada em chamadas sem formulário obrigatório tem teste automatizado na publicação e na retificação (ChamadasSemFormularioObrigatorioNaPublicacaoEndpointTests e ChamadasSemFormularioObrigatorioNaRetificacaoEndpointTests).',
+      'Testes automatizados do formulário e do envio para convocado sem banca, da falta de documento exigido sem habilitação nem matrícula, do documento já aceito não reenviado, da publicação sem a confirmação recomendada e da recusa antes da leitura, sem dado pessoal, para quem não tem a permissão (planejados, api#3321); a recusa da fase organizada em chamadas sem formulário obrigatório tem teste automatizado na publicação e na retificação (ChamadasSemFormularioObrigatorioNaPublicacaoEndpointTests e ChamadasSemFormularioObrigatorioNaRetificacaoEndpointTests).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8058,7 +8058,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Candidatos de chamadas diferentes do mesmo processo, sob a mesma versão do edital, seguem as mesmas regras de exigência, aplicadas ao grupo de vagas da convocação e às respostas de cada pessoa (UNI-REQ-0147), e o mesmo prazo de recurso; cada chamada segue a versão do edital vigente na sua publicação; a retificação entre chamadas vale para as seguintes e não altera chamada já publicada; a publicação da chamada não oferece meio de mudar documento, formato ou prazo de recurso.',
-    verificacao: 'Testes automatizados com duas chamadas do mesmo processo na mesma versão do edital e com uma retificação entre as chamadas, conferindo que a chamada já publicada preserva as regras da versão anterior (planejado).',
+    verificacao: 'Testes automatizados com duas chamadas do mesmo processo na mesma versão do edital e com uma retificação entre as chamadas, conferindo que a chamada já publicada preserva as regras da versão anterior (planejado, api#2249 e api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -8105,7 +8105,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Sem cadastro de reserva, recusa, não comparecimento e indeferimento, quando nenhum recurso guardar a vaga (UNI-REQ-0348), deixam a vaga para a chamada seguinte; com cadastro de reserva e somente na opção de assumir na mesma chamada (UNI-REQ-0505), a vaga é ocupada na própria chamada por quem foi convocado para a reserva e homologado como habilitado, e, no caso de indeferimento, só depois do fim do prazo de recurso e quando nenhum recurso guardar a vaga (UNI-REQ-0348), e só vai à chamada seguinte se ninguém a ocupar; com a opção de antecipar a habilitação, a vaga disponível segue para a chamada seguinte (UNI-REQ-0505); quem não foi convocado na chamada não assume a vaga nela; a vaga nunca é ocupada por duas pessoas.',
-    verificacao: 'Testes automatizados de cada motivo de liberação, com e sem cadastro de reserva, da reserva que não assume a vaga durante o prazo de recurso e da vaga que termina a chamada sem ocupante (planejado).',
+    verificacao: 'Testes automatizados de cada motivo de liberação, com e sem cadastro de reserva, da reserva que não assume a vaga durante o prazo de recurso e da vaga que termina a chamada sem ocupante (planejado, api#2250 e api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -8129,7 +8129,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A guarda é declarada pela configuração do recurso, por período de recurso (e "não guarda" só é aceito em configuração do recurso que não admite 2ª instância, porque nas que a admitem a vaga é sempre guardada e a publicação recusa "não guarda"), e o padrão, quando não declarada, fica gravado explícito na versão publicada; com a guarda, a vaga em disputa não entra na chamada seguinte nem é ocupada pela reserva da própria chamada, com ou sem efeito suspensivo; na opção "a reserva assume na mesma chamada" (UNI-REQ-0505), entram no cálculo da chamada seguinte só as vagas que a reserva não assumiu dentro da chamada, e a vaga livre é da pessoa habilitada na reserva da própria chamada, na mesma oferta e modalidade, enquanto a chamada está em andamento (regra da uniplus-api#2250); na opção "a reserva só antecipa a habilitação", entram todas as vagas livres; a chamada seguinte só é publicada com as condições de início satisfeitas, inclusive o definitivo da chamada anterior quando o cronograma não sobrepõe as duas, e com a ressalva da suspensão ativa (UNI-REQ-0444), podendo o cálculo dela ser antecipado; o recurso deferido deixa a vaga com quem recorreu; o indeferimento mantido libera a vaga para o caminho normal só depois da publicação do definitivo, e a vaga continua indisponível até o Ingresso conhecer o encerramento do prazo de recurso daquele candidato e aplicar o resultado dele (quem recorreu ou não), de modo que nenhuma chamada a ocupe antes disso; sem a guarda, o recurso pendente não retém a vaga; durante o prazo para recorrer, a reserva do Ingresso continua protegendo a vaga; o recurso judicial não guarda vaga.',
     verificacao:
-      'Testes automatizados da guarda e da liberação da vaga, com os dois resultados do julgamento do recurso, com as duas declarações da configuração do recurso, com recurso em análise na hora da chamada seguinte, com a interposição simultânea à publicação da chamada e com a chamada calculada antes de o Ingresso conhecer o encerramento do prazo, em que a vaga não é ocupada, e com chamadas em sequência: sem sobreposição permitida entre as duas e com o resultado definitivo da chamada anterior ainda pendente, a publicação da chamada seguinte é recusada; com a sobreposição permitida pelo cronograma, a chamada seguinte é publicada; nos dois casos, a chamada seguinte é calculada antes de o Ingresso registrar o encerramento do prazo de recurso da chamada anterior (planejado).',
+      'Testes automatizados da guarda e da liberação da vaga, com os dois resultados do julgamento do recurso, com as duas declarações da configuração do recurso, com recurso em análise na hora da chamada seguinte, com a interposição simultânea à publicação da chamada e com a chamada calculada antes de o Ingresso conhecer o encerramento do prazo, em que a vaga não é ocupada, e com chamadas em sequência: sem sobreposição permitida entre as duas e com o resultado definitivo da chamada anterior ainda pendente, a publicação da chamada seguinte é recusada; com a sobreposição permitida pelo cronograma, a chamada seguinte é publicada; nos dois casos, a chamada seguinte é calculada antes de o Ingresso registrar o encerramento do prazo de recurso da chamada anterior (planejado, api#2664, api#2956 e api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -8151,7 +8151,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Registrar recurso judicial não retém vaga, não impede a reserva de assumi-la nem a publicação da chamada seguinte; o quadro de vagas e a classificação não mudam. A matrícula supranumerária só ocorre por decisão judicial final sobre vaga já ocupada, depois da habilitação e da verificação documental; a decisão provisória não gera matrícula supranumerária por este requisito.',
-    verificacao: 'Teste automatizado da chamada seguinte com recurso judicial registrado, e da matrícula supranumerária somente com decisão judicial final e habilitação e verificação documental cumpridas (planejado).',
+    verificacao: 'Teste automatizado da chamada seguinte com recurso judicial registrado, e da matrícula supranumerária somente com decisão judicial final e habilitação e verificação documental cumpridas (planejado, api#2250, api#870 e api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -8173,7 +8173,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O candidato não encontra meio de recorrer da convocação, e a tentativa é recusada; o candidato pode recorrer do resultado da própria habilitação dentro do prazo, e fora dele é recusado.',
-    verificacao: 'Testes automatizados das duas situações (planejado).',
+    verificacao: 'Testes automatizados das duas situações (planejado, api#2251).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8196,7 +8196,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Somente quem foi homologado como habilitado e ocupa a vaga é enviado; o convocado ainda sem homologação e a pessoa da reserva homologada que não ocupou vaga não são; a pessoa autorizada faz o envio na conclusão do processo ou por chamada, conforme o caso; o número de matrícula vem do SIGAA, nunca do Uni+; enviar de novo não duplica o aluno, e a falha fica visível para nova tentativa.',
-    verificacao: 'Testes automatizados de envio, falha, repetição e retorno do número de matrícula (planejado).',
+    verificacao: 'Testes automatizados de envio, falha, repetição e retorno do número de matrícula (planejado, api#2248).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8218,7 +8218,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Todo convocado cuja modalidade exige a avaliação é encaminhado a ela, inclusive o convocado para o cadastro de reserva, e quem está em modalidade que não a exige não é; a avaliação não é exigida antes da habilitação.',
-    verificacao: 'Testes automatizados com convocados de modalidades com e sem a exigência (planejado).',
+    verificacao: 'Testes automatizados com convocados de modalidades com e sem a exigência (planejado, api#2253).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -8242,7 +8242,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Documento já enviado aparece na etapa seguinte e pode ser substituído por nova via. Prazo de emissão e validade são avaliados segundo a nova exigência: com recusa, solicita-se nova via; com aviso, o documento é aproveitado e segue com aviso para análise. Arquivo recusado pelo antivírus não é aproveitado. Em chamada seguinte, a homologação permanece para os documentos não alcançados por nova exigência, alteração ou necessidade de nova via; só os documentos pertinentes são solicitados e analisados; a documentação deferida da reserva que só antecipou a habilitação também é aproveitada, nas mesmas condições (UNI-REQ-0505).',
-    verificacao: 'Testes automatizados de reaproveitamento, nova via, prazo de emissão e validade com cada efeito, e de chamadas e retificação (planejado).',
+    verificacao: 'Testes automatizados de reaproveitamento, nova via, prazo de emissão e validade com cada efeito, e de chamadas e retificação (planejado, api#2252 e api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8268,7 +8268,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A chamada para a qual o processo configura reserva identifica quem foi convocado para a vaga e quem foi para a reserva, na ordem definida; a chamada sem reserva configurada não convoca reserva; a pessoa da reserva entrega documentos no mesmo período; com a opção de assumir na mesma chamada, ao faltar ou desistir quem está à frente, a próxima pessoa homologada como habilitada ocupa a vaga, com registro, sem esperar prazo de recurso; ao ser indeferido quem está à frente, ela só ocupa a vaga depois do fim do prazo de recurso e quando nenhum recurso guardar a vaga (UNI-REQ-0348), com registro, e durante esse prazo a reserva não assume a vaga; enquanto um recurso guardar a vaga, ela não é ocupada; duas pessoas nunca ocupam a mesma vaga; ao fim da chamada, a pessoa da reserva homologada como habilitada que não assumiu vaga segue o que o edital define (UNI-REQ-0434); a lista insuficiente não impede a publicação; a convocação respeita a ordem de classificação e aguarda a decisão de quem ainda está em análise nessa ordem; o indeferimento da pessoa da reserva aplica a consequência configurada para a condição ou ação; a reserva pode ser configurada desde a 1ª chamada, inclusive com zero para desativá-la; a opção de antecipar a habilitação segue UNI-REQ-0505.',
-    verificacao: 'Testes automatizados com editais com e sem reserva, sucessão de duas pessoas na mesma vaga, reserva que tenta assumir durante o prazo de recurso do indeferido, falta e desistência sem espera, recurso pendente até o resultado definitivo, lista insuficiente e operações simultâneas (planejado).',
+    verificacao: 'Testes automatizados com editais com e sem reserva, sucessão de duas pessoas na mesma vaga, reserva que tenta assumir durante o prazo de recurso do indeferido, falta e desistência sem espera, recurso pendente até o resultado definitivo, lista insuficiente e operações simultâneas (planejado, api#2250, api#2955 e api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8319,7 +8319,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Convocado, homologado como habilitado e ocupante da vaga são situações distintas e consultáveis de cada pessoa; publicar a chamada não marca ninguém como habilitado nem como ocupante da vaga; só a homologação marca a pessoa como habilitada; somente pessoa homologada como habilitada pode ocupar a vaga ou ser enviada ao SIGAA; a reserva da própria chamada só ocupa a vaga na opção de assumir na mesma chamada, e a que apenas antecipa a habilitação não é homologada como apta à matrícula nessa chamada, e a vaga segue para a chamada seguinte (UNI-REQ-0505).',
-    verificacao: 'Testes automatizados das passagens entre as situações e das recusas (planejado).',
+    verificacao: 'Testes automatizados das passagens entre as situações e das recusas (planejado, api#3321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8343,7 +8343,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'No processo em que o edital define que a pessoa da reserva continua aguardando, quem foi homologado como habilitado na reserva e não assumiu vaga ao fim da chamada mantém a posição de classificação original e pode ser convocado nas chamadas seguintes; quando convocado, não envia nem tem reanalisado o documento já analisado e válido, e o documento vencido ou a exigência nova ou alterada por retificação seguem o UNI-REQ-0353; a classificação, a habilitação homologada e a vaga ocupada por outra pessoa não mudam.',
-    verificacao: 'Testes automatizados da pessoa da reserva homologada que não assumiu vaga e é convocada em chamada seguinte, com documento válido, com documento vencido e com exigência nova por retificação, e da classificação preservada (planejado).',
+    verificacao: 'Testes automatizados da pessoa da reserva homologada que não assumiu vaga e é convocada em chamada seguinte, com documento válido, com documento vencido e com exigência nova por retificação, e da classificação preservada (planejado, api#2655 e api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8367,7 +8367,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'No processo em que o edital define que a pessoa da reserva encerra a participação nas chamadas, quem foi homologado como habilitado na reserva e não assumiu vaga ao fim da chamada continua classificado no resultado e nenhuma chamada seguinte o convoca; a classificação, a habilitação homologada e a vaga ocupada por outra pessoa não mudam.',
-    verificacao: 'Testes automatizados da pessoa da reserva homologada que não assumiu vaga, com chamada seguinte que não a convoca e com a classificação preservada (planejado).',
+    verificacao: 'Testes automatizados da pessoa da reserva homologada que não assumiu vaga, com chamada seguinte que não a convoca e com a classificação preservada (planejado, api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9888,7 +9888,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O indeferimento definitivo com a consequência `RETIRA_O_ACRESCIMO` retira somente o acréscimo; a pessoa permanece nas modalidades e não é eliminada; na chamada seguinte concorre com a nota recalculada, atendidas as demais condições.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2949).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9909,7 +9909,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O recurso deferido mantém o acréscimo e a nota; com as demais exigências atendidas e vaga disponível, a habilitação é homologada na própria chamada, observada para a reserva a opção do UNI-REQ-0505.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2950).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9930,7 +9930,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A ordem da chamada em andamento permanece; a nota recalculada é usada a partir da chamada seguinte e a vaga liberada segue a opção configurada para a reserva da chamada (UNI-REQ-0505).',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2953).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9993,7 +9993,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Cada exigência documental ou grupo, banca de fase ou etapa e formulário pode declarar sua consequência, somente entre as três opções, e outro valor é recusado; sem declaração, a falta não tem consequência própria; o pedido de reenvio não é consequência (UNI-REQ-0567); consequências diferentes produzem os efeitos configurados para quem disputa a vaga e para quem está na reserva somente após o resultado definitivo dos recursos cabíveis; não há declaração geral para envio de documentos nem lista geral de ações; retirar a modalidade alcança a modalidade em questão e mantém a ampla concorrência; o efeito de retirar o acréscimo é o do UNI-REQ-0496.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2965).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10014,7 +10014,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A falta a exigência, banca ou formulário com `ELIMINA_DO_PROCESSO` elimina conforme os procedimentos do edital; processo sem banca não exige comparecimento a banca.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2966).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10035,7 +10035,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Com a declaração `UMA_VEZ`, uma manifestação vale para as chamadas seguintes e quem volta a aguardar não manifesta de novo; com `CONFIRMA_A_CADA_CHAMADA`, quem volta a aguardar precisa confirmar o interesse a cada chamada no prazo definido na publicação dela; quando a manifestação está prevista e a pessoa não a apresenta no prazo, aplica-se a perda do direito às vagas remanescentes conforme o edital.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#3026).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10078,7 +10078,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A escolha de uma das duas opções é obrigatória por chamada que convoca reserva, sem valor padrão; chamada sem reserva não precisa da escolha; a configuração com reserva declarada sem a escolha é recusada ao ser gravada, e somente o documento do rascunho aceita a falta, como aviso; a publicação do processo é recusada se alguma chamada com reserva estiver sem a opção; a chamada aplica a opção escolhida; na antecipação, a pessoa da reserva entrega os documentos e passa pelas bancas exigidas, tem a documentação deferida se atender às exigências, não é homologada como apta à matrícula nem ocupa vaga nessa chamada; a vaga disponível segue à chamada seguinte, que classifica novamente as pessoas que continuam concorrendo e aproveita a documentação deferida conforme UNI-REQ-0353; na outra opção, aplica-se UNI-REQ-0354; em ambas, a pessoa da reserva que não assumiu vaga continua aguardando ou encerra a participação conforme a opção do edital no UNI-REQ-0434. Exemplo: Fernanda disputa a vaga e Leandro é convocado para a reserva na opção de antecipação. A habilitação de Fernanda é indeferida por não comprovar o direito ao acréscimo do Fator de Atenuação das Desigualdades de Acesso; Leandro cumpre as exigências e tem a documentação deferida, sem homologação como apto à matrícula nem vaga nessa chamada. Se o edital define que a reserva continua aguardando, na chamada seguinte ambos concorrem com as demais pessoas elegíveis, Fernanda com a nota recalculada e Leandro com a documentação deferida aproveitada; a classificação determina quem é convocado. Se define que a reserva encerra a participação, Leandro não é convocado nas chamadas seguintes. Exemplo de configuração: uma chamada convoca reserva sem a opção escolhida; a gravação da chamada é recusada, o documento do rascunho a aceita como aviso, e o processo só é publicado depois da escolha. Uma chamada sem reserva não precisa dela. No "PSR 2027" e no edital de Medicina 2027, toda chamada com reserva é configurada com "a reserva só antecipa a habilitação"; a outra opção continua aceita na configuração de qualquer edital.',
-    verificacao: 'Testes automatizados das duas opções por chamada, da gravação da configuração com e sem a escolha, do documento do rascunho sem a escolha (aviso) e da publicação com e sem a escolha, inclusive em chamada sem reserva, da aplicação das duas opções do UNI-REQ-0434, da documentação deferida sem homologação nem vaga, da classificação seguinte com nota recalculada e do aproveitamento documental (planejado).',
+    verificacao: 'Testes automatizados das duas opções por chamada, da gravação da configuração com e sem a escolha, do documento do rascunho sem a escolha (aviso) e da publicação com e sem a escolha, inclusive em chamada sem reserva, da aplicação das duas opções do UNI-REQ-0434, da documentação deferida sem homologação nem vaga, da classificação seguinte com nota recalculada e do aproveitamento documental (planejado, api#2955, api#2655 e api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10104,7 +10104,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Na distribuição de vagas, a cópia é opcional; quando informada, guarda por valor os cinco campos de cada oferta e fica congelada com o processo; renomear o curso ou a unidade depois não altera a cópia; a convocação e a matrícula exigem a cópia e guardam os mesmos valores da oferta congelada, e a matrícula guarda a cópia da convocação; nome do curso, grau e nome da unidade aceitam até 200, 60 e 250 caracteres, respectivamente; há ao menos um turno e cada turno tem até 30 caracteres; valores acima desses limites ou campos obrigatórios vazios são recusados; o código válido tem até 50 caracteres e segue o formato informado, inclusive com 50 caracteres; código inválido recebe o erro `uniplus.copia_da_oferta_de_curso.codigo_formato_invalido` e outros campos inválidos recebem `uniplus.copia_da_oferta_de_curso.invalida`; a recusa informa todos os campos inválidos de uma vez, sem repetir os valores informados; a lista, o edital de convocação e o comprovante mostram o curso a partir da cópia, sem ler o cadastro de ofertas; a decisão que depende da oferta usa seu identificador no cadastro; linha já gravada com código fora do formato é defeito de leitura, sem valor substituto.',
     verificacao:
-      'Testes automatizados da cópia opcional na distribuição de vagas e obrigatória na convocação e na matrícula, dos limites de cada campo e da presença de turno, dos formatos do código, de vários campos inválidos ao mesmo tempo, da preservação da cópia após renomear curso ou unidade, da exibição sem ler o cadastro, da leitura de linha fora do formato e das mensagens sem os valores informados (planejado).',
+      'Os testes Criar_CodigoForaDoFormato_RecusaNoCampo, Criar_TamanhoDoCodigo_ConfereLimite, Criar_TamanhoDosTextos_ConfereCadaLimite e Criar_VariosCamposInvalidos_AcumulaNaOrdemSemRepetirValores, em tests/Unifesspa.UniPlus.Kernel.UnitTests/Domain/OfertasDeCurso/CopiaDaOfertaDeCursoTests.cs, verificam o formato e o limite do código, os limites dos textos e a recusa de vários campos inválidos sem repetir os valores. Testes automatizados da cópia opcional na distribuição de vagas e obrigatória na convocação e na matrícula, da presença de turno, da preservação da cópia após renomear curso ou unidade, da exibição sem ler o cadastro, da leitura de linha fora do formato e das demais mensagens sem os valores informados (planejado, api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
