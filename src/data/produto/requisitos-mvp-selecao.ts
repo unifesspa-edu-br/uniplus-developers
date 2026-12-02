@@ -1016,10 +1016,31 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend; Equipe frontend',
   },
   {
+    requisito_id: 'UNI-REQ-0582',
+    titulo: 'O processo seletivo tem no máximo uma fase que coleta inscrição',
+    enunciado:
+      'O processo seletivo tem no máximo uma fase que coleta inscrição. O painel de conformidade confere isso antes da publicação: o processo com mais de uma fase que coleta inscrição fica pendente e não pode ser publicado. Hoje não há caso que precise de duas. Decisão do líder técnico (api#3349; developers#805).',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0023',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O processo com duas ou mais fases que coletam inscrição fica pendente no painel de conformidade e não é publicado; o processo com uma só fase que coleta inscrição atende o item.',
+    verificacao: '(planejado, api#3349)',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
     requisito_id: 'UNI-REQ-0165',
     titulo: 'Correção da inscrição enviada enquanto as inscrições estão abertas',
     enunciado:
-        'Enquanto as inscrições estão abertas, o candidato pode corrigir a inscrição que já enviou. A inscrição corrigida é a mesma: tem o mesmo número e continua enviada; não há cancelamento nem nova inscrição, de modo que a unicidade por CPF, processo e nível de ensino (UNI-REQ-0031) não é afetada e o cancelar e refazer (UNI-REQ-0033) não se aplica. Encerrado o prazo, não é possível enviar a correção pendente, que permanece guardada enquanto não houver novo envio aceito, descarte pelo candidato, encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292). ' +
+        'A inscrição ocorre em uma só fase, conforme o UNI-REQ-0582. Enquanto as inscrições estão abertas, o candidato pode corrigir a inscrição que já enviou. A inscrição corrigida é a mesma: tem o mesmo número e continua enviada; não há cancelamento nem nova inscrição, de modo que a unicidade por CPF, processo e nível de ensino (UNI-REQ-0031) não é afetada e o cancelar e refazer (UNI-REQ-0033) não se aplica. Encerrado o prazo, não é possível enviar a correção pendente, que permanece guardada enquanto não houver novo envio aceito, descarte pelo candidato, encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292). ' +
         'A inscrição corrigida segue as regras do edital vigentes quando foi enviada pela primeira vez (UNI-REQ-0084). Na correção, a oferta de curso só pode ser escolhida se existir na versão atual do processo, e o enquadramento em modalidades segue calculado pelas regras da versão do primeiro envio, mas em cada oferta só entra a modalidade que existe naquela oferta na versão atual do processo; a modalidade retirada da oferta não entra no cálculo dela, e a correção do dado verdadeiro não é recusada por isso (UNI-REQ-0076, UNI-REQ-0212). A correção pode alterar as respostas como num novo envio, passando pelas mesmas conferências do envio, e a tela só permite concluí-la com todos os passos válidos (UNI-REQ-0023) — campos e termos obrigatórios, documentos obrigatórios (UNI-REQ-0028) e regras da segunda opção, de acordo com as opções e modalidades resultantes. Se não passar, a correção é recusada por inteiro e a inscrição e o comprovante anteriores continuam valendo. O que uma regra fixa depois do envio, como o nome social (UNI-REQ-0153), continua fixo. ' +
         'Cada correção enviada gera um novo comprovante imutável; os anteriores são preservados sem alteração (UNI-REQ-0029), e vale o último comprovante emitido para um envio válido. O cancelar e refazer de UNI-REQ-0033 continua sendo o caminho para quem desiste da inscrição ou quer recomeçá-la; não é necessário para corrigi-la. Com as inscrições abertas, a inscrição enviada oferece três ações: corrigir os dados, cancelar e ver o comprovante; com correção não enviada, as ações são continuar a correção, descartar a correção, cancelar e ver o comprovante; com o prazo encerrado e correção pendente, descartar a correção e ver o comprovante até o encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292); sem correção pendente, ver o comprovante. ' +
         'As alterações realizadas durante a correção, incluindo respostas e arquivos, ficam em uma correção pendente, separada da inscrição anteriormente enviada. Até que o candidato conclua um novo envio válido, essas alterações não modificam a inscrição enviada nem produzem efeitos. Somente as informações e os documentos da última versão enviada, registrados no respectivo comprovante, são válidos para a inscrição. A homologação e a análise documental devem considerar exclusivamente essa versão, desconsiderando alterações ainda não enviadas. ' +
@@ -3015,7 +3036,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'formatosPermitidos como lista com limite por formato opcional e limite global opcional, ou token de qualquer formato com teto default opcional, mutuamente exclusivos, congelados na exigência; limite acima de 20 MB é recusado no cadastro da exigência. Prazo sem escolha gera pendência; sem prazo não admite detalhes; com prazo exige valor, unidade, referência e efeito. A data específica sem data é recusada na gravação; data necessária do cronograma ausente impede publicação e conclusão de retificação. O documento emitido na data mínima atende, e, na contagem em meses, dia inexistente corresponde ao último dia do mês. Com mais de uma fase que coleta inscrição, o fim das inscrições é o maior término entre elas. Duas exigências distinguem laudo permanente e não permanente; tipo ausente mantém as exigências pendentes.',
+      'formatosPermitidos como lista com limite por formato opcional e limite global opcional, ou token de qualquer formato com teto default opcional, mutuamente exclusivos, congelados na exigência; limite acima de 20 MB é recusado no cadastro da exigência. Prazo sem escolha gera pendência; sem prazo não admite detalhes; com prazo exige valor, unidade, referência e efeito. A data específica sem data é recusada na gravação; data necessária do cronograma ausente impede publicação e conclusão de retificação. O documento emitido na data mínima atende, e, na contagem em meses, dia inexistente corresponde ao último dia do mês. O processo com mais de uma fase que coleta inscrição não pode ser publicado (UNI-REQ-0582). Duas exigências distinguem laudo permanente e não permanente; tipo ausente mantém as exigências pendentes.',
     verificacao:
       'Formato genérico junto com formatos específicos é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/FormatosPermitidosTests.cs, teste Criar_QualquerComFormatosEspecificos_Recusa; Prazo sem escolha que inclui detalhes é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/PrazoEValidadeDoDocumentoTests.cs, teste Criar_SemPrazoComDetalhes_Recusa; Prazo com dados incompletos é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/PrazoEValidadeDoDocumentoTests.cs, teste Criar_ComPrazoIncompleto_Recusa; Teto de 20 MB para formatos e limites (planejado, api#2055); Demais formatos, escolhas de prazo, referências, efeitos, publicação e condições de aplicação (planejado, api#3335).',
     pagina_developers: '/produto/requisitos/',
@@ -9844,7 +9865,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sem escolha, o rascunho apresenta pendência e a publicação e conclusão da retificação são recusadas. A opção de não exigir validade não aceita referência ou efeito; a opção de exigir validade requer ambos. Data específica sem data é recusada na gravação. Data de fase ou fim das inscrições indefinidos impedem publicação e conclusão de retificação. Com mais de uma fase que coleta inscrição, o fim das inscrições é o maior término entre elas. Vencimento na data de referência atende. A consulta do candidato informa a referência ou sua dependência da apresentação. O efeito escolhido orienta a análise e o reaproveitamento conforme UNI-REQ-0353.',
+      'Sem escolha, o rascunho apresenta pendência e a publicação e conclusão da retificação são recusadas. A opção de não exigir validade não aceita referência ou efeito; a opção de exigir validade requer ambos. Data específica sem data é recusada na gravação. Data de fase ou fim das inscrições indefinidos impedem publicação e conclusão de retificação. O processo com mais de uma fase que coleta inscrição não pode ser publicado (UNI-REQ-0582). Vencimento na data de referência atende. A consulta do candidato informa a referência ou sua dependência da apresentação. O efeito escolhido orienta a análise e o reaproveitamento conforme UNI-REQ-0353.',
     verificacao: 'Testes automatizados de escolha, referência, efeito, publicação, consulta e conferência da validade na análise (planejado, api#2739, web#1599 e api#2741).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
