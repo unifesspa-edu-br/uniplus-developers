@@ -1755,7 +1755,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Salvar o rascunho sem localidade é permitido, com o diagnóstico da falta (UNI-REQ-0423), mesmo quando a unidade administradora escolhida tem cidade cadastrada (UNI-REQ-0118), porque o servidor não completa o campo a partir dela — declarada uma localidade diferente da cidade da unidade, é a declarada que persiste. Publicar processo sem localidade é recusado com erro nomeado, e nenhum processo nasce, qualquer que seja a unidade dos prazos configurados; a mesma recusa vale nas duas transições que geram versão — publicação inicial e retificação enviada de uma vez —, nunca só na interface. As duas recusas partilham o mesmo código de erro, por terem a mesma causa e a mesma correção, e se distinguem pelo detalhe, que nomeia a operação recusada. Exigida na publicação, a localidade não pode ser removida depois: a versão atual do processo a tem, mas quem envia a configuração inteira na retificação pode omiti-la no documento enviado, e esse envio é recusado, sem criar versão nova. Na publicação, a ausência também é possível, porque o rascunho pode ser salvo sem localidade, e é a publicação que a recusa. O trio é validado quanto à forma e à coerência interna — sete dígitos, prefixo de código compatível com a UF informada, nome presente —, do mesmo modo que o sistema já valida a cidade de Campus e Local de Oferta; a escolha do município parte da lista apresentada ao operador, e este requisito não promete verificação de existência no momento da gravação — a cidade é dado de outro serviço, e o sistema não mantém cadastro próprio para cruzar. A consequência fica declarada em vez de silenciosa: um código bem formado que não designe município real é gravável, e o defeito só aparece quando os feriados municipais forem resolvidos, tornando a versão irreproduzível. Fechar essa porta exige verificar a existência do código junto ao serviço que detém o cadastro, na conferência feita na publicação — mesma etapa em que a cobertura do calendário é aferida, e mesmo trabalho. Como o nome não é conferido contra o código, a coerência do cálculo não pode depender dele: o município e a UF que governam a contagem são derivados do código IBGE, nunca lidos dos campos informados, de modo que um nome divergente produz rótulo errado e nunca prazo errado. O fuso aplicado é identificador de zona da base IANA reconhecido, verificado na publicação: aplicar zona não reconhecida produziria versão publicada cuja data de referência do prazo não converte para dia civil algum, prazo irreprodutível numa versão imutável. Ele não é deduzido da cidade nem da UF do processo — a coincidência entre a zona da cidade e a institucional é circunstancial, e deduzir tornaria o valor refém dessa coincidência. Toda versão publicada carrega localidade e fuso, de modo que uma retificação que mude a unidade de um prazo nunca precisa completar dado da versão anterior. Dois processos com localidades cujo conjunto de dias não úteis aplicáveis difira por ao menos um feriado situado dentro do período produzem fins diferentes para a mesma data de referência do prazo e o mesmo prazo; localidades que não difiram dentro do período produzem o mesmo fim, e isso não é falha. Duas versões publicadas sob fusos institucionais diferentes, com o mesmo prazo e a mesma data de referência do prazo em instante absoluto, podem atribuir esse instante a dias civis distintos e produzir fins distintos, e cada uma permanece reproduzível pelo que congelou. Alterar a localidade em retificação, ou mudar o fuso institucional, não altera prazo de recurso já aberto sob a versão anterior.',
     verificacao:
-      'Teste de contrato: rascunho salvo sem localidade, com o diagnóstico da falta, inclusive quando a unidade administradora tem cidade cadastrada, sem que o servidor a complete; rascunho com localidade diferente da cidade da unidade persistindo a declarada; as recusas da publicação e da retificação devolvendo o mesmo código e detalhes distintos, cada um nomeando a operação recusada; interface apresentando o campo preenchido com a cidade da unidade e aceitando a troca por outro município antes do envio; publicação recusada sem localidade, sem que nenhum processo nasça, e retificação recusada sem localidade, em processo com prazos em horas e em dias úteis, com o documento enviado omitindo a localidade que a versão atual do processo tem, e o teste faz o envio pelo fluxo público, sem preparar o estado diretamente; localidade nunca deduzida pelo servidor de cidade, UF ou unidade administradora; fuso aplicado sem intervenção do operador e congelado na versão publicada; publicação recusada quando o fuso aplicado não for zona reconhecida; trio incoerente (prefixo × UF, código fora de sete dígitos, nome vazio) recusado; localidade e fuso presentes e imutáveis na versão publicada, com retificação de qualquer um dos dois não alterando prazo já aberto sob a versão anterior; duas localidades que difiram por um feriado dentro do período produzindo fins distintos para a mesma data de referência do prazo e o mesmo prazo; uma referência cujo nome persistido divirja do município designado pelo código produzindo o mesmo fim que a referência correta, provando que o cálculo não lê os dados de exibição; e duas versões publicadas sob fusos institucionais diferentes, com o mesmo instante de referência do prazo, produzindo fins distintos quando o instante cai em dias civis diferentes, cada uma reproduzível pelo que congelou (planejado).',
+      'Teste de contrato: rascunho salvo sem localidade, com o diagnóstico da falta, inclusive quando a unidade administradora tem cidade cadastrada, sem que o servidor a complete; rascunho com localidade diferente da cidade da unidade persistindo a declarada; as recusas da publicação e da retificação devolvendo o mesmo código e detalhes distintos, cada um nomeando a operação recusada; interface apresentando o campo preenchido com a cidade da unidade e aceitando a troca por outro município antes do envio; publicação recusada sem localidade, sem que nenhum processo nasça, e retificação recusada sem localidade, em processo com prazos em horas e em dias úteis, com o documento enviado omitindo a localidade que a versão atual do processo tem, e o teste faz o envio pelo fluxo público, sem preparar o estado diretamente; localidade nunca deduzida pelo servidor de cidade, UF ou unidade administradora; fuso aplicado sem intervenção do operador e congelado na versão publicada; publicação recusada quando o fuso aplicado não for zona reconhecida; trio incoerente (prefixo × UF, código fora de sete dígitos, nome vazio) recusado; localidade e fuso presentes e imutáveis na versão publicada, com retificação de qualquer um dos dois não alterando prazo já aberto sob a versão anterior; duas localidades que difiram por um feriado dentro do período produzindo fins distintos para a mesma data de referência do prazo e o mesmo prazo; uma referência cujo nome persistido divirja do município designado pelo código produzindo o mesmo fim que a referência correta, provando que o cálculo não lê os dados de exibição; e duas versões publicadas sob fusos institucionais diferentes, com o mesmo instante de referência do prazo, produzindo fins distintos quando o instante cai em dias civis diferentes, cada uma reproduzível pelo que congelou (planejado, api#2326 e api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -1777,7 +1777,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O rol de regras oferece as três convenções, cada uma declarando o seu comportamento para as duas unidades declaráveis e para as duas posições de referência — fora da meia-noite e em dia não útil —, de modo que duas implementações do mesmo texto produzam o mesmo instante de fechamento em qualquer das seis combinações. Nenhuma combinação de convenção e unidade é proibida: as seis têm resultado definido, e duas delas coincidem por construção — em horas, a convenção por avanço de data útil e a por horas úteis desde a referência produzem o mesmo instante, porque nessa unidade não há data a avançar. Uma configuração que declare convenção inexistente é recusada com erro nomeado. Nenhuma das três aceita argumentos de configuração: tentar parametrizá-las é recusado, porque a definição é o que as distingue. A base legal das três declara o fundamento de UNI-REQ-0095 sem exceder o que a decisão sustenta: não a qualifica como jurisprudência consolidada, não converte o dispositivo geral em fonte do prazo do certame, e nada afirma sobre efeito suspensivo. Dois processos que declarem convenções diferentes, com o mesmo prazo, a mesma referência e o mesmo calendário, podem fechar em instantes distintos, e cada um permanece reproduzível pelo que a sua versão congelou. Alterar ou remover uma versão de convenção já referenciada por versão de configuração publicada é recusado; publicar uma versão nova da mesma convenção não altera o fechamento de recurso já aberto sob a anterior.',
     verificacao:
-      'Teste de contrato do rol de regras: as três convenções presentes e recuperáveis por código e versão; cada uma com as duas resoluções de referência declaradas na definição; contraprova por convenção e por unidade — seis combinações —, com resultado declarado para referência em sexta às 18h e para referência em domingo às 18h, obrigatórias inclusive na unidade dias úteis, hoje não exercitáveis sobre processo publicado porque nenhum prazo de interposição é publicável sem algoritmo declarado (UNI-REQ-0116); prova de que, na segunda convenção, um prazo em dias úteis que atravesse dia de transição de horário fecha ao completar vinte e quatro horas reais por dia declarado — deslocando em uma hora a hora local do fechamento —, e não ao fim do dia civil encurtado ou alongado; prova de que, na primeira, um prazo em horas cujo valor não seja múltiplo de vinte e quatro fecha no meio de um dia civil, e não na sua fronteira final; prova de que, em dias úteis, a convenção por avanço de data útil preserva a hora da referência e salta datas, fechando em instante distinto do da convenção por horas úteis, que acumula vinte e quatro horas úteis por dia declarado; prova de que, em horas, essas duas coincidem — e que a coincidência é da unidade, não das convenções; e prova de que as três fecham em instantes diferentes para a mesma entrada em dias úteis; recusa nomeada ao declarar convenção inexistente; tentativa de alterar ou remover versão já referenciada por configuração publicada recusada, e versão nova publicada coexistindo com a anterior sem alterar o fim de recurso já aberto sob ela; base legal das três declarando o fundamento de UNI-REQ-0095, e recusa de texto que a apresente como jurisprudência consolidada ou que afirme regra de efeito suspensivo (planejado).',
+      'Teste de contrato do rol de regras: as três convenções presentes e recuperáveis por código e versão; cada uma com as duas resoluções de referência declaradas na definição; contraprova por convenção e por unidade — seis combinações —, com resultado declarado para referência em sexta às 18h e para referência em domingo às 18h, obrigatórias inclusive na unidade dias úteis, hoje não exercitáveis sobre processo publicado porque nenhum prazo de interposição é publicável sem algoritmo declarado (UNI-REQ-0116); prova de que, na segunda convenção, um prazo em dias úteis que atravesse dia de transição de horário fecha ao completar vinte e quatro horas reais por dia declarado — deslocando em uma hora a hora local do fechamento —, e não ao fim do dia civil encurtado ou alongado; prova de que, na primeira, um prazo em horas cujo valor não seja múltiplo de vinte e quatro fecha no meio de um dia civil, e não na sua fronteira final; prova de que, em dias úteis, a convenção por avanço de data útil preserva a hora da referência e salta datas, fechando em instante distinto do da convenção por horas úteis, que acumula vinte e quatro horas úteis por dia declarado; prova de que, em horas, essas duas coincidem — e que a coincidência é da unidade, não das convenções; e prova de que as três fecham em instantes diferentes para a mesma entrada em dias úteis; recusa nomeada ao declarar convenção inexistente; tentativa de alterar ou remover versão já referenciada por configuração publicada recusada, e versão nova publicada coexistindo com a anterior sem alterar o fim de recurso já aberto sob ela; base legal das três declarando o fundamento de UNI-REQ-0095, e recusa de texto que a apresente como jurisprudência consolidada ou que afirme regra de efeito suspensivo (planejado, api#2326 e api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -1842,7 +1842,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'O acesso a dados sensíveis é auditável e os logs não contêm CPF, nome ou documentos em claro.',
-    verificacao: 'Testes de logging e masking planejados.',
+    verificacao: 'Testes de auditoria do acesso a dados sensíveis (planejados, api#3344) e de mascaramento de CPF, nome e documentos em logs (planejados, api#1078).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Infraestrutura',
   },
@@ -2012,7 +2012,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Login administrativo e do candidato usam o provedor configurado; brokering Gov.br não é código de aplicação.',
-    verificacao: 'testes integração auth planejados',
+    verificacao: 'Testes de integração da autenticação administrativa e do candidato com o provedor configurado (planejados, api#3346).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2033,7 +2033,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Existe um registro de Instituição com unidade_raiz_id apontando para a Reitoria.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#3341).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2054,7 +2054,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Dada uma unidade, quando consultada, então seu estado é ativo ou inativo, sem datas de início ou fim de vigência; dada uma unidade ativa, quando Desativar é acionado, então ela fica inativa; dada uma unidade inativa, quando Reativar é acionado, então ela fica ativa; dado o cadastro de unidade, quando mantido, então exige tipo e preserva a hierarquia; dado um escopo administrativo de pessoa, quando mantido, então tem vigência e justificativa próprias, sem herança implícita.',
-    verificacao: 'Testes automatizados do cadastro, da hierarquia, dos estados e das ações Desativar e Reativar, da ausência de vigência na unidade e da vigência e justificativa do escopo administrativo de pessoa (planejados).',
+    verificacao: 'Testes automatizados do cadastro, da hierarquia, dos estados e das ações Desativar e Reativar, da ausência de vigência na unidade (planejados, api#3341) e da vigência e justificativa do escopo administrativo de pessoa (planejados, api#3333).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2076,7 +2076,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Cadastrar Unidade com o trio completo persiste a referência, e o nome e a UF ficam disponíveis para exibição sem entrar em cálculo nenhum. Cadastrar Unidade sem cidade alguma é aceito, e a ausência fica registrada como os três campos nulos, nunca como texto em branco. Cadastrar Unidade com trio incompleto ou incoerente — qualquer fragmento sozinho, código fora de sete dígitos, prefixo de código incompatível com a UF informada, nome vazio — é recusado, do mesmo modo que já o é em Campus e Local de Oferta; a recusa informa o trio exigido, e não promete apontar qual dos três campos falhou. Alterar a Unidade removendo a cidade zera os três campos juntos. Copiada para o processo na criação, a cidade da unidade administradora não muda mais junto com o cadastro da unidade. A cidade da unidade nunca é lida como localidade regente: um processo cuja unidade administradora está num município e cuja localidade declarada é outro conta os prazos pelos feriados do município declarado, e não pelos da unidade.',
     verificacao:
-      'Testes automatizados cobrem hoje o cadastro de Unidade com o trio completo, sem cidade alguma e com cada fragmento isolado — este último recusado —, o trio de UF incoerente recusado, e a alteração que remove a cidade zerando os três campos; do lado do processo, cobrem a cidade da unidade preservada na cópia congelada dela mesmo quando a localidade declarada é outra, provando que uma não supre a outra. Permanecem planejados o exercício da cópia congelada depois de a unidade mudar de município — hoje garantida por construção, e não por teste próprio — e a contagem que confirma serem os feriados do município declarado, e não os da unidade, que fecham o prazo, dependente da regra de contagem ainda em implementação.',
+      'Testes automatizados cobrem hoje o cadastro de Unidade com o trio completo, sem cidade alguma e com cada fragmento isolado — este último recusado —, o trio de UF incoerente recusado, e a alteração que remove a cidade zerando os três campos; do lado do processo, cobrem a cidade da unidade preservada na cópia congelada dela mesmo quando a localidade declarada é outra, provando que uma não supre a outra. O exercício da cópia congelada depois de a unidade mudar de município, hoje garantida por construção, e não por teste próprio, permanece previsto (planejado, api#3341). A contagem que confirma serem os feriados do município declarado, e não os da unidade, que fecham o prazo depende da regra de contagem ainda em implementação (planejada, api#3325).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2354,7 +2354,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Banco único com schema por módulo; nenhuma FK cruza a fronteira de módulo; a referência cross-módulo é cópia dos dados de origem com origem_id quando aplicável.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#556).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Tech Lead',
   },
@@ -2734,7 +2734,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O registro da configuração publicada carrega, por período de recurso (de fase ou de etapa), o prazo de interposição — valor, unidade e convenção de contagem, nas unidades que UNI-REQ-0113 admite — referente à interposição da 1ª instância e, quando a configuração do recurso admite instância superior, também o prazo da 2ª instância, cada prazo declarado em dias úteis inteiros ou em horas, pela mesma convenção de contagem (UNI-REQ-0113, UNI-REQ-0451 e UNI-REQ-0453); a publicação da configuração do recurso que admite instância superior sem o prazo da 2ª instância é recusada. A configuração do recurso carrega também a escolha do efeito suspensivo da 1ª instância, obrigatória e sem valor padrão, a guarda da vaga da 1ª instância, e a declaração de que admite ou não recurso em instância superior: a configuração que admite carrega o prazo da 2ª instância, e a que não admite não o carrega. A fase tem no máximo um período e a etapa, no máximo um por fato recorrível, isto é, por resultado preliminar publicado; o prazo começa na publicação, nunca na ciência individual de cada candidato (UNI-REQ-0115); dois períodos para o mesmo fato são recusados. Sempre que a contagem distinguir dia útil de não útil (UNI-REQ-0116), a versão publicada carrega ainda o calendário de dias úteis por valor — a lista de dias não úteis vigente na publicação, com o identificador e a versão do dataset de origem como rastreio —, o código, a versão e o hash do algoritmo de contagem declarado, a localidade e o fuso, todos vigentes na publicação e nenhum dos quatro recalculado depois. Um processo com um período de recurso, de fase ou de etapa, mas publicado sem o prazo de interposição, sem convenção de contagem em qualquer um dos dois prazos, ou com valor zero ou negativo em qualquer um deles, é rejeitado, pois a versão é imutável e a verificação futura não teria como reconstruí-los; uma fase ou etapa sem período de recurso não precisa desses campos, e sua ausência nesse caso não é falha de publicação. O escopo do bloqueio da concessão é resolvido do objeto de cada recurso e a irreversibilidade, do cadastro do tipo de ato; nenhum dos dois entra na versão publicada por período, e nenhum é configuração por edital. A configuração é a mesma para Seleção e Ingresso; a diferença de bloqueio decorre só da escolha do efeito suspensivo registrada, da concessão registrada na opção em que a unidade decide (dois recursos sob a mesma configuração podem ter resultados diferentes se só um recebeu a concessão) e do recurso de 2ª instância e do prazo dele, nunca de ramificação por módulo em código. O prazo da 2ª instância em dias úteis com valor fracionário é recusado na publicação, com erro nomeado (UNI-REQ-0113); a configuração do recurso registra se admite participação condicional e a fase ou etapa dela.',
     verificacao:
-      'Teste de contrato do registro da configuração publicada (prazo de interposição, escolha do efeito suspensivo, guarda da vaga e, quando a configuração do recurso admite instância superior, prazo da 2ª instância presentes e imutáveis após a publicação, com convenção de contagem sempre explícita; valor zero ou negativo recusado nos dois prazos; calendário copiado por valor, código, versão e hash do algoritmo declarado, mais a localidade e o fuso, congelados sempre que a contagem distinguir dia útil de não útil e imunes a correção posterior de qualquer um dos quatro; versão publicada sob um calendário que depois não está mais vigente e é removido da origem continuando a recontar o mesmo instante, sem consultar o catálogo vivo; escopo do bloqueio e irreversibilidade do ato ausentes dos campos congelados por período, em processo de Seleção e de Ingresso, com a diferença de bloqueio pela suspensão decorrendo só da escolha do efeito suspensivo registrada, da concessão registrada na opção em que a unidade decide e do recurso de 2ª instância e do prazo dele; a guarda da vaga é verificada à parte (UNI-REQ-0348) e não influencia o bloqueio dos atos nem das fases; a publicação da configuração do recurso que admite instância superior é recusada sem o prazo da 2ª instância e sem banca de 2ª instância (UNI-REQ-0454); configuração do recurso que não admite instância superior publica sem prazo da 2ª instância e sem a exigência de banca de 2ª instância, e recusa o recurso de 2ª instância (UNI-REQ-0081 e UNI-REQ-0454); prazo da 2ª instância em fração de dia útil recusado com erro nomeado; fase ou etapa sem período de recurso publica sem eles) (planejado). O período por resultado preliminar da etapa já tem teste na API (uniplus-api#3224): JanelasRecursaisDaEtapaTests: Recusas_DoisRecursosNoMesmoPreliminar_Recusa e Recusas_PreliminaresDiferentes_NaoRecusa; DeclaracaoDosRecursosDaEtapaTests: Handle_RecursoComResultadoPreliminar_Aceita e Handle_DoisRecursosNoMesmoPreliminar_Recusa.',
+      'Teste de contrato do registro da configuração publicada (prazo de interposição, escolha do efeito suspensivo, guarda da vaga e, quando a configuração do recurso admite instância superior, prazo da 2ª instância presentes e imutáveis após a publicação, com convenção de contagem sempre explícita; valor zero ou negativo recusado nos dois prazos; calendário copiado por valor, código, versão e hash do algoritmo declarado, mais a localidade e o fuso, congelados sempre que a contagem distinguir dia útil de não útil e imunes a correção posterior de qualquer um dos quatro; versão publicada sob um calendário que depois não está mais vigente e é removido da origem continuando a recontar o mesmo instante, sem consultar o catálogo vivo; escopo do bloqueio e irreversibilidade do ato ausentes dos campos congelados por período, em processo de Seleção e de Ingresso, com a diferença de bloqueio pela suspensão decorrendo só da escolha do efeito suspensivo registrada, da concessão registrada na opção em que a unidade decide e do recurso de 2ª instância e do prazo dele; a guarda da vaga é verificada à parte (UNI-REQ-0348) e não influencia o bloqueio dos atos nem das fases; a publicação da configuração do recurso que admite instância superior é recusada sem o prazo da 2ª instância e sem banca de 2ª instância (UNI-REQ-0454); configuração do recurso que não admite instância superior publica sem prazo da 2ª instância e sem a exigência de banca de 2ª instância, e recusa o recurso de 2ª instância (UNI-REQ-0081 e UNI-REQ-0454); prazo da 2ª instância em fração de dia útil recusado com erro nomeado; fase ou etapa sem período de recurso publica sem eles) (planejado, api#2326, api#1120 e api#3323). O período por resultado preliminar da etapa já tem teste na API (uniplus-api#3224): JanelasRecursaisDaEtapaTests: Recusas_DoisRecursosNoMesmoPreliminar_Recusa e Recusas_PreliminaresDiferentes_NaoRecusa; DeclaracaoDosRecursosDaEtapaTests: Handle_RecursoComResultadoPreliminar_Aceita e Handle_DoisRecursosNoMesmoPreliminar_Recusa.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -2756,7 +2756,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Um prazo de interposição declarado em dias corridos é sempre rejeitado, com erro nomeado, tanto na configuração do período de recurso, da fase ou da etapa, quanto na publicação. Um prazo de interposição declarado em dias úteis com valor fracionário é rejeitado com erro nomeado próprio, distinto do anterior. Dias úteis em valor inteiro e horas são as duas únicas unidades aceitas, e ambas são aceitas em qualquer processo — a escolha entre elas é do edital, não do sistema. O prazo da 2ª instância em dias corridos ou em fração de dia útil é recusado pelas mesmas recusas do prazo de interposição, e o campo da recusa diz qual dos dois prazos foi recusado.',
     verificacao:
-      'Teste de contrato do período de recurso de fase ou de etapa (prazo de interposição em dias corridos recusado com erro nomeado; prazo de interposição em fração de dia útil recusado com erro nomeado distinto do anterior; prazo em dias úteis com valor inteiro e prazo em horas aceitos; prazo da 2ª instância em dias corridos ou em fração de dia útil recusado pelas mesmas recusas do prazo de interposição, com o campo da recusa dizendo qual dos dois prazos foi recusado) (planejado).',
+      'Teste de contrato do período de recurso de fase ou de etapa (prazo de interposição em dias corridos recusado com erro nomeado; prazo de interposição em fração de dia útil recusado com erro nomeado distinto do anterior; prazo em dias úteis com valor inteiro e prazo em horas aceitos; prazo da 2ª instância em dias corridos ou em fração de dia útil recusado pelas mesmas recusas do prazo de interposição, com o campo da recusa dizendo qual dos dois prazos foi recusado) (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -2778,7 +2778,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O dia civil que delimita dia útil é resolvido no fuso congelado na versão publicada, tomado como intervalo fechado no início e aberto no fim, e nenhuma zona horária é fixada por esta regra. Feriado bloqueia o dia civil inteiro, e um prazo em horas avança normalmente pela madrugada de um dia útil. Um prazo que atravesse dia de transição de horário fecha ao completar as horas úteis que a convenção declarada exige, ainda que o dia civil da transição tenha vinte e três ou vinte e cinco horas — a contagem soma instantes, não blocos de vinte e quatro horas. Duas versões publicadas sob fusos institucionais distintos, com o mesmo instante absoluto de início do prazo, podem atribuir esse instante a dias civis diferentes e produzir fins diferentes, e cada uma permanece reproduzível pelo que congelou. A contagem usa sempre o calendário congelado na versão publicada, nunca o vigente no momento do cálculo.',
     verificacao:
-      'Teste de contagem (prazo que atravessa uma transição de horário fechando pelo mesmo total de horas úteis, ainda que o dia civil da transição tenha vinte e três ou vinte e cinco horas; duas versões publicadas sob fusos institucionais distintos, com o mesmo instante absoluto de início do prazo, atribuindo o instante a dias civis diferentes e produzindo fins diferentes; contagem sobre o calendário congelado produzindo o mesmo fim depois de o dataset de origem ganhar versão nova e depois de ele ser removido; contraprovas numéricas da contagem em horas sobre dia útil, cada uma com o instante de fechamento declarado nos dois resultados que essa unidade admite entre as convenções de UNI-REQ-0112 — por horas úteis desde o evento que inicia o prazo, que a convenção por avanço de data útil reproduz em horas, e por exclusão do dia de início —, porque a hipótese sozinha não determina o resultado: 48 horas com início numa sexta às 18h, com sábado e domingo não úteis, fecham na terça às 18h contando desde o evento que inicia o prazo e na quarta às 00:00 excluído o dia de início; 24 horas com início às 00:00 de uma segunda útil, sendo terça e quarta úteis, fecham às 00:00 de terça desde o evento que inicia o prazo e às 00:00 de quarta excluído o dia de início; 24 horas com início às 00:00 de um domingo não avançam no domingo e, sendo a segunda útil, fecham às 00:00 de terça pelos dois resultados — única hipótese em que eles coincidem, e por coincidência: excluir o domingo e não avançar nele levam ambas ao mesmo primeiro instante útil; 30 horas com início numa segunda útil às 00:00, com terça feriado e quarta e quinta úteis, fecham na quarta às 06:00 desde o evento que inicia o prazo e na quinta às 06:00 excluído o dia de início, que só começa a contar na quarta por pular o feriado; e 24 horas com esse mesmo início fecham às 00:00 de terça desde o evento que inicia o prazo, primeiro instante do feriado, porque o saldo zerou antes de o feriado precisar ser pulado, e às 00:00 de quinta excluído o dia de início) (planejado).',
+      'Teste de contagem (prazo que atravessa uma transição de horário fechando pelo mesmo total de horas úteis, ainda que o dia civil da transição tenha vinte e três ou vinte e cinco horas; duas versões publicadas sob fusos institucionais distintos, com o mesmo instante absoluto de início do prazo, atribuindo o instante a dias civis diferentes e produzindo fins diferentes; contagem sobre o calendário congelado produzindo o mesmo fim depois de o dataset de origem ganhar versão nova e depois de ele ser removido; contraprovas numéricas da contagem em horas sobre dia útil, cada uma com o instante de fechamento declarado nos dois resultados que essa unidade admite entre as convenções de UNI-REQ-0112 — por horas úteis desde o evento que inicia o prazo, que a convenção por avanço de data útil reproduz em horas, e por exclusão do dia de início —, porque a hipótese sozinha não determina o resultado: 48 horas com início numa sexta às 18h, com sábado e domingo não úteis, fecham na terça às 18h contando desde o evento que inicia o prazo e na quarta às 00:00 excluído o dia de início; 24 horas com início às 00:00 de uma segunda útil, sendo terça e quarta úteis, fecham às 00:00 de terça desde o evento que inicia o prazo e às 00:00 de quarta excluído o dia de início; 24 horas com início às 00:00 de um domingo não avançam no domingo e, sendo a segunda útil, fecham às 00:00 de terça pelos dois resultados — única hipótese em que eles coincidem, e por coincidência: excluir o domingo e não avançar nele levam ambas ao mesmo primeiro instante útil; 30 horas com início numa segunda útil às 00:00, com terça feriado e quarta e quinta úteis, fecham na quarta às 06:00 desde o evento que inicia o prazo e na quinta às 06:00 excluído o dia de início, que só começa a contar na quarta por pular o feriado; e 24 horas com esse mesmo início fecham às 00:00 de terça desde o evento que inicia o prazo, primeiro instante do feriado, porque o saldo zerou antes de o feriado precisar ser pulado, e às 00:00 de quinta excluído o dia de início) (planejado, api#2326 e api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -2823,7 +2823,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Todo período de recurso, de fase ou de etapa, exige, para publicação, calendário de dias úteis vigente cadastrado e algoritmo de contagem declarado: todo período de recurso carrega prazo de interposição, em dias úteis ou em horas, e esse prazo depende dos dois. Faltando calendário vigente ou algoritmo declarado, a publicação é recusada com erro nomeado próprio da sua causa, nunca por recusa genérica que não diga qual dos dois falta — o prazo da 2ª instância depende dos dois como o de interposição. Nenhum prazo é aproximado, arredondado ou contado por convenção implícita quando qualquer um dos dois falta.',
     verificacao:
-      'Teste da verificação para publicação e da projeção por componente (prazo de interposição e prazo da 2ª instância, em horas e em dias úteis, recusados sempre que faltar calendário vigente ou algoritmo de contagem declarado, com erro nomeado distinto por causa; em período de recurso, a ausência dos dois deixa o componente do prazo pendente e a publicação recusada por causa do prazo; nenhuma publicação concluída com regra de recurso na ausência de qualquer um deles) (planejado).',
+      'Teste da verificação para publicação e da projeção por componente (prazo de interposição e prazo da 2ª instância, em horas e em dias úteis, recusados sempre que faltar calendário vigente ou algoritmo de contagem declarado, com erro nomeado distinto por causa; em período de recurso, a ausência dos dois deixa o componente do prazo pendente e a publicação recusada por causa do prazo; nenhuma publicação concluída com regra de recurso na ausência de qualquer um deles) (planejado, api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Tech Lead',
   },
@@ -3952,7 +3952,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A mesma pessoa não é cadastrada duas vezes pelo CPF; o CPF é guardado cifrado e aparece na tela como ***.999.999-**; nome, CPF, e-mail e telefone não vão para log nem para mensagem de erro; e-mail e telefone são obrigatórios, não aparecem no documento nem na lista de assinantes, e só quem gere o cadastro os vê, com a leitura registrada; quem já aceitou o papel não pode ser removido; a pessoa inativa não pode ser escolhida como assinante e continua nos documentos já emitidos; constar do cadastro não libera nenhuma tela ou ação; o nome de quem assina aparece no documento publicado, e o CPF não aparece nele nem na lista de assinantes.',
     verificacao:
-      'Testes automatizados do cadastro, da duplicidade de CPF, da máscara, da inativação, da ausência de acesso concedido pelo cadastro e da ausência do CPF no documento publicado (planejado).',
+      'Testes automatizados do cadastro, da duplicidade de CPF, da máscara, da inativação, da ausência de acesso concedido pelo cadastro e da ausência do CPF no documento publicado (planejado, api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3974,7 +3974,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com a unidade A acima de B e C, e D abaixo de B: a pessoa de A assina por A, B, C e D; a pessoa de B assina por B e D, e não assina por A nem por C; a unidade inativa entre a da pessoa e a do documento impede a assinatura. Uma mudança na estrutura vale para as próximas emissões e não altera documento já emitido nem o acesso de ninguém.',
     verificacao:
-      'Testes automatizados da regra em cada relação entre unidades, e teste de que a pessoa não ganha acesso à unidade inferior por poder assinar por ela (planejado).',
+      'Testes automatizados da regra em cada relação entre unidades, e teste de que a pessoa não ganha acesso à unidade inferior por poder assinar por ela (planejado, api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -4106,7 +4106,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O e-mail é gravado junto com o cadastro, vai ao endereço do cadastro, traz a unidade e o link e não traz CPF nem telefone; quem gere o cadastro vê a situação do aceite e reenvia o aviso enquanto ele estiver pendente; a confirmação com outro CPF, de quem não tem aceite pendente ou de pessoa desativada é recusada sem revelar quem está no cadastro; se a unidade mudar com a página aberta, a confirmação é recusada e a página mostra a unidade atual; configurar a lista e emitir o documento com aceite pendente são recusados, indicando a posição na lista; a troca de unidade e a reativação voltam o aceite a pendente e enviam novo e-mail, e a pessoa desativada só o recebe ao ser reativada; documento já emitido continua publicável depois de a pessoa mudar de unidade; ficam registrados o instante e a identidade de quem confirmou; confirmar não libera nenhuma tela ou ação além da própria confirmação.',
     verificacao:
-      'Testes automatizados do aviso, com entrega conferida no servidor de e-mail de teste, da confirmação pelo CPF, das recusas e da renovação do aceite; E2E da confirmação (planejado).',
+      'Testes automatizados do aviso, com entrega conferida no servidor de e-mail de teste, da confirmação pelo CPF, das recusas e da renovação do aceite; E2E da confirmação (planejado, api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6407,7 +6407,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Dada uma unidade com sigla, código, slug ou alias cadastrado, quando um desses identificadores é alterado, então o novo valor substitui o anterior; dada a alteração de qualquer desses identificadores, quando a unidade é consultada, então apresenta o valor novo, sem histórico do valor anterior e sem motivo da mudança.',
     verificacao:
-      'Testes automatizados de domínio e de API para a substituição de cada identificador, a consulta do valor novo e a ausência de histórico e motivo (planejados).',
+      'Testes automatizados de domínio e de API para a substituição de cada identificador, a consulta do valor novo e a ausência de histórico e motivo (planejados, api#3339).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -9450,7 +9450,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A configuração do recurso, de fase ou de etapa, exige uma das três opções e a registra na versão publicada; a configuração sem a escolha é recusada, com erro nomeado, na publicação; a escolha vale para a 1ª instância, e a configuração não traz escolha de efeito suspensivo para a 2ª instância, nem campo por instância, nem prazo; o comportamento é o mesmo em qualquer fase e em qualquer módulo, sem ramificação por tipo de fase ou de processo; o recurso é regido pela escolha da versão vigente quando o período abriu.',
     verificacao:
-      'Testes automatizados do contrato da configuração, da versão publicada, da recusa da escolha ausente e da escolha vigente na abertura do período (planejado).',
+      'Testes automatizados do contrato da configuração, da versão publicada, da recusa da escolha ausente e da escolha vigente na abertura do período (planejado, web#1681 e api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9472,7 +9472,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A suspensão não termina com a decisão do recurso enquanto o definitivo do item não estiver publicado; publicado o definitivo, termina a suspensão daquele item, e o comando que inicia a fase posterior só é aceito depois de conferidas as demais condições de início, sem outra suspensão ativa sobre a mesma fase; em configuração do recurso que admite 2ª instância há dois casos: com a 1ª instância sem efeito suspensivo e o prazo para recorrer à Câmara encerrado sem recurso, a suspensão desse prazo termina com ele, mesmo com o resultado definitivo pendente; quando há recurso à Câmara, a suspensão dura até o definitivo, que espera a 2ª instância.',
     verificacao:
-      'Testes automatizados do fim da suspensão nos dois momentos, com e sem 2ª instância, e com duas suspensões sobre a mesma fase, em que o definitivo de um item não libera a fase enquanto a do outro continua ativa (planejado).',
+      'Testes automatizados do fim da suspensão nos dois momentos, com e sem 2ª instância, e com duas suspensões sobre a mesma fase, em que o definitivo de um item não libera a fase enquanto a do outro continua ativa (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9494,7 +9494,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Configuração que admite instância superior sem o prazo da 2ª instância é recusada, com erro nomeado; configuração que não admite e traz o prazo é recusada, com erro nomeado; o prazo em dias corridos, em fração de dia útil ou não positivo é recusado pelas mesmas recusas do prazo da 1ª instância; o prazo aplicado a um indeferimento é o da versão vigente quando ele foi publicado ao candidato (UNI-REQ-0481).',
     verificacao:
-      'Testes automatizados do contrato da configuração e da versão publicada, com configuração que admite e que não admite instância superior, e com retificação do prazo da 2ª instância publicada antes e depois da publicação do indeferimento ao candidato (planejado).',
+      'Testes automatizados do contrato da configuração e da versão publicada, com configuração que admite e que não admite instância superior, e com retificação do prazo da 2ª instância publicada antes e depois da publicação do indeferimento ao candidato (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9516,7 +9516,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação de configuração do recurso que admite instância superior sem banca de 2ª instância prevista é recusada, com erro nomeado; a configuração que não admite não a exige; a designação por unidade que não é a responsável pela fase é recusada; a banca segue a regra de deliberação do edital; a publicação com duas bancas de 2ª instância na mesma fase ou etapa é recusada com erro nomeado; nenhum código nem tela fixa o nome de um órgão como 2ª instância.',
     verificacao:
-      'Testes automatizados da publicação com e sem a banca, em configuração do recurso que admite e que não admite instância superior, da designação por unidade que não é a da fase e da publicação com uma e com duas bancas de 2ª instância na mesma fase (planejado).',
+      'Testes automatizados da publicação com e sem a banca, em configuração do recurso que admite e que não admite instância superior, da designação por unidade que não é a da fase e da publicação com uma e com duas bancas de 2ª instância na mesma fase (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9626,7 +9626,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'a designação de quem já integra outra banca do mesmo tipo na mesma fase ou etapa, como titular, suplente ou presidência, é recusada com erro nomeado; a designação de quem integra banca de tipo diferente ou de outra fase ou etapa é aceita, exceto a que o UNI-REQ-0465 impede entre a banca de 2ª instância e as de 1ª instância do mesmo item e a que é impedida entre a banca avaliadora e a dedicada de recurso do mesmo item, de qualquer tipo, nas duas ordens, só na fase ou etapa com mais de uma banca do mesmo tipo na mesma competência ou com banca exclusiva de recurso, e nunca com banca única na competência sem exclusiva; a recusa não reproduz nome nem documento; quem não tem a permissão na unidade da fase é recusado antes de qualquer leitura, com a mesma resposta; quem não tem permissão não descobre, pela diferença da resposta, quem integra qual banca.',
     verificacao:
-      'testes automatizados da designação recusada e aceita nos casos acima, inclusive da banca avaliadora e da dedicada de recurso do mesmo item nas duas ordens, na substituição e em designações simultâneas, da banca única sem exclusiva cujos integrantes julgam o recurso das próprias avaliações sem recusa, e da banca única de renda ao lado da étnico-racial, da recusa antes da leitura e da resposta sem dado pessoal (planejado).',
+      'testes automatizados da designação recusada e aceita nos casos acima, inclusive da banca avaliadora e da dedicada de recurso do mesmo item nas duas ordens, na substituição e em designações simultâneas, da banca única sem exclusiva cujos integrantes julgam o recurso das próprias avaliações sem recusa, e da banca única de renda ao lado da étnico-racial, da recusa antes da leitura e da resposta sem dado pessoal (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9670,7 +9670,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O campo é opcional e a posição na lista continua sendo a ordem; a marca na primeira fase é recusada na publicação, com erro nomeado; a marca em fases ligadas por precedência é recusada na publicação, com erro nomeado e orientação; sem marca, as fases ocupam momentos distintos na ordem do cronograma, inclusive o período de isenção e a inscrição, e a sobreposição de datas só dispensa a espera pelo fim da fase anterior, sem tornar as fases simultâneas na ordem; as fases marcadas em sequência ocupam todas o mesmo momento; a ordem declarada, com a marca, é a usada para "fase anterior" e "fase posterior" na suspensão, no início da fase e na concessão; a marca é exportada e reimportada com o cronograma sem mudar a ordem; nenhum comportamento depende do tipo de fase ou de processo.',
     verificacao:
-      'Testes automatizados do contrato, do domínio, da exportação e reimportação do cronograma e da publicação, com cronograma sem marca, com a marca em duas fases em sequência, com a marca na primeira fase, com a marca em fases ligadas por precedência e com a isenção e a inscrição sem marca e com marca; e teste do bloqueio e do início da fase sobre o cronograma assim configurado (planejado).',
+      'Testes automatizados do contrato, do domínio, da exportação e reimportação do cronograma e da publicação, com cronograma sem marca, com a marca em duas fases em sequência, com a marca na primeira fase, com a marca em fases ligadas por precedência e com a isenção e a inscrição sem marca e com marca; e teste do bloqueio e do início da fase sobre o cronograma assim configurado (planejado, api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10126,7 +10126,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Tecla, clique, rolagem e volta à aba levam o sistema a renovar o acesso, o que recomeça o prazo de inatividade de 30 minutos; carregamento da página, pedido automático e temporizador não levam; nenhuma ação ausente adia a sessão: o que a pessoa não faz não renova o acesso; com a aba parada, a sessão vence ao fim do prazo, sem a pessoa voltar, porque a tentativa de renovação feita nesse momento é recusada pelo servidor de identidade.',
     verificacao:
-      'Testes automatizados de cada ação que leva à renovação do acesso, de cada evento que não leva e da sessão que vence com a aba parada; verificação do prazo de 30 minutos na configuração do servidor de identidade em cada ambiente (planejado).',
+      'Testes automatizados de cada ação que leva à renovação do acesso, de cada evento que não leva e da sessão que vence com a aba parada; verificação do prazo de 30 minutos na configuração do servidor de identidade em cada ambiente (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10148,7 +10148,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O aviso aparece quando a sessão acaba; diz que a sessão acabou, o que fazer e que o que não foi gravado se perdeu; não mostra o texto do servidor de identidade; o aviso não abre o login sozinho, e o login só abre quando a pessoa pede para entrar nele; é anunciado por leitor de tela, funciona só pelo teclado, tem foco visível e não depende só de cor.',
     verificacao:
-      'Testes automatizados do aparecimento do aviso quando a sessão acaba, do conteúdo do aviso e de que o aviso não abre o login sozinho, e teste de acessibilidade do aviso (planejado).',
+      'Testes automatizados do aparecimento do aviso quando a sessão acaba, do conteúdo do aviso e de que o aviso não abre o login sozinho, e teste de acessibilidade do aviso (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10170,7 +10170,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Depois de entrar de novo, a pessoa volta à mesma tela em que estava e não à página inicial; a tela mostra só os dados já gravados no servidor.',
     verificacao:
-      'Testes automatizados da volta à mesma tela depois de entrar de novo (planejado).',
+      'Testes automatizados da volta à mesma tela depois de entrar de novo (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10192,7 +10192,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Enquanto a pessoa preenche, o que ela digitou e não gravou fica só na memória da página e não está no armazenamento local nem no da sessão do navegador; depois de uma sessão encerrada com preenchimento não gravado, esses armazenamentos continuam sem o preenchimento, e o sistema não oferece restaurar o que a pessoa digitou.',
     verificacao:
-      'Teste automatizado que examina o armazenamento do navegador durante o preenchimento e depois de uma sessão encerrada com preenchimento não gravado (planejado).',
+      'Teste automatizado que examina o armazenamento do navegador durante o preenchimento e depois de uma sessão encerrada com preenchimento não gravado (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10258,7 +10258,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A configuração do servidor de identidade de cada ambiente tem a troca da credencial de renovação desligada; duas renovações seguidas do acesso usam a mesma credencial e ambas são aceitas.',
     verificacao:
-      'Verificação da configuração do servidor de identidade em cada ambiente e teste de renovações seguidas com a mesma credencial (planejado).',
+      'Verificação da configuração do servidor de identidade em cada ambiente e teste de renovações seguidas com a mesma credencial (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10280,7 +10280,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Depois do login e depois de cada renovação do acesso, o armazenamento local e o da sessão do navegador não têm o token de acesso nem o de renovação.',
     verificacao:
-      'Teste automatizado que examina o armazenamento local e o da sessão do navegador depois do login e de uma renovação do acesso (planejado).',
+      'Teste automatizado que examina o armazenamento local e o da sessão do navegador depois do login e de uma renovação do acesso (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10302,7 +10302,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pessoa com o perfil de administração da plataforma que envia pacote conferido recebe 202 com o endereço do acompanhamento da execução; sem sessão válida a resposta é 401; sem o perfil a resposta é 403; nas duas recusas de acesso o corpo não é lido; o pacote vai no corpo da requisição, sem formulário.',
     verificacao:
-      'Testes automatizados do envio com o perfil, sem sessão e sem o perfil, conferindo que o corpo não é lido nas recusas de acesso (planejados).',
+      'Testes automatizados do envio com o perfil, sem sessão e sem o perfil, conferindo que o corpo não é lido nas recusas de acesso (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10324,7 +10324,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Zip com as 15 tabelas, uma só versão válida e entradas na mesma pasta é aceito; arquivo que não é um zip válido, zip64, mais entradas que o limite, diretório do zip acima de 64 KiB e diretório inconsistente com o tamanho do arquivo são recusados com 422, e a resposta traz só a primeira dessas faltas; passando a verificação inicial, cada falta do conteúdo listada no enunciado é recusada com 422 e várias faltas voltam juntas numa só resposta; o mês fora de 01 a 12 só é apontado quando as tabelas têm uma única versão, e com versões diferentes o mês inválido não é apontado; a mensagem não traz nome nem conteúdo do arquivo enviado, só contagens, nomes das 15 tabelas e versões; o arquivo que acompanha o pacote até 5 MiB é aceito e ignorado; a versão vem do nome das tabelas e não do nome do zip.',
     verificacao:
-      'Testes automatizados, um por falta da verificação inicial (arquivo que não é zip, zip64, entradas demais, diretório acima de 64 KiB e diretório inconsistente) conferindo que só a primeira é respondida; um por falta do conteúdo e um com várias faltas juntas; da versão inválida com versão única e das versões diferentes com uma delas inválida (a falta de versões diferentes é respondida sem a de mês inválido), da aceitação do pacote conferido, do arquivo acompanhante aceito e ignorado, da versão lida do nome das tabelas e da mensagem sem nome nem conteúdo do arquivo (planejados).',
+      'Testes automatizados, um por falta da verificação inicial (arquivo que não é zip, zip64, entradas demais, diretório acima de 64 KiB e diretório inconsistente) conferindo que só a primeira é respondida; um por falta do conteúdo e um com várias faltas juntas; da versão inválida com versão única e das versões diferentes com uma delas inválida (a falta de versões diferentes é respondida sem a de mês inválido), da aceitação do pacote conferido, do arquivo acompanhante aceito e ignorado, da versão lida do nome das tabelas e da mensagem sem nome nem conteúdo do arquivo (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10346,7 +10346,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pacote com tamanho declarado acima do limite é recusado antes da leitura do corpo, com 413 e a mensagem do limite; pacote sem tamanho declarado que passa do limite durante o recebimento também é recusado com 413 e a mesma mensagem; pacote dentro do limite não é recusado por tamanho.',
     verificacao:
-      'Testes automatizados da recusa por tamanho declarado, da recusa durante o recebimento sem tamanho declarado, da mensagem com o limite em MiB, KiB e bytes e da aceitação dentro do limite (planejados).',
+      'Testes automatizados da recusa por tamanho declarado, da recusa durante o recebimento sem tamanho declarado, da mensagem com o limite em MiB, KiB e bytes e da aceitação dentro do limite (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10368,7 +10368,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Envio com o tipo de conteúdo `application/zip` segue para a conferência do pacote; envio com outro tipo ou sem tipo é recusado com 415 e a mensagem indicada, sem ler o corpo.',
     verificacao:
-      'Testes automatizados do envio com `application/zip`, com outro tipo e sem tipo de conteúdo, conferindo que o corpo não é lido na recusa (planejados).',
+      'Testes automatizados do envio com `application/zip`, com outro tipo e sem tipo de conteúdo, conferindo que o corpo não é lido na recusa (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10390,7 +10390,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pacote com versão anterior à última aplicada é recusado com 409 e a mensagem com as duas versões; pacote com versão igual ou mais nova é aceito; pacote diferente da mesma versão inicia nova carga; carga que falhou não entra na comparação.',
     verificacao:
-      'Testes automatizados da recusa de versão anterior, da aceitação de versão igual e mais nova, da correção da mesma versão e da carga que falhou fora da comparação (planejados).',
+      'Testes automatizados da recusa de versão anterior, da aceitação de versão igual e mais nova, da correção da mesma versão e da carga que falhou fora da comparação (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10412,7 +10412,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pacote com o mesmo resumo da publicação vigente devolve 200 com a execução vigente e o endereço do acompanhamento; nenhuma carga nova é iniciada; não há parâmetro nem cabeçalho que force a recarga.',
     verificacao:
-      'Testes automatizados do reenvio do pacote vigente (200, sem nova carga) e da ausência de opção de forçar a recarga (planejados).',
+      'Testes automatizados do reenvio do pacote vigente (200, sem nova carga) e da ausência de opção de forçar a recarga (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10434,7 +10434,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Envio enquanto outro envio está em curso na mesma instância, até o fim da resposta dele, inclusive depois de lido o corpo, recebe 409 antes da leitura do corpo; envio quando há execução em andamento registrada e a trava da carga ocupada recebe 409 antes da leitura do corpo, sem encerrar a execução; o envio com execução em andamento e a trava livre não é recusado por causa dela (UNI-REQ-0545); dois envios simultâneos que passam pelas duas verificações iniciais podem ler o corpo, e só um obtém a trava: o outro recebe 409 depois da leitura e do recebimento, sem execução registrada e sem arquivo guardado; terminada a carga, um novo envio é aceito.',
     verificacao:
-      'Testes automatizados do envio com execução em andamento e a trava ocupada, recusado sem ler o corpo e sem tocar a execução, e do envio com a trava livre, não recusado por causa dela; o envio durante o recebimento de outro pacote e depois de lido o corpo, antes do fim da resposta, os dois envios simultâneos disputando a trava (um aceito e o outro recusado depois da leitura, sem arquivo guardado) e o envio aceito depois do fim da carga são planejados.',
+      'Testes automatizados do envio com execução em andamento e a trava ocupada, recusado sem ler o corpo e sem tocar a execução, e do envio com a trava livre, não recusado por causa dela; o envio durante o recebimento de outro pacote e depois de lido o corpo, antes do fim da resposta, os dois envios simultâneos disputando a trava (um aceito e o outro recusado depois da leitura, sem arquivo guardado) e o envio aceito depois do fim da carga (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10456,7 +10456,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Depois de recusa por pacote inválido, por tamanho ou por carga em andamento, nenhum arquivo do pacote fica guardado; depois do envio repetido que devolve 200 também não; depois de falha ou cancelamento da carga também não; quando a carga termina de popular o esquema temporário, o arquivo já foi apagado, antes da publicação da base; na partida do serviço, o diretório do pacote é esvaziado; depois de um reinício, o pacote anterior não existe mais e a carga só recomeça com um novo envio.',
     verificacao:
-      'Testes automatizados que conferem a ausência do arquivo depois de cada recusa, do envio repetido, de falha e de cancelamento da carga, e depois da partida do serviço; da exclusão do arquivo ao fim da etapa que popula o esquema temporário, antes da publicação; e da necessidade de reenviar o pacote depois de um reinício (planejados).',
+      'Testes automatizados que conferem a ausência do arquivo depois de cada recusa, do envio repetido, de falha e de cancelamento da carga, e depois da partida do serviço; da exclusão do arquivo ao fim da etapa que popula o esquema temporário, antes da publicação; e da necessidade de reenviar o pacote depois de um reinício (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10478,7 +10478,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O arquivo do pacote é gravado no diretório configurado, com permissão `0600`; durante o recebimento tem identificador provisório e, aceito para a carga, passa a ter nome igual ao identificador da execução; o nome enviado pelo cliente não é usado; o conteúdo do arquivo não é cifrado pelo aplicativo; na implantação, o diretório do pacote é um volume em memória.',
     verificacao:
-      'Testes automatizados da permissão do arquivo, do identificador provisório durante o recebimento e do nome igual ao da execução depois de aceito; conferência da configuração de implantação, de que o diretório do pacote é um volume em memória; a ausência de cifra no aplicativo é decisão registrada, sem teste próprio (planejados).',
+      'Testes automatizados da permissão do arquivo, do identificador provisório durante o recebimento e do nome igual ao da execução depois de aceito; conferência da configuração de implantação, de que o diretório do pacote é um volume em memória (planejados, api#3340); a ausência de cifra no aplicativo é decisão registrada, sem teste próprio.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10500,7 +10500,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Defeito no conteúdo de um arquivo de tabela faz a execução terminar como falha depois do 202; a base publicada continua na versão anterior; a mensagem da execução cita a tabela e o número da linha com um dos motivos fixos; a mensagem nunca traz conteúdo do arquivo; nenhum comando do arquivo é executado como SQL.',
     verificacao:
-      'Testes automatizados de cada motivo fixo, com casos separados para índice fora da gramática aceita, índice com coluna inexistente e chave primária com coluna inexistente, da mensagem com tabela e linha sem conteúdo, da base anterior preservada e da ausência de execução de SQL do arquivo (planejados).',
+      'Testes automatizados de cada motivo fixo, com casos separados para índice fora da gramática aceita, índice com coluna inexistente e chave primária com coluna inexistente, da mensagem com tabela e linha sem conteúdo, da base anterior preservada e da ausência de execução de SQL do arquivo (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10522,7 +10522,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Quando a fila de carga está fechada na tentativa de enfileirar, depois do registro da execução, o envio recebe 503 com o erro `uniplus.geo.importacao.nao_enfileirada`, o título e a mensagem do enunciado; a execução fica com falha e a mensagem "Serviço em desligamento; carga não enfileirada.", salvo a gravação da falha também falhar por erro do banco, caso em que a execução permanece em andamento e, no envio seguinte, com a trava livre, é encerrada como falha (UNI-REQ-0545); nenhuma carga roda e a base publicada não muda; a versão do pacote não conta como aplicada; um novo envio não é recusado com 409 por causa dessa execução com falha; se ela permaneceu em andamento por falha na gravação da falha, o novo envio com a trava livre também não é recusado por causa dela; a resposta traz o identificador de rastreio da resposta e não traz o identificador da execução nem o endereço de acompanhamento; o arquivo do pacote é apagado; a resposta e a mensagem da execução não trazem nome nem conteúdo do arquivo enviado.',
     verificacao:
-      'Testes automatizados do 503 com título e mensagem, da execução com falha e da mensagem, da base publicada preservada, da versão que não conta como aplicada, do novo envio sem 409 por causa da execução com falha, da resposta com identificador de rastreio e sem identificador da execução e do arquivo apagado são planejados; têm teste automatizado o erro 503 com o código e o status, a execução marcada com falha com a fila fechada e a gravação da falha que também falha, com o envio seguinte, com a trava livre, encerrando a execução e sendo aceito.',
+      'Testes automatizados do 503 com título e mensagem, da execução com falha e da mensagem, da base publicada preservada, da versão que não conta como aplicada, do novo envio sem 409 por causa da execução com falha, da resposta com identificador de rastreio e sem identificador da execução e do arquivo apagado (planejados, api#3340); têm teste automatizado o erro 503 com o código e o status, a execução marcada com falha com a fila fechada e a gravação da falha que também falha, com o envio seguinte, com a trava livre, encerrando a execução e sendo aceito.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10544,7 +10544,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O CEP com 8 dígitos, com hífen ou com espaço entre o quinto e o sexto dígito é aceito, com ou sem espaços no início e no fim; o CEP com outra quantidade de dígitos, com letras, com dígitos de outro alfabeto, com separador fora da posição ou com mais de um separador, só com espaços recebe 400 com o erro, o título e o detalhe do enunciado, sem o CEP informado no detalhe; o formato é conferido antes da busca.',
     verificacao:
-      'Testes automatizados dos formatos aceitos (juntos, com hífen, com espaço e com espaços nas pontas), dos recusados (quantidade errada de dígitos, letras, separador fora da posição, só espaços) e do detalhe sem o CEP informado; o caso de dígitos de outro alfabeto é planejado.',
+      'Testes automatizados dos formatos aceitos (juntos, com hífen, com espaço e com espaços nas pontas), dos recusados (quantidade errada de dígitos, letras, separador fora da posição, só espaços) e do detalhe sem o CEP informado; o caso de dígitos de outro alfabeto (planejado, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10566,7 +10566,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O código com 7 dígitos é aceito; o código com outra quantidade de dígitos, com letras ou com dígitos de outro alfabeto recebe 400 com o erro, o título e o detalhe do enunciado, sem o código informado no detalhe, na consulta da cidade e nas três listagens; o formato é conferido antes da busca.',
     verificacao:
-      'Testes automatizados do código malformado, com resposta 400, na consulta da cidade e em cada uma das três listagens; os casos de código só com dígitos e tamanho errado e de dígitos de outro alfabeto são planejados.',
+      'Testes automatizados do código malformado, com resposta 400, na consulta da cidade e em cada uma das três listagens; os casos de código só com dígitos e tamanho errado e de dígitos de outro alfabeto (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10588,7 +10588,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A UF com 2 letras é aceita; a UF com outra quantidade de caracteres, com número ou com acento recebe 400 com o erro, o título e o detalhe do enunciado, sem a UF informada no detalhe; o formato é conferido antes da busca.',
     verificacao:
-      'Testes automatizados da UF com 3 letras, recusada com 400, e da UF com 2 letras, aceita no formato; os casos de número e de acento são planejados.',
+      'Testes automatizados da UF com 3 letras, recusada com 400, e da UF com 2 letras, aceita no formato; os casos de número e de acento (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10610,7 +10610,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta da importação por quem não tem o perfil `plataforma-admin` é recusada antes da busca; quem tem o perfil a consulta.',
     verificacao:
-      'Testes automatizados da recusa da consulta da importação por quem não tem o perfil e do acesso de quem o tem são planejados.',
+      'Testes automatizados da recusa da consulta da importação por quem não tem o perfil e do acesso de quem o tem (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10632,7 +10632,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O termo com até 256 unidades de texto é aceito; o termo com 257 unidades ou mais, como 257 letras ou 129 emojis, recebe 400 com o erro, o título e o detalhe do enunciado, sem o termo informado no detalhe, nas listagens de cidades, bairros e logradouros; o código IBGE malformado é recusado antes do termo.',
     verificacao:
-      'Testes automatizados do termo de 257 letras, recusado com 400 em cada uma das três listagens e com o detalhe sem o termo; o termo de exatamente 256 unidades, o de 129 emojis e a ordem entre o código IBGE e o termo são planejados.',
+      'Testes automatizados do termo de 257 letras, recusado com 400 em cada uma das três listagens e com o detalhe sem o termo; o termo de exatamente 256 unidades, o de 129 emojis e a ordem entre o código IBGE e o termo (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10654,7 +10654,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta sem `lat`, sem `long` ou sem `raioKm` recebe 400 com o erro, o título e o detalhe do enunciado, nas duas consultas; a consulta sem `limit` é aceita.',
     verificacao:
-      'Testes automatizados da falta de cada um dos três parâmetros e da consulta sem `limit` na validação compartilhada pelas duas consultas, e da falta de `lat` na consulta de cidades próximas; a falta de `long` e de `raioKm` e a consulta sem `limit`, em cada uma das duas rotas, são planejadas.',
+      'Testes automatizados da falta de cada um dos três parâmetros e da consulta sem `limit` na validação compartilhada pelas duas consultas, e da falta de `lat` na consulta de cidades próximas; a falta de `long` e de `raioKm` e a consulta sem `limit`, em cada uma das duas rotas (planejadas, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10676,7 +10676,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Latitude de -90 a 90 e longitude de -180 a 180 são aceitas, inclusive os extremos; latitude ou longitude fora da faixa, ou que não seja número finito, recebe 400 com o erro, o título e o detalhe do campo.',
     verificacao:
-      'Testes automatizados dos extremos aceitos, de valores logo fora da faixa e de valores não finitos, para a latitude e para a longitude, na validação compartilhada pelas duas consultas, e da latitude e da longitude fora da faixa na consulta de cidades próximas; os mesmos casos na consulta de logradouros próximos são planejados.',
+      'Testes automatizados dos extremos aceitos, de valores logo fora da faixa e de valores não finitos, para a latitude e para a longitude, na validação compartilhada pelas duas consultas, e da latitude e da longitude fora da faixa na consulta de cidades próximas; os mesmos casos na consulta de logradouros próximos (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10698,7 +10698,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O raio maior que 0 e até o máximo configurado é aceito, inclusive o próprio máximo; o raio 0, negativo, acima do máximo ou não finito recebe 400 com o erro, o título e o detalhe do enunciado, citando o máximo em vigor; o máximo alterado na configuração passa a valer na recusa; a configuração com máximo menor ou igual a 0 impede a partida do Geo.',
     verificacao:
-      'Testes automatizados do raio no máximo, do raio acima do máximo, 0, negativo e não finito, do detalhe com o máximo alterado e da regra de validade da configuração (máximo menor ou igual a 0 é inválido), na validação compartilhada pelas duas consultas, e do raio acima do máximo na consulta de cidades próximas; o impedimento da partida do Geo com configuração inválida é planejado.',
+      'Testes automatizados do raio no máximo, do raio acima do máximo, 0, negativo e não finito, do detalhe com o máximo alterado e da regra de validade da configuração (máximo menor ou igual a 0 é inválido), na validação compartilhada pelas duas consultas, e do raio acima do máximo na consulta de cidades próximas; o impedimento da partida do Geo com configuração inválida (planejado, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10720,7 +10720,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Sem `limit` a consulta devolve até o limite padrão; com `limit` acima do teto devolve até o teto, sem erro; com `limit` 0 ou negativo recebe 400 com o erro, o título e o detalhe do enunciado; padrão e teto alterados na configuração passam a valer; a configuração com teto menor que 1, ou com padrão fora de 1 até o teto, impede a partida do Geo.',
     verificacao:
-      'Testes automatizados do limite ausente, acima do teto, 0 e negativo e da regra de validade da configuração (teto menor que 1 e padrão fora de 1 até o teto são inválidos), na validação compartilhada pelas duas consultas, e do limite negativo na consulta de logradouros próximos; padrão e teto alterados na configuração e o impedimento da partida do Geo com configuração inválida são planejados.',
+      'Testes automatizados do limite ausente, acima do teto, 0 e negativo e da regra de validade da configuração (teto menor que 1 e padrão fora de 1 até o teto são inválidos), na validação compartilhada pelas duas consultas, e do limite negativo na consulta de logradouros próximos; padrão e teto alterados na configuração e o impedimento da partida do Geo com configuração inválida (planejados, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10742,7 +10742,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta com mais de um problema nos parâmetros que viram número recebe uma única recusa, a primeira na ordem do enunciado, sem depender de os parâmetros seguintes serem válidos; a consulta com valor que não vira número recebe 400 com o erro comum `uniplus.requisicao.valor_invalido`, citando só o nome de cada parâmetro que não converte, antes de qualquer recusa da ordem.',
     verificacao:
-      'Testes automatizados de combinações de problemas na validação compartilhada (ausente, latitude, longitude e raio; a combinação que chega até o limite é planejada) e do valor que não vira número, com um e com dois parâmetros, nas duas rotas.',
+      'Testes automatizados de combinações de problemas na validação compartilhada para ausente, latitude, longitude e raio, e do valor que não vira número, com um e com dois parâmetros, nas duas rotas. A combinação que chega até o limite fica para teste (planejado, api#3340).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10764,7 +10764,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com execução em andamento e a trava da carga livre, o envio encerra a execução como falha com a mensagem "Carga interrompida antes de concluir.", depois de descartar os esquemas temporários que sobraram, e segue o fluxo normal, sem ser recusado por causa da execução abandonada; com execução em andamento e a trava ocupada, o envio recebe 409 sem encerrar a execução (UNI-REQ-0530); se o descarte falhar, a execução segue em andamento, a trava é solta e o envio termina com erro do servidor, sem 409, e o envio seguinte com a trava livre tenta encerrá-la de novo; se o descarte for cancelado, a execução segue em andamento e a trava é solta; na partida do serviço, com a trava livre, o Geo tenta descartar as sobras e encerrar as execuções em andamento, com a trava ocupada nenhuma execução nem esquema temporário é alterado nesse encerramento, e a falha no encerramento, exceto o cancelamento, é só registrada; nenhuma execução é encerrada por tempo decorrido.',
     verificacao:
-      'Testes automatizados do encerramento no envio com a trava livre (execução com falha, mensagem, nova execução aceita), do 409 com a trava ocupada sem tocar a execução, do descarte dos esquemas que sobraram, da falha do descarte (a execução segue em andamento e o envio seguinte com a trava livre a encerra), do cancelamento do descarte (a execução segue em andamento e a trava é solta) e da partida do serviço com a trava livre, ocupada e com falha no descarte; são planejados o erro do servidor devolvido pela rota HTTP quando o descarte falha, porque o teste existente confere a exceção no registro do envio, o envio seguinte que encerra a execução depois do cancelamento do descarte, e o cancelamento na partida.',
+      'Testes automatizados do encerramento no envio com a trava livre (execução com falha, mensagem, nova execução aceita), do 409 com a trava ocupada sem tocar a execução, do descarte dos esquemas que sobraram, da falha do descarte (a execução segue em andamento e o envio seguinte com a trava livre a encerra), do cancelamento do descarte (a execução segue em andamento e a trava é solta) e da partida do serviço com a trava livre, ocupada e com falha no descarte; ficam para testes (planejados, api#3340): o erro do servidor devolvido pela rota HTTP quando o descarte falha, porque o teste existente confere a exceção no registro do envio, o envio seguinte que encerra a execução depois do cancelamento do descarte, e o cancelamento na partida.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -10830,7 +10830,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com o prazo de inatividade como limite, o aviso oferece "Continuar" e "Agora não"; "Continuar" faz o pedido de mais tempo ao servidor de identidade e, quando ele estende o prazo para além dos 2 minutos do aviso, o prazo recomeça e o aviso fecha; se o pedido falha por problema temporário, o aviso continua oferecendo "Continuar" para tentar de novo; "Agora não" fecha o aviso sem pedir mais tempo; se o servidor responde sem estender, vale o UNI-REQ-0549; as duas opções funcionam só pelo teclado.',
     verificacao:
-      'Testes automatizados de "Continuar" com pedido estendido, de "Agora não" e do pedido não estendido (planejado).',
+      'Testes automatizados de "Continuar" com pedido estendido, de "Agora não" e do pedido não estendido (planejado, web#1914).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe frontend',
   },
@@ -10942,7 +10942,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Dado um pedido, quando a API responde 422 com seu corpo de erro e um título, então o alerta mostra o título recebido; dado um pedido, quando a API responde 500 com seu corpo de erro e um título, então o alerta mostra o título recebido; dado um pedido, quando a resposta tem status 502, 503 ou 504 com o erro da API e um título, então o alerta mostra o título recebido; dado um pedido sem resposta por rede caída, quando a falha é identificada, então o alerta mostra "O servidor não está respondendo no momento. Tente de novo em alguns minutos."; dado um pedido, quando o tempo de espera se esgota, então o alerta mostra a mensagem padrão; dado um pedido, quando uma resposta de erro 502, 503 ou 504 não traz o erro da API, então o alerta mostra a mensagem padrão; dado um pedido, quando uma resposta de erro de outro status, por exemplo 404, não traz o erro da API, então o alerta mostra a mensagem padrão; dados os aplicativos Seleção, Ingresso, Configuração e Portal do candidato, quando cada um recebe um erro da API com título e enfrenta uma falha que exige a mensagem padrão, então cada um mostra o título recebido e a mensagem padrão nos respectivos casos; dado um alerta de erro, quando ele é apresentado, então é anunciado por leitor de tela e a mensagem padrão não traz dado pessoal.',
     verificacao:
-      'Testes automatizados no código compartilhado para cada caso dos critérios de aceite; testes de ponta a ponta em uma tela de cada um dos quatro aplicativos, com a API respondendo erro com título e com a API sem responder; conferência de que a mensagem padrão está definida em um só lugar do código compartilhado (planejado, uniplus-web).',
+      'Testes automatizados no código compartilhado para cada caso dos critérios de aceite; testes de ponta a ponta em uma tela de cada um dos quatro aplicativos, com a API respondendo erro com título e com a API sem responder; conferência de que a mensagem padrão está definida em um só lugar do código compartilhado (planejada, web#1919).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe frontend',
   },
