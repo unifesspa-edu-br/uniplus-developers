@@ -161,7 +161,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Modalidades incluem ampla concorrência, cotas da Lei 12.711/2012 e ações afirmativas institucionais, cada uma com a sua natureza (UNI-REQ-0141); a futura inscrição, quando implementada, observa os papéis de registro de UNI-REQ-0025 sem reduzir o conjunto de MODALIDADE DERIVADA de UNI-REQ-0076.',
-    verificacao: 'Validação automatizada de modalidades (planejada).',
+    verificacao: 'Validação automatizada de modalidades (planejada, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -183,7 +183,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O cadastro e a atualização de modalidade recusam o pedido sem nome, o que inclui o nome ausente, vazio ou só com espaços; espaços no início e no fim são ignorados; o nome com mais de 200 caracteres é recusado, e a conta é feita depois de ignorar os espaços das pontas; o nome igual ao de outra modalidade ativa é recusado, no cadastro e na atualização, com comparação exata, letra por letra (só diferença de espaços nas pontas conta como igual); a modalidade removida libera o nome, e na atualização a própria modalidade pode manter o seu nome; as recusas do nome, inclusive a do nome repetido, saem junto das outras recusas do mesmo pedido, na mesma resposta e cada uma com o seu campo: o pedido com código repetido e nome repetido devolve as duas recusas, e o nome repetido é conferido mesmo quando outro campo do pedido foi recusado; como a atualização substitui a modalidade inteira, o nome é enviado também quando não muda; o nome pode ser alterado, e o código não; nas 12 modalidades do catálogo legal fixo, o nome pode ser alterado junto da descrição e da base legal, e o resto da estrutura continua protegido por lei; a consulta da modalidade devolve código, nome e descrição (opcional), e o contrato marca o nome como obrigatório; as 12 modalidades do catálogo legal fixo já nascem com nome; a modalidade guardada no processo e a do documento publicado trazem o nome, e renomear no cadastro depois da publicação não altera o processo; a mensagem de recusa que cita modalidade do quadro de vagas cita "código — nome" e não cita identificador interno; telas, mensagens e listas, inclusive as publicadas, mostram "código — nome", nunca o código sozinho. A modalidade é dado institucional, sem dado pessoal (classificação: público; LGPD inaplicável), e a permissão necessária é a que já permite gerir modalidades na Configuração; nenhum nome de exemplo, mensagem ou recusa traz dado pessoal. Exemplo: Diogo, da gestão do cadastro de modalidades, cadastra a modalidade ZZ_TESTE com o nome "Modalidade de teste Alfa", e a tela, a mensagem de recusa e a lista publicada mostram "ZZ_TESTE — Modalidade de teste Alfa". Ao tentar cadastrar ZZ_OUTRA com o mesmo nome, ele recebe a recusa do nome repetido. Um processo publicado com a modalidade ZZ_TESTE continua mostrando "Modalidade de teste Alfa" mesmo que Diogo renomeie a modalidade para "Modalidade de teste Beta" no cadastro.',
     verificacao:
-      'Testes automatizados da API (uniplus-api#3122 e uniplus-api#3123) do nome ausente, vazio, só com espaços, acima de 200 caracteres e repetido, inclusive em gravações simultâneas, da acumulação com outras recusas (a do nome e a do código repetidos junto das demais, cada uma no seu campo, planejada na uniplus-api#3196), da atualização sem nome, da edição do nome sem mudar o código, da modalidade do catálogo legal fixo, do contrato publicado, da base com os 12 nomes, do nome no processo e no documento publicado depois de renomear no cadastro e da mensagem do quadro de vagas com "código — nome". A exibição de "código — nome" nas telas e nas listas é verificada nas tarefas de exibição da web e das listas publicadas (planejado).',
+      'Testes automatizados da API (uniplus-api#3122 e uniplus-api#3123) do nome ausente, vazio, só com espaços, acima de 200 caracteres e repetido, inclusive em gravações simultâneas, da acumulação com outras recusas (a do nome e a do código repetidos junto das demais, cada uma no seu campo, planejada na uniplus-api#3196), da atualização sem nome, da edição do nome sem mudar o código, da modalidade do catálogo legal fixo, do contrato publicado, da base com os 12 nomes, do nome no processo e no documento publicado depois de renomear no cadastro e da mensagem do quadro de vagas com "código — nome". A exibição de "código — nome" nas telas e nas listas é verificada nas tarefas de exibição da web e das listas publicadas (planejado, api#3331). Detalhes dos testes: Nome ausente, vazio ou apenas espaços: tests/Unifesspa.UniPlus.Configuracao.Domain.UnitTests/Entities/ModalidadeNomeTests.cs, teste Criar_NomeSemConteudo_RecusaComoObrigatorio; Nome acima de 200 caracteres: tests/Unifesspa.UniPlus.Configuracao.Domain.UnitTests/Entities/ModalidadeNomeTests.cs, teste Criar_NomeComDuzentosEUmCaracteres_RecusaPeloTamanho; Atualização sem nome: tests/Unifesspa.UniPlus.Configuracao.Domain.UnitTests/Entities/ModalidadeNomeTests.cs, teste Atualizar_SemNome_RecusaENaoMuta; Edição do nome de modalidade legal fixa: tests/Unifesspa.UniPlus.Configuracao.Domain.UnitTests/Entities/ModalidadeNomeTests.cs, teste Atualizar_LegalFixaComNomeNovoEEstruturaIgual_Aceita; Nome e código repetidos juntos: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/Modalidades/ModalidadeRecusasJuntasEndpointTests.cs, teste Criar_CodigoENomeRepetidos_Retorna409ComAsDuasRecusas; Nome repetido em criações simultâneas: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/Modalidades/ModalidadeRecusasJuntasEndpointTests.cs, teste Criar_MesmoNomeAoMesmoTempo_UmaCriaEAOutraRecebe409; Nome repetido em atualizações simultâneas: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/Modalidades/ModalidadeRecusasJuntasEndpointTests.cs, teste Atualizar_MesmoNomeNovoAoMesmoTempo_UmAtualizaEAOutraRecebe409; Nome repetido junto a recusa de regra na criação: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/Modalidades/ModalidadeRecusasJuntasEndpointTests.cs, teste Criar_RegraRecusadaENomeRepetido_Retorna422ComARegraPrimeiro; Nome repetido junto a recusa de regra na atualização: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/Modalidades/ModalidadeRecusasJuntasEndpointTests.cs, teste Atualizar_RegraRecusadaENomeRepetido_Retorna422ENaoGrava.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -469,7 +469,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A configuração está decomposta em requisitos filhos implementáveis; uma issue de entrega deve apontar o filho efetivamente alterado.',
     verificacao:
-      'Revisão da decomposição; testes E2E planejados nos filhos implementáveis.',
+      'Revisão da decomposição; testes de ponta a ponta nos filhos implementáveis (planejados, web#1920).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -492,7 +492,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Etapas, critérios e Fator de Atenuação aparecem na configuração e na versão publicada. Publicar ou retificar sem a declaração do Fator de Atenuação é recusado; publicar ou retificar processo de inscrição própria sem critério de desempate é recusado; processo de resultado importado não exige critério de desempate; em rascunho, a gravação não é recusada por nenhuma das duas faltas.',
     verificacao:
-      'Validação automatizada de configuração e versão congelada (planejada).',
+      'Validação automatizada da configuração de etapas, critérios e Fator de Atenuação (planejada, api#3329) e da versão congelada e das recusas na publicação e retificação (planejada, api#3325).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -535,7 +535,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Sequência por origem, ordem e destino com ordem única; destino final definido; bloco de remanejamento congelado na versão congelada com ordem preservada e consistência bidirecional comprovada.',
     verificacao:
-      'Validação automatizada da sequência congelada (planejada); revisão de modelagem.',
+      'Validação automatizada da sequência congelada (planejada, api#3331); revisão de modelagem.',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -602,7 +602,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Toda modalidade do catálogo tem uma das três naturezas; as oito LB_*/LI_* são cota, AC_PCD, AC_I e AC_Q são ação afirmativa e AC é ampla concorrência; a consulta de uma modalidade devolve a natureza; ação afirmativa aceita remanejamento de destino único ou cruzado e recusa a sequência da lei; a base legal de ação afirmativa cita a Resolução nº 532/2021 (art. 1º para AC_PCD, art. 2º para AC_I e AC_Q), nunca a Lei 12.711/2012 nem resolução revogada.',
     verificacao:
-      'Teste automatizado (natureza de cada modalidade do catálogo; coerência entre natureza e remanejamento; base legal das ações afirmativas) (planejado).',
+      'Coerência entre natureza e remanejamento na publicação: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/RegrasDasModalidadesNaPublicacaoTests.cs, teste Remanejamento_DecidePelaNatureza; Natureza de cada modalidade do catálogo e base legal das ações afirmativas (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -624,7 +624,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pessoa com deficiência que não é egressa de escola pública resolve a {AC, AC_PCD}; pessoa com deficiência egressa de escola pública que recusou as cotas resolve a {AC, AC_PCD}; pessoa com deficiência egressa de escola pública que optou pelas cotas resolve a AC mais as cotas compatíveis, com LI_PCD e com AC_PCD; candidato sem deficiência que não optou pelas cotas resolve a {AC}; em processo sem cota da lei ofertada, AC_PCD depende só da declaração e do opt-in por deficiência; a publicação recusa, com erro nomeado, a configuração do cálculo que derive cota da lei e ação afirmativa diferente da AC_PCD para o mesmo candidato; um processo que oferta AC_PCD junto das cotas da lei publica normalmente.',
     verificacao:
-      'Teste automatizado dos cinco perfis e da recusa na publicação (planejado).',
+      'Teste automatizado dos cinco perfis e da recusa na publicação (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -645,7 +645,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O portal apresenta ao candidato, a partir do processo publicado, cada formulário na fase a que ele está ligado, com envio no prazo próprio ou, na falta, no prazo da fase: o formulário de inscrição, quando o processo tem inscrição pelo sistema; o de pedido de isenção, quando o processo cobra taxa (UNI-REQ-0107); e os formulários da habilitação, quando a habilitação existir (UNI-REQ-0049).',
-    verificacao: 'A API já recusa começar o envio de documento fora do prazo do formulário, como verifica PrazoDoFormularioNoEnvioTests.Iniciar_PrazoEncerrado_RecusaAntesDaOcorrenciaEApresentacao. A recusa do envio das respostas fora do prazo do formulário está planejada (api#2205). Teste E2E planejado de um processo com mais de um formulário na mesma fase; do formulário de inscrição; do pedido de isenção, em processo que cobra taxa; e dos formulários da habilitação, a partir da habilitação, inclusive para candidato vindo de resultado importado.',
+    verificacao: 'A API já recusa começar o envio de documento fora do prazo do formulário, como verifica PrazoDoFormularioNoEnvioTests.Iniciar_PrazoEncerrado_RecusaAntesDaOcorrenciaEApresentacao. A recusa do envio das respostas fora do prazo do formulário está planejada (api#2205). Teste de ponta a ponta de um processo com mais de um formulário na mesma fase, do formulário de inscrição e do pedido de isenção em processo que cobra taxa (planejado, web#1362). Teste de ponta a ponta dos formulários da habilitação, a partir da habilitação, inclusive para candidato vindo de resultado importado (planejado, web#1921).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -733,7 +733,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O mesmo campo resulta obrigatório para um conjunto de respostas e opcional para outro; campo e etapa ocultos quando a exibição dá falso; as opções de um campo seguem a resposta anterior de que dependem; regra que cita campo posterior é recusada; opcional em branco, com a etapa concluída, não impede a aplicação das regras seguintes; resposta que não é mais válida por mudança anterior é descartada.',
     verificacao:
-      'Teste automatizado (obrigatoriedade condicional; opções dependentes; recusa de dependência posterior; opcional em branco; descarte de resposta que deixou de valer) (planejado).',
+      'Obrigatoriedade condicional para perfis distintos: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/AvaliadorFormularioTests.cs, teste MesmoItem_EhObrigatorioParaUmPerfilEOpcionalParaOutro; Campo opcional em branco com página concluída permite avaliação posterior: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/AvaliadorFormularioTests.cs, teste OpcionalEmBranco_ComPaginaConcluida_TornaFalsaInclusiveANegacao; Recusa de dependência de dado posterior: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/DependenciasDoFormularioTests.cs, teste Conferir; Opções dependentes e descarte da resposta que deixou de valer (planejado, api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -755,7 +755,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A lista declara sempre o mínimo de ocorrências e se o candidato é uma ocorrência (`incluiCandidato`), e a falta de qualquer um dos dois é recusada; a lista respeita o mínimo e, quando declarado, o máximo de ocorrências, aceita qualquer quantidade quando não há máximo e recusa lista aninhada; a composição familiar sempre inclui o candidato como membro, que não pode ser removido e conta para o mínimo, e as exigências por membro o alcançam; quem foi convocado em vaga de cota de renda informa a composição obrigatoriamente; a identificação do candidato como membro segue o conjunto básico, sem cobrança em duplicidade; campo da lista citado fora dela é recusado, exceto pelos dados derivados da própria lista, que são citáveis, e pela condição de aplicação interna da exigência repetida por ocorrência (UNI-REQ-0069), que avalia os campos de cada ocorrência; idade e maioridade são calculadas por ocorrência a partir da data de nascimento, sem pergunta de maioridade (planejado, api#3262); os dados derivados da lista refletem as ocorrências; a exigência repetida por membro é pedida uma vez por ocorrência que satisfaz a condição de aplicação.',
     verificacao:
-      'Teste automatizado (mínimo; máximo opcional; candidato como membro; derivado da lista; exigência por membro) (planejado).',
+      'Exigência documental repetida por membro da composição familiar: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoRepeticaoTests.cs, teste RepeticaoPorGrupo_DocumentosPorMembroECertidaoDoMenorSobGuarda; Mínimo, máximo opcional, candidato como membro e derivado da lista (planejado, api#3334).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -776,7 +776,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Os comprovantes dos dados básicos são cobrados de todo convocado, inclusive o da ampla concorrência; a coleta complementar do conjunto básico, cor/raça inclusive, vale para todo candidato que não trouxe o dado, de qualquer modalidade, e o convocado na ampla concorrência sem cor/raça importada responde a cor/raça sem enviar comprovante; a exigência do Fator de Atenuação é configurável sem condição sobre o grupo da convocação; a condição de indígena e a de renda só geram cobrança, na habilitação, junto de condição sobre o grupo da convocação; Convocado na ampla concorrência não recebe exigência de documento de cota; convocado em cota recebe só as exigências do grupo da convocação; regra da habilitação — de exigência, de campo ou de termo — que cita o conjunto de modalidades derivado ou uma opção de concorrer a cota, diretamente ou por meio de um derivado que dependa deles, é recusada — exceto o grupo da convocação, que é citável; os dados de elegibilidade e os derivados deles, como o egresso de escola pública, continuam citáveis; na habilitação, em cada alternativa de condições de uma regra de exigência, de campo ou de termo, um dado de elegibilidade ou um derivado dele só aparece junto de uma condição sobre o grupo da convocação, e o derivado "veio na importação" dos dados básicos, com a condição que o sistema põe no campo complementar (cor/raça inclusive), fica fora dessa exigência, de modo que o processo com cor/raça complementar publica.',
-    verificacao: 'Na configuração: teste automatizado da recusa de regra da habilitação que cita o conjunto de modalidades ou uma opção de concorrer, e da recusa de alternativa de condições que cita dado de elegibilidade ou derivado dele sem condição sobre o grupo da convocação, com a aceitação quando os dois aparecem juntos. Nos convocados: teste com perfis convocados em ampla concorrência e em cota, quando a classificação e a habilitação existirem (UNI-REQ-0044, UNI-REQ-0049) (planejado).',
+    verificacao: 'Na configuração: teste automatizado da recusa de regra da habilitação que cita o conjunto de modalidades ou uma opção de concorrer, e da recusa de alternativa de condições que cita dado de elegibilidade ou derivado dele sem condição sobre o grupo da convocação, com a aceitação quando os dois aparecem juntos. Nos convocados: teste com perfis convocados em ampla concorrência e em cota, quando a classificação e a habilitação existirem (UNI-REQ-0044, UNI-REQ-0049) (planejado, api#2541 e api#3335).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -797,7 +797,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Bolsista integral da rede privada não é egresso de escola pública para as cotas, nem quem marca qualquer das duas opções em que a parte fora da rede pública foi com ou sem bolsa integral; parte do ensino médio fora da rede pública — escola privada, Sistema S ou exterior — também não, nem quem cursou mais de um tipo de escola fora da rede pública, inclusive quando a conclusão foi por EJA ou certificação; somente em escola pública — inclusive quem cursou só parte do ensino médio, sempre em escola pública, e concluiu por certificação, inclusive pelo ENEM —, comunitária conveniada, e parte em uma e parte na outra são; quem concluiu por certificação (ENCCEJA ou exame de proficiência) e respondeu que não frequentou o ensino médio é; pelo ENEM, sem ter frequentado o ensino médio, também é; o valor de não frequência só é oferecido a quem concluiu por certificação (ENCCEJA, exame de proficiência ou ENEM); as regras de modalidade continuam resolvendo o mesmo conjunto para as mesmas respostas equivalentes.',
-    verificacao: 'Confirmação do PO dos rótulos da opção dividida pela bolsa integral; teste automatizado (perfis de origem escolar contra o cálculo da condição de egresso de escola pública) (planejado).',
+    verificacao: 'Perfis de origem escolar nos casos exercitados pelo teste: tests/Unifesspa.UniPlus.Regras.UnitTests/Services/OrigemEscolarTests.cs, teste Derivar_PerfilDeOrigemEscolar; Confirmação dos rótulos pela pessoa responsável pelo produto e eventuais perfis de origem escolar não exercitados (planejado, api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -818,7 +818,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Têm direito: renda per capita de até 1,5 salário mínimo, inclusive exatamente 1,5, com conclusão por ensino regular ou EJA e ensino médio cursado somente em escola pública; somente em escola privada com bolsa integral; ou parte em escola pública e parte em escola privada com bolsa integral. Não têm direito: renda per capita acima de 1,5 salário mínimo, mesmo com origem escolar que cumpre a lei; conclusão por ENCCEJA, exame de proficiência ou ENEM, com ou sem anos cursados em escola pública; ensino médio cursado em escola comunitária do campo conveniada, no todo ou em parte; escola privada com bolsa parcial ou sem bolsa, Sistema S, exterior, parte na rede pública e parte fora dela nos demais casos, ou mais de um tipo de escola fora da rede pública. O bolsista integral da rede privada tem direito à isenção e continua não sendo egresso de escola pública para as cotas.',
-    verificacao: 'Teste automatizado do critério de isenção com um perfil por combinação de forma de conclusão e onde cursou, mais os limites de renda per capita (exatamente 1,5 salário mínimo e acima dele) (planejado).',
+    verificacao: 'Perfis de origem escolar específicos combinados com a resposta booleana de renda, conforme casos do teste: tests/Unifesspa.UniPlus.Regras.UnitTests/Services/IsencaoPorCarenciaSocioeconomicaTests.cs, teste Avaliar_PerfilDoPedido; Combinações de conclusão e local de estudo na avaliação do direito à isenção (planejado, api#1852); Limites numéricos de renda exatamente 1,5 salário mínimo e acima dele (planejado, api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -839,7 +839,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O dado do critério só é pedido a quem solicita o fator; quando o critério é o município, as opções são os municípios configurados no processo; quem concluiu por exame de proficiência, ENCCEJA ou ENEM é perguntado pelo município em que residiu, e não pelo município em que cursou; a conta de energia, de água ou de telefone é exigida desse candidato na habilitação; o pedido fica registrado para a classificação (UNI-REQ-0046).',
-    verificacao: 'Teste automatizado (pedido e município condicionados; opções do processo; caminho da residência pela forma de conclusão) (planejado).',
+    verificacao: 'Teste automatizado (pedido e município condicionados; opções do processo; caminho da residência pela forma de conclusão) (planejado, api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -861,7 +861,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O processo com inscrição pelo sistema, de qualquer tipo, traz os dados do conjunto básico em formulário obrigatório da fase de inscrição; o CPF e o nome vêm da conta e ficam gravados na inscrição como registro daquele momento; o nome social só é exigido de quem deseja usá-lo, vem da conta e também fica gravado na inscrição; o brasileiro informa o CPF e escolhe um documento de identificação entre as opções do formulário aplicado, respondendo só aos dados do documento escolhido, sem o registro nacional migratório; na CIN, o número é o CPF da conta, sem edição, e a validade pode ser indeterminada; a opção retirada do formulário não aparece na inscrição; a lista de órgão emissor do RG termina em "Outro"; as listas de órgão emissor da CIN, CNH, Passaporte, Carteira de trabalho, Carteira profissional emitida por conselho e Identidade militar correspondem ao documento escolhido e terminam em "Outro"; na Carteira de identificação funcional, o nome do órgão é digitado; o nome do órgão é obrigatório, com até 60 caracteres, para essa carteira ou para a escolha "Outro"; ao trocar de documento, seus dados deixam de ser exigidos e considerados; o número da CIN é copiado do CPF da conta para uma resposta própria cifrada, sem aceitar valor diferente da tela; o campo do número da CIN não é obrigatório nem bloqueia o avanço ou o envio; na tela do candidato, a CIN aparece mascarada, com botão para o dono ver o próprio número completo; na consulta pela banca e pela unidade, o número só aparece mascarado no formato ***.999.999-** com permissão para vê-lo assim e só é revelado por inteiro a pedido, com outra permissão e registro da revelação; outra pessoa candidata não pode ler a inscrição e não recebe o número (planejado, web#1912); quem consulta usa o número gravado (planejado, web#1912); a API deixa de fornecer a frase de ajuda sobre o número da CIN, e a frase deixa de aparecer na tela (planejado, web#1912); a escolha e os dados ficam gravados no rascunho e voltam ao reabri-lo; o estrangeiro informa o CPF da conta, o passaporte e o registro nacional migratório, e não escolhe documento de identificação; a habilitação cobra de todo convocado os comprovantes correspondentes, inclusive na ampla concorrência e em qualquer tipo de processo; o comprovante de residência só vale se emitido dentro do prazo declarado na exigência (por exemplo, 90 dias); na habilitação, a exigência de identificação do brasileiro é satisfeita pelo comprovante do documento de identificação informado na inscrição (planejado, api#1779); os dados básicos que o conjunto traz aparecem na ordem fixa estado civil, sexo biológico, sexo civil, identidade de gênero, orientação sexual e cor ou raça, e o administrador não a altera; a presença e a obrigatoriedade do sexo civil, da identidade de gênero e da orientação sexual seguem o que for decidido em uniplus-developers#316.',
     verificacao:
-      'Teste automatizado (conjunto básico presente no formulário obrigatório de inscrição de todo processo com inscrição pelo sistema; obrigatoriedade por nacionalidade; cobrança dos comprovantes na habilitação) (planejado); API — opções e proteção do número: tests/Unifesspa.UniPlus.Configuracao.Application.UnitTests/Sementes/DocumentoDeIdentificacaoSeedTests.cs: Seed_DocumentoDeIdentificacao_TemOitoOpcoesEProtegeNumero; dados por documento, troca, estrangeiro e validade da CIN e ausência da frase de ajuda: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/DocumentoDeIdentificacaoDaInscricaoTests.cs: Avaliar_DocumentoEscolhido_ExibeSomenteNumerosAplicaveis, Avaliar_TrocaDeRgParaCin_DesconsideraDadosDoRg, Avaliar_Estrangeiro_PreservaPassaporteERnm e Avaliar_Cin_ExigeDataSomenteQuandoDeterminada; envio com e sem dado exigido: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/EnvioDoDocumentoDeIdentificacaoTests.cs: Submeter_DocumentoComESemDadoExigido_AceitaERecusa; retirada e reinclusão de opções: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/OpcoesDoDocumentoDeIdentificacaoTests.cs: Aplicar_ModeloComOpcaoRetiradaEReincluida_AtualizaFormulario e Aplicar_RetirarOpcoes_ApresentaRestantesERecusaEnvioDaRetirada; listas e ordem dos órgãos, incluindo nomes dos conselhos por extenso, e formato do nome do órgão: tests/Unifesspa.UniPlus.Configuracao.Application.UnitTests/Sementes/DocumentoDeIdentificacaoSeedTests.cs: Seed_OrgaoEmissorCIN_TemListaExataNaOrdem, Seed_OrgaoEmissorCNH_TemListaExataNaOrdem, Seed_OrgaoEmissorPASSAPORTE_TemListaExataNaOrdem, Seed_OrgaoEmissorCARTEIRADETRABALHO_TemListaExataNaOrdem, Seed_OrgaoEmissorCARTEIRACONSELHOPROFISSIONAL_TemListaExataNaOrdem, Seed_OrgaoEmissorIDENTIDADEMILITAR_TemListaExataNaOrdem e Seed_NomeDoOrgaoEmissor_TemNomeEFormatoDeTexto; órgão aplicável ao documento, nome obrigatório para Outro ou identidade funcional e descarte do órgão anterior: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/DocumentoDeIdentificacaoDaInscricaoTests.cs: Avaliar_OrgaoDoDocumento_UsaDadoDoCatalogoSomenteParaODocumento, Avaliar_OrgaoOutro_ExigeNomeSomenteParaOutro, Avaliar_IdentidadeFuncional_ExigeSomenteNomeDoOrgao e Avaliar_TrocaDeIdentidadeMilitarParaCnh_DesconsideraOrgaoAnterior; nome do órgão para Outro e limite de 60 caracteres: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/ConjuntoBasicoDaInscricaoTests.cs: Avaliar_NomeDoOrgaoEmissorPeloOutro e Avaliar_NomeDoOrgaoEmissorLongo_Viola; cópia do CPF e gravação cifrada da CIN, ignorando número diferente: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/NumeroDaCinNaInscricaoTests.cs: Salvar_CinComOutroNumero_CifraECopiaCpfParaDono; web#1893 e web#1868 — CIN somente para leitura, mascarada, revelação pelo candidato e conclusão, inclusive sem CPF da conta: libs/shared-inscricao/src/lib/formulario/formulario-do-candidato/formulario-do-candidato.cin.spec.ts: apresenta a CIN mascarada e descreve sua origem, permite revelar a CIN e concluir o formulário, avança com CIN sem CPF da conta e sem CPF da conta, protege a resposta gravada e não impede a conclusão; CPF da conta fixado como número da CIN: apps/portal/src/app/features/inscricao/formulario/respostas-da-conta.caracterizacao.spec.ts: fixa o número da CIN com o mesmo CPF da conta, quando coletado; troca de RG por CIN e conclusão da inscrição: apps/portal-e2e/src/specs/inscricao-com-troca-do-rg-pela-cin.spec.ts: troca RG por CIN e conclui a inscrição com validade determinada; teste do rascunho e da versão publicada anterior (planejado); a cobrança do comprovante do documento de identificação informado na inscrição e a conferência do prazo de emissão dependem da execução da habilitação (UNI-REQ-0049) (planejado).',
+      'Teste automatizado (conjunto básico presente no formulário obrigatório de inscrição de todo processo com inscrição pelo sistema; obrigatoriedade por nacionalidade; cobrança dos comprovantes na habilitação) (planejado, api#3334 e api#3094); API — opções e proteção do número: tests/Unifesspa.UniPlus.Configuracao.Application.UnitTests/Sementes/DocumentoDeIdentificacaoSeedTests.cs: Seed_DocumentoDeIdentificacao_TemOitoOpcoesEProtegeNumero; dados por documento, troca, estrangeiro e validade da CIN: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/DocumentoDeIdentificacaoDaInscricaoTests.cs: Avaliar_DocumentoEscolhido_ExibeSomenteNumerosAplicaveis, Avaliar_TrocaDeRgParaCin_DesconsideraDadosDoRg, Avaliar_Estrangeiro_PreservaPassaporteERnm e Avaliar_Cin_ExigeDataSomenteQuandoDeterminada; envio com e sem dado exigido: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/EnvioDoDocumentoDeIdentificacaoTests.cs: Submeter_DocumentoComESemDadoExigido_AceitaERecusa; retirada e reinclusão de opções: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/OpcoesDoDocumentoDeIdentificacaoTests.cs: Aplicar_ModeloComOpcaoRetiradaEReincluida_AtualizaFormulario e Aplicar_RetirarOpcoes_ApresentaRestantesERecusaEnvioDaRetirada; listas e ordem dos órgãos, incluindo nomes dos conselhos por extenso, e formato do nome do órgão: tests/Unifesspa.UniPlus.Configuracao.Application.UnitTests/Sementes/DocumentoDeIdentificacaoSeedTests.cs: Seed_OrgaoEmissorCIN_TemListaExataNaOrdem, Seed_OrgaoEmissorCNH_TemListaExataNaOrdem, Seed_OrgaoEmissorPASSAPORTE_TemListaExataNaOrdem, Seed_OrgaoEmissorCARTEIRADETRABALHO_TemListaExataNaOrdem, Seed_OrgaoEmissorCARTEIRACONSELHOPROFISSIONAL_TemListaExataNaOrdem, Seed_OrgaoEmissorIDENTIDADEMILITAR_TemListaExataNaOrdem e Seed_NomeDoOrgaoEmissor_TemNomeEFormatoDeTexto; órgão aplicável ao documento, nome obrigatório para Outro ou identidade funcional e descarte do órgão anterior: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/DocumentoDeIdentificacaoDaInscricaoTests.cs: Avaliar_OrgaoDoDocumento_UsaDadoDoCatalogoSomenteParaODocumento, Avaliar_OrgaoOutro_ExigeNomeSomenteParaOutro, Avaliar_IdentidadeFuncional_ExigeSomenteNomeDoOrgao e Avaliar_TrocaDeIdentidadeMilitarParaCnh_DesconsideraOrgaoAnterior; nome do órgão para Outro e limite de 60 caracteres: tests/Unifesspa.UniPlus.Regras.UnitTests/Formularios/ConjuntoBasicoDaInscricaoTests.cs: Avaliar_NomeDoOrgaoEmissorPeloOutro e Avaliar_NomeDoOrgaoEmissorLongo_Viola; cópia do CPF e gravação cifrada da CIN, ignorando número diferente: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/NumeroDaCinNaInscricaoTests.cs: Salvar_CinComOutroNumero_CifraECopiaCpfParaDono; web#1893 e web#1868 — CIN somente para leitura, mascarada, revelação pelo candidato e conclusão, inclusive sem CPF da conta: libs/shared-inscricao/src/lib/formulario/formulario-do-candidato/formulario-do-candidato.cin.spec.ts: apresenta a CIN mascarada e descreve sua origem, permite revelar a CIN e concluir o formulário, avança com CIN sem CPF da conta e sem CPF da conta, protege a resposta gravada e não impede a conclusão; CPF da conta fixado como número da CIN: apps/portal/src/app/features/inscricao/formulario/respostas-da-conta.caracterizacao.spec.ts: fixa o número da CIN com o mesmo CPF da conta, quando coletado; troca de RG por CIN e conclusão da inscrição: apps/portal-e2e/src/specs/inscricao-com-troca-do-rg-pela-cin.spec.ts: troca RG por CIN e conclui a inscrição com validade determinada; ausência da frase de ajuda e teste do rascunho e da versão publicada anterior (planejado, api#3334); a cobrança do comprovante do documento de identificação informado na inscrição e a conferência do prazo de emissão dependem da execução da habilitação (UNI-REQ-0049) (planejado, api#3094 e api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -882,7 +882,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Feature',
     criterios_aceite:
       'A publicação do Processo Seletivo grava uma VersaoConfiguracao completa e imutável vinculada ao ato criador; Edital não é tratado como agregado configurável; a issue deve citar as regras filhas aplicáveis de canonicalização, retificação e bloqueio de mutação.',
-    verificacao: 'Validação automatizada de publicação e versão congelada (planejada).',
+    verificacao: 'Validação automatizada de publicação e versão congelada (planejada, api#3325).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -946,7 +946,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
         'Processo publicado cuja inscrição ainda não começou é classificado como EM_BREVE e a lista pública exibe a data de início das inscrições; iniciado o período e antes do limiar dos três últimos dias, é classificado como INSCRICOES_ABERTAS; para encerramento às 23:59:59 do dia 20, ULTIMOS_DIAS começa às 00:00 do dia 18 no fuso America/Belem; o limiar é fixo em três dias corridos para todos os processos e não é configurável por processo seletivo; ultrapassado o instante final da inscrição, a situação é ENCERRADO; as quatro situações são mutuamente exclusivas e todo processo exibido pertence a exatamente uma delas; rótulo, filtro e contador utilizam a mesma classificação e produzem resultados coerentes entre si.',
     verificacao:
-        'Testes automatizados das fronteiras temporais (antes da abertura; instante de abertura; instante imediatamente anterior ao início de ULTIMOS_DIAS; 00:00 do primeiro dos três últimos dias; período cuja abertura ocorre depois do limiar de ULTIMOS_DIAS, permanecendo EM_BREVE até abrir e passando diretamente a ULTIMOS_DIAS; instante final da inscrição; instante posterior ao encerramento), no fuso America/Belem; teste de que o limiar é fixo em três dias e não varia por processo; testes de contrato dos filtros e contadores contra a mesma classificação; E2E da lista pública para EM_BREVE com data de abertura e para os quatro rótulos (planejado).',
+        'Testes automatizados das fronteiras temporais (antes da abertura; instante de abertura; instante imediatamente anterior ao início de ULTIMOS_DIAS; 00:00 do primeiro dos três últimos dias; período cuja abertura ocorre depois do limiar de ULTIMOS_DIAS, permanecendo EM_BREVE até abrir e passando diretamente a ULTIMOS_DIAS; instante final da inscrição; instante posterior ao encerramento), no fuso America/Belem; teste de que o limiar é fixo em três dias e não varia por processo; testes de contrato dos filtros e contadores contra a mesma classificação; teste de ponta a ponta da lista pública para EM_BREVE com data de abertura e para os quatro rótulos (planejado, web#1917).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -968,7 +968,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O rascunho conta como inscrição ativa para a unicidade (UNI-REQ-0031); o envio muda o status de rascunho para enviada sem criar nova inscrição; o candidato descarta o próprio rascunho, que some de "Minhas inscrições", e pode iniciar outro; o rascunho oferece continuar e descartar, e não tem cancelamento; a inscrição enviada oferece corrigir, cancelar e ver o comprovante com as inscrições abertas, e, após o prazo, ver o comprovante e permitir o descarte da correção pendente até o encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292); o candidato não avança de passo com pendência obrigatória (pergunta, aceite ou documento) no passo atual, mas volta a qualquer passo anterior; "Enviar inscrição" só envia com todos os passos válidos (perguntas, aceites e documentos obrigatórios) e informa o motivo; o rascunho é salvo com pendências; a regra vale também na correção da inscrição enviada.',
     verificacao:
-      'Validação automatizada do ciclo da inscrição (planejada); E2E planejado.',
+      'Validação automatizada do ciclo da inscrição (planejada, api#3336); teste de ponta a ponta do formulário (planejado, web#1917).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -989,7 +989,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Ordem fora de 1 ou 2, ordem duplicada e nível incompatível são bloqueados; a inscrição só com a primeira opção é aceita; o envio sem a primeira opção é recusado quando o processo tem ofertas (o rascunho pode ficar sem); a segunda opção sem a primeira, igual à primeira, de oferta que o processo não tem ou em processo de uma só opção é recusada.',
-    verificacao: 'Validação automatizada de opções de curso (planejada).',
+    verificacao: 'Validação automatizada de opções de curso (planejada, api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1011,7 +1011,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'As informações e os documentos são pedidos uma só vez para as duas opções; o formulário e os documentos exigidos consideram os dois cursos; as modalidades são registradas separadamente por opção, cada uma restrita ao que o curso oferece; o comprovante mostra as duas opções (ou segunda não declarada) e as modalidades de cada uma; trocar ou retirar a segunda opção com as inscrições abertas segue UNI-REQ-0165; o dado MODALIDADE das condições é a união das modalidades concorridas nas opções escolhidas; retificação que mude o número de opções não altera inscrição já enviada, mas retira do rascunho a segunda opção que a versão nova não admite.',
     verificacao:
-      'Validação automatizada das modalidades por opção de curso e do comprovante (planejada).',
+      'Validação automatizada das modalidades por opção de curso (planejada, api#3331) e do comprovante (planejada, api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1041,7 +1041,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
         'Com as inscrições abertas, o candidato pode corrigir a inscrição enviada, mantendo o mesmo número e estado de enviada, sem criar outra inscrição nem cancelar a existente; as alterações de respostas e arquivos permanecem separadas da inscrição enviada até novo envio válido; somente a última versão enviada e seu comprovante são válidos para homologação e análise documental; cada correção enviada emite novo comprovante sem alterar os anteriores; a correção que escolhe oferta que não existe na versão atual do processo é recusada, e a que informa o dado verdadeiro é aceita mesmo que a modalidade tenha sido retirada daquela oferta, caso em que a modalidade retirada não entra no enquadramento dela; a correção passa pelas mesmas conferências do envio e, quando recusada, preserva a inscrição e o comprovante anteriores; o candidato pode retirar ou substituir arquivos anteriormente enviados; os arquivos retirados não integram o novo envio nem o comprovante, preservados os registros documentais anteriores conforme a retenção aplicável; a ausência de documento obrigatório impede o novo envio; o formulário distingue arquivos válidos de arquivos pendentes de envio e apresenta aviso de alterações não enviadas; ao sair da página com alterações pendentes, o sistema solicita confirmação; "Minhas inscrições" indica "Correção não enviada" sem alterar a situação válida da inscrição; com correção não enviada, a inscrição oferece continuar a correção, descartar a correção, cancelar e ver o comprovante; a correção pendente some no novo envio aceito, que incorpora seu conteúdo, ou é apagada de vez, sem histórico, junto de seus documentos quando o candidato a descarta até o encerramento ou cancelamento do processo seletivo ou quando o processo seletivo se encerra ou é cancelado (planejado, api#3264 e api#3292); seus arquivos exclusivos são agendados para limpeza do armazenamento nesses descartes; após o prazo, a tela informa que a correção pendente não foi enviada no prazo e não vale, e uma retificação que reabra o prazo permite retomá-la; arquivos já apresentados permanecem guardados conforme o UNI-REQ-0131; o descarte da correção mantém válida a inscrição anteriormente enviada; o portal informa a existência de correção pendente; o sistema envia e-mail com dois dias de antecedência do encerramento quando houver correção não enviada; encerrado o prazo, o envio da correção pendente é recusado e ela não produz efeitos (planejado, api#3264).',
     verificacao:
-        'Validação automatizada e testes E2E da correção da inscrição enviada, cobrindo isolamento das alterações pendentes, preservação da última versão válida, retirada e substituição de arquivos, validação de documentos obrigatórios, emissão e imutabilidade dos comprovantes, avisos no formulário, confirmação de saída, indicação em "Minhas inscrições", novo envio aceito, descarte pelo candidato até o encerramento ou cancelamento do processo seletivo, descarte no encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292), aviso após o prazo, retomada após retificação e tratamento dos arquivos exclusivos conforme UNI-REQ-0169 (planejado, api#3264), notificação por e-mail e utilização exclusiva da última versão válida na homologação e análise documental (planejados).',
+        'Validação automatizada e testes E2E da correção da inscrição enviada, cobrindo isolamento das alterações pendentes, preservação da última versão válida, retirada e substituição de arquivos, validação de documentos obrigatórios, emissão e imutabilidade dos comprovantes, avisos no formulário, confirmação de saída, indicação em "Minhas inscrições", novo envio aceito, descarte pelo candidato até o encerramento ou cancelamento do processo seletivo, descarte no encerramento ou cancelamento do processo seletivo (planejado, api#3264 e api#3292), aviso após o prazo, retomada após retificação e tratamento dos arquivos exclusivos conforme UNI-REQ-0169 (planejado, api#3264), notificação por e-mail e utilização exclusiva da última versão válida na homologação e análise documental (planejados, api#3336).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1062,7 +1062,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Segundo registro do mesmo papel ou papel inválido é bloqueado; os papéis de concorrência ampla e reservada podem coexistir; a validação não limita nem altera o conjunto multivalorado derivado por UNI-REQ-0076; a implementação observa a decisão registrada em UNI-REQ-0083.',
-    verificacao: 'Validação automatizada de concorrência dupla (planejada).',
+    verificacao: 'Validação automatizada de concorrência dupla (planejada, api#566).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1104,7 +1104,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O documento é guardado cifrado, sem dados pessoais no caminho nem o nome original, com o código de verificação do arquivo (SHA-256), tamanho e formato; formato fora do que a exigência permite, PDF que não começa como PDF, arquivo acima do limite da exigência ou de 20 MB, PDF que exige senha para abrir e arquivo infectado são recusados e nada é guardado; arquivo em verificação não atende a exigência; verificação fora do ar não recusa o arquivo, que segue em verificação, e a exigência segue pendente; arquivo que não chegou ou foi trocado depois de anexado pede novo envio; a recusa informa o motivo (formato, tamanho, conteúdo que não corresponde ao formato, PDF protegido por senha ou verificação de segurança), sem nomear a ameaça; outro candidato não acessa o arquivo; inscrição cancelada ou período encerrado recusa o envio.',
-    verificacao: 'Validação automatizada do envio de documentos, com arquivo de teste de vírus padrão e PDF com senha de abertura (planejada).',
+    verificacao: 'Validação automatizada do envio de documentos, com arquivo de teste de vírus padrão e PDF com senha de abertura (planejada, api#561).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend; Infraestrutura',
   },
@@ -1125,7 +1125,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'A ausência de documento obrigatório bloqueia o envio; grupo "um ou outro" atendido por uma alternativa não bloqueia; documento não obrigatório ausente não bloqueia; a correção passa pela mesma conferência; na tela, documento obrigatório pendente impede avançar do passo de documentos e enviar, e o motivo é informado; documento obrigatório com arquivo em verificação bloqueia o envio até o resultado; encerradas as inscrições com documento obrigatório em verificação, a inscrição não é enviada.',
-    verificacao: 'Validação automatizada da validação documental (planejada).',
+    verificacao: 'Validação automatizada da conferência documental no envio (planejada, api#557) e no formulário (planejada, web#1917).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1146,7 +1146,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A reemissão do comprovante cria novo registro sem alterar o anterior; cada exigência traz obrigatoriedade, situação e consequência por escrito; cada arquivo traz código de verificação, tamanho e formato, e nunca o nome nem o caminho; documento não obrigatório com arquivo em verificação no envio consta como pendente, salvo a alternativa de grupo "um ou outro" já atendido, que consta como dispensada.',
-    verificacao: 'Validação automatizada do comprovante (planejada).',
+    verificacao: 'Validação automatizada do comprovante (planejada, api#3330).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1168,7 +1168,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Cada exigência da inscrição aparece com a consequência por escrito quando o edital a declara, no texto próprio de eliminação, retirada da modalidade ou do acréscimo, e sem texto de consequência quando não declara; o comprovante não traz frase de reenvio; dentro de um grupo "um ou outro" vale a consequência do grupo mais externo, ou nenhuma se ele não declara, e nunca a da alternativa; fora dele, a da própria exigência; a alternativa dispensada por grupo já atendido aparece como dispensada, sem consequência; exigências de outra fase não aparecem; arquivo confirmado após a composição fica para o envio seguinte; alterar a lista de documentos altera o código de integridade; sem documentos exigidos, o comprovante não traz a seção.',
     verificacao:
-      'Teste automatizado (texto por consequência, ausência de texto sem consequência declarada, ausência de frase de reenvio, grupo atendido, integridade cobrindo a lista de documentos) (planejado).',
+      'Texto por consequência e ausência quando não declarada: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/DocumentosDoComprovanteTests.cs, teste ConsequenciaPorEscrito_PorCodigo; Alternativa dispensada quando grupo atendido: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/DocumentosDoComprovanteTests.cs, teste Compor_OuAtendido_DispensaAAlternativaNaoEnviada; Consequência do grupo não atendido: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/DocumentosDoComprovanteTests.cs, teste Compor_OuNaoAtendido_UsaAConsequenciaDoGrupo; Ausência de frase de reenvio e integridade cobrindo a lista de documentos (planejado, api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1189,7 +1189,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Segunda inscrição ativa (rascunho ou enviada) no mesmo CPF, processo e nível é bloqueada; a inscrição cancelada e o rascunho descartado não bloqueiam uma nova; nível distinto é permitido.',
-    verificacao: 'Validação automatizada de unicidade (planejada).',
+    verificacao: 'Validação automatizada de unicidade (planejada, api#3336).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1232,7 +1232,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O titular cadastra, altera e remove o nome social em Meu perfil e volta ao Uni+ já com o nome novo, sem novo login; na conta, não consegue alterar usuário, nome, sobrenome nem e-mail; na inscrição, com a escolha de usar, o nome social é o da conta e não pode ser editado, nem pela tela nem pela API; com a escolha de usar e sem nome social na conta, o envio é recusado com orientação; com a escolha de não usar, a inscrição é aceita sem nome social, mesmo que a conta tenha um; o comprovante registra a escolha; a inscrição enviada mantém o nome social do envio até ser refeita; com a escolha de não usar, nenhuma exibição do processo mostra o nome social da conta.',
     verificacao:
-      'Teste automatizado (conferência do nome social da inscrição com o da conta; recusa sem nome social na conta; escolha registrada no comprovante); validação da configuração do perfil da conta num Keycloak de teste; validação ponta a ponta do cadastro em Meu perfil com o retorno ao Uni+ já com o token renovado (planejado).',
+      'Teste automatizado (conferência do nome social da inscrição com o da conta; recusa sem nome social na conta; escolha registrada no comprovante); validação da configuração do perfil da conta em um serviço de identidade em teste; validação ponta a ponta do cadastro em Meu perfil com o retorno ao Uni+ já com o token renovado (planejado, api#3334).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend; Infraestrutura',
   },
@@ -1254,7 +1254,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O administrador anexa ao edital arquivos em PDF, DOCX ou ODT de até 20 MB; arquivo de outro formato ou acima do limite é recusado; o arquivo publicado é idêntico, byte a byte, ao enviado; a retificação parte dos anexos da versão anterior e permite trocar, incluir e retirar; a versão anterior mantém exatamente os anexos que tinha; a página pública mostra, com cada versão do edital, os anexos dessa versão.',
     verificacao:
-      'Testes automatizados (formatos e tamanho aceitos e recusados; arquivo publicado idêntico ao enviado; herança dos anexos na retificação; versão anterior inalterada; anexos da versão na página pública) (planejado).',
+      'Herança de anexos na retificação quando não enviados no pedido: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/AnexosDoEditalNosHandlersTests.cs, teste Retificar_SemAnexosNoPedido_HerdaOsDaVigente; Formatos e tamanhos aceitos e recusados; arquivo publicado idêntico; versão anterior inalterada; anexos na página pública (planejado, api#3332).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1276,7 +1276,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Quem tem a permissão na unidade do ato (UNI-REQ-0381) publica aviso, comunicado ou errata com um PDF principal e anexos em PDF, DOCX ou ODT de até 20 MB; o documento principal que não é PDF ou que passa do limite é recusado, e o anexo de outro formato ou acima do limite também; o principal e os anexos publicados são idênticos, byte a byte, aos enviados; a errata sem indicação do ato corrigido e do motivo é recusada; aviso ou comunicado publicado como retificação de ato que não congela aponta o ato corrigido e o motivo; o ato não altera a configuração congelada do processo; convocação e chamada não podem ser publicadas como documento avulso; o ato publicado, com o documento principal e os anexos, aparece na linha do tempo do certame.',
     verificacao:
-      'Testes automatizados (publicação de cada tipo de documento avulso; formato e tamanho do documento principal e dos anexos; principal e anexos publicados idênticos aos enviados; errata exige ato corrigido e motivo; aviso ou comunicado como retificação de ato que não congela aponta o ato corrigido e o motivo; recusa de convocação e chamada; ato sem efeito sobre a configuração congelada; presença na linha do tempo) (planejado).',
+      'Aviso com anexo aparece publicamente: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PublicarAtoAvulsoEndpointTests.cs, teste Aviso_ComAnexo_AparecePublicoEARepeticaoNaoCriaOutro; Errata sem ato corrigido é recusada: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/RecusasDoTipoEDaCorrecaoDoAtoAvulsoTests.cs, teste ErrataSemAtoCorrigido_RecusaNoCampoDoAtoCorrigido; Documento principal do ato avulso que não é PDF é recusado: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/RecusasDosDocumentosDoAtoAvulsoTests.cs, teste PrincipalQueNaoEPdf_Recusa; Demais tipos de ato; formatos e tamanhos restantes; identidade dos arquivos; motivo da errata; aviso ou comunicado como retificação; recusa de convocação e chamada; efeito na configuração; linha do tempo (planejado, api#3332).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1298,7 +1298,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Não existe operação que apague ou altere ato publicado; a correção exige indicar o ato corrigido e o motivo; a correção que aponta ato de outro processo seletivo é recusada; o ato corretor com classe de congelamento diferente da do corrigido é recusado; errata e documento avulso não corrigem edital; ato já corrigido, por errata ou por retificação, não admite segunda correção direta, e a correção seguinte aponta o ato mais recente da cadeia; o ato corrigido permanece consultável; só a retificação que congela configuração cria nova versão de configuração.',
     verificacao:
-      'Testes automatizados (recusa de alteração e exclusão de ato publicado; motivo obrigatório; recusa de ato corrigido de outro processo seletivo; recusa de classe de congelamento divergente; recusa da segunda correção sobre o mesmo ato, misturando errata e retificação; encadeamento linear; nova versão de configuração apenas na retificação que congela) (planejado).',
+      'Recusa de ato corrigido de outro processo: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PublicarAtoAvulsoEndpointTests.cs, teste AtoCorrigidoDeOutroProcesso_Recusa; Motivo obrigatório na correção: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PublicarAtoAvulsoEndpointTests.cs, teste CorrecaoSemMotivo_Recusa; Encadeamento linear de erratas: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PublicarAtoAvulsoEndpointTests.cs, teste Errata_CadeiaLinear; Recusa de alteração e exclusão; classe divergente; segunda correção misturando errata e retificação; versão nova apenas na retificação que congela (planejado, api#3332).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -1320,7 +1320,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Quem publica na unidade do documento (UNI-REQ-0381) publica somente os itens que a fase ou a etapa declara; o tipo classificado como resultado declarado sem papel é recusado; item não declarado é recusado com orientação para retificar o edital; o tipo de ato que congela a configuração não é aceito como item de resultado; a retificação do edital que retira o preliminar já publicado ou o definitivo ainda pendente da mesma matéria é recusada, e a que muda a regra ou os dados de entrada de um preliminar publicado exige novo preliminar, em novo ciclo do mesmo item, com novo prazo de recurso quando há configuração de recurso para o preliminar (UNI-REQ-0282); mudar no catálogo a classificação de um tipo depois da publicação do edital não altera como os itens do processo são publicados e corrigidos; quando o cronograma declara preliminar para a matéria, na mesma fase ou etapa, o definitivo é recusado enquanto o preliminar do mesmo tipo de ato não foi publicado, e o preliminar publicado de outro tipo de ato não o libera; a espera do definitivo pelo fim do prazo de recurso e pelo julgamento dos recursos não é conferida neste requisito: é incremento (UNI-REQ-0161), e até lá o administrador publica o definitivo depois de encerrados o prazo e os julgamentos; a publicação do definitivo fecha o ciclo recursal da matéria; a fase ou a etapa que declara o mesmo tipo de ato como preliminar e como definitivo é aceita, e a que declara o mesmo tipo com o mesmo papel duas vezes é recusada; todo preliminar tem o definitivo do mesmo tipo de ato na própria fase ou etapa, e a fase que publica o preliminar de um tipo e só o definitivo de outro é recusada, com erro nomeado; a matéria sem preliminar declarado tem o definitivo publicado direto; a publicação do preliminar de referência de uma configuração de recurso abre o prazo dessa configuração, contado conforme as regras de prazo do edital, e a publicação do definitivo não o encerra; a fase admite uma configuração de recurso, e a etapa uma por preliminar; item já publicado não tem segunda publicação original no mesmo ciclo, o novo ciclo tem a sua publicação original, ligada ao preliminar que substitui, e a correção é um novo ato que aponta a publicação corrigida; a correção de resultado publicado passa por errata ou retificação do ato; o PDF publicado é idêntico, byte a byte, ao enviado.',
     verificacao:
-      'Testes automatizados (publicação apenas de item declarado, com recusa orientando a retificar o edital quando o item não está declarado; ordem preliminar e definitivo quando o cronograma declara preliminar para a matéria, na mesma fase ou etapa; preliminar de outro tipo de ato não libera o definitivo; a fase ou etapa que declara um preliminar sem o definitivo do mesmo tipo nela mesma é recusada, ainda que outra fase declare o definitivo desse tipo; a configuração em que uma fase declara o seu próprio par (preliminar e definitivo do mesmo tipo) e outra declara só o definitivo do mesmo tipo, como matéria sem preliminar, é aceita; definitivo direto quando não há preliminar declarado; abertura do prazo de recurso pela publicação do preliminar, sem encerramento pelo definitivo; publicação original única do item por ciclo, com a publicação original do novo ciclo aberto por retificação e a correção como novo ato; correção de resultado publicado por errata ou retificação do ato; arquivo publicado idêntico ao enviado) (planejado).',
+      'Item fora da versão publicada é recusado: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Produto_ForaDaVersaoVigente_ERecusado; Definitivo antes do preliminar é recusado: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Definitivo_AntesDoPreliminar_ERecusado; Definitivo após preliminar publicado é aceito: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Definitivo_ComPreliminarPublicado_EAceito; Etapa com preliminar sem definitivo é recusada na publicação: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConferenciasDoCronogramaNasEtapasTests.cs, teste EtapaComPreliminarSemDefinitivo_PublicacaoRecusa; Preliminar de outra matéria não libera definitivo na consulta: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ListarProdutosPrevistosDoProcessoQueryHandlerTests.cs, teste Handle_PreliminarDeOutraMateria_NaoLibera; Publicação original do novo ciclo é ligada à anterior: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/PublicacaoDoItemNoCicloVigenteTests.cs, teste Enviar_CicloNovoAberto_RegistraOCiclo2LigadoAoCiclo1; Segunda publicação original do item é recusada: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Produto_JaPublicado_ERecusado; Errata de item publicado é aceita: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/CorrigirProdutoDoEditalCommandHandlerTests.cs, teste Errata_DeItemPublicado_EAceita; Orientação para retificar item não declarado; recusa com definitivo em outra fase; par próprio em uma fase e definitivo direto em outra; definitivo direto; abertura do prazo sem encerramento pelo definitivo; correção por retificação e PDF idêntico ao enviado (planejado, api#3332).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1342,7 +1342,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação de resultado, e a da correção de um resultado, inclusive a que aponta outra correção da cadeia do resultado, exibe a política de divulgação da versão atual do processo congelada do certame e só prossegue após a confirmação do administrador; mudar a política no cadastro não altera a exibida; a confirmação fica registrada com o ato; o sistema não analisa o conteúdo do PDF.',
     verificacao:
-      'Testes automatizados (confirmação obrigatória, também na segunda correção da cadeia; registro da confirmação; exibição da política da versão congelada, e não da viva) (planejado); revisão LGPD.',
+      'Confirmação da política é obrigatória na publicação de resultado: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Politica_ExigidaSoDoResultado; Confirmação da política é obrigatória na correção: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/CorrigirProdutoDoEditalCommandHandlerTests.cs, teste Correcao_SemPolitica_ERecusada; Publicação com política confirmada registra o item: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Preliminar_ComPoliticaConfirmada_GravaORegistroDoItemEEntregaOAtoAPorta; Consulta exibe política da versão: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ListarProdutosPrevistosDoProcessoQueryHandlerTests.cs, teste Consultar_ExibeAPoliticaDeDivulgacaoDaVersao; Confirmação obrigatória na segunda correção; prova de exibição da política congelada em vez da política viva (planejado, api#3332); revisão LGPD.',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend; Gestor de proteção de dados',
   },
@@ -1364,7 +1364,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A correção publicada do resultado preliminar de referência de uma configuração de recurso, quando muda o resultado de alguém, abre um novo prazo de recurso nessa configuração de recurso, contado da publicação da correção pelas regras de prazo do edital; o novo prazo vale também quando a correção sai depois do fim do prazo original; o recurso aberto nesse prazo é contra o resultado corrigido; uma nova correção do mesmo resultado só reabre o prazo, a partir dela, quando muda o resultado de alguém; a correção de erro no documento que não muda o resultado de ninguém não reinicia o prazo; a correção que muda resultado segue pela retificação, com novo preliminar, novo ciclo e nova configuração de recurso, e o recurso do ciclo anterior é julgado junto com o do novo (UNI-REQ-0282); o prazo da nova configuração de recurso segue a versão do edital que publicou o novo preliminar (UNI-REQ-0282); a correção de preliminar sem configuração de recurso que o tenha como referência não abre prazo; depois do definitivo publicado, a correção do preliminar é recusada (UNI-REQ-0162).',
     verificacao:
-      'Testes automatizados (correção dentro do prazo original reabre o prazo inteiro; correção depois do fim do prazo original reabre o prazo; recurso contra o resultado corrigido; segunda correção reabre o prazo a partir dela; correção que não muda resultado não reabre o prazo; correção que segue pela retificação conta o novo ciclo pela versão que publicou o novo preliminar, conforme o UNI-REQ-0282) (planejado).',
+      'Testes automatizados (correção dentro do prazo original reabre o prazo inteiro; correção depois do fim do prazo original reabre o prazo; recurso contra o resultado corrigido; segunda correção reabre o prazo a partir dela; correção que não muda resultado não reabre o prazo; correção que segue pela retificação conta o novo ciclo pela versão que publicou o novo preliminar, conforme o UNI-REQ-0282) (planejado, api#3332).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -1386,7 +1386,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com o controle de prazo e de recursos no sistema, a publicação do definitivo é recusada enquanto o prazo de recurso de qualquer preliminar cujo ciclo o definitivo fecha e que é referência de uma configuração de recurso, ou da última correção desse preliminar, não terminou, e enquanto há recurso do preliminar vigente sem julgamento em qualquer desses ciclos; o recurso do preliminar substituído por retificação não é descartado e segura o definitivo até ser julgado junto com o do ciclo novo; com o prazo encerrado e os recursos julgados, o definitivo é aceito; o preliminar sem configuração de recurso que o tenha como referência não tem prazo a esperar e não segura o definitivo.',
     verificacao:
-      'Testes automatizados (definitivo recusado dentro do prazo de recurso; definitivo recusado com recurso pendente de julgamento; definitivo aceito com o prazo encerrado e os recursos julgados) (planejado, junto com o controle de prazo e de recursos).',
+      'Testes automatizados (definitivo recusado dentro do prazo de recurso; definitivo recusado com recurso pendente de julgamento; definitivo aceito com o prazo encerrado e os recursos julgados) (planejados, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -1408,7 +1408,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A correção de um resultado preliminar é recusada quando já foi publicado o definitivo que fecha o ciclo dele, com orientação para corrigir o definitivo; a recusa vale também para a correção que aponta a errata ou a retificação mais recente do preliminar; o preliminar do mesmo tipo em outro ciclo, cujo definitivo ainda não saiu, continua podendo ser corrigido; antes da publicação do definitivo, a correção do preliminar é aceita; a correção do definitivo por errata ou retificação do ato continua aceita e não abre prazo de recurso; quando um requisito declara imutável a decisão que o definitivo publica, como a homologação das inscrições (UNI-REQ-0127), a correção do definitivo corrige o documento e não altera a decisão de nenhum candidato.',
     verificacao:
-      'Testes automatizados (correção do preliminar recusada depois do definitivo publicado; correção do preliminar aceita antes do definitivo; correção do definitivo aceita) (planejado).',
+      'Correção do preliminar após o definitivo é recusada: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/CorrigirProdutoDoEditalCommandHandlerTests.cs, teste Correcao_DoPreliminarDepoisDoDefinitivo_ERecusada; Correção de preliminar em ciclo aberto é aceita: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/CorrigirProdutoDoEditalCommandHandlerTests.cs, teste Correcao_DoPreliminarDeOutroCicloAberto_EAceita; Correção do definitivo é aceita: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/CorrigirProdutoDoEditalCommandHandlerTests.cs, teste Correcao_DoPreliminarDepoisDoDefinitivo_ERecusada.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -1430,7 +1430,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O tipo de ato único no processo é recusado quando o cronograma o declara mais de uma vez, com qualquer papel; a correção do ato original desse tipo, na mesma linhagem, é aceita; o catálogo do sistema não marca como único o tipo que sai como preliminar e como definitivo; o mesmo tipo declarado como preliminar e como definitivo, ou em fases e etapas diferentes, é aceito; cada item declarado no edital tem uma única publicação original por ciclo: a segunda publicação original do mesmo item no mesmo ciclo é recusada, e a publicação original do novo ciclo aberto por retificação é aceita (UNI-REQ-0282); o mesmo tipo declarado como definitivo em mais de um ciclo gera um aviso na conferência do processo, sem impedir a publicação; marcar como único, no catálogo, um tipo que o processo publicado declara como preliminar e como definitivo não impede a publicação do definitivo.',
     verificacao:
-      'Testes automatizados (tipo único declarado duas vezes recusado, com qualquer papel; tipo não único aceito como preliminar e definitivo e em fases diferentes; segunda publicação original do mesmo item no mesmo ciclo recusada e publicação original do novo ciclo aceita; aviso, sem bloqueio, para o mesmo tipo definitivo em mais de um ciclo; catálogo do sistema sem tipo único que tenha preliminar e definitivo) (planejado).',
+      'Tipo único declarado como preliminar e definitivo é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste TipoUnico_PreliminarEDefinitivo_Reprova; Tipo único declarado sem papel e com papel é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste TipoUnico_SemPapelEComPapel_Reprova; Tipo único declarado em duas fases é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste TipoUnico_EmDuasFases_ReprovaNomeandoOTipoEAsFases; Tipo não único como preliminar e definitivo é aceito: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste TipoNaoUnico_PreliminarEDefinitivo_Publica; Segunda publicação original no ciclo é recusada: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/PublicarProdutoDoEditalCommandHandlerTests.cs, teste Produto_JaPublicado_ERecusado; Novo ciclo aceita publicação original ligada à anterior: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/PublicacaoDoItemNoCicloVigenteTests.cs, teste Enviar_CicloNovoAberto_RegistraOCiclo2LigadoAoCiclo1; Mesmo tipo definitivo em mais de uma fase gera aviso: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste Aviso_MesmoDefinitivoEmDuasFases_GeraAviso; Aviso não bloqueia a publicação: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeDoTipoDeAtoUnicoTests.cs, teste Aviso_NaoImpedeAPublicacao; Tipo não único em fases diferentes; catálogo sem tipo único com preliminar e definitivo (planejado, api#3332).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1473,7 +1473,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Cancelamento sem data ou ator, ou feito pela administração sem motivo, é bloqueado; o motivo do candidato é opcional e, ausente, o cancelamento pedido por ele registra "a pedido do candidato"; o candidato só cancela a inscrição enviada, com as inscrições abertas; o aviso de recomeço aparece antes da confirmação; o número cancelado não é reaproveitado; não há limite de cancelamentos; status diferente de cancelada não carrega dados de cancelamento.',
-    verificacao: 'Validação automatizada de cancelamento (planejada).',
+    verificacao: 'Validação automatizada de cancelamento (planejada, api#570); validação do aviso de recomeço (planejada, web#1917).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1495,7 +1495,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Publicar processo que não declarou se cobra taxa é recusado com erro nomeado — ausência nunca é interpretada como "não cobra". Processo que declara cobrança exige valor positivo; valor ausente ou não positivo recusa a publicação. Processo que declara não cobrar aceita ausência de valor. Processo que declara cobrança exige ao menos um fundamento de isenção: gravar a configuração com nenhum fundamento é recusado com erro nomeado, e configuração gravada antes desta regra não publica enquanto o fundamento não for declarado.',
     verificacao:
-      'Testes de integração da publicação do Processo Seletivo (planejados).',
+      'Testes de integração da publicação do Processo Seletivo (planejados, api#3343).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1516,7 +1516,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Tentar configurar qualquer fundamento de isenção em processo que declarou não cobrar é bloqueado com erro nomeado.',
-    verificacao: 'Validação automatizada da exclusividade (planejada).',
+    verificacao: 'Validação automatizada da exclusividade (planejada, api#3343).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1538,7 +1538,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Processo que cobra referencia ao menos um dos fundamentos reconhecidos — Cadastro Único, doação de medula óssea e carência socioeconômica —, podendo referenciar todos. A obrigatoriedade alcança todo processo que cobra, não apenas o Curso de Medicina que motivou o registro dos primeiros fundamentos. Fundamento repetido é registrado uma só vez e o conjunto é guardado na ordem definida. Fundamento fora do vocabulário reconhecido é recusado com erro nomeado, sem ecoar o valor rejeitado.',
     verificacao:
-      'Validação automatizada dos fundamentos referenciáveis (planejada).',
+      'Validação automatizada dos fundamentos referenciáveis (planejada, api#3343).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1560,7 +1560,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta usa o CPF e os critérios do processo. Cadastro não encontrado ou em desacordo com os critérios gera o aviso previsto no UNI-REQ-0103; a pessoa candidata pode confirmar o pedido pelo Cadastro Único. Ao abrir a avaliação da banca, a consulta é repetida para os pedidos cujo cadastro não foi encontrado ou não atendia aos critérios na inscrição; os demais não são consultados novamente nesse momento. A banca vê o resultado mais recente e a data da consulta. A banca decide o fundamento, inclusive quando não há cadastro válido. A indisponibilidade aceita o pedido e mantém a consulta pendente para nova tentativa; resposta insuficiente também mantém a conferência pendente. Se a nova consulta ao abrir a avaliação estiver indisponível ou não permitir a conferência, a consulta fica pendente e a banca vê o último resultado disponível, sua data e a pendência. As pendências são visíveis à banca e na conferência administrativa anterior à publicação. Havendo consulta pendente de pedido incluído no resultado, a publicação do resultado preliminar de isenção é adiada, sem alterar o fim do período de pedidos. O resultado é divulgado na publicação preliminar. A evidência necessária à decisão tem acesso restrito. A doação de medula óssea exige documento e decisão da banca. Cada fundamento é conferido separadamente e basta um deferido para conceder a isenção.',
     verificacao:
-      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; planejado como incremento.',
+      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; incremento (planejado, api#3343).',
     pagina_developers: '/produto/requisitos/',
     owner: 'PO; Equipe backend',
   },
@@ -1582,7 +1582,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O pedido pelo Cadastro Único não apresenta campo de NIS nem solicita novamente o CPF; informa que a conferência usa o CPF e que o pedido será analisado. Cadastro não encontrado ou em desacordo com os critérios gera o aviso descrito no enunciado. A pessoa candidata pode confirmar o pedido pelo Cadastro Único; o aviso não é indeferimento automático. A indisponibilidade permite confirmar o pedido e mantém a consulta pendente para nova tentativa.',
     verificacao:
-      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; planejado como incremento.',
+      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; incremento (planejado, api#3343).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'PO; Gestor de proteção de dados; Equipe backend; Equipe frontend',
   },
@@ -1605,7 +1605,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O candidato pode registrar um recurso contra o indeferimento de cada manifestação de isenção em cada período de recurso e alterá-lo enquanto o prazo está aberto, e cada versão fica registrada; o envio ou a alteração depois do prazo é recusado; a configuração do recurso da isenção declara a escolha do efeito suspensivo e se admite instância superior como as demais (UNI-REQ-0440 e UNI-REQ-0451), sem regra fixa para a isenção. O recurso da isenção não impede o pagamento; o boleto não vence depois do fim das inscrições, e o emitido depois do recurso negado vence no fim das inscrições; só o recurso deferido concede a isenção.',
     verificacao:
-      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; planejado como incremento. Quando existir, a verificação testa a configuração do recurso da isenção com cada opção de efeito suspensivo e com e sem instância superior, e que o recurso não impede o pagamento.',
+      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; incremento (planejado, api#3343). Quando existir, a verificação testa a configuração do recurso da isenção com cada opção de efeito suspensivo e com e sem instância superior, e que o recurso não impede o pagamento.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1627,7 +1627,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Após indeferimento (inclusive esgotado o recurso de UNI-REQ-0104), a inscrição permanece com status válido, habilitada a gerar guia de pagamento da taxa.',
     verificacao:
-      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; planejado como incremento.',
+      'Não verificável hoje — depende do agregado de Inscrição, ainda inexistente; incremento (planejado, api#3343).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -1821,7 +1821,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
         'O envio de documentos funciona a partir de uma rede externa à Unifesspa; o endereço de envio é acessível pela internet; os arquivos são transmitidos por HTTPS, sem envio em HTTP não cifrado; o endereço de envio é individual, tem validade curta e não autoriza o envio de outro arquivo ou para outro objeto de armazenamento.',
     verificacao:
-        'Testes em ambiente de homologação a partir de rede externa à Unifesspa; verificação da transmissão por HTTPS; testes de expiração e restrição dos endereços de envio (planejados).',
+        'Testes em ambiente de homologação a partir de rede externa à Unifesspa; verificação da transmissão por HTTPS; testes de expiração e restrição dos endereços de envio (planejados, api#561).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Infraestrutura',
   },
@@ -1863,7 +1863,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O default publica o número de inscrição; ampliar para o nome abreviado dispensa justificativa; ampliar para o nome completo exige justificativa, que fica na versão publicada.',
-    verificacao: 'Validação automatizada de divulgação (planejada); revisão LGPD.',
+    verificacao: 'Validação automatizada de divulgação (planejada, api#3332); revisão LGPD.',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend; Gestor de proteção de dados',
   },
@@ -1906,7 +1906,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A nota de cada etapa com nota chega a cada inscrição pela origem que a etapa usa; toda nota individual fica registrada com autor ou arquivo e não é apagada; a nota da etapa é reprodutível a partir das notas individuais e da configuração congelada; as notas do ENEM entram pelo arquivo do INEP (UNI-REQ-0174).',
     verificacao:
-      'Teste automatizado do cálculo da nota da etapa a partir das notas individuais e dos critérios das regras filhas (planejado).',
+      'Teste automatizado do cálculo da nota da etapa a partir das notas individuais e dos critérios das regras filhas (planejado, api#3329).',
     pagina_developers: '/produto/mvp-selecao/',
     owner: 'Tech Lead',
   },
@@ -1991,7 +1991,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Endpoints administrativos respeitam UnidadesAdministradas, IsPlataformaAdmin e EscopoAuditoria.',
-    verificacao: 'testes API de autorização planejados',
+    verificacao: 'Testes da API de autorização por unidade administrada, administrador de plataforma e escopo de auditoria (planejados, api#3345).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2120,7 +2120,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'OfertaCurso aponta para LocalOferta; Campus e LocalOferta referenciam Cidade corretamente.',
-    verificacao: 'testes API planejados',
+    verificacao: 'Testes da API das referências entre OfertaCurso, LocalOferta, Campus e Cidade (planejados, api#3347).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2141,7 +2141,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Curso não carrega local; OfertaCurso carrega LocalOferta, Unidade e nível de ensino.',
-    verificacao: 'testes API planejados',
+    verificacao: 'Testes da API da separação entre Curso e OfertaCurso, com local, unidade e nível de ensino (planejados, api#3347).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2206,7 +2206,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Condição, recurso e tipo de deficiência são configurados no processo e solicitados na inscrição; o processo sem prova não oferece atendimento especializado e o formulário de inscrição dele não pergunta por atendimento nem por recursos de acessibilidade; o tipo de deficiência da reserva de vagas oferece, em processo com ou sem prova, todos os tipos ativos do cadastro institucional, congelados na publicação.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#560).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2227,7 +2227,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'TipoDocumento tem apenas código, nome, descrição, categoria e, como defaults classificatórios, formatos aceitos e tamanho máximo; esses defaults não são a regra material de runtime, que vem da exigência congelada (UNI-REQ-0066). O código segue a convenção de código de cadastro institucional, é comparado por igualdade exata na conferência de conformidade legal e, junto com nome e categoria, é congelado na versão publicada e no hash do registro da configuração publicada.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2248,7 +2248,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Configuração incoerente é bloqueada antes da publicação com erro de domínio compreensível; obrigatoriedade específica para código inexistente ou inativo é recusada, enquanto TODOS_OS_TIPOS continua válido como código universal.',
-    verificacao: 'testes de domínio planejados',
+    verificacao: 'Testes de domínio da configuração legal de obrigatoriedades (planejados, api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2291,7 +2291,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Solicitação só aceita itens do mesmo processo e tipo de deficiência sob a condição selecionada; a falta do documento de condição declarada impede o envio da inscrição de quem solicita atendimento; quem não solicita atendimento não recebe a exigência; quem declara "outra condição específica" precisa informar a condição, em até 120 caracteres.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada da solicitação de atendimento especializado (planejada, api#560) e da exigência de documento e da descrição de outra condição (planejada, api#560).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2312,7 +2312,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Inscrição permanece Enviada; pendência aparece em consulta e comprovante conforme documentos vigentes; documento não obrigatório em verificação no envio aparece como pendente e só é considerado apresentado num novo envio que inclua o arquivo verificado, dentro do período de inscrições; o arquivo ligado ao envio inicial não cria, por si só, uma correção pendente; se o prazo do formulário terminar antes da verificação, o arquivo ligado ao envio inicial permanece guardado após o prazo; se não tiver sido apresentado e tiver deixado de se aplicar, é apagado no encerramento ou cancelamento do processo seletivo, junto com as correções pendentes (planejado, api#3292); arquivo já apresentado segue a guarda legal (UNI-REQ-0131) e não é apagado nesse momento; se houver correção pendente com esse arquivo, ela e o arquivo permanecem guardados enquanto não forem apagados conforme UNI-REQ-0165, e a exigência permanece pendente se a última inscrição enviada não a atende; uma retificação que reabra o prazo permite retomar a correção pendente; no fim do prazo, a rotina marca como apresentados os arquivos que constam do último comprovante, identificados pela exigência, ocorrência e hash do arquivo.',
-    verificacao: 'Validação automatizada (planejada); teste do fim do prazo com arquivo não obrigatório ainda em verificação, distinguindo o arquivo ligado ao envio inicial daquele em uma correção pendente existente e conferindo a guarda após o prazo do arquivo ligado ao envio inicial, da correção pendente e do seu arquivo, o apagamento do arquivo não apresentado que deixou de se aplicar no encerramento ou cancelamento do processo seletivo junto com as correções pendentes (planejado, api#3292), a preservação do arquivo já apresentado conforme UNI-REQ-0131, a retomada após reabertura por retificação e a pendência apenas se a última inscrição enviada não atender à exigência (planejado, api#3264). Na API, o teste de integração Encerrar_PrazoVencido_ApresentaEPreservaOsDemaisArquivos verifica a marcação dos arquivos do último comprovante em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/EncerramentoDoPrazoTests.cs.',
+    verificacao: 'Validação automatizada (planejada, api#567); teste do fim do prazo com arquivo não obrigatório ainda em verificação, distinguindo o arquivo ligado ao envio inicial daquele em uma correção pendente existente e conferindo a guarda após o prazo do arquivo ligado ao envio inicial, da correção pendente e do seu arquivo, o apagamento do arquivo não apresentado que deixou de se aplicar no encerramento ou cancelamento do processo seletivo junto com as correções pendentes (planejado, api#3292), a preservação do arquivo já apresentado conforme UNI-REQ-0131, a retomada após reabertura por retificação e a pendência apenas se a última inscrição enviada não atender à exigência (planejado, api#3264). Na API, o teste de integração Encerrar_PrazoVencido_ApresentaEPreservaOsDemaisArquivos verifica a marcação dos arquivos do último comprovante em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/EncerramentoDoPrazoTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2333,7 +2333,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Mesmo CPF não duplica candidato; inscrição carrega cpf_hash derivado.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#571).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2375,7 +2375,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'As cinco invariantes existem como migrations e testes automatizados.',
-    verificacao: 'Validação automatizada (planejada).',
+    verificacao: 'Validação automatizada (planejada, api#572).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2396,7 +2396,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Violação de trigger retorna mensagem segura ao usuário e detalhe técnico apenas em log interno.',
-    verificacao: 'testes API erro 422 planejados',
+    verificacao: 'Testes da API para erro 422 em violação de trigger (planejados, api#573).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2417,7 +2417,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Toda alteração em unicidade, validação documental, versão publicada, documentos, atendimento, LGPD ou publicação ajusta teste correspondente.',
-    verificacao: 'testes API/integração planejados',
+    verificacao: 'Testes da API e de integração das regras que determinam o resultado (planejados, api#577).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend',
   },
@@ -2585,7 +2585,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Aplicabilidade obrigatória ∈ {GERAL, CONDICIONAL}; GERAL não convive com condição viva; condição exige CONDICIONAL; publicar exigência CONDICIONAL sem condições que determina resultado é bloqueado.',
-    verificacao: 'Teste automatizado (aplicabilidade e validação de publicação) (planejado).',
+    verificacao: 'Teste automatizado (aplicabilidade e validação de publicação) (planejado, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2606,7 +2606,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'exigencia_id presente e estável na versão publicada; correlação por exigencia_id no caso comum e por (exigencia_id, tipoEntidade, entidade_id) quando repetePorEntidade está ativo; paridade célula a célula por essa identidade; duas ou mais exigências do mesmo tipo resolvem de forma determinística pelo dado do candidato.',
-    verificacao: 'Teste automatizado (paridade por exigencia_id) (planejado).',
+    verificacao: 'Teste automatizado (paridade por exigencia_id) (planejado, api#551 e api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2627,7 +2627,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       '≥1 base RESOLVIDO de qualquer das cinco abrangências para quem determina resultado; só-PENDENTE bloqueia a publicação; rebaixar, reassociar ou remover a única base RESOLVIDO é apanhado na publicação; só bases RESOLVIDO congelam.',
-    verificacao: 'Teste automatizado (validação de base legal na publicação) (planejado).',
+    verificacao: 'Publicação bloqueada por exigência sem base legal: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ProcessoSeletivoPublicarExigenciasDocumentaisTests.cs, teste Publicar_ExigenciaSemBaseLegal_BloqueiaComConformidadeInsuficiente; Conformidade reprova base legal pendente: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ProcessoSeletivoPublicarExigenciasDocumentaisTests.cs, teste AvaliarConformidade_ExigenciaComBasePendente_ItemReprova; Conformidade aceita base legal resolvida: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ProcessoSeletivoPublicarExigenciasDocumentaisTests.cs, teste AvaliarConformidade_ExigenciaComBaseResolvida_ItemSatisfeito.',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2648,7 +2648,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Maior vigência (instante da divulgação, nunca anterior à da versão anterior) ≤ instante, e não a data que o documento declara; empate resolvido pelo número da versão, único por processo; ausência exposta quando não há publicação vigente; o ato preserva a versão publicada que o governou, imutável; coerência de processo.',
-    verificacao: 'Teste automatizado (seletor de versão publicada; reprodução do resultado por instante) (planejado).',
+    verificacao: 'Seletor resolve versão pela maior vigência anterior ou igual ao instante: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/ProcessosSeletivos/VersaoVigentePorInstantePersistenciaTests.cs, teste ObterVersaoVigente_ResolveMaiorVigenciaAntesOuIgualAoInstante; Reprodução do resultado por instante e demais fronteiras do seletor (planejado, api#550).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2669,7 +2669,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'O dado carrega a identidade fiel (cópia dos dados de origem), imutável após o registro; recodificar ou desativar a oferta atual não muda a validação; o aninhamento de tipo de deficiência sob a condição PcD permanece definido pela identidade congelada (ADR-0067).',
-    verificacao: 'Teste automatizado (identidade congelada do atendimento) (planejado).',
+    verificacao: 'Teste automatizado (identidade congelada do atendimento) (planejado, api#551).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2690,7 +2690,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Runtime lê apenas a versão publicada e os dados atuais; imunidade verificada por matriz comportamental (por superfície de configuração e atributo lido, com contraprova observável); a reavaliação por instante histórico reflete a publicação da época; verificação estática de que a validação em runtime não referencia as tabelas vivas de configuração.',
-    verificacao: 'Teste automatizado (imunidade da validação; matriz comportamental) (planejado).',
+    verificacao: 'Teste automatizado (imunidade da validação; matriz comportamental) (planejado, api#552).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2711,7 +2711,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Versão publicada ausente, inexistente ou sem o bloco de exigências produz erro nomeado; item malformado ou semanticamente inválido ou condição de aplicação malformada ou semanticamente inválida produz erro nomeado, no envio e no acompanhamento; a validação semântica usa o vocabulário congelado na versão publicada, nunca o catálogo global vivo (retirar valor ou alterar binding no catálogo não muda a avaliação de edital publicado); o veredito coincide com o da validação de publicação; condição de aplicação válida não levanta erro.',
-    verificacao: 'Teste automatizado (contrato da versão publicada; paridade com a validação de publicação) (planejado).',
+    verificacao: 'Teste automatizado (contrato da versão publicada; paridade com a validação de publicação) (planejado, api#553).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2973,7 +2973,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Conjunto fechado de seis operadores (IGUAL/DIFERENTE, EM/NAO_EM, MAIOR_IGUAL/MENOR_IGUAL) com matriz operador×domínio (booleano só IGUAL/DIFERENTE; numérico +MAIOR_IGUAL/MENOR_IGUAL; categórico +EM/NAO_EM) e valor compatível com o domínio; DIFERENTE/NAO_EM aceitos onde IGUAL/EM valem; NAO_EM [] verdadeiro e EM [] falso com dado resolvido; MODALIDADE/CONDICAO_ATENDIMENTO multivalorados com IGUAL=pertinência, EM=interseção e negações por complemento; precedência ternária normativa — numa alternativa de condições E, FALSO vence INDETERMINADO (uma condição falsa torna a alternativa de condições falsa mesmo com outra indeterminada); entre as alternativas de condições, VERDADEIRO vence (satisfeito), senão INDETERMINADO se alguma alternativa de condições é indeterminada, senão FALSO; dado não resolvido resolve INDETERMINADO e mantém a exigência pendente (nunca descartada); condição que referencia dado de resolução posterior à fase é recusada no cadastro.',
     verificacao:
-      'Teste automatizado (matriz operador×domínio×valor; tabela-verdade de ausência com propagação em E e entre alternativas; multivalorados e complemento; verificação da fase) (planejado).',
+      'Condição de exigência com dado de fase posterior é recusada: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/FaseEfetivaDosDadosTests.cs, teste DadoDaHabilitacao_EmExigenciaDaInscricao_Recusa; Matriz operador por domínio e valor; tabela-verdade de ausência em E e alternativas; multivalorados e complemento (planejado, api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2995,7 +2995,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Dado carrega origem, cardinalidade, ponto de resolução e binding; os valores de domínio de dado escolhido numa lista têm código único por dado e descrição, obrigatória para dados declarados; um novo dado é usável na condição de aplicação sem alteração de código; a origem não ramifica o resolvedor.',
     verificacao:
-      'Teste automatizado (dado novo sem alteração de código; descrição por valor exigida; projeção do domínio) (planejado).',
+      'Teste automatizado (dado novo sem alteração de código; descrição por valor exigida; projeção do domínio) (planejado, api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3017,7 +3017,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'formatosPermitidos como lista com limite por formato opcional e limite global opcional, ou token de qualquer formato com teto default opcional, mutuamente exclusivos, congelados na exigência; limite acima de 20 MB é recusado no cadastro da exigência. Prazo sem escolha gera pendência; sem prazo não admite detalhes; com prazo exige valor, unidade, referência e efeito. A data específica sem data é recusada na gravação; data necessária do cronograma ausente impede publicação e conclusão de retificação. O documento emitido na data mínima atende, e, na contagem em meses, dia inexistente corresponde ao último dia do mês. Com mais de uma fase que coleta inscrição, o fim das inscrições é o maior término entre elas. Duas exigências distinguem laudo permanente e não permanente; tipo ausente mantém as exigências pendentes.',
     verificacao:
-      'Testes automatizados de formatos, escolhas de prazo, referências, efeitos, publicação e condições de aplicação (planejado).',
+      'Formato genérico junto com formatos específicos é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/FormatosPermitidosTests.cs, teste Criar_QualquerComFormatosEspecificos_Recusa; Prazo sem escolha que inclui detalhes é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/PrazoEValidadeDoDocumentoTests.cs, teste Criar_SemPrazoComDetalhes_Recusa; Prazo com dados incompletos é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/PrazoEValidadeDoDocumentoTests.cs, teste Criar_ComPrazoIncompleto_Recusa; Teto de 20 MB para formatos e limites (planejado, api#2055); Demais formatos, escolhas de prazo, referências, efeitos, publicação e condições de aplicação (planejado, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3039,7 +3039,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Regras de comprovação E/OU aninhadas com invariantes de cadastro (grupo não vazio; estrutura hierárquica, sem ciclo e sem compartilhamento de itens entre regras; todas as regras de um grupo na mesma fase; profundidade não limitada pela semântica; cardinalidade por tipo de regra — regra de documento N maior ou igual a 1, OU/N-de 1 a número de itens, proibida em E); tabela de decisão do E (todos os itens não aplicáveis: NÃO_APLICÁVEL; senão IMPOSSIVEL se houver impossível; senão SATISFEITO se todos os restantes satisfeitos; senão PENDENTE se houver pendente; senão INDETERMINADO); tabela de decisão do OU/N-de (todos não aplicáveis: NÃO_APLICÁVEL; SATISFEITO se satisfeitos maior ou igual a N; IMPOSSIVEL se o máximo atingível — satisfeitos mais pendentes aplicáveis mais indeterminados — for menor que N; INDETERMINADO se houver indeterminado; senão PENDENTE); impossível sinalizado (nunca pendente silencioso permanente); indeterminado na regra principal permanece pendente; OU plano preservado como caso degenerado.',
     verificacao:
-      'Teste automatizado (satisfação recursiva; tabelas de E e OU/N-de; máximo atingível; recusa de grupo vazio/ciclo; degenerado) (planejado).',
+      'Recusa de grupo de comprovação vazio: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/RegraDeComprovacaoTests.cs, teste CriarGrupo_SemItens_Recusa; Recusa de ciclo em grupo de comprovação: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/RegraDeComprovacaoTests.cs, teste CriarGrupo_ComCiclo_Recusa; Máximo atingível menor que N resulta em impossível: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoTests.cs, teste Grupo_MaximoAtingivelMenorQueN_Impossivel; Exemplo de satisfação em grupo com documentos alternativos: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoTests.cs, teste CombinacaoDeDocumentos_ApresentaSoCin_Cumpre; Grupo E com item impossível é impossível: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoTests.cs, teste GrupoDeTodos_ComItemImpossivel_EhImpossivel; Demais casos de satisfação recursiva, tabelas completas de E e OU/N-de e caso degenerado (planejado, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3061,7 +3061,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Frente e verso contam como uma apresentação; competências regulares até a referência são congeladas e omitir a mais recente deixa a identificação da apresentação exigida pendente; a lista de identificações das apresentações exigidas esperadas de ocorrência é não vazia, com identificadores únicos e tamanho igual à quantidade mínima; sem a lista, bastam N ocorrências distintas.',
     verificacao:
-      'Teste automatizado (apresentação vs arquivo; identificações das apresentações exigidas de calendário e de ocorrência) (planejado).',
+      'Competência mensal sem a mais recente permanece pendente: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_CompetenciaMensal_FaltaMaisRecentePendente; Lista de identificações de ocorrência coberta satisfaz a cardinalidade: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_OcorrenciaComLista_CobreOcorrenciasSatisfaz; Ocorrência sem lista aceita distinção pura: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_OcorrenciaSemLista_DistincaoPuraSatisfaz; Competências mensais regulares satisfazem a exigência: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_CompetenciaMensal_TresRegularesSatisfaz; Falta da competência mensal mais recente mantém pendência: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_CompetenciaMensal_FaltaMaisRecentePendente; Ocorrências esperadas identificadas satisfazem a exigência: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_OcorrenciaComLista_CobreOcorrenciasSatisfaz; Ocorrência esperada ausente mantém pendência: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_OcorrenciaComLista_FaltaOcorrenciaPendente; Ocorrências sem lista usam distinção pura: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoCardinalidadeTests.cs, teste Cardinalidade_OcorrenciaSemLista_DistincaoPuraSatisfaz; Apresentação versus arquivo e demais identificações de calendário e ocorrência (planejado, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3083,7 +3083,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'As entidades vêm das ocorrências de uma lista do formulário ou da pessoa jurídica vinculada, com os campos congelados na publicação; a apresentação satisfaz a instância certa pela identidade (exigência, tipo de entidade, instância); a condição de aplicação interna avalia atributo da entidade; o aninhamento de repetição é recusado no cadastro.',
     verificacao:
-      'Teste automatizado (correlação por instância; condição de aplicação por atributo da entidade; recusa de aninhamento) (planejado).',
+      'Testes automatizados: correlação da apresentação por instância: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoRepeticaoTests.cs, RepeticaoPorGrupo_DocumentoAssociadoAOcorrenciaCorrespondente; condição de aplicação por atributo da entidade: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoRepeticaoTests.cs, RepeticaoPorGrupo_GatilhoPorAtributoDaEntidade; recusa de repetição aninhada: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoRepeticaoTests.cs, RepeticaoDentroDeRepeticao_ViaReidratar_Recusa..',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3105,7 +3105,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Exigência satisfeita ou não aplicável, e as partes subordinadas a ela, não produzem consequência; exigência pendente, indeterminada ou impossível produz a consequência declarada, e a impossível a produz como inevitável; exigência indeterminada bloqueada não apresenta consequência; grupo que exige todos os itens considera só as consequências dos itens pendentes, indeterminados ou impossíveis, sem duplicação; grupo de alternativas tem a consequência avaliada pelo resultado do grupo, e a falta de uma alternativa não produz consequência quando outra atende ao grupo; as alternativas não produzem consequência própria; a ordem de gravidade só ordena a apresentação.',
     verificacao:
-      'Testes automatizados da produção da consequência por situação da exigência (satisfeita, não aplicável, pendente, indeterminada, impossível), da exigência indeterminada bloqueada, do grupo que exige todos os itens sem duplicação, do grupo de alternativas atendido por uma das alternativas e da gravidade usada só para ordenar (planejados).',
+      'Testes automatizados da produção da consequência por situação da exigência (satisfeita, não aplicável, pendente, indeterminada, impossível), da exigência indeterminada bloqueada, do grupo que exige todos os itens sem duplicação, do grupo de alternativas atendido por uma das alternativas e da gravidade usada só para ordenar (planejados, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3127,7 +3127,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Retirada da modalidade com condição que não alcança nenhuma modalidade ofertada é recusada na publicação; retirada da modalidade com condição que alcança todas as modalidades ofertadas também é recusada; retirada da modalidade em oferta sem ampla concorrência é recusada com o erro próprio e status 422; em toda recusa deste requisito e do UNI-REQ-0519, a consequência não é retirada nem ajustada em silêncio; oferta com ampla concorrência e condição que alcança parte das modalidades é aceita.',
     verificacao:
-      'Testes automatizados, separados, da recusa quando a condição não alcança nenhuma modalidade ofertada e da recusa quando a condição alcança todas elas, da recusa sem ampla concorrência com o erro próprio e da aceitação quando há modalidade em questão e ampla concorrência (planejados).',
+      'Testes automatizados, separados, da recusa quando a condição não alcança nenhuma modalidade ofertada e da recusa quando a condição alcança todas elas, da recusa sem ampla concorrência com o erro próprio e da aceitação quando há modalidade em questão e ampla concorrência (planejados, api#3337).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3149,7 +3149,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Retirada do acréscimo declarada onde o UNI-REQ-0501 permite, respeitadas as restrições do UNI-REQ-0070 e do UNI-REQ-0522, é aceita quando o processo oferece o acréscimo e recusada na publicação quando não oferece.',
     verificacao:
-      'Testes automatizados da aceitação com o acréscimo oferecido e da recusa sem o acréscimo no processo (planejados).',
+      'Testes automatizados da aceitação com o acréscimo oferecido e da recusa sem o acréscimo no processo (planejados, api#3337).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3193,7 +3193,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Grupo de alternativas com consequência tem base legal própria; grupo de alternativas com base legal e sem consequência é recusado; grupo que exige todos os itens com base legal própria é recusado.',
     verificacao:
-      'Testes automatizados da base legal própria do grupo de alternativas e das recusas do grupo com base legal sem consequência e do grupo que exige todos os itens com base legal própria (planejados).',
+      'Testes automatizados da base legal própria do grupo de alternativas e das recusas do grupo com base legal sem consequência e do grupo que exige todos os itens com base legal própria (planejados, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3215,7 +3215,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Consequência da ausência é aceita em banca que avalia o mérito e em que a pessoa candidata comparece; é recusada na publicação em banca cujo papel, registrado a partir do tipo, é julgar a 1ª instância, julgar a 2ª instância ou importar dados.',
     verificacao:
-      'Testes automatizados da declaração aceita nos papéis que avaliam o mérito e da recusa nos papéis de 1ª instância, 2ª instância e importação de dados (planejados).',
+      'Testes automatizados da declaração aceita nos papéis que avaliam o mérito e da recusa nos papéis de 1ª instância, 2ª instância e importação de dados (planejados, api#3324).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3237,7 +3237,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Exigência documental cuja consequência difere da ação de indeferimento de uma modalidade ofertada que ela alcança é recusada; grupo de alternativas cuja consequência difere da ação de indeferimento de uma modalidade que qualquer dos seus documentos alcança é recusado; exigência ou grupo com a mesma ação da modalidade é aceito; modalidade que não declara ação de indeferimento não entra na comparação; a retirada do acréscimo não entra na comparação (a condição de o processo oferecer o acréscimo é a do UNI-REQ-0519); a conferência ocorre na publicação e na retificação em ato único, confere as exigências antes dos grupos e reúne todas as violações.',
     verificacao:
-      'Testes automatizados, separados para exigência documental e para grupo de alternativas, da recusa por ação diferente, da aceitação por ação igual, da modalidade sem ação declarada, da retirada do acréscimo fora da comparação, da conferência na publicação e na retificação em ato único e da reunião de todas as violações (planejados).',
+      'Testes automatizados, separados para exigência documental e para grupo de alternativas, da recusa por ação diferente, da aceitação por ação igual, da modalidade sem ação declarada, da retirada do acréscimo fora da comparação, da conferência na publicação e na retificação em ato único e da reunião de todas as violações (planejados, api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3259,7 +3259,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Versão congelada conjunta autossuficiente com a regra de documento por exigência (dados, bindings, domínios, descrições, cardinalidade, origem, ponto de resolução, formatos) e o conjunto de regras (conectores, cardinalidade por regra, chave de distinção e período, ocorrências esperadas, repetição por entidade e schemas, consequência por regra, base legal própria por regra, ordem de severidade); quantidades de instâncias/apresentações ficam em runtime; conteúdo único, versionado e com hash estável; alterar catálogo vivo (incluindo consequência, ocorrências esperadas ou ordem de severidade) não altera edital publicado; é a fonte única que UNI-REQ-0063 confere em runtime.',
     verificacao:
-      'Teste automatizado (autossuficiência e completude da versão congelada conjunta; hash estável; imutabilidade a mudanças de catálogo) (planejado).',
+      'Teste automatizado (autossuficiência e completude da versão congelada conjunta; hash estável; imutabilidade a mudanças de catálogo) (planejado, api#928 e api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3281,7 +3281,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Cada cota do formulário produz dois dados independentes (elegibilidade e opt-in) — declarados, exceto a elegibilidade de escola pública, derivada da origem escolar (UNI-REQ-0148) —, os declarados selecionados sobre FatoValorDominio {id, fatoId, codigo, descricao, ordem, ativo} com unicidade (fatoId, codigo) e ordenação estável por ordem, mais binding de campo; elegibilidade sem opt-in não concorre à cota; o opt-in de escola pública é a opção pelas cotas da lei e condiciona todas elas; elegibilidade + opt-in habilita a contribuição da modalidade, cuja concorrência efetiva depende do cálculo do dado e da interseção com a oferta (UNI-REQ-0076); valores de domínio carregam descrição do significado (obrigatória para dado declarado); dados, valores e descrições congelam na publicação e não mudam em edital publicado.',
     verificacao:
-      'Teste automatizado (elegibilidade sem opt-in não concorre; elegibilidade mais opt-in concorre; domínio descritível e binding; congelamento na publicação) (planejado).',
+      'Teste automatizado (elegibilidade sem opt-in não concorre; elegibilidade mais opt-in concorre; domínio descritível e binding; congelamento na publicação) (planejado, api#927 e api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3303,7 +3303,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Cada campo/dado declara pré-condição (conjunto de condições sobre dados anteriores) no vocabulário e operadores da condição de aplicação; o grafo é acíclico e ciclo é recusado no cadastro; exclusão indígena versus quilombola é pré-condição, não código; a conferência de escola pública (egresso de escola pública e opção pelas cotas da lei) é pré-condição de todos os campos/opt-ins de cor/raça, quilombola e renda, e não da dimensão PcD; o campo com pré-condição falsa não é apresentado; o grafo de pré-condição entre FATOS congela na publicação como parte do grafo conjunto de UNI-REQ-0078, para dado de qualquer origem. A pré-condição de CAMPO do formulário (campo condicionado a dado, não dado condicionado a dado) cobre os dados de que um campo pode depender, definidos em UNI-REQ-0145 — ver também UNI-REQ-0084, imunidade do formulário após a publicação —; a lacuna explícita de UNI-REQ-0089 fica para campo condicionado a dado de integração.',
     verificacao:
-      'Teste automatizado (opt-in condicionado à elegibilidade não aparece; ciclo recusado; conferência de escola pública oculta cor/raça, quilombola e renda para quem não é EP ou não optou pelas cotas; exclusão indígena versus quilombola) (planejado).',
+      'Testes automatizados: ciclo conjunto é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/GrafoDependenciaConjuntaTests.cs, CicloConjunto_Recusado; opt-in condicionado à elegibilidade não aparece: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/ResolvedorEstadoDadosTests.cs, OptIn_SemElegibilidade_NaoAplicavel; recusa de ciclo no grafo conjunto: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadePublicabilidadeEstruturalDerivacaoEContraprovaTests.cs, PreCanon_GrafoConjuntoComCiclo; exclusão do bloco quilombola para pessoa indígena: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/ResolvedorEstadoDadosTests.cs, Indigena_BlocoQuilombolaSuprimido_CaminhoPpiSegue. Teste da conferência de escola pública que oculta cor/raça, quilombola e renda para quem não é egresso ou não optou pelas cotas (planejado, api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3325,7 +3325,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Discriminador de estado obrigatório (NÃO_APLICÁVEL/INDETERMINADO/RESOLVIDO); valor nulo sozinho não distingue NÃO_APLICÁVEL de INDETERMINADO; tabela-verdade por comparação de dado propaga o estado do dado para qualquer operador (negação não é verdadeira sobre inaplicabilidade); na alternativa de condições E o NÃO_APLICÁVEL colapsa como falso definitivo e o conjunto de condições alternativas permanece ternário; NÃO_APLICÁVEL dispensa o dependente, INDETERMINADO o mantém pendente; produtor suprimido torna o dado NÃO_APLICÁVEL imediatamente; a resposta gravada no campo/dado dependente a jusante que se tornou NÃO_APLICÁVEL é invalidada, preservando a resposta a montante que causou a transição; opcional sem resposta com a etapa concluída resolve sem valor, não bloqueia as regras seguintes e torna falso todo operador sobre ele; a publicação recusa campo com obrigatoriedade NUNCA ou QUANDO cujo dado é dependência de cálculo do dado, configurada ou do sistema, ou é citado por DIFERENTE ou NAO_EM em qualquer regra (condição de aplicação, campo, etapa ou termo), diretamente ou por meio de derivado.',
     verificacao:
-      'Teste automatizado (não-aplicável dispensa definitivo; indeterminado mantém pendente; negação sobre inaplicabilidade; distinção só pelo discriminador; invalidação de resposta obsoleta; opcional não informado com todo operador falso; recusa na publicação de campo que alimento cálculo do dado ou negação sem obrigatoriedade sempre que exibido) (planejado).',
+      'Teste automatizado (não-aplicável dispensa definitivo; indeterminado mantém pendente; negação sobre inaplicabilidade; distinção só pelo discriminador; invalidação de resposta obsoleta; opcional não informado com todo operador falso; recusa na publicação de campo que alimento cálculo do dado ou negação sem obrigatoriedade sempre que exibido) (planejado, api#3328).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3347,7 +3347,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Regra de cálculo do dado de schema fechado (lista {quando, contribui}, quando em conjunto de condições alternativas no vocabulário da condição de aplicação, sem referência entre regras; única forma incondicional = conjunto de condições alternativas de lista de alternativas de condições vazia); lista de dependências explícita igual à união dos dados citados nos quando — ausência ou excesso recusado; união idempotente das contribuições, conjunto vazio quando nenhuma aplica, código contribuído fora do domínio canônico recusado; derivado só resolve com todas as dependências RESOLVIDO/NÃO_APLICÁVEL, senão INDETERMINADO; versão semântica do interpretador congelada preserva o resultado de editais publicados.',
     verificacao:
-      'Teste automatizado (união e conjunto vazio; dependência indeterminada; código fora do domínio; imunidade à evolução do cálculo de dados por versão semântica) (planejado).',
+      'Testes automatizados: união das contribuições ativas: tests/Unifesspa.UniPlus.Regras.UnitTests/Services/CalculoDosDadosDerivadosCategoricoTests.cs, Uniao_DasRegrasAtivas; dependência indeterminada: tests/Unifesspa.UniPlus.Regras.UnitTests/Services/CalculoDosDadosDerivadosCategoricoTests.cs, DependenciaIndeterminada_Indeterminado; código fora do domínio: tests/Unifesspa.UniPlus.Regras.UnitTests/Services/CalculoDosDadosDerivadosCategoricoTests.cs, ContribuiForaDoDominio_Recusado; código de contribuição fora do domínio é recusado: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ProcessoSeletivoRegrasDerivacaoTests.cs, ParaRegrasDerivacao_ContribuiForaDoDominio_Falha. Teste da união e do conjunto vazio, da dependência indeterminada e da imunidade à evolução do cálculo de dados por versão semântica (planejado, api#927).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3369,7 +3369,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com cursos escolhidos, as modalidades concorridas são a interseção da elegibilidade com a oferta de cada curso escolhido, e o dado MODALIDADE das condições é a união delas, sem cursos não escolhidos; sem curso escolhido, vale o conjunto sobre o processo. MODALIDADE é dado DERIVADO multivalorado (cadastro como DECLARADO é recusado) com domínio canônico {AC, AC_PCD, LI_EP, LB_EP, LI_PPI, LB_PPI, LI_Q, LB_Q, LI_PCD, LB_PCD} e dependências declaradas iguais aos dados citados pelas regras das modalidades ofertadas — com a matriz completa, {PCD, CONCORRER_PCD, EGRESSO_ESCOLA_PUBLICA, CONCORRER_EP, CONCORRER_PPI, CONCORRER_Q, CONCORRER_RENDA}; toda cota da lei exige EGRESSO_ESCOLA_PUBLICA e CONCORRER_EP; AC_PCD exige elegibilidade e opt-in por deficiência e é a única ação afirmativa derivada junto de cota da lei; em processo sem cota da lei ofertada, a regra de AC_PCD não cita EGRESSO_ESCOLA_PUBLICA nem CONCORRER_EP, e as dependências declaradas são só os dados de deficiência; as regras R0–R9 (AC por conjunto de condições alternativas vazio; LB_* = comparações de dados da LI_* irmã mais CONCORRER_RENDA) e todas as linhas da matriz normativa de combinações alcançáveis são critérios de aceite, não fixtures; V é rótulo de exibição de AC_PCD (não alias; um código não canônico é recusado, não traduzido); correções editoriais do corpus assumidas (refs 2.2/3.1/3.2 deslocadas; LI_PPI/LB_PPI presentes); união restrita às modalidades ofertadas por recusa antecipada na configuração — regra que contribui código fora do domínio ofertado é recusada na publicação, não filtrada em runtime; verde de ponta a ponta (pessoa com deficiência que não é EP resolve a {AC, AC_PCD}; pessoa com deficiência EP que recusou as cotas resolve a {AC, AC_PCD}; pessoa com deficiência EP que optou pelas cotas, sem renda, resolve a {AC, LI_EP, LI_PCD, AC_PCD}; candidato sem deficiência que não optou pelas cotas resolve a {AC}; renda NÃO_APLICÁVEL mantém só as LI_*; PPI+Q simultâneos e múltiplas dimensões; expansão LB_* para LI_*).',
     verificacao:
-      'Teste automatizado / matriz de aceitação (cada combinação de respostas para o conjunto de modalidades esperado, incluindo R0–R9 e todas as linhas da matriz; AC_PCD junto de cota da lei só para a pessoa com deficiência que optou pelas cotas; MODALIDADE não declarável; V recusado como código não canônico, não traduzido; restrição pela oferta) (planejado).',
+      'Teste automatizado / matriz de aceitação (cada combinação de respostas para o conjunto de modalidades esperado, incluindo R0–R9 e todas as linhas da matriz; AC_PCD junto de cota da lei só para a pessoa com deficiência que optou pelas cotas; MODALIDADE não declarável; V recusado como código não canônico, não traduzido; restrição pela oferta) (planejado, api#927 e api#3331).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3391,7 +3391,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Grafo conjunto de quatro arestas (produção campo-dado, pré-condição, cálculo do dado, condição de aplicação) acíclico, com as etapas e os termos exigidos no formulário entre as partes da configuração; etapa cuja exibição depende de dado produzido nela ou depois dela é recusada; aresta de produção põe o campo antes do dado; fronteira do dado = produtor executado/suprimido/ultrapassado E conferência da fase satisfeita; ordem garante documento nunca antes do dado (fase mais intra-fase); parte BLOQUEADO projeta INDETERMINADO, não é solicitado como faltante e não emite/propaga consequência; conjunto de condições emissionBlocked recursivo (regra de documento bloqueada não emite; grupo bloqueado quando tem ao menos um item decisivo e todos os decisivos são recursivamente bloqueados; IMPOSSIVEL decidido emite; fronteira decisiva não vazia) compondo com a regra de UNI-REQ-0070 sobre quando a exigência produz consequência como fonte única, sem regra concorrente por ancestral; desbloqueio reavalia sem retenção; o conjunto de regras de comprovação permanece em cinco estados.',
     verificacao:
-      'Teste automatizado (aresta de produção; recusa de etapa condicionada a dado produzido nela ou depois; documento não pedido antes do dado; regra de documento bloqueada não emite e outro item emite; grupo com todos decisivos bloqueados suprime versus razão alcançada emite; impossível emite; desbloqueio reavalia) (planejado).',
+      'Testes automatizados: aresta de produção: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/GrafoDependenciaConjuntaTests.cs, Producao_CampoAntesDoDado; regra bloqueada não emite e outro item emite: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoConsequenciasAdiadasTests.cs, RegraQueAguardaDadosEmGrupoDeTodos_AdiaConsequencia_OutroItemAplica; grupo com regras decisivas bloqueadas suprime: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoConsequenciasAdiadasTests.cs, GrupoComRegrasDecisivasQueAguardamDados_AdiaConsequencia; grupo com regra decisiva avaliada emite: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoConsequenciasAdiadasTests.cs, GrupoComRegraDecisivaAvaliada_Emite; grupo impossível emite: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoConsequenciasAdiadasTests.cs, GrupoSemPossibilidadeDeCumprimento_AplicaConsequencia; desbloqueio reavalia: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/AvaliadorDaComprovacaoConsequenciasAdiadasTests.cs, DadosRecebidos_PermitemReavaliar. Teste da aresta de produção, da recusa de etapa condicionada a dado produzido nela ou depois e do documento não pedido antes do dado (planejado, api#928).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3413,7 +3413,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Estende a versão congelada autossuficiente de UNI-REQ-0071; congela vocabulário/domínios de todos os dados (inclusive DERIVADOS e o domínio canônico de MODALIDADE), dados coletados, formulários do processo com etapas e regras de campo (exibição, obrigatoriedade e opções), grafo de quatro arestas, regras de cálculo do dado, versão semântica, ordem topológica total e modalidades ofertadas; todo item da configuração com código estável e rótulo canônico serializado tipoDeNo/codigo, com o código do formulário no rótulo de etapa e campo, o termo inclusive (tipoDeNo/formulario/codigo), sem colisão entre formulários (escopo de processo implícito no envelope, sem repetir o id do processo por item; UTF-8 NFC ordinal; não runtime); chave total (faseTopologica, ordem, rótulo canônico); canonicalização com as chaves fechadas da spec (arestas por (tipoAresta, origem, destino); comparação de dado (fato, operador, valorCanônico); EM/NAO_EM ordenado sem duplicatas; alternativa de condições/conjunto de condições alternativas ordenados; regra (contribui, dnf)); V é rótulo de exibição de AC_PCD, não alias — código não canônico é recusado, não traduzido; schema_version seleciona o perfil JSON canônico byte a byte (chaves ordenadas, NFC, escapes e controles fixos, ausência distinta de null, null em opcional não anulável recusado, número canônico); publicação recusa código duplicado, mais de um binding ativo por derivado, referência fora da versão congelada, ciclo, dependência não declarada, código não canônico e colisão de rótulo canônico; mudança no vivo não altera edital publicado.',
     verificacao:
-      'Teste automatizado / teste de resultado esperado (hash idêntico a permutação de cada conjunto — itens da configuração, arestas inclusive mesmo par com tipoAresta distinto, dependências, EM/NAO_EM, comparações de dados, alternativas de condições, regras, oferta, V recusado como código não canônico (rótulo, não alias), Unicode escapado versus literal, caracteres de controle, números equivalentes; recusa de null inválido e de colisão de rótulo canônico; imutabilidade a mudanças de catálogo) (planejado).',
+      'Testes automatizados: números equivalentes geram mesmo hash: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/HashCanonicalComputerAdr0100Tests.cs, SerializeDecimalCanonical_RepresentacoesEquivalentes_ProduzMesmoHash. Teste de resultado esperado do hash idêntico à permutação de cada conjunto — itens da configuração, arestas inclusive mesmo par com tipoAresta distinto, dependências, EM/NAO_EM, comparações de dados, alternativas de condições, regras e oferta —, da recusa de V como código não canônico, de Unicode escapado versus literal, caracteres de controle, números equivalentes, null inválido e colisão de rótulo canônico, e da imutabilidade a mudanças de catálogo (planejado, api#928 e api#3335).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3435,7 +3435,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação recusa mais de um campo produtor do mesmo dado no processo, em qualquer dos formulários do processo (UNI-REQ-0144), dado de pré-condição fora dos admitidos por UNI-REQ-0145 (como dado de integração externa — ver UNI-REQ-0089; a resposta importada do arquivo de importação é admitida), campo fora do universo do processo, ou campo dependente ordenado antes do seu produtor; a versão congelada publicada carrega o formulário congelado (campo, dado produzido, ordem, pré-condição); alterar o cadastro vivo do formulário depois de publicado não muda a versão congelada de uma versão já publicada; o rascunho de cada formulário do processo usa sempre a versão atual do processo, e quem continua depois de uma retificação vê o formulário novo (respostas a perguntas removidas não são mais válidas, perguntas novas obrigatórias ficam pendentes, oferta ou 2ª opção não admitida pela versão nova são retiradas, e arquivo enviado para documento que a versão nova deixou de exigir não conta mais, sem ser apagado — UNI-REQ-0168 —, e o candidato é avisado, ao validar a inscrição, de que houve mudança — UNI-REQ-0212); a partir do primeiro envio a versão fica imutável na própria inscrição, inclusive na correção, independentemente de retificações publicadas depois. A publicação do processo de resultado importado sem a declaração dos relatórios (leiaute e versão) e da primeira fase depois da importação é recusada; com a declaração, os dados dos relatórios ficam na versão congelada e a pré-condição de campo sobre eles é aceita.',
     verificacao:
-      'A adoção da versão atual pelo rascunho e a preservação da versão enviada são verificadas por AdocaoDaVersaoAtualPeloRascunhoTests.Rascunho_AdotaAVersaoAtual_EOPrimeiroEnvioACongela. Teste automatizado (as quatro recusas de publicação; a estrutura da cópia da configuração guardada na publicação, conferida contra um processo real publicado; nenhuma leitura feita durante o uso do sistema consulta a configuração em edição; rascunho que passa à versão nova após retificação, com respostas removidas, pendências novas e opções retiradas; versão da inscrição enviada imutável mesmo após retificação publicada depois do envio) (planejado).',
+      'Testes automatizados: adoção da versão atual pelo rascunho e congelamento no primeiro envio: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/AdocaoDaVersaoAtualPeloRascunhoTests.cs, Rascunho_AdotaAVersaoAtual_EOPrimeiroEnvioACongela. Teste das quatro recusas de publicação, da estrutura da cópia da configuração guardada na publicação conferida contra um processo real publicado, de que nenhuma leitura durante o uso consulta a configuração em edição, do rascunho que passa à versão nova após retificação com respostas removidas, pendências novas e opções retiradas, e da imutabilidade da inscrição enviada após retificação posterior (planejado, api#2229 e api#3334).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3457,7 +3457,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'PCD_PURO usa o mesmo mecanismo de remanejamento de AC_PCD com critério composto só por "é pessoa com deficiência" e "optou por concorrer à cota", sem comparação de dado de escola pública; um candidato PcD egresso de escola pública satisfaz PCD_PURO mas não satisfaz AC_PCD, provando que o conjunto de condições é de dado diferente; todo candidato que satisfaz AC_PCD também satisfaz PCD_PURO, por ser estritamente mais permissiva. A base legal institucional que sustenta a reserva fora do contexto da Lei de Cotas é decisão própria, a confirmar antes de publicar um processo real sob esta modalidade.',
     verificacao:
-      'Teste automatizado (mecanismo idêntico ao de AC_PCD; critério com exatamente dois comparações de dados; diferença de conjunto de condições provada com candidato real; AC_PCD estritamente mais restritiva que PCD_PURO) (planejado).',
+      'Teste automatizado (mecanismo idêntico ao de AC_PCD; critério com exatamente dois comparações de dados; diferença de conjunto de condições provada com candidato real; AC_PCD estritamente mais restritiva que PCD_PURO) (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3479,7 +3479,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A condição de um termo congela na versão congelada e respeita a ordem e a ausência de ciclo do grafo de coleta; a avaliação da condição de um termo, sobre respostas simuladas, dá o termo como aplicável só ao candidato cujas respostas a satisfazem; a publicação recusa termo exigido incompleto (versão não resolvida, ou forma de aceite ainda A_DEFINIR — só REGISTRO_DIGITAL_SEM_LOG_IP e REGISTRO_DIGITAL_COM_LOG_IP são formas resolvidas e publicáveis); a promoção de rascunho para versão recusa rascunho órfão, sem texto, sem base legal ou não marcado REVISADO; editar texto ou base legal de um rascunho já REVISADO limpa a marca e devolve o rascunho a EM_ELABORACAO — a promoção nunca aceita revisão referente a um conteúdo diferente do que está sendo promovido; a versão congelada publicada carrega, por termo exigido, um identificador próprio da exigência, a fase, a obrigatoriedade, a forma de aceite, o texto, a base legal e o hash da versão vigente no momento do congelamento; alterar o catálogo (incluindo fase, obrigatoriedade e forma de aceite) depois de publicar não afeta processo já publicado; a transição de rascunho para revisado só é gravada por um procedimento de conferência que registra o ator explícito da chamada, nunca por escrita direta da aplicação, que também não tem privilégio para reatribuir o rascunho a outro termo do catálogo; a estrutura aceita termo em fase de dono institucional diferente da Seleção sem exigir nem inventar o conteúdo do termo dessa fase; nenhum critério deste requisito cobre apresentar o termo ao candidato, bloquear a fase até o aceite, ou persistir evidência de aceite — isso é UNI-REQ-0091.',
     verificacao:
-      'Teste automatizado (imutabilidade de versão promovida; recusa de termo incompleto na publicação; promoção recusa rascunho não revisado; privilégio de coluna barra escrita direta de aplicação na marca de revisão; congelamento da forma de aceite/texto/base legal/hash na versão congelada; condição do termo congelada na versão congelada; recusa de condição que cita dado posterior ou forma ciclo; aplicabilidade do termo avaliada sobre respostas simuladas) (planejado).',
+      'Testes automatizados: promoção recusa rascunho não revisado: tests/Unifesspa.UniPlus.Configuracao.Application.UnitTests/Commands/PromoverVersaoTermoConsentimentoCommandHandlerTests.cs, Handle_RascunhoNaoRevisado_RetornaErroSemPersistir; promoção recusa rascunho não revisado: tests/Unifesspa.UniPlus.Configuracao.IntegrationTests/TermosConsentimento/TermoConsentimentoEndpointTests.cs, Promover_SemRevisar_Retorna422. Teste da imutabilidade de versão promovida, da recusa de termo incompleto na publicação, do privilégio de coluna que barra escrita direta na marca de revisão, do congelamento da forma de aceite, texto, base legal, hash e condição, da recusa de condição que cita dado posterior ou forma ciclo e da aplicabilidade do termo sobre respostas simuladas (planejado, api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3501,7 +3501,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A versão congelada publicada carrega um identificador presente e não nulo em cada componente de nota e em cada verificação de modalidade, correspondendo 1:1 à linha viva de origem; ao republicar o mesmo processo (retificação) sem excluir/recriar a linha, o identificador permanece igual entre as duas versões da versão congelada, enquanto os demais campos mutáveis (rótulo, forma) podem divergir; um componente importado sem critério de avaliação próprio também carrega identificador, mesmo não aparecendo no bloco de critérios.',
     verificacao:
-      'Teste automatizado (identificador presente e correspondente 1:1 em componentes e verificações; identidade preservada e conteúdo divergente entre duas versões do mesmo processo retificado; componente importado sem critério ainda carrega identificador) (planejado).',
+      'Teste automatizado (identificador presente e correspondente 1:1 em componentes e verificações; identidade preservada e conteúdo divergente entre duas versões do mesmo processo retificado; componente importado sem critério ainda carrega identificador) (planejado, api#3335).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3565,7 +3565,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação recusa processo cuja oferta de vagas contenha PCD_PURO e qualquer uma das oito cotas reservadas da Lei 12.711 ou AC_PCD, com erro nomeado — o invariante vale por processo, não por curso; vaga conflitante já removida (soft-deletada) não dispara a recusa; processo que oferta só PCD_PURO com a ampla concorrência publica normalmente, assim como processo da Lei de Cotas que nunca ofertou PCD_PURO; ofertar as vagas suplementares institucionais junto com PCD_PURO não é recusado; migrar um processo de PCD_PURO para uma cota da Lei (removendo uma e adicionando a outra) é aceito — a regra recusa a coexistência, não a mudança de modalidade em si.',
     verificacao:
-      'Teste automatizado (as nove modalidades excluídas recusam publicação individualmente, com o mesmo erro nomeado; conflito detectado mesmo em oferta de curso diferente; conflito soft-deletado não dispara a recusa; processo real com PCD_PURO e ampla concorrência publica; processo real da Lei de Cotas sem PCD_PURO publica; falso positivo das vagas suplementares institucionais não dispara; migração de família aceita) (planejado).',
+      'Teste automatizado (as nove modalidades excluídas recusam publicação individualmente, com o mesmo erro nomeado; conflito detectado mesmo em oferta de curso diferente; conflito soft-deletado não dispara a recusa; processo real com PCD_PURO e ampla concorrência publica; processo real da Lei de Cotas sem PCD_PURO publica; falso positivo das vagas suplementares institucionais não dispara; migração de família aceita) (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3607,7 +3607,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'Antes de publicar um processo real sem nenhuma cota da Lei 12.711/2012, provar automaticamente que: a proposta de regras de cálculo do dado para a oferta {AC, AC_PCD} cita só os dados de deficiência; a lista de dependências declaradas coincide com esses dados; o processo publica sem coletar a origem escolar (UNI-REQ-0148) nem os opt-ins das cotas; e MODALIDADE resolve a {AC, AC_PCD} para a pessoa com deficiência que opta por concorrer como tal e a {AC} para os demais candidatos.',
-    verificacao: 'Teste automatizado do cálculo do dado de MODALIDADE em processo que oferta só AC e AC_PCD (planejado).',
+    verificacao: 'Teste automatizado do cálculo do dado de MODALIDADE em processo que oferta só AC e AC_PCD (planejado, api#3331).',
     pagina_developers: '/produto/mvp-selecao/',
     owner: 'Tech Lead',
   },
@@ -3629,7 +3629,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'AC_I e AC_Q compõem o total de vagas ofertado (SUPLEMENTAR_AO_TOTAL), nunca uma composição que retire vaga de outra modalidade; o critério de elegibilidade é autodeclaração étnico-comunitária mutuamente exclusiva (indígena e quilombola nunca coexistem na mesma autodeclaração) mais opção expressa, sem comparação de dado de escola pública nem de renda; nenhum processo fora do PSIQ oferta AC_I/AC_Q hoje; a base legal cita a Resolução nº 532/2021, art. 2º; a coexistência com as cotas da Lei 12.711, se um dia ocorrer, segue UNI-REQ-0142.',
     verificacao:
-      'Teste automatizado (AC_I/AC_Q somam ao total sem retirar vaga de outra modalidade; autodeclaração indígena e quilombola mutuamente exclusivas; critério sem comparação de dado de escola pública/renda; PSIQ é o único processo que oferta as duas) (planejado).',
+      'Teste automatizado (AC_I/AC_Q somam ao total sem retirar vaga de outra modalidade; autodeclaração indígena e quilombola mutuamente exclusivas; critério sem comparação de dado de escola pública/renda; PSIQ é o único processo que oferta as duas) (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -3650,7 +3650,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A apuração de um componente configurado como correção humana dupla deve seguir, sem re-litigar: média simples com dois corretores; limiar de discrepância de 30% da nota máxima do componente, proporcional à escala; exclusão da nota mais distante da do terceiro corretor com três corretores; substituição (não soma) da nota do terceiro corretor pela do quarto em caso de empate exato, recursiva para quinto corretor e seguintes; escopo restrito a componentes de correção humana subjetiva, nunca a componentes objetivos corrigidos por gabarito; obrigatória na redação, na carta de intenção e na prova discursiva; limiar fixo em todos os processos; na prova discursiva, o corretor vê só o número de inscrição do candidato, sem nota anterior nem notas dos outros corretores, nem depois de concluir a própria correção; o sinalizador "exige correção independente" é do tipo de etapa; o mínimo de integrantes da banca é o maior entre o quórum e o número de corretores da regra.',
-    verificacao: 'Teste automatizado da apuração em cada caso da regra (planejado).',
+    verificacao: 'Teste automatizado da apuração em cada caso da regra (planejado, api#44).',
     pagina_developers: '/produto/mvp-selecao/',
     owner: 'Tech Lead',
   },
@@ -3841,7 +3841,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A apuração marca a condição do INEP de cada inscrição como cumprida, não cumprida (com motivo) ou em apuração, a partir do retorno vigente do INEP; quem fica homologado segue a regra do edital (UNI-REQ-0265).',
     verificacao:
-      'Teste automatizado com as personas fictícias: pessoa com notas válidas, pessoa ausente em um dia de prova e pessoa fora do retorno (planejado).',
+      'Teste automatizado com as personas fictícias: pessoa com notas válidas, pessoa ausente em um dia de prova e pessoa fora do retorno (planejado, api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3864,7 +3864,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A classificação não inicia sem o resultado final da homologação das inscrições e só inclui inscrições homologadas; a não homologada no resultado final é eliminada sem outro ato.',
     verificacao:
-      'Teste automatizado da publicação nas duas configurações da fase e da recusa de iniciar a classificação sem o resultado final (planejado).',
+      'Teste automatizado da publicação nas duas configurações da fase e da recusa de iniciar a classificação sem o resultado final (planejado, api#1222 e api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3886,7 +3886,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação é recusada e informa quantos conflitos estão pendentes em cada edição, sem identificar as pessoas, e a página de erro correspondente é publicada no portal.',
     verificacao:
-      'Teste automatizado da recusa com conflito pendente e da publicação depois da decisão (planejado).',
+      'Teste automatizado da recusa com conflito pendente e da publicação depois da decisão (planejado, api#1222).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3908,7 +3908,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Quando só uma das linhas traz as notas do candidato, a decisão escolhe essa linha; quando as duas trazem notas, inclusive em novo retorno que mantém o conflito, a decisão escolhe a linha de nota maior. A decisão é aceita de titular da banca de homologação das inscrições, exige justificativa e é registrada com autor e data sem alterar a importação de notas do ENEM; a nota é calculada pela linha escolhida; a troca é aceita até a publicação do resultado que usa a nota e recusada depois; não há operação que aceite nota digitada; reimportar o mesmo arquivo mantém a decisão e um arquivo diferente não a herda; nenhum nome ou CPF das linhas em conflito é guardado.',
     verificacao:
-      'Testes automatizados com arquivos sintéticos gerados com as personas fictícias: decisão com uma linha com notas e outra sem, conflito com as duas linhas com notas (vale a mais favorável), novo retorno que mantém o conflito, recusa sem justificativa, troca antes e depois da publicação, reimportação e arquivo diferente; teste da tela de comparação (planejados).',
+      'Testes automatizados com arquivos sintéticos gerados com as personas fictícias: decisão com uma linha com notas e outra sem, conflito com as duas linhas com notas (vale a mais favorável), novo retorno que mantém o conflito, recusa sem justificativa, troca antes e depois da publicação, reimportação e arquivo diferente (planejados, api#3327); teste da tela de comparação (planejado, web#1391).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3930,7 +3930,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação é recusada e informa as edições sem consulta válida, sem identificar as pessoas, inclusive quando o envio é anterior ao fim das inscrições ou a importação é anterior ao último envio; o retorno idêntico importado depois do envio é aceito; edição sem inscrito não é exigida; a página de erro correspondente é publicada no portal.',
     verificacao:
-      'Teste automatizado da recusa com edição sem retorno, com envio anterior ao fim das inscrições e com importação anterior ao último envio, e da publicação com todas as edições consultadas, inclusive com retorno idêntico ao anterior e com edição admitida sem inscrito (planejado).',
+      'Teste automatizado da recusa com edição sem retorno, com envio anterior ao fim das inscrições e com importação anterior ao último envio, e da publicação com todas as edições consultadas, inclusive com retorno idêntico ao anterior e com edição admitida sem inscrito (planejado, api#1222 e api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -3996,7 +3996,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A tela de configuração oferece, para cada fase, somente pessoas ativas, que aceitaram o papel (UNI-REQ-0263) e podem assinar pela unidade dela e permite definir a ordem, inclusive pelo teclado; a mesma pessoa não aparece duas vezes na lista; a emissão é recusada quando a fase não tem assinantes; a permissão de publicar o documento da fase segue o UNI-REQ-0381. Quando o sistema gerar documento de etapa, ele usa os assinantes e a unidade da fase declarada pela etapa.',
     verificacao:
-      'Testes automatizados da lista por fase, da ordem, da repetição e da recusa de emissão sem assinantes; E2E da configuração (planejado).',
+      'Testes automatizados: ordem da lista de assinantes: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/RegrasDosAssinantesTests.cs, Lista_GuardaAOrdemDeclarada; recusa de assinante repetido: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/RegrasDosAssinantesTests.cs, PessoaRepetida_ERecusadaNoCaminhoDaSegunda; recusa de emissão sem assinantes: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/ConferenciaDosAssinantesNaEmissaoTests.cs, EmissaoSemAssinantes_ERecusada; lista distinta por fase: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/RegrasDosAssinantesTests.cs, MesmaPessoaEmFasesDiferentes_EAceita. Teste da configuração de assinantes por fase na interface (planejado, web#1915).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4018,7 +4018,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Exemplo: quem está no CEPS não assina documento de fase da CGA quando as duas unidades são do mesmo nível, e a recusa ocorre tanto ao configurar quanto ao emitir; a pessoa que muda de unidade, ou a retificação que troca a unidade de fase que ainda não começou (UNI-REQ-0333), faz a emissão seguinte ser recusada até a lista ser ajustada; a recusa indica a posição na lista, sem expor o nome.',
     verificacao:
-      'Testes automatizados da recusa nos dois momentos, com mudança da pessoa, da estrutura e da unidade da fase, e da publicação de documento já emitido depois da mudança da pessoa ou da estrutura (planejado).',
+      'Testes automatizados: recusa na configuração por falta de autoridade: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/RegrasDosAssinantesTests.cs, PessoaSemAutoridade_ERecusada; recusa de emissão após transferência da pessoa: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/ConferenciaDosAssinantesNaEmissaoTests.cs, PessoaTransferida_ERecusadaPelaPosicaoSemONome; recusa de emissão após inativação de unidade intermediária: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Assinantes/ConferenciaDosAssinantesNaEmissaoTests.cs, UnidadeIntermediariaInativada_FazAEmissaoSerRecusada. Teste da recusa após mudança da unidade da fase e da publicação de documento já emitido depois da mudança da pessoa ou da estrutura (planejado, api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -4040,7 +4040,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O PDF traz as colunas da política de divulgação da versão publicada, rodapé com data, nomes na ordem e município, e estrutura acessível para leitor de tela; quando a política exibe o nome, a pessoa com nome social aparece por ele; cada emissão guarda os nomes usados, e uma alteração posterior do cadastro não muda o documento emitido.',
     verificacao:
-      'Testes automatizados do conteúdo do arquivo, do nome social e da ausência de CPF, validação de acessibilidade do PDF e teste de acesso ao arquivo não publicado (planejado).',
+      'Testes automatizados do conteúdo do arquivo, do nome social e da ausência de CPF, validação de acessibilidade do PDF e teste de acesso ao arquivo não publicado (planejado, api#3111 e api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -4062,7 +4062,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação sem emissão e a de emissão substituída são recusadas, e a correção do ato exige nova emissão; a tela mostra os assinantes da emissão em modo leitura. A forma de conferir que o arquivo enviado veio da emissão depende do teste com assinaturas gov.br em sequência; se o teste não comprovar uma conferência segura, este requisito é revisto antes de ser implementado. Nesta etapa, o sistema não confere quantas pessoas assinaram: isso é responsabilidade de quem coleta.',
     verificacao:
-      'Prova de conceito com duas assinaturas gov.br em sequência e testes automatizados das recusas de publicação (planejado).',
+      'Prova de conceito com duas assinaturas gov.br em sequência e testes automatizados das recusas de publicação (planejado, api#3110 e api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4084,7 +4084,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Fernanda e Leandro constam como homologados, e Marlene, como não homologada; a lista não é fechada com pendência nem com as inscrições abertas; com retificação publicada e ainda não confirmada, fechar, emitir e publicar são recusados e a tela indica se é preciso aguardar ou a quem recorrer; a nova importação depois de fechar faz a emissão e a publicação serem recusadas até fechar de novo; depois da primeira publicação, inclusive aguardando confirmação, fechar é recusado; a correção do ato mantém a mesma lista.',
     verificacao:
-      'Testes automatizados do fechamento, das pendências, das inscrições abertas, da retificação pendente, da lista defasada e da correção do ato (planejado).',
+      'Testes automatizados do fechamento, das pendências, das inscrições abertas, da retificação pendente, da lista defasada e da correção do ato (planejado, api#2327 e api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4129,7 +4129,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação e a retificação de processo sem a fase ou sem a banca de homologação das inscrições são recusadas, inclusive na importação externa, e o painel de conformidade aponta a pendência; a recusa da fase ausente aparece antes da recusa do resultado; a fase sem resultado é recusada; o processo de importação externa não é dispensado da fase nem da banca; a regra não depende do tipo de processo.',
     verificacao:
-      'Testes automatizados da publicação, da retificação e do painel de conformidade, com inscrição no sistema, com importação de exame e com importação externa (planejado).',
+      'Testes automatizados da publicação, da retificação e do painel de conformidade, com inscrição no sistema, com importação de exame e com importação externa (planejado, api#2322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4151,7 +4151,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O administrador monta a regra com grupos de condições e alternativas; a inscrição que cumpre um grupo é homologada, e a que não pode mais cumprir nenhum é não homologada, com as condições não cumpridas como motivo; a lista não fecha com condição em apuração em nenhuma inscrição; a condição em que a pessoa não se enquadra conta como cumprida; a regra sem resultado apontado é recusada, e só o resultado apontado publica a lista; a fase sem condição homologa toda inscrição enviada, e o painel de conformidade avisa; a publicação e a retificação com condição que o sistema ainda não apura são recusadas; mudar a regra depois da publicação exige retificação, e depois do resultado definitivo é recusado; nenhuma regra depende do tipo de processo.',
     verificacao:
-      'Testes automatizados da avaliação da regra com uma condição, com grupos e com alternativas, da regra vazia, da recusa de condição não disponível e do congelamento na versão (planejado).',
+      'Testes automatizados da avaliação da regra com uma condição, com grupos e com alternativas, da regra vazia, da recusa de condição não disponível e do congelamento na versão (planejado, api#2327 e api#2322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4376,7 +4376,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Aplicar o modelo copia para o processo uma regra por condição de atendimento, na fase de inscrição; toda condição do catálogo, exceto lactante e pessoa idosa, pede o laudo médico, lactante pede a certidão de nascimento da criança, pessoa idosa não gera exigência documental, e quem não precisa de atendimento não recebe exigência; a alteração feita pelo administrador vale só para o processo; reaplicar o modelo substitui os documentos de inscrição, inclusive os ajustados; condição não ofertada não gera exigência; quem declara duas condições comprova as duas; o processo sem a base legal resolvida não é publicado; sem o documento de condição declarada, a inscrição de quem solicita atendimento não é enviada.',
-    verificacao: 'Validação automatizada da aplicação do modelo e do passo de documentos por condição (planejada).',
+    verificacao: 'Validação automatizada da aplicação do modelo e do passo de documentos por condição (planejada, api#3335).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'PO; Equipe backend',
   },
@@ -4397,7 +4397,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
       'O arquivo com ameaça reconhecida é recusado; o formulário preenchível, o PDF com ação de abertura que ajusta o zoom ou abre o diálogo de impressão e o PDF protegido só contra edição ou impressão são aceitos; o arquivo com outro arquivo protegido por senha dentro e o arquivo cujo conteúdo interno passa do limite de varredura são recusados com a mensagem da verificação de segurança; o PDF que exige senha para abrir é recusado com a mensagem própria; a falha na atualização da base de ameaças não recusa nem bloqueia o envio, e a base com mais de três dias sem atualização gera alerta à infraestrutura; o arquivo já aprovado não é verificado de novo quando a base é atualizada.',
-    verificacao: 'Validação automatizada do verificador com arquivo de teste de vírus padrão, PDF com ação de abertura, PDF com senha de abertura, PDF com senha só de proprietário e ZIP com senha anexado a um PDF (planejada).',
+    verificacao: 'Validação automatizada do verificador com arquivo de teste de vírus padrão, PDF com ação de abertura, PDF com senha de abertura, PDF com senha só de proprietário e ZIP com senha anexado a um PDF (planejada, api#3342).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Infraestrutura',
   },
@@ -4419,7 +4419,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O envio de uma edição lista o CPF de cada inscrição enviada do processo que a escolheu; o retorno no formato escolhido grava as cinco notas e as presenças de cada candidato encontrado; sem inscrição enviada na edição, o envio é recusado; o processo sem edital divulgado não tem envio nem importação; o arquivo de outra estrutura, ou com código de situação além de presente e ausente, é recusado sem gravar nada; reimportar o arquivo que já vale não duplica, e reimportar um arquivo anterior da edição faz ele voltar a valer; o inscrito ausente do arquivo, a linha de CPF que não é inscrito e o CPF de inscrito em duas linhas diferentes aparecem no resultado sem interromper a importação; o resultado lista quem faltou a alguma prova, com as provas; o inscrito afetado aparece com número de inscrição, nome, CPF mascarado e cursos, e a linha sem inscrito com o número da linha, o CPF mascarado e o nome e o sexo do arquivo; o sexo diferente de feminino e masculino recusa o arquivo; o envio e a importação mostram o nome de quem agiu; a nota da etapa é a média ponderada pelos pesos do grupo do curso no edital divulgado, sem arredondamento, uma por curso concorrido; o quadro de pesos que soma zero é recusado; a prova ausente com nota diferente de zero recusa o arquivo; depois de uma retificação, reimportar o mesmo arquivo recalcula as notas; a inscrição em curso que não está no edital divulgado recusa a importação; o inscrito sem linha no arquivo fica sem nota e não cumpre a condição do INEP, com a consequência que a regra de homologação das inscrições declara, e o ausente numa prova tem zero na área com a indicação de ausente; um arquivo novo da edição substitui o anterior por inteiro; o candidato que troca de edição fica sem nota até nova importação; nenhum dado do arquivo além de notas, presenças, número de inscrição, número da linha das linhas em conflito e, da linha sem inscrito, número da linha, CPF mascarado, nome e sexo é guardado; a edição do ENEM anterior a 2024, ou sem formato de retorno que a leia, é recusada na configuração do processo; a resposta do candidato é conferida contra as edições da configuração publicada, que admite uma edição ou várias, conforme o processo (UNI-REQ-0438 e UNI-REQ-0439); com várias edições na inscrição, a edição que vale para a nota, a confirmação pelo INEP, o envio ao INEP e a importação das notas aguardam o PO.',
     verificacao:
-      'Teste automatizado com arquivos sintéticos no formato do INEP, gerados com as personas fictícias (formato certo, formato errado, inscrito ausente, CPF sem inscrito, CPF em duas linhas, reimportação, segunda opção de curso em outro grupo) (planejado). Teste da eliminação do inscrito sem linha no arquivo (planejado). Teste da recusa, na configuração do processo, da edição do ENEM anterior a 2024 e de qualquer ano sem formato de retorno que o leia (planejado, uniplus-api#2612).',
+      'Testes automatizados: importação de arquivo sintético válido: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/NotasDoEnem/ImportacaoDeNotasEndpointTests.cs, Importar_FluxoCompleto; recusa de arquivo sintético em formato inválido: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/NotasDoEnem/ImportacaoDeNotasEndpointTests.cs, Importar_ArquivoInvalido_NaoCriaLote; duas linhas divergentes para o mesmo CPF: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/NotasDoEnem/AvaliacoesGravadasPelaImportacaoDeNotasTests.cs, Importar_Conflito_SemNota; reimportação do arquivo vigente: tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/NotasDoEnem/ImportarNotasDoEnemCommandHandlerTests.cs, Importar_ArquivoDoVigente_DevolveOExistente; inscrito ausente no arquivo sintético: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/CruzamentoDasNotasComInscritosTests.cs, Cruzar_InscritoSemLinha; cPF sem inscrito no arquivo sintético: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Services/CruzamentoDasNotasComInscritosTests.cs, Cruzar_LinhaSemInscrito_IdentificaAPessoaPeloArquivo. Teste com arquivos sintéticos da segunda opção de curso em outro grupo (planejado, api#3327). Teste da eliminação do inscrito sem linha no arquivo (planejado, api#3327). Teste da recusa, na configuração do processo, da edição do ENEM anterior a 2024 e de qualquer ano sem formato de retorno que o leia (planejado, uniplus-api#2612).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -4441,7 +4441,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O processo com etapa com nota não publica sem a nota máxima, sem a forma de avaliação e, na avaliação por pessoas, sem a regra que consolida as avaliações, sem a banca e sem o passo do lançamento (dispensado quando há níveis de atendimento); a nota máxima é maior que zero e múltipla do passo, quando há passo, e a nota mínima não passa dela, sem precisar ser múltipla do passo; o passo declarado é um decimal positivo de até quatro casas; a nota mínima da regra de eliminação por nota da etapa não passa da nota máxima, e só é conferida quando a etapa declara a nota máxima; os itens somam a nota máxima, e a soma diferente dela é recusada na publicação e na retificação, não em rascunho; a pontuação de cada item é maior que zero e múltipla do passo, quando há passo; o item mantém a identidade ao ser reenviado com ela, mesmo com outro rótulo, e a identidade é a mesma nas duas versões de um processo retificado; a escala de atendimento tem níveis com rótulo e fração de 0% a 100%, com um nível de 100%, só vale com itens e nunca na avaliação objetiva, e com ela o passo do lançamento é recusado; o nível de atendimento escolhido dá a nota do item sem digitação; o passo vale só para a nota digitada; a etapa sem nota e a de nota do ENEM não declaram nada disso, e o primeiro acesso ao ensino superior é um item da entrevista, com pontuação própria; a etapa sem nota e a de nota do ENEM que declaram nota máxima ou passo são recusadas na publicação e na retificação; a forma de avaliação é objetiva (sem avaliador) ou humana (a banca lança), e a regra de consolidação só existe na humana, escolhida entre avaliação única e correção independente; a redação, a carta de intenção e a prova discursiva só publicam com correção independente; a média converte cada nota para a mesma escala antes dos pesos; o processo que declara a eliminação por item elimina quem zera o item ou fica abaixo da nota mínima declarada para ele; quem falta a uma etapa com nota cuja ausência não elimina fica com zero nela, que segue as demais regras do processo; a etapa de nota do ENEM não declara forma nem regra, e a etapa sem nota que as declara é recusada na publicação e na retificação; a forma desconhecida, a regra fora da forma humana ou que não seja de consolidação, e o passo na forma objetiva são recusados já na gravação; a eliminação por ausência pode ser declarada para qualquer etapa que não é a de nota do ENEM, com ou sem nota, uma vez para cada etapa, e é recusada na etapa do ENEM, na etapa que não existe no processo, e na retirada da etapa que ela cita; em rascunho, a falta da escala não impede a gravação, mas a contradição entre valores declarados é recusada, e as recusas acumulam.',
     verificacao:
-      'Teste automatizado das recusas na publicação e na retificação (escala ausente, escala em etapa sem nota ou do ENEM, nota mínima da regra acima da máxima), da recusa na gravação dos valores contraditórios (inclusive os da forma de avaliação e da regra de consolidação), com as recusas acumuladas, da falta de forma, de regra, de passo e de banca na etapa humana, da soma dos itens diferente da nota máxima, recusada na publicação e na retificação e tolerada em rascunho, dos itens e da escala em etapa sem nota e do ENEM, da escala sem itens, na avaliação objetiva ou com passo, dos itens e níveis inválidos, da eliminação por ausência (aceita em etapa com e sem nota, recusada na etapa do ENEM, na etapa inexistente, repetida para a mesma etapa e na retirada da etapa citada), e da tolerância à falta da escala em rascunho; verificação da versão publicada com os parâmetros congelados e o identificador de cada item preservado entre versões retificadas (planejado). Teste da correção independente exigida na avaliação discursiva, da conversão para a mesma escala na média, da eliminação por item e do zero de quem falta a uma etapa que não elimina (planejado).',
+      'Testes automatizados: publicação com escala ausente: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeEscalaDasEtapasTests.cs, EtapaComNotaSemNotaMaxima_RecusaPublicacao; escala em etapa sem nota: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeEscalaDasEtapasTests.cs, EtapaSemNotaComEscala_Recusa; escala em etapa ENEM: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeEscalaDasEtapasTests.cs, EtapaDoEnemComEscala_Recusa; nota mínima acima da máxima: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeEscalaDasEtapasTests.cs, NotaMinimaDaRegraAcimaDaNotaMaxima_Recusa; ausência da escala tolerada em rascunho: tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/Entities/ConformidadeEscalaDasEtapasTests.cs, Rascunho_EtapaComNotaSemEscala_Grava. Teste das recusas na retificação por escala ausente, escala em etapa sem nota ou do ENEM e nota mínima acima da máxima; da recusa na gravação de valores contraditórios, inclusive da forma de avaliação e da regra de consolidação, com recusas acumuladas; da falta de forma, regra, passo e banca na etapa humana; da soma dos itens diferente da nota máxima, recusada na publicação e na retificação e tolerada em rascunho; dos itens e da escala em etapa sem nota e do ENEM; da escala sem itens, na avaliação objetiva ou com passo; dos itens e níveis inválidos; da eliminação por ausência (aceita em etapa com e sem nota, recusada na etapa do ENEM, na etapa inexistente, repetida para a mesma etapa e na retirada da etapa citada); e da versão publicada com parâmetros congelados e identificador de cada item preservado entre versões retificadas (planejado, api#3329). Teste da correção independente exigida na avaliação discursiva, da conversão para a mesma escala na média, da eliminação por item e do zero de quem falta a uma etapa que não elimina (planejado, api#2144 e api#2116 e api#3329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6035,7 +6035,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0379',
     titulo: 'A consulta aos registros de acesso fica para um incremento posterior',
     enunciado:
-      'Os registros de acesso a dado pessoal e das recusas (UNI-REQ-0203 e UNI-REQ-0209) já são enviados e guardados fora dos dados da aplicação, mas a consulta deles ainda não está disponível no Uni+. A retenção, o controle de acesso e a consulta desses registros, inclusive pelo Encarregado de dados, ficam como incremento planejado, de prioridade baixa. Até lá, ninguém consulta os registros pelo Uni+. (UNI-REQ-0184; ADR-0162 da uniplus-api, que separa as atribuições de governança).',
+      'Os registros de acesso a dado pessoal e das recusas (UNI-REQ-0203 e UNI-REQ-0209) já são enviados e guardados fora dos dados da aplicação, mas a consulta deles ainda não está disponível no Uni+. A retenção, o controle de acesso e a consulta desses registros, inclusive pelo Encarregado de dados, ficam como incremento (planejado, api#2372), de prioridade baixa. Até lá, ninguém consulta os registros pelo Uni+. (UNI-REQ-0184; ADR-0162 da uniplus-api, que separa as atribuições de governança).',
     grupo: 'seguranca',
     tipo: 'incremento',
     nivel: 'regra',
@@ -6048,7 +6048,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'None',
     criterios_aceite:
       'Enquanto o incremento não for entregue, o Uni+ não oferece consulta aos registros de acesso; quando entregue, este requisito é atualizado com a retenção, o controle de acesso e a consulta.',
-    verificacao: 'Revisão documental (incremento planejado).',
+    verificacao: 'Revisão documental (incremento planejado, api#2372).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -6056,7 +6056,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0380',
     titulo: 'A manifestação do Encarregado de dados sobre versões de perfil protegido fica para um incremento posterior',
     enunciado:
-      'A manifestação técnica do Encarregado de dados vale hoje só para a proteção do catálogo (UNI-REQ-0373). A manifestação sobre versões de perfil protegido, antes da decisão do Representante do controlador, fica como incremento planejado; até lá, o Encarregado de dados consulta as versões sem se manifestar sobre elas (UNI-REQ-0372). (UNI-REQ-0184; ADR-0162 da uniplus-api, que separa as atribuições de governança).',
+      'A manifestação técnica do Encarregado de dados vale hoje só para a proteção do catálogo (UNI-REQ-0373). A manifestação sobre versões de perfil protegido, antes da decisão do Representante do controlador, fica como incremento (planejado, api#2369); até lá, o Encarregado de dados consulta as versões sem se manifestar sobre elas (UNI-REQ-0372). (UNI-REQ-0184; ADR-0162 da uniplus-api, que separa as atribuições de governança).',
     grupo: 'seguranca',
     tipo: 'incremento',
     nivel: 'regra',
@@ -6069,7 +6069,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'None',
     criterios_aceite:
       'Enquanto o incremento não for entregue, não há manifestação sobre versões de perfil; quando entregue, este requisito é atualizado com as regras próprias.',
-    verificacao: 'Revisão documental (incremento planejado).',
+    verificacao: 'Revisão documental (incremento planejado, api#2369).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -6140,7 +6140,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0203',
     titulo: 'Todo acesso a dado pessoal ou sensível fica registrado antes de o dado ser entregue',
     enunciado:
-      'Quando alguém da equipe acessa dado pessoal ou sensível de um candidato, como o CPF revelado a pedido ou um documento da inscrição, o Uni+ registra quem acessou, com qual permissão, de qual inscrição e qual dado foi revelado, sem guardar o conteúdo do dado; no processo de resultado importado, em que o candidato não tem inscrição pelo sistema (UNI-REQ-0144), o registro identifica o candidato importado no processo no lugar da inscrição, inclusive quando a equipe vê o valor em conflito de uma importação (UNI-REQ-0213). O dado só é entregue depois de o registro estar gravado; se o registro não puder ser gravado, nada é registrado e a ação falha com aviso de indisponibilidade, sem que a falha vire recusa de acesso nem omissão do dado; a pessoa pode repetir a ação, que é registrada como um novo acesso. O acesso a várias inscrições de uma vez, como numa lista, é registrado por inteiro ou não é registrado. O registro fica separado dos dados da aplicação, de modo que quem opera o sistema não altera nem apaga a trilha. A consulta desses registros ainda não está disponível: fica como incremento planejado (UNI-REQ-0379), e até lá os registros são só enviados e guardados. O candidato, ao acessar os próprios dados, não gera registro de acesso de terceiro. A leitura que as partes de um pedido de concessão de acesso, quem o solicitou e a pessoa beneficiária, fazem do próprio pedido, na lista dos próprios pedidos, no detalhe, na trilha e no anexo, é registrada no tópico de registros de acesso com a origem titularidade, porque cada parte vê dado da outra, como o nome e o e-mail da pessoa beneficiária ou a justificativa escrita por quem solicitou; esse registro não é acesso de terceiro, não dá permissão a ninguém e ainda não tem consumo (UNI-REQ-0379). Todo item exibido à parte é registrado, e a página vazia não gera registro; o registro não distingue quem solicitou da pessoa beneficiária. Quem tem a permissão de consultar pedidos, o Encarregado de dados, continua registrado por essa permissão (UNI-REQ-0372), e não pela titularidade, mesmo quando também é parte do pedido: cada leitura gera um registro só. Se o registro não puder ser gravado, a leitura das partes falha com aviso de indisponibilidade e o dado não é entregue, como nas demais leituras registradas, da mesma forma para quem solicitou e para a pessoa beneficiária. Decisão do líder técnico em 13/11/2026. Rastreia a governança das concessões (UNI-REQ-0184) e o registro das operações de tratamento exigido pela LGPD (art. 37). Proposta do líder técnico em 31/10/2026.',
+      'Quando alguém da equipe acessa dado pessoal ou sensível de um candidato, como o CPF revelado a pedido ou um documento da inscrição, o Uni+ registra quem acessou, com qual permissão, de qual inscrição e qual dado foi revelado, sem guardar o conteúdo do dado; no processo de resultado importado, em que o candidato não tem inscrição pelo sistema (UNI-REQ-0144), o registro identifica o candidato importado no processo no lugar da inscrição, inclusive quando a equipe vê o valor em conflito de uma importação (UNI-REQ-0213). O dado só é entregue depois de o registro estar gravado; se o registro não puder ser gravado, nada é registrado e a ação falha com aviso de indisponibilidade, sem que a falha vire recusa de acesso nem omissão do dado; a pessoa pode repetir a ação, que é registrada como um novo acesso. O acesso a várias inscrições de uma vez, como numa lista, é registrado por inteiro ou não é registrado. O registro fica separado dos dados da aplicação, de modo que quem opera o sistema não altera nem apaga a trilha. A consulta desses registros ainda não está disponível: fica como incremento previsto no UNI-REQ-0379 (planejado, api#2372), e até lá os registros são só enviados e guardados. O candidato, ao acessar os próprios dados, não gera registro de acesso de terceiro. A leitura que as partes de um pedido de concessão de acesso, quem o solicitou e a pessoa beneficiária, fazem do próprio pedido, na lista dos próprios pedidos, no detalhe, na trilha e no anexo, é registrada no tópico de registros de acesso com a origem titularidade, porque cada parte vê dado da outra, como o nome e o e-mail da pessoa beneficiária ou a justificativa escrita por quem solicitou; esse registro não é acesso de terceiro, não dá permissão a ninguém e ainda não tem consumo (UNI-REQ-0379). Todo item exibido à parte é registrado, e a página vazia não gera registro; o registro não distingue quem solicitou da pessoa beneficiária. Quem tem a permissão de consultar pedidos, o Encarregado de dados, continua registrado por essa permissão (UNI-REQ-0372), e não pela titularidade, mesmo quando também é parte do pedido: cada leitura gera um registro só. Se o registro não puder ser gravado, a leitura das partes falha com aviso de indisponibilidade e o dado não é entregue, como nas demais leituras registradas, da mesma forma para quem solicitou e para a pessoa beneficiária. Decisão do líder técnico em 13/11/2026. Rastreia a governança das concessões (UNI-REQ-0184) e o registro das operações de tratamento exigido pela LGPD (art. 37). Proposta do líder técnico em 31/10/2026.',
     grupo: 'funcional',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -6300,7 +6300,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O município respondido, o município de residência e o de cada ocorrência de grupo ficam gravados com código e nome, e o nome é o que o Geo devolveu no envio; o nome de cidade que o navegador mandou num endereço é ignorado, mesmo quando diverge; o rascunho guarda só o código do município e não consulta o Geo para município, mas confere o endereço pelo CEP, adiando a conferência para o envio se o Geo estiver fora do ar; município que o Geo não conhece é recusado no campo, assim como o de outra UF, com uma recusa só por campo; município de campo que a inscrição não pede não é conferido nem recusado; as recusas de endereço, de município e de campo obrigatório saem numa resposta só; com o Geo fora do ar, o envio devolve o aviso de indisponibilidade só quando não há outra recusa a corrigir, não grava nada e mantém o rascunho; a consulta, o comprovante e o acompanhamento mostram o nome gravado sem consultar o Geo, e o requisito regional dá o mesmo resultado no envio e depois dele, também com o Geo fora do ar; o segundo envio regrava o nome; ao informar o CEP, UF e cidade são preenchidas e não podem ser editadas (planejado, web#1902); bairro e logradouro são preenchidos quando o CEP os fornece e podem ser editados (planejado, web#1902); bairro ou logradouro em branco impede concluir a etapa, com recusa junto do campo (planejado, web#1902); a API recusa o envio quando um endereço preenchido e exibido no formulário tem bairro ou logradouro em branco, qualquer que seja o CEP, inclusive quando o candidato apagou o valor preenchido pelo CEP, com as recusas uniplus.selecao.inscricao.endereco_bairro_obrigatorio e uniplus.selecao.inscricao.endereco_logradouro_obrigatorio, cada uma apontando o campo do endereço que está em branco; o rascunho é salvo incompleto; o endereço sem número é aceito.',
-    verificacao: 'Testes automatizados de aplicação do envio com o Geo no ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoMunicipiosTests.cs, Handle_MunicipiosConferidos_GravaONomeDoGeo, Handle_MunicipioEmGrupo_GravaONomeDoGeo, Handle_RecusasDeVariosPassos_SaemJuntas, Handle_EnderecosConferidos_GravamACidadeDoGeo; o segundo envio regrava o município gravado: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoMunicipiosTests.cs, Handle_SegundoEnvioSemANaturalidade_RegravaONome; com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoEnderecoEIndisponibilidadeDoGeoTests.cs, Handle_GeoForaDoArSemOutraRecusa_Recusa503 e Handle_GeoForaDoArComRecusaIndependente_Recusa422. Teste de aplicação do salvamento do rascunho com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SalvarInscricaoValidacaoDasRespostasTests.cs, Handle_EnderecoComGeoIndisponivel_SalvaORascunho. Testes de domínio da forma gravada: Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/ValorDeMunicipioTests.cs, ComoCodigo_ReduzOObjetoGravado e Montar_EntregaOMunicipioPeloCodigo. Testes de aplicação da consulta administrativa: Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ObterInscricaoAdministrativaMontagemDosItensTests.cs, Municipio_SaiComONomeGravado; da consulta após o envio, com a residência gravada e a exigência regional com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoConsultaDepoisDoEnvioTests.cs, Consulta_DepoisDoEnvio_UsaAResidenciaGravadaSemOGeo; da visibilidade de campo condicionada ao município de grupo: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoConsultaDepoisDoEnvioTests.cs, Consulta_RegraSobreMunicipioDeGrupo_TemOMesmoVeredito. Testes de integração da gravação e releitura: Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/InscricaoMunicipioPersistenceTests.cs, Rascunho_GravaSoOCodigo, Enviada_GravaOCodigoEONome e Comprovante_GravaERele_OMunicipioComNomeEOHashConfere. Os caminhos são relativos a tests/ da API. Teste de que o segundo envio regrava o nome quando o Geo devolve um nome diferente (planejado); testes de API do envio com o Geo fora do ar e do nome gravado do município no envio e na consulta administrativa, e teste do comprovante exibido com o nome gravado do município com o Geo fora do ar (planejado); testes de domínio, de aplicação e de API da recusa, no envio, de bairro ou logradouro em branco, inclusive apagados pelo candidato depois do CEP; testes da tela e de ponta a ponta: bairro ou logradouro em branco recusados, edição de bairro e logradouro depois do CEP permitida e endereço sem número aceito (planejado, web#1902).',
+    verificacao: 'Testes automatizados de aplicação do envio com o Geo no ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoMunicipiosTests.cs, Handle_MunicipiosConferidos_GravaONomeDoGeo, Handle_MunicipioEmGrupo_GravaONomeDoGeo, Handle_RecusasDeVariosPassos_SaemJuntas, Handle_EnderecosConferidos_GravamACidadeDoGeo; o segundo envio regrava o município gravado: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoMunicipiosTests.cs, Handle_SegundoEnvioSemANaturalidade_RegravaONome; com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoEnderecoEIndisponibilidadeDoGeoTests.cs, Handle_GeoForaDoArSemOutraRecusa_Recusa503 e Handle_GeoForaDoArComRecusaIndependente_Recusa422. Teste de aplicação do salvamento do rascunho com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SalvarInscricaoValidacaoDasRespostasTests.cs, Handle_EnderecoComGeoIndisponivel_SalvaORascunho. Testes de domínio da forma gravada: Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/ValorDeMunicipioTests.cs, ComoCodigo_ReduzOObjetoGravado e Montar_EntregaOMunicipioPeloCodigo. Testes de aplicação da consulta administrativa: Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ObterInscricaoAdministrativaMontagemDosItensTests.cs, Municipio_SaiComONomeGravado; da consulta após o envio, com a residência gravada e a exigência regional com o Geo fora do ar: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoConsultaDepoisDoEnvioTests.cs, Consulta_DepoisDoEnvio_UsaAResidenciaGravadaSemOGeo; da visibilidade de campo condicionada ao município de grupo: Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/SubmeterInscricaoConsultaDepoisDoEnvioTests.cs, Consulta_RegraSobreMunicipioDeGrupo_TemOMesmoVeredito. Testes de integração da gravação e releitura: Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/InscricaoMunicipioPersistenceTests.cs, Rascunho_GravaSoOCodigo, Enviada_GravaOCodigoEONome e Comprovante_GravaERele_OMunicipioComNomeEOHashConfere. Os caminhos são relativos a tests/ da API. Teste de que o segundo envio regrava o nome quando o Geo devolve um nome diferente (planejado, api#3330); testes de API do envio com o Geo fora do ar e do nome gravado do município no envio e na consulta administrativa, e teste do comprovante exibido com o nome gravado do município com o Geo fora do ar (planejado, api#3330); testes de domínio, de aplicação e de API da recusa, no envio, de bairro ou logradouro em branco, inclusive apagados pelo candidato depois do CEP; testes da tela e de ponta a ponta: bairro ou logradouro em branco recusados, edição de bairro e logradouro depois do CEP permitida e endereço sem número aceito (planejado, web#1902).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6321,7 +6321,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Quem tem a permissão de configurar o processo na unidade responsável edita a configuração, sem aprovação de outra pessoa; o envio da retificação exige, nessa unidade, a permissão de configurar e a de publicar, conferidas antes de ler o conteúdo; quem não tem a permissão do passo nessa unidade é recusado, e quem só configura não envia a retificação; configurar e publicar acontecem num envio só, sem aprovação editorial nem transferência do trabalho, e quem envia tem as duas permissões; processo encerrado ou cancelado não recebe retificação; o período da fase conduzida por outra unidade é alterado na retificação pela unidade responsável pelo processo seletivo; a página pública mostra, para a versão nova, o edital de retificação, os anexos e o motivo; a falta da diferença entre as versões não impede enviar a retificação.',
-    verificacao: 'Testes automatizados de API do envio da retificação por permissão (só configurar, só publicar e as duas) e por situação do processo, e teste de interface do fluxo de retificação (planejado).',
+    verificacao: 'Testes automatizados de API do envio da retificação por permissão (só configurar, só publicar e as duas) e por situação do processo, e teste de interface do fluxo de retificação (planejado, api#2231 e web#1508 e web#1375).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6342,7 +6342,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A retificação que antecipa o término das inscrições é recusada, e a que o prorroga durante as inscrições é aceita, mesmo com fase posterior já iniciada por sobreposição prevista no edital (inscrições até sexta-feira, fase posterior iniciada na quarta-feira, prorrogação pedida na quinta-feira: aceita); depois do término, a que reabre inscrições que não publicam resultado definitivo é aceita enquanto nenhuma fase posterior às inscrições começou, e recusada depois que alguma começou (inscrições sem resultado definitivo até sexta-feira, fase posterior iniciada na quarta-feira, prorrogação pedida no sábado: recusada); a que reabre inscrições com resultado definitivo próprio ainda não publicado é aceita mesmo com fase posterior já iniciada por sobreposição prevista no edital (mesmas datas, prorrogação pedida no sábado: aceita); a que prorroga o término de fase não concluída com prazo vencido é aceita (inclusive a de fase com resultado definitivo ainda não publicado, mesmo com a fase seguinte já iniciada por sobreposição de períodos), salvo o período de isenção que começou e terminou; a que prorroga a fase sem resultado definitivo cujo período terminou, depois de ela ter começado e sido concluída, é aceita enquanto nenhuma fase posterior começou, e a fase volta a correr até o novo fim, e é recusada depois que alguma fase posterior começou; a fase que ficou impedida durante todo o período previsto e nunca começou pode ser prorrogada, mesmo com fase posterior já iniciada por sobreposição; a retificação publicada pouco antes do fim das inscrições, sem mudar o término, é aceita, porque não há prazo mínimo; o período de isenção não é reduzido, não fica abaixo da duração mínima e não alcança nem ultrapassa o fim das inscrições (UNI-REQ-0106); cada recusa diz a fase e o extremo do prazo. A retificação que adia o início das inscrições antes de elas abrirem é aceita e não conta como redução do prazo de inscrição, desde que, havendo período de solicitação de isenção, ele continue cumprindo o UNI-REQ-0106 (começa junto com as inscrições, não é reduzido, respeita a duração mínima e termina antes do fim das inscrições), e é recusada pela regra do UNI-REQ-0106 quando não cumpre; em processo gratuito, que não tem período de isenção (UNI-REQ-0144), o adiamento é aceito sem essa condição; a que antecipa o término de qualquer fase em andamento é recusada. A retificação que altera fase concluída é recusada, salvo a que prorroga o término da fase sem resultado definitivo nas condições acima; a que muda o início de fase já iniciada é recusada; a que prorroga, depois do término, o período de isenção que começou é recusada, porque o período que começou e terminou não se reabre; e a que prorroga, depois da data final, o período de isenção que nunca começou é aceita, dentro do mínimo de cinco dias corridos e do término antes do fim das inscrições. A retificação que prorroga ou antecipa o fim de prazo de formulário já vencido é recusada com status 422 e código uniplus.selecao.retificacao.prazo_vencido_ainda_em_encerramento enquanto o encerramento previsto no UNI-REQ-0030 não terminar nos preenchimentos enviados do formulário em inscrições não canceladas, e é aceita depois, se cumprir as demais regras; inscrições canceladas e preenchimentos de recurso não impedem a retificação; a prorrogação de prazo de formulário ainda não vencido é aceita sem esperar o encerramento, respeitadas as demais regras; a resposta reúne essa recusa às demais causas na ordem de conferência da ADR-0174, depois da recusa por antecipação do término da inscrição, e não identifica inscrição, candidato nem quantidade pendente; o prazo considerado é o da versão publicada mais recente do processo (api#3308).',
-    verificacao: 'Testes automatizados de domínio e de API do envio da retificação sobre as fronteiras de cada regra, com o relógio controlado, inclusive o adiamento do início das inscrições antes de abrirem e a antecipação do término de fase em andamento; da fase de 10 a 12 de março impedida de começar até 15 de março, com a retificação depois da data final aceita e a sucessora esperando; e da fase com dois resultados definitivos próprios, concluída só com o último; da fase sem resultado definitivo já encerrada, prorrogada antes e depois de uma fase posterior começar (aceita só antes, com a fase voltando a correr até o novo fim); da fase com resultado definitivo ainda não publicado, prorrogada depois do fim com a fase seguinte já iniciada por sobreposição de períodos (aceita), inclusive das inscrições com resultado definitivo próprio pendente, prorrogadas no sábado (aceita, caso coberto pela uniplus-api#2683), em contraste com as inscrições sem resultado definitivo, prorrogadas no sábado com fase posterior já iniciada (recusada); e do período de isenção que nunca começou, prorrogado depois da data final (aceito com cinco dias corridos e término antes do fim das inscrições, recusado fora desses limites) e do que começou e terminou (recusado) (planejado). Na API, os testes de integração Publicar_PrazoVencidoAindaNaoEncerrado_RecusaComCodigoECampo, Publicar_DepoisDoEncerramento_AceitaAMesmaRetificacao, Publicar_InscricaoCancelada_NaoBloqueiaRetificacao, Publicar_PreenchimentoDeRecursoPendente_NaoBloqueiaRetificacao e Publicar_TerminoAntecipadoEPrazoEmEncerramento_AcumulaNaOrdem verificam, respectivamente, a recusa com código e campo, o aceite após o encerramento, a inscrição cancelada, o preenchimento de recurso e a ordem das duas recusas. Todos estão em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PrazoEmEncerramentoNaRetificacaoEndpointTests.cs.',
+    verificacao: 'Testes automatizados de domínio e de API do envio da retificação sobre as fronteiras de cada regra, com o relógio controlado, inclusive o adiamento do início das inscrições antes de abrirem e a antecipação do término de fase em andamento; da fase de 10 a 12 de março impedida de começar até 15 de março, com a retificação depois da data final aceita e a sucessora esperando; e da fase com dois resultados definitivos próprios, concluída só com o último; da fase sem resultado definitivo já encerrada, prorrogada antes e depois de uma fase posterior começar (aceita só antes, com a fase voltando a correr até o novo fim); da fase com resultado definitivo ainda não publicado, prorrogada depois do fim com a fase seguinte já iniciada por sobreposição de períodos (aceita), inclusive das inscrições com resultado definitivo próprio pendente, prorrogadas no sábado (aceita, caso coberto pela uniplus-api#2683), em contraste com as inscrições sem resultado definitivo, prorrogadas no sábado com fase posterior já iniciada (recusada); e do período de isenção que nunca começou, prorrogado depois da data final (aceito com cinco dias corridos e término antes do fim das inscrições, recusado fora desses limites) e do que começou e terminou (recusado) (planejado, api#2230). Na API, os testes de integração Publicar_PrazoVencidoAindaNaoEncerrado_RecusaComCodigoECampo, Publicar_DepoisDoEncerramento_AceitaAMesmaRetificacao, Publicar_InscricaoCancelada_NaoBloqueiaRetificacao, Publicar_PreenchimentoDeRecursoPendente_NaoBloqueiaRetificacao e Publicar_TerminoAntecipadoEPrazoEmEncerramento_AcumulaNaOrdem verificam, respectivamente, a recusa com código e campo, o aceite após o encerramento, a inscrição cancelada, o preenchimento de recurso e a ordem das duas recusas. Todos estão em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/PrazoEmEncerramentoNaRetificacaoEndpointTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6363,7 +6363,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A inscrição enviada antes da retificação continua com a versão, as escolhas e as respostas do primeiro envio; a inscrição feita depois do cancelamento usa a versão atual do processo; o rascunho adota a versão nova e, ao validar a inscrição, mostra o aviso de mudança enquanto a versão reconhecida pelo candidato for anterior à versão atual do processo, e não o mostra quando ele já reconheceu a versão atual do processo; salvar o rascunho faz a versão adotada passar a ser a versão atual do processo, mas não muda a versão reconhecida, e por isso o aviso continua depois de salvar e some só quando ele confirma a leitura ou envia a inscrição; com duas retificações antes da confirmação, o aviso cita as duas; a retificação que retira pergunta é aceita, e a resposta dela sai do rascunho e continua na inscrição enviada; a retificação que passa dado já coletado por formulário com envio (a inscrição, ou um de fase posterior como a habilitação) de pergunta avulsa para grupo, ou de um grupo para outro, é recusada, inclusive o dado que só a habilitação coleta; a retirada de pergunta cujo dado a versão nova ainda usa em outro formulário ou em exigência de documento é recusada, dizendo quem o usa; a pergunta acrescentada fica pendente no rascunho quando é obrigatória; com inscrição enviada, a retificação que retira oferta de curso, ou qualquer modalidade de concorrência em que alguma inscrição enviada concorre naquela oferta, inclusive quando a inscrição concorre em ampla concorrência e em cota ao mesmo tempo, é recusada; a que muda o valor da taxa, para mais ou para menos, é recusada; a que torna gratuito o processo que cobra taxa, ou torna pago o processo gratuito, é recusada; a que muda os critérios de isenção com pedido de isenção feito é recusada; quando só há inscrição em rascunho, ou nenhuma, a retirada de oferta ou modalidade e a mudança da taxa, inclusive entre gratuito e cobrado, são aceitas, e o rascunho perde a escolha retirada; sem pedido de isenção feito, a mudança dos critérios de isenção é aceita; na correção de inscrição enviada, a oferta que não existe na versão atual do processo não pode ser escolhida e a correção que a escolhe é recusada; com uma cota retirada do curso A e mantida no curso B, a correção de quem está inscrita em A e é enquadrada nessa cota pela correção é aceita, e ela não concorre na cota em A; a correção que mantém a oferta e o enquadramento que a inscrição já tinha é aceita; o formulário de fase posterior ainda não enviado usa a versão atual do processo, mesmo com a inscrição enviada em versão anterior: quem se inscreveu na versão 1 vê, sem cancelar a inscrição, a pergunta que uma retificação acrescentou à habilitação; a retificação que acrescenta um formulário obrigatório em fase em andamento não invalida quem já concluiu a fase, e quem enviou só um de dois formulários obrigatórios deve também o novo; a retificação que acrescenta um formulário em fase não concluída é aceita, e a que acrescenta, retira ou religa formulário em fase concluída é recusada; a que retira formulário com exigência de documento ligada a ele é recusada; a que passa formulário de obrigatório a facultativo com envio feito é recusada; a que retira um obrigatório sem envio, ou o torna facultativo, registra a conclusão da fase de quem a cumpre com essa alteração, com a versão nova, na mesma operação; a que retira um formulário sem nenhum envio feito por ele, desde que a configuração continue publicável, como o de habilitação, ou o de pedido de isenção junto com o fim da cobrança quando não há inscrição enviada, é aceita; a que retira o único formulário obrigatório da fase de inscrição de processo com inscrição pelo sistema é recusada, mesmo sem inscrição enviada, porque a configuração deixaria de ser publicável (UNI-REQ-0144); e a que retira um formulário com envio feito, como o de habilitação com envio da habilitação ou o de pedido de isenção com pedido enviado, é recusada, dizendo qual envio impede a retirada e orientando a manter o formulário.',
-    verificacao: 'A adoção da versão atual pelo rascunho e a preservação da versão enviada são verificadas por AdocaoDaVersaoAtualPeloRascunhoTests.Rascunho_AdotaAVersaoAtual_EOPrimeiroEnvioACongela. Testes automatizados de domínio e de API da retirada de pergunta, do aviso ao rascunho e da preservação das condições da inscrição enviada (oferta, modalidades, valor da taxa, gratuidade e critérios de isenção), e teste de interface do aviso no portal do candidato (planejado).',
+    verificacao: 'Testes automatizados: adoção da versão atual pelo rascunho e congelamento no primeiro envio: tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/AdocaoDaVersaoAtualPeloRascunhoTests.cs, Rascunho_AdotaAVersaoAtual_EOPrimeiroEnvioACongela. Testes de domínio e de API da retirada de pergunta e da preservação das condições da inscrição enviada (oferta, modalidades, valor da taxa, gratuidade e critérios de isenção), e teste do aviso ao rascunho e da interface no portal do candidato (planejado, api#2230 e web#1916).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6385,7 +6385,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Importar o arquivo da chamada regular de 2026 cria o candidato importado de cada linha válida e um resultado por candidato, oferta e modalidade, ligado à oferta pelo código do e-MEC congelado no processo ao salvar a distribuição da oferta e à modalidade pela correspondência, com a nota, a nota de corte e a classificação como vieram; a prévia não grava nada e lista as linhas recusadas por linha e coluna; arquivo de 2024, de 2025 ou de outro relatório é recusado inteiro como formato desconhecido, reconhecido pelo conjunto exato dos nomes das colunas, inclusive quando o número de colunas é o mesmo; a linha com curso sem oferta no processo, a linha com coluna obrigatória vazia (a chamada regular com a data de nascimento vazia, por exemplo), a linha com CPF vazio ou com dígito verificador inválido, a linha cujo CPF já está no processo com outro número de inscrição no ENEM ou cujo número de inscrição no ENEM já está no processo com outro CPF (no mesmo arquivo, entre relatórios ou entre importações, recusada com `identidade_divergente`, sem criar candidato nem resultado, sem gravar dado da linha e sem mudar o que já estava gravado; com duas linhas divergentes do mesmo arquivo e nada gravado, as duas são recusadas e a prévia as conta como recusadas), modalidade sem correspondência ou fora da oferta, ou valor inválido é recusada com o motivo, sem resposta parcial, e as demais entram; os dados sensíveis são gravados cifrados e o CPF aparece mascarado; várias linhas do mesmo CPF no mesmo arquivo ou entre relatórios geram um resultado por contexto, sem conflito; a lista por perfil socioeconômico não traz nota de corte, e o resultado dela fica sem ela; a linha aplicada é reconhecida por candidato, relatório, oferta e modalidade, e reenviar o mesmo arquivo depois de corrigir a causa, reenviar o relatório exportado de novo ou enviar o mesmo arquivo com outra versão do formato importa as linhas pendentes sem duplicar as já aplicadas; nenhuma recusa reproduz conteúdo de célula não validada, e todas identificam a linha e a coluna; o dado pessoal que muda entre importações é apresentado como conflito sem bloquear o resultado da linha, o dado gravado é mantido, o valor novo fica guardado cifrado, se sensível, na linha pendente até a decisão, confirmar aplica esse valor, descartar o mantém guardado como descartado e fora da lista (reenviar o mesmo arquivo não reabre o conflito, e valor diferente abre conflito novo), e o valor guardado, pendente ou descartado, é apagado no que ocorrer primeiro entre o envio de formulário de fase posterior (que recusa a sobrescrita), a conclusão da fase em que o resultado importado entra, o encerramento do processo e o cancelamento do processo, de modo que o candidato que nunca envia não deixa dado pessoal guardado sem prazo, sem que reenviar o mesmo valor pendente decida; o reenvio com o valor já gravado encerra o conflito e apaga o valor guardado, o reenvio com outro valor o substitui, e o do mesmo valor pendente nada muda; a decisão mostra o valor gravado e o novo lado a lado a quem tem a permissão, com a proteção da resposta, e o valor não vai para registro nem mensagem; a confirmação que chega depois de o conflito ser encerrado (pelo envio de formulário posterior, pela conclusão da fase, pelo encerramento ou pelo cancelamento do processo, ou pelo reenvio com o valor já gravado) é recusada com `conflito_encerrado`, o dado gravado continua valendo, o conflito sai da lista, sem valor, e a divergência que surge depois de qualquer dos quatro eventos não é conflito de decisão: fica só um aviso informativo, sem valor guardado, sem ações e fora da lista de decisão e da contagem de conflitos; a lista e a decisão omitem pela data o conflito de fase concluída, mesmo com a rotina atrasada, que apaga o valor com nova tentativa e alerta em falha; confirmar depois de um terceiro valor ter substituído o pendente é recusado com 409 `uniplus.concorrencia.conflito`; a resposta com origem informada nunca é sobrescrita pela importação posterior, que ignora esse dado do candidato, sem gerar conflito; a reimportação de linha já aplicada compara os dados pessoais com os gravados, e só a diferença gera conflito; curso, modalidade e classificação ficam como resultado por contexto, e só os dados pessoais e socioeconômicos são registrados como respostas; a publicação do processo de resultado importado e a retificação com oferta sem código e-MEC são recusados, e o mesmo vale para duas ofertas com o mesmo código e-MEC; a resposta importada não é alterada depois do envio de formulário de fase posterior; o processo com inscrição pelo sistema, ou ainda em rascunho, não aceita importação, e o processo publicado a aceita, mesmo com uma retificação sendo preparada, lendo a versão atual do processo; o dado básico que um relatório não traz, ou traz só em coluna opcional (e, portanto, possivelmente vazia), é pedido no formulário obrigatório da primeira fase seguinte, só de quem não o recebeu por inteiro, sem pré-preenchimento parcial (o dado incompleto é pedido inteiro, conta como ausente na conferência e não é registrado como resposta importada); a escolha do uso do nome social nunca vem do arquivo, e a publicação e a retificação recusam o processo cujo formulário obrigatório da primeira fase seguinte não a coleta, ou a tem opcional ou condicionada, e todo campo de dado básico complementar desse formulário é sempre obrigatório e sem condição de exibição própria (o endereço opcional quando a lista por perfil não o traz é recusado); o envio desse formulário com a escolha de usar o nome social sem nome social na conta, ou com nome diferente do da conta, é recusado com as recusas do nome social; o processo em que algum relatório declarado não traz um dado básico, na granularidade do UNI-REQ-0151, e nenhum formulário obrigatório da primeira fase seguinte o coleta não publica.',
     verificacao:
-      'Teste automatizado com arquivos sintéticos no formato de 2026, gerados com as personas fictícias (formato certo; arquivos recusados de 2025 e de 2024, inclusive com o mesmo número de colunas e com colunas trocadas entre as edições; outro relatório; curso sem oferta; modalidade sem correspondência; valor inválido; CPF com dígito verificador inválido; CPF e número de inscrição no ENEM que não se confirmam, no mesmo arquivo (duas linhas divergentes, nada gravado, as duas recusadas), entre relatórios e entre importações; várias linhas do mesmo CPF; reimportação com linhas pendentes e aplicadas; lista de espera sobre a chamada regular; conflito de dado pessoal; dados sensíveis cifrados; prévia sem gravação) e teste de interface da prévia com erros por linha (planejado).',
+      'Teste automatizado com arquivos sintéticos no formato de 2026, gerados com as personas fictícias (formato certo; arquivos recusados de 2025 e de 2024, inclusive com o mesmo número de colunas e com colunas trocadas entre as edições; outro relatório; curso sem oferta; modalidade sem correspondência; valor inválido; CPF com dígito verificador inválido; CPF e número de inscrição no ENEM que não se confirmam, no mesmo arquivo (duas linhas divergentes, nada gravado, as duas recusadas), entre relatórios e entre importações; várias linhas do mesmo CPF; reimportação com linhas pendentes e aplicadas; lista de espera sobre a chamada regular; conflito de dado pessoal; dados sensíveis cifrados; prévia sem gravação) e teste de interface da prévia com erros por linha (planejado, api#2217 e web#1368).',
     pagina_developers: '/produto/modelo-negocio/importacao-resultado-sisu/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6517,7 +6517,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Retificação que muda o rótulo de um campo ou o nome de um curso não altera o texto do comprovante já emitido; o comprovante mostra o curso e as modalidades registrados no próprio envio; o nome do processo, o número da inscrição e o instante do envio constam do comprovante.',
     verificacao:
-      'Teste automatizado (rótulo e curso da versão fixada mesmo com versão posterior de texto diferente; comprovante antigo mostra o curso antigo após a correção) (planejado).',
+      'Teste automatizado (o comprovante usa o rótulo da versão fixada mesmo com versão posterior de texto diferente; o comprovante mostra o nome do curso recebido ao ser montado): MontarAsync_UsaOTextoDaVersaoFixada em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/MontadorDoComprovanteTests.cs; Montar_CursoDoComprovanteAntigo em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs. O comprovante antigo continua mostrando o curso antigo depois de uma correção da inscrição (planejado, api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6539,7 +6539,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O último comprovante informa que vale e não indica seguinte; o comprovante substituído informa que não vale e indica o seguinte; o primeiro não indica anterior; o prazo da correção só consta do comprovante que vale e diz se a correção está aberta; pedir um número que a inscrição não tem, o zero ou um negativo responde como comprovante inexistente.',
     verificacao:
-      'Teste automatizado (vizinhos e indicação do que vale; prazo só no comprovante que vale; número fora da faixa) (planejado).',
+      'Teste automatizado (vizinhos e indicação do que vale; prazo só no comprovante que vale; número fora da faixa): Montar_Vizinhos em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs; Ler_ComprovanteQueVale_DizSeACorrecaoEstaAberta em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/PrazoDaCorrecaoDoComprovanteTests.cs; Ler_ComprovanteQueNaoVale_Nulo em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/PrazoDaCorrecaoDoComprovanteTests.cs; Handle_NumeroInexistente_ComprovanteNaoEncontrado em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ObterComprovanteDaInscricaoQueryHandlerTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6561,7 +6561,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pedir o comprovante de inscrição cancelada é recusado como regra de negócio, sem expor dado nenhum; "Minhas inscrições" traz, na cancelada, a data e o motivo do cancelamento e nenhum comprovante; os comprovantes guardados não são alterados nem apagados pelo cancelamento; quem não é o titular da inscrição cancelada recebe a resposta de inscrição inexistente.',
     verificacao:
-      'Teste automatizado (recusa da cancelada sem carregar a versão; lista sem comprovantes na cancelada; cancelada de outro titular responde inexistente) (planejado).',
+      'Teste automatizado (recusa da cancelada sem carregar a versão; lista sem comprovantes na cancelada; cancelada de outro titular responde inexistente): Handle_Cancelada_Recusa422SemCarregarNada em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ObterComprovanteDaInscricaoQueryHandlerTests.cs; Handle_CanceladaENova_AparecemAsDuasComIdProprio em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/MinhasInscricoesQueryHandlerTests.cs; Handle_CanceladaDeOutroDono_NaoEncontrada em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Queries/ObterComprovanteDaInscricaoQueryHandlerTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6583,7 +6583,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O estado de residência sai pelo nome por extenso, separado das respostas do candidato.',
     verificacao:
-      'Teste automatizado (estado pelo nome, na seção dos dados apurados) (planejado).',
+      'Teste automatizado (estado pelo nome, na seção dos dados apurados): Montar_Derivados_EstadoPeloNome em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6605,7 +6605,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A idade sai como número de anos completos, com o rótulo Idade, na data de referência do processo.',
     verificacao:
-      'Teste automatizado (idade em anos, com o rótulo vindo do catálogo) (planejado).',
+      'Teste automatizado (idade em anos, com o rótulo vindo do catálogo): Montar_Derivados_IdadeEmAnos em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6627,7 +6627,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'As modalidades saem por opção de curso, com o nome congelado no envio, fora dos dados apurados; a segunda opção só consta quando a versão do processo a declara.',
     verificacao:
-      'Teste automatizado (modalidades por opção; segunda opção não declarada) (planejado).',
+      'Teste automatizado (modalidades por opção; segunda opção não declarada): Montar_ModalidadesPorOpcao em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs; Montar_VersaoDeUmaOpcao_DizUmaOpcao em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6649,7 +6649,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Os termos aceitos constam do comprovante; cada documento exigido traz a situação e a consequência de não ser apresentado.',
     verificacao:
-      'Teste automatizado (termos aceitos; situação de cada documento) (planejado).',
+      'Teste automatizado (termos aceitos; situação de cada documento): Montar_Termos_NomeDaVersaoOuCodigo em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs; Montar_Documentos_SituacaoPorExtenso em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ConteudoDoComprovanteTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6671,7 +6671,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O cartão traz o nome civil e o nome social só de quem escolheu usá-lo; o nome não aparece de novo nas seções.',
     verificacao:
-      'Teste automatizado (cartão com nome social condicional; nome ausente das seções) (planejado).',
+      'Teste automatizado (cartão com nome social condicional; nome ausente das seções): Montar_Cartao_NomeSocialCondicional em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs; Montar_DadosDoNome_NaoSeRepetemNasSecoes em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6693,7 +6693,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O CPF do cartão sai no formato ***.999.999-**.',
     verificacao:
-      'Teste automatizado (CPF no formato da máscara) (planejado).',
+      'Teste automatizado (CPF no formato da máscara): Montar_Cartao_NomeSocialCondicional em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6715,7 +6715,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Nenhum número de documento consta do comprovante, nem nas seções nem no cartão.',
     verificacao:
-      'Teste automatizado (resposta com número de documento ausente do comprovante) (planejado).',
+      'Teste automatizado (resposta com número de documento ausente do comprovante): Montar_NaoCarregaCpfNemNumeroDeDocumento em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6737,7 +6737,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'As respostas sensíveis saem na seção a que pertencem, só ao titular; a listagem dos comprovantes não as decifra nem as traz.',
     verificacao:
-      'Teste automatizado (sensíveis na seção certa; uma decifra por comprovante pedido; nenhuma na listagem) (planejado).',
+      'Teste automatizado (sensíveis na seção certa; uma decifra por comprovante pedido; nenhuma na listagem): Montar_Sensiveis_SaemNaSecaoDoFormulario em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs; DecifraSoOComprovantePedido em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Inscricoes/DecifraDosSensiveisDoComprovanteTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6759,7 +6759,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Nenhum registro de log recebe o conteúdo do comprovante.',
     verificacao:
-      'Revisão de código e teste automatizado das mensagens de log do fluxo (planejado).',
+      'Revisão de código e teste automatizado das mensagens de log do fluxo (planejado, api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6780,7 +6780,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Quem tem as duas permissões no processo emite o comprovante de qualquer inscrição dele, enviada ou cancelada; a cancelada sai identificada como cancelada, com a data; sem a permissão de emitir, a emissão é recusada mesmo para quem vê os detalhes.',
-    verificacao: 'Teste automatizado (emissão com e sem a permissão; inscrição cancelada identificada) (planejado).',
+    verificacao: 'Teste automatizado (emissão com e sem a permissão; inscrição cancelada identificada): Cancelada_Responde200ComCancelamento em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/EmissaoDoComprovantePelaUnidadeEndpointTests.cs; SemAPermissaoDeEmitir_Recusa em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/EmissaoDoComprovantePelaUnidadeEndpointTests.cs.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6802,7 +6802,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pessoa com deficiência egressa de escola pública que optou pelas cotas e por concorrer como pessoa com deficiência resolve a AC, às cotas compatíveis, a LI_PCD (e LB_PCD, se concorre por renda) e a AC_PCD; classificada numa vaga reservada, ela não ocupa outra; a que se declara com deficiência mas não deseja concorrer como tal não entra em LI_PCD, LB_PCD nem AC_PCD.',
     verificacao:
-      'Teste automatizado da determinação dos perfis e da ocupação de uma única vaga na classificação (planejado).',
+      'Teste automatizado da determinação dos perfis e da ocupação de uma única vaga na classificação (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6824,7 +6824,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Em processo que aplica o Fator, o candidato elegível tem a nota acrescida na classificação da ampla concorrência e de cada modalidade reservada a que concorre; o não elegível concorre sem o acréscimo em todas.',
     verificacao:
-      'Teste automatizado da classificação com e sem elegibilidade ao Fator em ampla concorrência e em vaga reservada (planejado).',
+      'Teste automatizado da classificação com e sem elegibilidade ao Fator em ampla concorrência e em vaga reservada (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6846,7 +6846,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O preenchimento da AC_PCD considera só quem não foi classificado nas vagas da lei; a vaga da lei sem candidato segue a ordem de remanejamento da versão congelada; a vaga de AC_PCD sem candidato passa à ampla concorrência.',
     verificacao:
-      'Teste automatizado da ordem de preenchimento e dos dois remanejamentos (planejado).',
+      'Teste automatizado da ordem de preenchimento e dos dois remanejamentos (planejado, api#3331).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6868,7 +6868,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O edital configura o recurso numa fase ou numa etapa; a publicação do ato ou resultado dela inicia o prazo da 1ª instância (UNI-REQ-0111 a UNI-REQ-0116); antes da publicação, não há recurso.',
     verificacao:
-      'Testes DefinirCronogramaFasesAncoraDoRecursoTests e DefinirEtapasAncoraDoRecursoTests validam a referência ao resultado preliminar da própria fase ou etapa. Testes da abertura e da contagem (planejado, api#2326); da recusa antes da publicação e da apresentação apenas a quem tem direito (planejado).',
+      'Testes: Referência ao preliminar da própria fase: Handle_DuasFasesComOMesmoAtoAncora_ResolveCadaAncoraNaPropriaFase em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/DefinirCronogramaFasesAncoraDoRecursoTests.cs; Referência ao preliminar da própria etapa: Handle_PublicacaoDeReferenciaComDefinitivoAntesDoPreliminar_ResolveNoPreliminar em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/DefinirEtapasAncoraDoRecursoTests.cs. Testes da abertura e da contagem (planejado, api#2326); testes da recusa antes da publicação e da apresentação apenas a quem tem direito (planejado, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6890,7 +6890,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A gravação da configuração do recurso, na fase e na etapa, exige a opção, sem valor padrão, e recusa valor fora das três opções, com o código de erro próprio da fase ou da etapa; a opção entra no processo publicado e no resumo de integridade da versão, e mudá-la muda o resumo; a recusa de quem pode recorrer sai depois da do efeito suspensivo e antes da da guarda da vaga, sem interromper as demais; o recurso de quem não se enquadra na opção é recusado com erro nomeado; nas três opções, só recorre quem participou do ato.',
     verificacao:
-      'Teste QuemPodeRecorrerDosParametrosDoRecursoTests: QuemPodeRecorrerNaoDeclarado valida a escolha na configuração. Testes da apresentação e do envio apenas por quem tem direito (planejado).',
+      'Testes: Escolha obrigatória na configuração: QuemPodeRecorrerNaoDeclarado em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ValueObjects/QuemPodeRecorrerDosParametrosDoRecursoTests.cs. Testes da apresentação e do envio apenas por quem tem direito (planejado, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6912,7 +6912,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Recurso sem justificativa é recusado; regra de comprovação obrigatória sem alternativa válida impede o envio e a opcional não; as respostas ficam no recurso e a inscrição não muda.',
     verificacao:
-      'Testes PublicacaoDoFormularioDoRecursoTests: Publicar_RecursoSemFormulario_RecusaNoCampo, Publicar_FormularioInexistente_RecusaNoCampo e Publicar_FormularioValido_Publica; FormulariosDosRecursosTests: Causas_FormularioSemFase_NaoJulgaFase. Testes do preenchimento, da justificativa, dos anexos e da guarda das respostas (planejado).',
+      'Testes: Publicação sem formulário: Publicar_RecursoSemFormulario_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário inexistente: Publicar_FormularioInexistente_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário válido: Publicar_FormularioValido_Publica em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Formulário sem fase: Causas_FormularioSemFase_NaoJulgaFase em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Recursos/FormulariosDosRecursosTests.cs. Testes do preenchimento, da justificativa, dos anexos e da guarda das respostas (planejado, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6934,7 +6934,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A alteração dentro do prazo grava nova versão e mantém as anteriores; a alteração ou o envio depois do prazo é recusado; não existe operação de desistência.',
     verificacao:
-      'Teste automatizado da alteração dentro e fora do prazo, com o relógio controlado (planejado).',
+      'Teste automatizado da alteração dentro e fora do prazo, com o relógio controlado (planejado, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6956,7 +6956,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A análise de recurso antes do fim do prazo para apresentar o recurso é recusada; depois do fim, é aceita.',
     verificacao:
-      'Teste automatizado antes e depois do fim do prazo, com o relógio controlado (planejado).',
+      'Teste automatizado antes e depois do fim do prazo, com o relógio controlado (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -6979,7 +6979,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'o edital com recurso previsto e sem banca dedicada nem banca avaliadora que o julgue é recusado na publicação, com erro nomeado; o edital em que a banca avaliadora do item julga o recurso (a própria banca, quando é a única daquela competência; havendo duas ou mais da mesma competência, a próxima delas, pela ordem declarada no edital) é aceito sem banca dedicada; com dedicada na etapa e na fase, o recurso contra item da etapa é da dedicada da etapa, e a da fase julga os itens sem dedicada própria na etapa; o recurso previsto com apenas a banca de 2ª instância, ou com banca avaliadora apenas de outro item, é recusado; a classificação sem avaliadora, com a dedicada de recursos e a banca de 2ª instância, é aceita; a etapa continua podendo usar a banca de recursos prevista na fase; a análise do recurso só é feita por integrante designado.',
     verificacao:
-      'testes automatizados da publicação com e sem banca dedicada, com uma banca avaliadora e com várias da mesma competência, julgando a próxima delas pela ordem declarada no edital, com apenas a banca de 2ª instância, com banca avaliadora de outro item da fase e com a etapa que usa a banca de recursos da fase (planejado).',
+      'Testes: Publicação sem banca que julgue: RecursosSemBanca_FaseSemBanca_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/ConferenciaDasBancasTests.cs; Recurso da etapa usa banca de recursos da fase: RecursoDaEtapa_SemBancaPropria_JulgaABancaDaFaseEADispensaAAvaliadora em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/QuemJulgaORecursoTests.cs; Somente banca de segunda instância: Fase_SoComBancaDeSegundaInstancia_RecursoSemBanca em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Banca avaliadora de outro item: AvaliadoraDeOutroItemEBancaDeSegundaInstancia_RecursoSemBanca em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Uma banca avaliadora sem dedicada: Homologacao_ComBancaDaCompetenciaEDeSegundaInstancia_AAvaliadoraJulgaEASegundaNaoFormaGrupo em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Publicação com banca dedicada: Classificacao_ComDedicadaEBancaDeSegundaInstancia_SemRecusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs. Teste da escolha da próxima entre várias bancas avaliadoras da mesma competência, pela ordem declarada no edital (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7001,7 +7001,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação exige a regra completa de cada banca; a decisão sai pela regra configurada em cada combinação de critério, desempate e encerramento; sem quórum, não há decisão, salvo no ato individual de homologar a inscrição (UNI-REQ-0338); o julgamento de recurso exige voto e quórum em toda banca, e a publicação exige a regra completa de votação e de quórum da banca de homologação das inscrições para o recurso, mesmo que ela pratique o ato individual de homologar a inscrição.',
     verificacao:
-      'Teste automatizado das combinações da regra de deliberação e do mesmo edital com o ato individual de homologar a inscrição e o recurso votado, aceito com a regra completa e recusado sem a regra de votação (planejado).',
+      'Testes: Ato individual sem regra de votação é recusado para recurso: BancaDeHomologacao_AtoIndividualSemVotacao_PublicacaoRecusada em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/BancaDeHomologacaoQueJulgaORecursoNaPublicacaoTests.cs; Ato individual com votação para recurso é aceito: BancaDeHomologacao_ComVotacao_NaoERecusada em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/BancaDeHomologacaoQueJulgaORecursoNaPublicacaoTests.cs. Testes das combinações da regra de deliberação na decisão (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7024,7 +7024,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'cada banca do mesmo tipo tem a própria designação, com o número exato de integrantes e de suplentes; a designação de quem já integra outra banca do mesmo tipo na mesma fase ou etapa é recusada (UNI-REQ-0477).',
     verificacao:
-      'testes automatizados da designação de cada banca com o número previsto, a mais e a menos, em fase com duas bancas do mesmo tipo (planejado).',
+      'testes automatizados da designação de cada banca com o número previsto, a mais e a menos, em fase com duas bancas do mesmo tipo (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7046,7 +7046,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O voto é registrado pela conta de quem vota; um integrante não vota por outro; a consulta do candidato não traz votos.',
     verificacao:
-      'Teste automatizado do registro do voto e da visibilidade por perfil (planejado).',
+      'Teste automatizado do registro do voto e da visibilidade por perfil (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7069,7 +7069,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O documento reúne unidades de julgamento concluídas ainda não documentadas, e cada unidade entra em um único documento, para o qual apontam todos os protocolos dela; lista número de inscrição e resultado de cada recurso, sem motivo nem nome de candidato, e é arquivado, não publicado; sem unidade concluída não há documento; o definitivo com recursos é recusado enquanto alguma unidade não estiver em documento assinado por quem votou nela e conferido; sem recursos, o definitivo não exige documento.',
     verificacao:
-      'Teste automatizado da geração do documento que reúne as unidades de julgamento, da unidade que entra em um único documento e da recusa do definitivo (planejado).',
+      'Teste automatizado da geração do documento que reúne as unidades de julgamento, da unidade que entra em um único documento e da recusa do definitivo (planejado, api#2330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7091,7 +7091,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Pessoa externa só atua na banca com conta institucional, dentro do prazo do acesso, e com designação e termo de confidencialidade anexados ao pedido; o pedido feito por unidade que não é a da fase ou da etapa da banca é recusado.',
     verificacao:
-      'Teste automatizado do acesso dentro e fora do prazo (planejado).',
+      'Teste automatizado do acesso dentro e fora do prazo (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7113,7 +7113,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O definitivo reproduz o preliminar e muda só as situações alcançadas por recurso deferido, inclusive as de quem não recorreu quando o deferimento altera ato comum a todos; nenhuma inscrição é alterada pelo julgamento do recurso.',
     verificacao:
-      'Teste automatizado da composição do definitivo com recurso deferido, indeferido e sem recurso (planejado).',
+      'Teste automatizado da composição do definitivo com recurso deferido, indeferido e sem recurso (planejado, api#2330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7135,7 +7135,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com preliminar publicado e valendo, a substituição dos dados que o produziram por outros diferentes é recusada com erro nomeado, e a repetição dos mesmos dados é aceita sem mudar o resultado; o erro na fonte detectado antes da divulgação do preliminar é corrigido e reimportado, e depois dela vai a recurso, quando há configuração de recurso para o preliminar.',
     verificacao:
-      'Teste automatizado das duas operações depois da publicação do preliminar, na homologação das inscrições e num resultado com planilha de notas (planejado).',
+      'Teste automatizado das duas operações depois da publicação do preliminar, na homologação das inscrições e num resultado com planilha de notas (planejado, api#1223 e api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7157,7 +7157,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Vale para qualquer matéria com preliminar publicado: a retificação que muda a regra ou os dados de entrada de um preliminar publicado exige novo preliminar antes do definitivo; os recursos anteriores ficam registrados e são julgados junto com o do novo ciclo, sem prejuízo ao candidato; quando há configuração de recurso para o preliminar, o novo preliminar abre novo prazo, contado pelas regras de prazo da versão do edital que o publicou, a da retificação, mesmo quando a versão anterior tinha outro prazo; na homologação das inscrições, a retirada de edição com inscrito bloqueia o novo preliminar.',
     verificacao:
-      'Teste automatizado da retificação depois do preliminar, na homologação das inscrições, com e sem edição retirada, num resultado de prova e com preliminar sem configuração de recurso, que não abre prazo, e retificação que muda o prazo de recurso, em que o novo ciclo usa o prazo da retificação (planejado).',
+      'Teste automatizado da retificação depois do preliminar, na homologação das inscrições, com e sem edição retirada, num resultado de prova e com preliminar sem configuração de recurso, que não abre prazo, e retificação que muda o prazo de recurso, em que o novo ciclo usa o prazo da retificação (planejado, api#3174, api#1223 e api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7179,7 +7179,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O tipo pertence ao vocabulário próprio de decisões, com código explícito, e o código de decisão nunca é tomado como código de fase; todo motivo tem tipo e indica se é favorável ou desfavorável; a decisão de um tipo só usa motivo do mesmo tipo; o resultado do motivo usado em processo publicado não pode ser alterado.',
     verificacao:
-      'Teste automatizado do cadastro e do uso por tipo (planejado).',
+      'Testes: Cadastro de motivo por tipo: Criar_PayloadValido_Persiste em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/MotivoDeDecisaoCommandHandlersTests.cs. Teste do uso do motivo por tipo na decisão (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7201,7 +7201,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A tela e a operação de decisão não criam motivo; só aceitam motivo disponibilizado pelo edital.',
     verificacao:
-      'Teste automatizado da decisão com motivo fora da lista do edital (planejado).',
+      'Teste automatizado da decisão com motivo fora da lista do edital (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7223,7 +7223,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A escolha é por fase ou etapa, com períodos de versão; a publicação exige os motivos dos tipos de decisão que o edital prevê; inclusão de motivo depois da publicação fora de retificação, ou depois do início da avaliação, é recusada com erro nomeado.',
     verificacao:
-      'Teste automatizado da inclusão por retificação antes e depois do início da avaliação (planejado).',
+      'Teste automatizado da inclusão por retificação antes e depois do início da avaliação (planejado, api#3161).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7245,7 +7245,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Decisão sem motivo da lista ou sem justificativa é recusada; a lista não oferece "outro".',
     verificacao:
-      'Teste automatizado da decisão sem motivo e sem justificativa (planejado).',
+      'Teste automatizado da decisão sem motivo e sem justificativa (planejado, api#2329).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7267,7 +7267,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A decisão automática grava o motivo configurado para a condição não cumprida e nenhuma justificativa; a publicação exige motivo configurado para cada condição que decide automaticamente.',
     verificacao:
-      'Teste automatizado da decisão automática e da recusa de publicação sem motivo configurado (planejado).',
+      'Teste automatizado da decisão automática e da recusa de publicação sem motivo configurado (planejado, api#3332).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7289,7 +7289,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Nenhuma lista ou documento publicado traz motivo ou justificativa de resultado individual.',
     verificacao:
-      'Teste automatizado do conteúdo da publicação (planejado).',
+      'Teste automatizado do conteúdo da publicação (planejado, api#2328).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7311,7 +7311,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Antes da publicação, o candidato não vê situação nem motivo; depois, vê os itens de cada tipo de decisão, só do próprio resultado.',
     verificacao:
-      'Teste automatizado da consulta antes e depois da publicação, nos dois tipos de decisão (planejado).',
+      'Teste automatizado da consulta antes e depois da publicação, nos dois tipos de decisão (planejado, api#2328).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7333,7 +7333,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta do candidato não traz nome de integrante nem voto; o e-mail de aviso não traz motivo nem justificativa.',
     verificacao:
-      'Teste automatizado da consulta e do conteúdo do e-mail (planejado).',
+      'Teste automatizado da consulta e do conteúdo do e-mail (planejado, api#2328 e api#3332).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7355,7 +7355,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Sem a permissão, a consulta do servidor é recusada; com ela, traz motivo, justificativa e votos.',
     verificacao:
-      'Teste automatizado da consulta com e sem permissão (planejado).',
+      'Teste automatizado da consulta com e sem permissão (planejado, api#2328).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7374,7 +7374,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'agregador',
     tipo_issue_recomendado: 'Feature',
     criterios_aceite: 'O painel permite selecionar um processo e abrir sua página identificada; a página mostra somente Acompanhamento; acesso direto, retorno ao painel e troca de processo preservam o contexto correto; seções futuras não são apresentadas como em construção. O planejamento preserva a apresentação de quantitativos nos cartões do painel e identifica Inscrições, Inscritos e Rascunhos como os três previstos no histórico, com composição final dos cartões a refinar; essa parte do trabalho é distinta dos três quantitativos do processo selecionado e não amplia a API #2105.',
-    verificacao: 'Revisão documental e validação integrada de painel, página e navegação (planejada).',
+    verificacao: 'Revisão documental e validação integrada de painel, página e navegação (planejada, web#1918).',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'PO; Equipe backend; Equipe frontend',
   },
@@ -7393,7 +7393,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite: 'Processo publicado pode ser consultado diretamente na API sem token; usuário autenticado sem concessões administrativas entra no painel administrativo, mas não consulta indicadores ou dados protegidos; fora de rascunho, indicadores exigem permissão de acompanhar na unidade dona, inclusive por chamada direta; em rascunho, a consulta segue a permissão de configurar nessa unidade, conforme UNI-REQ-0179; operações de cadastro, relatórios, inscrições, documentos e notas mantêm suas autorizações próprias; autoria, papel genérico ou vínculo com uma unidade não concedem essas operações; os relatórios de cada fase são consultados na unidade responsável por ela; ausência de sessão na área administrativa segue o fluxo de autenticação.',
-    verificacao: 'Testes de leitura pública, autenticação da área administrativa e autorização por operação na API e na Web, incluindo chamadas diretas, concessões em unidades distintas, papel sem concessão e acesso por estado do processo (planejados).',
+    verificacao: 'Testes de autenticação da área administrativa na Web (planejados, web#1914); testes de leitura pública, autenticação da área administrativa na API e autorização por operação na API e na Web, incluindo chamadas diretas, concessões em unidades distintas, papel sem concessão e acesso por estado do processo (planejados, web#1918).',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'PO; Equipe backend; Equipe frontend',
   },
@@ -7412,7 +7412,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite: 'Uma combinação de fases simultâneas aparece com todas as situações correspondentes e resolve para o processo por qualquer filtro aplicável; antes da primeira fase e nos intervalos aparecem os rótulos aprovados; processo cancelado continua consultável e identificado; Encerrado e a apresentação após o fim do cronograma dependem da definição validada com a CGA, sem deduzir conclusão apenas pelas datas ou criar situação intermediária; a consulta não altera o estado do processo nem efetiva encerramento. Cenários dependentes de definição de encerramento, mapeamento ou precedência pendente não recebem regra presumida.',
-    verificacao: 'Revisão da definição de encerramento com a CGA, a obter com a Rebeca no setor; testes de situações simultâneas, filtros, antes do início, intervalos e consulta de cancelados após detalhamento temporal; cenários após o fim do cronograma e de Encerrado somente após validação do critério, verificando que a consulta não executa encerramento (planejados).',
+    verificacao: 'Revisão da definição de encerramento com a CGA, a obter com a Rebeca no setor; testes de situações simultâneas, filtros, antes do início, intervalos e consulta de cancelados após detalhamento temporal; cenários após o fim do cronograma e de Encerrado somente após validação do critério, verificando que a consulta não executa encerramento (planejados, web#1918).',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'PO; Equipe backend; Equipe frontend',
   },
@@ -7431,7 +7431,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite: 'A consulta apresenta Inscrições, Inscritos e Rascunhos com os universos definidos, sem contador de Canceladas ou duplicação de Enviadas; pessoas são distintas por CPF e não pela conta de acesso, sem revelar sua identificação nos agregados; cancelamento seguido de nova inscrição enviada da mesma pessoa resulta em uma Inscrição e um Inscrito; reenvio e correção pendente não inflam os totais; o rascunho descartado deixa de existir e não conta; processo sem inscrições retorna três zeros, enquanto falhas são apresentadas como erro; Rascunhos apresenta a descrição prevista para antes da abertura, período aberto, período encerrado, ausência de formulário e ausência de versão divulgada, considerando prorrogação por retificação; fora de rascunho, apenas a concessão de acompanhar na unidade dona autoriza indicadores; em rascunho, quem configura na unidade dona vê três zeros e quem só acompanha não vê o processo; papel ou vínculo institucional sem concessão não autorizam; impedimentos de atuação continuam aplicáveis; a consulta independe de distribuições, situações, prazos ou definição de encerramento do processo.',
-    verificacao: 'Validação planejada com dados fictícios de CPFs distintos, cancelamento e nova inscrição, reenvio, correção pendente, rascunho não enviado e descarte pelo fluxo disponível; conferir ausência de candidatos identificáveis nos agregados, zeros legítimos e falhas explícitas; verificar as três descrições contextuais, prorrogação por retificação, ausência de formulário e de versão divulgada; testar concessões por unidade, papel sem concessão, impedimento de atuação e rascunho acessado por quem configura ou só acompanha. Verificar que o rascunho descartado deixa de existir; não se exige inscrição em níveis diferentes no mesmo processo.',
+    verificacao: 'Validação (planejada, web#1918) com dados fictícios de CPFs distintos, cancelamento e nova inscrição, reenvio, correção pendente, rascunho não enviado e descarte pelo fluxo disponível; conferir ausência de candidatos identificáveis nos agregados, zeros legítimos e falhas explícitas; verificar as três descrições contextuais, prorrogação por retificação, ausência de formulário e de versão divulgada; testar concessões por unidade, papel sem concessão, impedimento de atuação e rascunho acessado por quem configura ou só acompanha. Verificar que o rascunho descartado deixa de existir; não se exige inscrição em níveis diferentes no mesmo processo.',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'PO; Equipe backend; Equipe frontend',
   },
@@ -7488,7 +7488,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite: 'Quem possui permissão de configurar na unidade dona consulta o rascunho; quem a possui apenas em outra unidade, só acompanha, tem papel genérico ou apenas criou o processo não o vê na lista e recebe resposta equivalente a inexistente no acesso direto; revogar a concessão do autor remove seu acesso; a leitura do publicado segue UNI-REQ-0177.',
-    verificacao: 'Testes de lista e acesso direto com concessão na unidade dona, concessão em outra unidade, autoria sem concessão vigente, papel genérico e acesso apenas ao acompanhamento (planejados).',
+    verificacao: 'Testes de lista e acesso direto com concessão na unidade dona, concessão em outra unidade, autoria sem concessão vigente, papel genérico e acesso apenas ao acompanhamento (planejados, api#3333).',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'Tech Lead; Equipe backend; Equipe frontend',
   },
@@ -7507,7 +7507,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite: 'Após validação da proposta, usuário com permissão de consultar inscrições acessa a relação e usuário sem ela é recusado inclusive na API; a permissão de consultar inscrições não implica visualizar todos os dados; nomes, identificadores e demais dados aparecem apenas com as permissões de classificação previstas no UNI-REQ-0208; dados sensíveis dependem também de base legal e finalidade aprovadas; o acesso ao detalhe permanece permitido a quem pode consultar inscrições mesmo quando dados identificadores devam ser omitidos, mostrando somente os dados autorizados; todas as restrições do UNI-REQ-0208 permanecem aplicáveis; dado omitido não deixa indício e classificação não determinada segue a proteção do sensível; permissão de consultar inscrições ou dados pessoais não basta para ver CPF mascarado; CPF autorizado permanece mascarado e a relação não acrescenta revelação; cada inscrição exibida tem o acesso registrado antes da entrega conforme UNI-REQ-0203; filtros distinguem Enviada, Rascunho e Cancelada, alcançam ambas as opções por curso/oferta e identificam a opção correspondente; canceladas podem ser listadas sem entrar nos indicadores; rascunhos descartados ficam fora da consulta mesmo antes da remoção física; a consulta não concede acesso a documentos, notas ou operações de alteração.',
-    verificacao: 'Revisão da proposta com o PO e reconciliação com UNI-REQ-0208 e UNI-REQ-0203 da main; após validação, testes de autorização no servidor por operação e classificação, omissão de dados, permissão específica e máscara de CPF, registro antes da entrega, filtros por situação e ambas as opções, canceladas e exclusão de descartados (planejados).',
+    verificacao: 'Revisão da proposta com o PO e reconciliação com UNI-REQ-0208 e UNI-REQ-0203 da main; após validação, testes de autorização no servidor por operação e classificação, omissão de dados, permissão específica e máscara de CPF, registro antes da entrega, filtros por situação e ambas as opções, canceladas e exclusão de descartados (planejados, api#3338).',
     pagina_developers: '/produto/acompanhamento-administrativo/',
     owner: 'PO; Equipe backend; Equipe frontend',
   },
@@ -7529,7 +7529,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Quem tem a permissão de configurar na unidade responsável pelo processo altera dados gerais, cronograma, datas e unidade de cada fase, documentos exigidos, formulário e bancas, inclusive os de fase conduzida por outra unidade; quem tem a permissão só na unidade da fase tem essa alteração recusada.',
     verificacao:
-      'Testes automatizados de API da configuração e da retificação por unidade, com fase conduzida por outra unidade (planejado).',
+      'Testes automatizados de API da configuração e da retificação por unidade, com fase conduzida por outra unidade (planejado, api#2319 e api#2231).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7551,7 +7551,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A ação da fase é aceita para quem tem a permissão na unidade responsável pela fase e recusada para quem não a tem na unidade responsável pela fase, ainda que a tenha na unidade responsável pelo processo quando esta é outra; a ação cujo período vem de outra fase pertence à fase do trabalho; a ação sem fase fica com a unidade responsável pelo processo.',
     verificacao:
-      'Testes automatizados de API de cada ação da fase com a permissão na unidade da fase, na unidade responsável pelo processo e em outra unidade (planejado).',
+      'Testes automatizados de API de cada ação da fase com a permissão na unidade da fase, na unidade responsável pelo processo e em outra unidade (planejado, api#2319, api#2321 e api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7573,7 +7573,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A etapa sem fase é aceita no rascunho e recusada na publicação e na retificação; a etapa que declara a fase segue a unidade dessa fase em tudo o que a unidade da fase decide.',
     verificacao:
-      'Testes automatizados da gravação do rascunho, da publicação e da retificação com etapa sem fase (planejado).',
+      'Testes automatizados da gravação do rascunho, da publicação e da retificação com etapa sem fase (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7595,7 +7595,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Com a troca de unidade preparada numa retificação ainda não enviada, a ação da fase continua decidida pela unidade da versão publicada; depois que a retificação é enviada e aceita, vale a nova unidade.',
     verificacao:
-      'Testes automatizados da ação da fase antes e depois do envio da retificação que troca a unidade (planejado).',
+      'Testes automatizados da ação da fase antes e depois do envio da retificação que troca a unidade (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7617,7 +7617,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A retificação que troca a unidade de fase com período já iniciado, de fase com ato ou registro, mesmo com o período ainda por começar, ou de fase encerrada é recusada; a de fase que ainda não começou, sem ato nem registro, é aceita, inclusive a de fase com período futuro.',
     verificacao:
-      'Testes automatizados da troca de unidade com a fase por começar, em andamento, sem período e com ato registrado, com período futuro e com ato registrado, como a importação externa no período da inscrição, e encerrada (planejado).',
+      'Testes automatizados da troca de unidade com a fase por começar, em andamento, sem período e com ato registrado, com período futuro e com ato registrado, como a importação externa no período da inscrição, e encerrada (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7661,7 +7661,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Depois do fim da fase, as ações listadas são aceitas na unidade da fase de origem e, quando a unidade responsável pelo processo é outra, recusadas nela; a reabertura por ordem judicial é aceita na unidade responsável pelo processo e, quando a unidade da fase é outra, recusada nela.',
     verificacao:
-      'Testes automatizados das ações posteriores ao fim da fase e da reabertura por ordem judicial, nas duas unidades (planejado).',
+      'Testes automatizados das ações posteriores ao fim da fase e da reabertura por ordem judicial, nas duas unidades (planejado, api#2238 e api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7683,7 +7683,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O órgão e a unidade gravados no ato são os da unidade do ato, e o pedido que traz outra unidade não os altera; o ato avulso que declara a fase sai com a unidade da fase, e o que não declara sai com a do processo.',
     verificacao:
-      'Testes automatizados da unidade gravada em cada tipo de ato, com pedido que traz outra unidade (planejado).',
+      'Testes automatizados da unidade gravada em cada tipo de ato, com pedido que traz outra unidade (planejado, api#2319).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7705,7 +7705,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A publicação por quem não tem a permissão na unidade do ato é recusada, inclusive o aviso geral por quem tem permissão só na unidade de uma fase; a publicação do documento da fase é aceita com a permissão de publicar documento da fase na unidade da fase e recusada para quem tem só a permissão de publicar o processo; a publicação do edital e da retificação é recusada para quem tem só a permissão de publicar documento da fase.',
     verificacao:
-      'Testes automatizados da publicação do documento da fase, do edital e do aviso geral com cada uma das duas permissões e com permissão só em outra unidade (planejado).',
+      'Testes automatizados da publicação do documento da fase, do edital e do aviso geral com cada uma das duas permissões e com permissão só em outra unidade (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
@@ -7727,7 +7727,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A consulta pela convocação traz os dados da pessoa convocada conforme a permissão de cada classe de dado e grava um registro de acesso por inscrição; a de pessoa não convocada e a de convocação de outro processo são recusadas.',
     verificacao:
-      'Testes automatizados da consulta pela convocação, da pessoa não convocada e do registro de acesso (planejado).',
+      'Testes automatizados da consulta pela convocação, da pessoa não convocada e do registro de acesso (planejado, api#2321).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7749,7 +7749,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A unidade responsável pelo processo consulta os atos publicados e a situação das decisões da fase; votos, voto vencido e evidências individuais de banca não aparecem para ela, quando a unidade da fase é outra, e aparecem para a unidade da fase e para a auditoria; os relatórios da fase, como os de convocados e de habilitados, são consultados na unidade da fase.',
     verificacao:
-      'Testes automatizados da consulta pela unidade responsável pelo processo, pela unidade da fase e pela auditoria, e dos relatórios da fase (planejado).',
+      'Testes automatizados da consulta pela unidade responsável pelo processo, pela unidade da fase e pela auditoria, e dos relatórios da fase (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7771,7 +7771,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'O ato individual de homologar a inscrição é o único ato individual da banca: o de qualquer pessoa titular designada é aceito sem quórum e sem votação, e fica registrado com autoria, data e justificativa quando houver; quem não é titular designado é recusado; o julgamento de recurso pela banca exige voto e quórum, com o quórum e a regra de votação declarados na configuração dela; o recurso contra a homologação das inscrições vai a outra banca de homologação das inscrições só quando há duas ou mais delas na mesma competência da inscrição; com uma só banca nessa competência, e sem banca de análise de recursos dedicada prevista (UNI-REQ-0473), a própria banca avaliadora julga o recurso (UNI-REQ-0474), e havendo dedicada, ela o julga.',
     verificacao:
-      'Testes automatizados do ato individual de homologar a inscrição, como único ato individual da banca, do ato por titular e por quem não é titular, do registro de autoria, do recurso votado com voto e quórum e do recurso da homologação das inscrições com uma e com duas ou mais bancas na mesma competência da inscrição, com e sem banca de análise de recursos dedicada (planejado).',
+      'Testes automatizados do ato individual de homologar a inscrição, como único ato individual da banca, do ato por titular e por quem não é titular, do registro de autoria, do recurso votado com voto e quórum e do recurso da homologação das inscrições com uma e com duas ou mais bancas na mesma competência da inscrição, com e sem banca de análise de recursos dedicada (planejado, api#2320, api#2329 e api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7793,7 +7793,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Cada ato listado é aceito para a pessoa titular designada da banca de homologação das inscrições, com a permissão na unidade da fase de homologação das inscrições, e recusado para quem não é titular designado ou, quando a unidade responsável pelo processo é outra, não tem a permissão na unidade da fase de homologação das inscrições; a publicação do resultado segue o documento da fase.',
     verificacao:
-      'Testes automatizados de cada ato da banca, com titular e sem ser titular (planejado).',
+      'Testes automatizados de cada ato da banca, com titular e sem ser titular (planejado, api#2320).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7815,7 +7815,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'a publicação é recusada quando a configuração usa a nota do ENEM com inscrição própria sem a confirmação do INEP entre as condições ou sem a banca de importação das notas do INEP; é recusada quando importa candidatos de fora sem a banca de importação de candidatos; o processo de inscrição própria sem nota do ENEM e sem banca de homologação das inscrições tem a publicação recusada, pelo UNI-REQ-0264, como todo processo sem a fase ou sem a banca de homologação das inscrições; com as bancas exigidas, e com duas ou mais bancas de homologação das inscrições, é aceita.',
     verificacao:
-      'testes automatizados da publicação com e sem a fase e a banca de homologação das inscrições em cada origem (inscrição própria sem nota do ENEM, inscrição própria com nota do ENEM e importação de candidatos de fora), com uma e com mais de uma banca, sem a confirmação do INEP, sem a banca de importação das notas do INEP e sem a banca de importação de candidatos, e de dois processos, um de inscrição própria com a nota do ENEM e outro de resultado importado com candidatos de fora, cada um recusado sem a banca da sua origem e aceito com ela (planejado).',
+      'Conferência de ausência da banca de homologação nas origens no teste FaseQueHomologa_SemBanca_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/ExigenciaDasBancasDaHomologacaoTests.cs; conferência da falta da banca de importação de notas do enem no teste NotaDoEnem_SemBancaDeImportacao_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/ExigenciaDasBancasDaHomologacaoTests.cs; conferência da falta da banca de importação de candidatos no teste ImportacaoExterna_SemBancaDeImportacaoDeCandidatos_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/ExigenciaDasBancasDaHomologacaoTests.cs. Testes da publicação com e sem a fase e a banca de homologação das inscrições em cada origem (inscrição própria sem nota do ENEM, inscrição própria com nota do ENEM e importação de candidatos de fora), com uma e com mais de uma banca, sem a confirmação do INEP, sem a banca de importação das notas do INEP e sem a banca de importação de candidatos, e de dois processos, um de inscrição própria com a nota do ENEM e outro de resultado importado com candidatos de fora, cada um recusado sem a banca da sua origem e aceito com ela (planejado, api#3327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7837,7 +7837,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A importação do arquivo de candidatos é aceita dentro do período da fase de inscrição e recusada fora dele; o registro do ato segue o UNI-REQ-0338.',
     verificacao:
-      'Testes automatizados da importação dentro e fora do período da fase de inscrição (planejado).',
+      'Testes automatizados da importação dentro e fora do período da fase de inscrição (planejado, api#2320).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7859,7 +7859,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A configuração com importação externa declara na homologação das inscrições o resultado preliminar, o período de recurso entre os dois e o resultado definitivo; o definitivo só sai depois do preliminar e do fim do período de recurso, nos termos do UNI-REQ-0161; a decisão do recurso entra no definitivo como a de um recurso deferido, sem alterar a inscrição nem o arquivo importado.',
     verificacao:
-      'Testes automatizados da declaração, da ordem das publicações e da espera do fim do período de recurso na importação externa (planejado).',
+      'Testes automatizados da declaração, da ordem das publicações e da espera do fim do período de recurso na importação externa (planejado, api#2322 e api#2327).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7881,7 +7881,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Até a existência do recurso no sistema, o pedido de quem não tem inscrição, feito por protocolo ou por e-mail, não é recurso no sistema nem passa pela banca de análise de recursos (UNI-REQ-0274); a banca de homologação das inscrições o analisa como crítica da importação (UNI-REQ-0339), em ato registrado conforme o UNI-REQ-0338, e a decisão entra no resultado definitivo como a de um recurso deferido; quando o recurso existir no sistema, a pessoa sem inscrição no processo o interpõe dentro dele e a banca o analisa.',
     verificacao:
-      'Revisão futura; o registro da correção é conferido nos testes do requisito UNI-REQ-0338 (planejado).',
+      'Revisão futura; o registro da correção é conferido nos testes do requisito UNI-REQ-0338 (planejado, api#2320 e api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8294,7 +8294,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A configuração aceita, por número de chamada, uma quantidade inteira não negativa de pessoas da reserva por vaga; zero desliga a reserva, inclusive na 1ª chamada; a quantidade negativa, o número de chamada inválido e a mesma chamada declarada duas vezes são recusados; o processo pode ser publicado sem nenhuma declaração; a configuração fica congelada na publicação e aparece na leitura do processo; mudar depois da publicação exige retificação; a revisão da configuração mostra por chamada a quantidade declarada ou a ausência de reserva; a escolha entre antecipar a habilitação e assumir na mesma chamada segue UNI-REQ-0505; a chamada convoca até a quantidade declarada para o número dela, conforme as pessoas elegíveis existentes.',
-    verificacao: 'Testes automatizados da configuração, das recusas, do congelamento na publicação e da retificação, e teste de interface do preenchimento e da revisão (planejado).',
+    verificacao: 'Gravação de chamadas válidas, inclusive quantidade zero no teste Put_ChamadasValidas_Retorna204EGrava em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirCadastroDeReservaEndpointTests.cs; recusa de quantidade negativa, número inválido e chamada repetida no teste Put_ChamadaInvalida_Retorna422ComTodasAsCausas em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirCadastroDeReservaEndpointTests.cs. Testes do congelamento na publicação e da retificação do cadastro de reserva (planejado, api#3322) e teste de interface do preenchimento e da revisão (planejado, web#1390).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8390,7 +8390,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A configuração do processo aceita uma das duas opções; o valor fora das duas opções é recusado; a opção definida aparece na leitura do processo e cada chamada segue a do edital vigente na publicação dela (UNI-REQ-0437); nas duas opções do UNI-REQ-0505, quem não assumiu vaga segue a opção do edital: volta a concorrer na chamada seguinte se continua aguardando ou fica fora das chamadas seguintes se encerra a participação, inclusive quando apenas antecipou a habilitação; nenhum comportamento depende do tipo de processo.',
-    verificacao: 'Testes automatizados da configuração com cada opção, do valor fora das opções recusado e de dois processos do mesmo tipo com opções diferentes, da aplicação das duas opções do edital em cada opção do UNI-REQ-0505, incluindo a pessoa que apenas antecipou a habilitação, e teste de interface do preenchimento e da revisão (planejado).',
+    verificacao: 'Testes automatizados da configuração com cada opção, do valor fora das opções recusado e de dois processos do mesmo tipo com opções diferentes, da aplicação das duas opções do edital em cada opção do UNI-REQ-0505, incluindo a pessoa que apenas antecipou a habilitação, e teste de interface do preenchimento e da revisão (planejado, api#2655, api#2955 e web#1537).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8412,7 +8412,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'O processo com cadastro de reserva em alguma chamada não é publicado sem a opção definida; o processo sem cadastro de reserva é publicado sem ela.',
-    verificacao: 'Testes automatizados da publicação com reserva sem a opção, com reserva e a opção, e sem reserva (planejado).',
+    verificacao: 'Testes automatizados da publicação com reserva sem a opção, com reserva e a opção, e sem reserva (planejado, api#2655).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8434,7 +8434,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A opção fica congelada na versão publicada e aparece na leitura do processo; mudar depois da publicação sem retificação é recusado; a retificação publica nova versão com a opção alterada.',
-    verificacao: 'Testes automatizados do congelamento na publicação, da recusa de mudança sem retificação e da retificação (planejado).',
+    verificacao: 'Testes automatizados do congelamento na publicação, da recusa de mudança sem retificação e da retificação (planejado, api#2655).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8456,7 +8456,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Cada chamada usa a opção da versão do edital vigente na publicação dela; a retificação vale para as chamadas publicadas depois; a chamada já publicada preserva a opção da versão em que foi publicada; a retificação não retira quem já aguardava ao fim de chamada anterior; se essa pessoa for convocada para a reserva de chamada publicada depois da retificação e não assumir vaga, vale para ela a opção nova.',
-    verificacao: 'Testes automatizados com duas chamadas sob versões diferentes do edital e com pessoa que já aguardava antes da retificação, convocada de novo para a reserva da chamada publicada depois dela e que não assume vaga (planejado).',
+    verificacao: 'Testes automatizados com duas chamadas sob versões diferentes do edital e com pessoa que já aguardava antes da retificação, convocada de novo para a reserva da chamada publicada depois dela e que não assume vaga (planejado, api#2655 e api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9538,7 +9538,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'a fase e a etapa aceitam mais de uma banca do mesmo tipo; cada banca tem identificação própria e permanente, separada da posição, e a designação, a atribuição e o recurso continuam ligados à mesma banca mesmo que a ordem mude antes da publicação; depois dos vínculos, mudar a ordem ou retirar a banca é recusado com erro nomeado; bancas do mesmo tipo todas sem candidatos atendidos definidos são aceitas como um grupo de bancas que atendem os mesmos candidatos e dividem o trabalho, e o caso misto (algumas com candidatos atendidos definidos e outra sem) é recusado com o erro da definição obrigatória dos candidatos atendidos; bancas do mesmo tipo que atendem os mesmos candidatos são aceitas como paralelas; o documento identifica a banca pelo identificador local da banca no documento e a posição é a da lista; o edital publicado mostra a identificação de cada banca.',
     verificacao:
-      'testes automatizados da configuração com uma, duas e três bancas do mesmo tipo, na fase e na etapa, do grupo todo sem candidatos atendidos definidos (aceito), do caso misto (recusado) e da retificação que reordena ou retira banca com e sem vínculos (planejado).',
+      'Reconciliação que reordena bancas preserva identidades no teste Reconciliar_Reordenar_MantemOsIdsETrocaAsPosicoes em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Bancas/ReconciliacaoDasBancasTests.cs. Testes da configuração com uma, duas e três bancas do mesmo tipo, na fase e na etapa, do grupo todo sem candidatos atendidos definidos, do caso misto e da retificação que reordena ou retira banca com e sem vínculos (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9560,7 +9560,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'o recurso contra item recorrível cujo mérito nenhuma banca avalia exige a banca dedicada na publicação; o recurso em fase ou etapa com banca que avaliou o mérito do item recorrido não a exige (a banca que avaliou só outro item da fase não dispensa a dedicada); quando a banca dedicada é prevista, ela julga todos os recursos da fase ou da etapa em que foi prevista, e, havendo dedicada na etapa e na fase, a da etapa julga os itens da etapa e a da fase, os itens sem dedicada própria na etapa; com duas ou mais, cada recurso vai a uma só delas (UNI-REQ-0483).',
     verificacao:
-      'testes automatizados da publicação com recurso contra item cujo mérito nenhuma banca avalia, com e sem banca dedicada, com avaliação por banca, com e sem banca dedicada, e em etapa com entrevista avaliada por banca e recurso contra o gabarito, que exige a dedicada para o gabarito, e da publicação em que só há a banca de 2ª instância, ou só a avaliadora de outro item, recusada (planejado).',
+      'Conferência de recurso sem banca julgadora na fase no teste FaseComTipoDeDecisao_SemBanca_RecusaComODetalheDaFase em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/RecursoSemBancaQueJulgueTests.cs. Testes da publicação com recurso contra item cujo mérito nenhuma banca avalia, com e sem banca dedicada, com avaliação por banca, com e sem banca dedicada, e em etapa com entrevista avaliada por banca e recurso contra o gabarito, que exige a dedicada para o gabarito, e da publicação em que só há a banca de 2ª instância, ou só a avaliadora de outro item, recusada (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9582,7 +9582,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'com duas ou mais bancas paralelas (mesmo tipo e mesmos candidatos atendidos) e sem banca dedicada, o recurso de cada candidato é julgado por banca paralela diferente da que o avaliou; com banca dedicada, só ela julga o recurso (a da etapa, nos itens da etapa; a da fase, nos demais, inclusive o da homologação das inscrições); a retificação que muda a banca julgadora não tira de uma banca o recurso pendente do mesmo candidato e item, que ela julga junto com o novo, e a decisão já tomada não é refeita; com uma só banca no grupo e sem dedicada, a própria banca avaliadora julga o recurso, mesmo que a fase tenha bancas que atendem outros candidatos; com o recurso configurado na fase contra avaliação feita na etapa, a banca de origem é a que avaliou na etapa, e o recurso tem três destinos: a dedicada, se houver, e só ela julga; sem dedicada, com uma única banca daquele tipo e daquela competência na etapa, a própria avaliadora; com várias, outra banca do mesmo tipo da etapa, pela ordem declarada das bancas; quem integra a banca avaliadora do item não integra a dedicada que julga o recurso do mesmo item; o integrante da banca avaliadora não vê o recurso do candidato que ela avaliou quando outra banca o julga.',
     verificacao:
-      'testes automatizados da escolha da banca do recurso com dedicada na etapa e na fase, da retificação que muda a banca com recurso pendente e do recurso de quem não tinha pendente, com uma, duas e três bancas, com candidatos atendidos iguais e diferentes, com grupo de uma banca só, com e sem banca dedicada, com o recurso configurado na fase contra avaliação feita na etapa com e sem dedicada na fase, com uma única avaliadora na etapa e com várias, e com a homologação das inscrições com duas bancas, com e sem dedicada (planejado).',
+      'testes automatizados da escolha da banca do recurso com dedicada na etapa e na fase, da retificação que muda a banca com recurso pendente e do recurso de quem não tinha pendente, com uma, duas e três bancas, com candidatos atendidos iguais e diferentes, com grupo de uma banca só, com e sem banca dedicada, com o recurso configurado na fase contra avaliação feita na etapa com e sem dedicada na fase, com uma única avaliadora na etapa e com várias, e com a homologação das inscrições com duas bancas, com e sem dedicada (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9604,7 +9604,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'a marca existe no cadastro do tipo de banca, é editável por quem administra o cadastro e vem preenchida nos dois tipos; o processo registra a marca; a publicação é recusada com erro nomeado quando o tipo marcado tem menos de duas bancas na fase ou na etapa, ou quando algum grupo de candidatos atendidos fica com uma banca só; a mudança da marca no cadastro não altera o processo já configurado.',
     verificacao:
-      'testes automatizados da publicação com uma, duas e três bancas de tipo marcado e de tipo não marcado, e da cópia registrada (planejado).',
+      'Conferência da fase com uma banca de tipo que exige mais de uma no teste Fase_UmaSoBancaDoTipoQueExige_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/MinimoDeBancasPorTipoNaConferenciaTests.cs; conferência da etapa com uma banca de tipo que exige mais de uma no teste Etapa_UmaSoBancaDoTipoQueExige_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/MinimoDeBancasPorTipoNaConferenciaTests.cs; conferência com duas bancas do tipo marcado no teste DuasBancasDoTipo_CumpremOMinimo em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/MinimoDeBancasPorTipoNaConferenciaTests.cs; conferência com uma banca do tipo não marcado no teste UmaSoBancaDoTipoQueNaoExige_SemCausa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/MinimoDeBancasPorTipoNaConferenciaTests.cs. Testes da publicação com uma, duas e três bancas de tipo marcado e de tipo não marcado, e da cópia registrada (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9648,7 +9648,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'a segunda marca existe no cadastro do tipo, é editável por quem administra o cadastro e vem preenchida no tipo de heteroidentificação; o processo registra a marca; a configuração do recurso cuja banca avaliadora é de tipo marcado e que admite instância superior é recusada na publicação com erro nomeado; a configuração dele que não admite instância superior é aceita sem banca nem prazo de 2ª instância; a mudança da marca no cadastro não altera o processo já configurado; nenhuma regra do código cita o tipo de heteroidentificação para isso.',
     verificacao:
-      'testes automatizados da publicação do período de tipo marcado com e sem instância superior, de tipo não marcado com instância superior, e da cópia registrada (planejado).',
+      'Conferência de recurso da fase com tipo marcado e instância superior no teste RecursoDaFase_AdmiteInstanciaSuperior_RecusaCitandoABancaEOItem em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/InstanciaSuperiorNaoAdmitidaTests.cs; conferência de recurso sem instância superior no teste RecursoSemInstanciaSuperior_SemRecusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/InstanciaSuperiorNaoAdmitidaTests.cs; conferência de avaliadora de tipo não marcado no teste AvaliadoraQueNaoEncerra_SemRecusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/InstanciaSuperiorNaoAdmitidaTests.cs. Testes da publicação do período de tipo marcado com e sem instância superior, de tipo não marcado com instância superior, e da cópia registrada (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9802,7 +9802,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'o rascunho com banca de 2ª instância sem recurso que ela julgue é gravado sem recusa; a publicação com a banca de 2ª instância numa etapa sem recurso da etapa que admita instância superior é recusada com o erro nomeado da etapa; a publicação com a banca de 2ª instância numa fase em que o recurso da fase não admite instância superior e nenhuma etapa dela sem banca de 2ª instância própria tem recurso que a admita é recusada com o erro nomeado da fase, inclusive quando todas as etapas com esse recurso já têm a sua banca; a retificação que deixa a banca de 2ª instância nessa situação é recusada com o mesmo erro, e a versão publicada não muda; com recurso que ela julgue, a publicação é aceita (na etapa, o da etapa; na fase, o da fase ou o de uma etapa dela sem banca de 2ª instância própria); a banca de 2ª instância na fase e outra na etapa são aceitas quando cada uma tem recurso que julgue; a mensagem de cada erro cita só o código da fase, a posição da etapa e o rótulo do tipo com a posição da banca, sem nome de etapa, texto digitado nem dado de pessoa.',
     verificacao:
-      'testes automatizados da gravação do rascunho, da publicação e da retificação, na fase e na etapa, com a banca de 2ª instância com e sem recurso que ela julgue, da banca da fase atendendo o recurso da fase, o de uma etapa sem banca própria e nenhum (quando todas as etapas com instância superior têm a sua), da banca na fase e na etapa, e do conteúdo das mensagens, sem nome de etapa nem texto digitado (planejado).',
+      'Gravação de fase com banca de segunda instância sem recurso no teste DefinirFases_BancaDeSegundaInstanciaSemRecurso_Aceita em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/GravacaoDaBancaDaSegundaInstanciaTests.cs; gravação de etapa com banca de segunda instância sem recurso no teste DefinirEtapas_BancaDeSegundaInstanciaSemRecurso_Aceita em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/GravacaoDaBancaDaSegundaInstanciaTests.cs; retificação com banca de segunda instância sem recurso no teste Retificar_BancaDeSegundaInstanciaSemRecurso_Recusa em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Commands/RetificacaoComBancaDaSegundaInstanciaTests.cs. Testes da publicação e das combinações de fase e etapa com a banca de 2ª instância com e sem recurso que ela julgue, da banca da fase atendendo o recurso da fase, o de uma etapa sem banca própria e nenhum, quando todas as etapas com instância superior têm a sua, da banca na fase e na etapa, e do conteúdo das mensagens, sem nome de etapa nem texto digitado (planejado, api#3323).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9845,7 +9845,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'Sem escolha, o rascunho apresenta pendência e a publicação e conclusão da retificação são recusadas. A opção de não exigir validade não aceita referência ou efeito; a opção de exigir validade requer ambos. Data específica sem data é recusada na gravação. Data de fase ou fim das inscrições indefinidos impedem publicação e conclusão de retificação. Com mais de uma fase que coleta inscrição, o fim das inscrições é o maior término entre elas. Vencimento na data de referência atende. A consulta do candidato informa a referência ou sua dependência da apresentação. O efeito escolhido orienta a análise e o reaproveitamento conforme UNI-REQ-0353.',
-    verificacao: 'Testes automatizados de escolha, referência, efeito, publicação, consulta e conferência da validade na análise (planejado).',
+    verificacao: 'Testes automatizados de escolha, referência, efeito, publicação, consulta e conferência da validade na análise (planejado, api#2739, web#1599 e api#2741).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9867,7 +9867,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Dado um processo que oferece o Fator de Atenuação das Desigualdades de Acesso, Quando o candidato abre a inscrição, a conferência da inscrição, o comprovante ou uma mensagem sobre o fator, Então cada referência mostra \'Fator de Atenuação das Desigualdades de Acesso\', com ou sem a sigla \'FADA\', inclusive nos rótulos e nos textos recebidos pelo formulário.',
     verificacao:
-      'Teste das telas, do comprovante, das mensagens, dos rótulos e dos textos recebidos pelo formulário (planejado).',
+      'Teste das telas, do comprovante, das mensagens, dos rótulos e dos textos recebidos pelo formulário (planejado, web#1917 e api#3330).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe frontend; Equipe backend',
   },
@@ -9951,7 +9951,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A nota recalculada determina a posição entre as pessoas que concorrem à mesma vaga; nota final igual segue os critérios de desempate do edital.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2953).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -9972,7 +9972,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A pessoa ainda não convocada conserva provisoriamente o acréscimo e sua posição é comparada às notas recalculadas das pessoas que o perderam.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2953).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10056,7 +10056,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A precisão, o método de corte e o fator são os declarados no edital; o corte ocorre uma única vez na nota final; os exemplos por truncamento têm os resultados indicados e notas iguais seguem o desempate do edital.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado).',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2948).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10876,7 +10876,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A configuração aceita a declaração ausente, `UMA_VEZ` ou `CONFIRMA_A_CADA_CHAMADA`; a ausência significa manifestação não prevista; o processo pode ser publicado sem a declaração; valor fora das três situações é recusado ao salvar, sem repetir o valor informado; a declaração fica congelada na publicação e aparece na leitura e na revisão do processo; mudar depois da publicação exige retificação; o prazo da manifestação não é declarado na configuração do processo.',
-    verificacao: 'Testes automatizados da configuração com cada situação, do valor fora das situações recusado, do congelamento na publicação e da retificação, e teste de interface do preenchimento e da revisão (planejado).',
+    verificacao: 'Configuração com os dois códigos previstos no teste Put_CodigoValido_Retorna204EGrava em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirManifestacaoDeInteresseEndpointTests.cs; configuração com valor nulo no teste Put_CodigoNulo_Retorna204ELimpa em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirManifestacaoDeInteresseEndpointTests.cs; recusa de valor desconhecido no teste Put_CodigoDesconhecido_Retorna422 em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirManifestacaoDeInteresseEndpointTests.cs. Testes do congelamento na publicação e da retificação da manifestação de interesse (planejado, api#3322) e teste de interface do preenchimento e da revisão (planejado, web#1678).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10898,7 +10898,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
       'A chamada fora do cadastro de reserva ou com quantidade zero não exige a escolha; a escolha informada em chamada com quantidade zero é recusada ao salvar, e o item declarado sem quantidade também é recusado, sem repetir o valor informado; a obrigatoriedade da escolha na chamada com reserva é a do UNI-REQ-0505.',
-    verificacao: 'Testes automatizados da chamada sem reserva sem a escolha e da recusa da escolha com quantidade zero ou ausente (planejado).',
+    verificacao: 'Chamada com quantidade zero e sem escolha no teste Put_ChamadasValidas_Retorna204EGrava em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirCadastroDeReservaEndpointTests.cs; recusa da escolha com quantidade zero no teste Put_ParticipacaoIncoerente_Retorna422ComOCampoDaParticipacao em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Outbox/Cascading/DefinirCadastroDeReservaEndpointTests.cs. Teste da recusa do item sem quantidade, com ou sem escolha (planejado, api#3322).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -10987,7 +10987,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Ao ler a própria inscrição e receber a resposta de cada gravação, a pessoa candidata recebe completos o próprio CPF e os de familiares que informou, inclusive em mais de uma ocorrência; o CPF da própria pessoa candidata vem do login, fica travado e abre como ***.999.999-**; o botão acessível mostra e oculta esse CPF localmente, anuncia o estado e não faz novo pedido à API nem registra revelação; o CPF de cada familiar pode ser digitado e corrigido e aparece como foi digitado, sem máscara; outra pessoa candidata tem a leitura recusada antes de acessar a inscrição e não recebe CPF nem na mensagem; a consulta da equipe segue as permissões e o registro do UNI-REQ-0208; o comprovante mantém a máscara do UNI-REQ-0223; erros, logs e exemplos não trazem CPF completo.',
     verificacao:
-      'Na cópia da API, LeituraDaInscricaoGravadaTests: Persistir_E_Ler_FazRoundTripCompleto e Rascunho_ReidrataECpfSaiDaResposta conferem a leitura dos dados gravados; ConsultaAdministrativaDasInscricoesEndpointTests e RevelacaoDeIdentificadoresEndpointTests conferem a consulta e a revelação pela equipe; ComprovanteDoTitularTests confere a máscara no comprovante. A uniplus-api#3273 retirou os testes que exigiam máscara para o dono; a cobertura específica da resposta de leitura e de cada gravação com CPF em múltiplas ocorrências deve ser conferida em novos testes (planejado, API). Na web, conferir o CPF fixo da conta com máscara inicial e revelação local, e o campo editável de CPF dos familiares exibido como digitado; testar o botão, o anúncio de estado e a ausência de novo pedido à API ou registro de revelação (planejado, web).',
+      'Na API, LeituraDaInscricaoGravadaTests: Persistir_E_Ler_FazRoundTripCompleto e Rascunho_ReidrataECpfSaiDaResposta conferem a leitura dos dados gravados; ConsultaAdministrativaDasInscricoesEndpointTests e RevelacaoDeIdentificadoresEndpointTests conferem a consulta e a revelação pela equipe; ComprovanteDoTitularTests confere a máscara no comprovante. A uniplus-api#3273 retirou os testes que exigiam máscara para o dono; a cobertura específica da resposta de leitura e de cada gravação com CPF em múltiplas ocorrências deve ser conferida em novos testes (planejado, api#3334). Na web, conferir o CPF fixo da conta com máscara inicial e revelação local, e o campo editável de CPF dos familiares exibido como digitado; testar o botão, o anúncio de estado e a ausência de novo pedido à API ou registro de revelação (planejado, web#1917).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
