@@ -719,7 +719,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0145',
     titulo: 'Regras do campo condicionadas às respostas anteriores',
     enunciado:
-      'As regras de um campo pertencem ao formulário, não ao dado: o mesmo dado pode ser obrigatório para um candidato e opcional para outro, conforme as respostas anteriores, e ter regras diferentes em outro modelo de formulário ou em outro processo. Pela mesma regra de dependência, cada campo declara quando aparece (exibição), quando é obrigatório (sempre, nunca ou quando uma condição sobre os dados de que ele pode depender for atendida), restrições de valor e quais opções oferece — opções filtradas por uma resposta anterior (os municípios da UF escolhida) ou formadas pelas próprias respostas (a opção de lista de espera escolhida entre as opções de curso que o candidato marcou); as opções também podem ser restritas pela configuração do processo, como os municípios configurados no Fator de Atenuação das Desigualdades de Acesso (UNI-REQ-0150), e congelam com ela na publicação (UNI-REQ-0078). Uma etapa inteira também pode ter exibição condicionada. Os dados de que um campo pode depender são: as respostas a campos anteriores na ordem do formulário; para campo de outro formulário, as respostas de formulário obrigatório que o candidato já enviou, da mesma fase ou de fase anterior, e as respostas importadas do arquivo de importação do resultado, gravadas no momento da importação, inclusive o dado derivado "veio na importação" de cada dado básico importável, de que depende o campo complementar do formulário obrigatório da primeira fase seguinte, porque o campo não pode depender do próprio dado que coleta (UNI-REQ-0144); os dados derivados pelo sistema e conhecidos antes da fase do formulário, como o grupo da convocação (UNI-REQ-0147); e os dados derivados cujas dependências estão todas entre esses (UNI-REQ-0073, UNI-REQ-0077). Num formulário do pedido de isenção (o que tem o bloco de escolha de fundamentos), o campo, a etapa e a exigência de documento também podem citar a escolha de fundamentos do próprio formulário, conhecida imediatamente depois do bloco que a coleta: o item anterior ao bloco não a cita, e o primeiro item e a etapa seguintes ao bloco podem citá-la (UNI-REQ-0144). Esta é a definição a que os demais requisitos do formulário remetem; na habilitação, ela se soma às restrições de UNI-REQ-0147. Campo opcional deixado em branco é tratado como não informado ao concluir a etapa e não impede as regras seguintes (UNI-REQ-0074); se uma resposta anterior muda e a opção escolhida não é mais válida, a resposta do campo é descartada. Definição do PO, 29/09/2026; as respostas que um formulário pode usar de outro: decisão do líder técnico em 02/11/2026, a confirmar pelo PO.',
+      'As regras de um campo pertencem ao formulário, não ao dado: o mesmo dado pode ser obrigatório para um candidato e opcional para outro, conforme as respostas anteriores, e ter regras diferentes em outro modelo de formulário ou em outro processo. Pela mesma regra de dependência, cada campo declara quando aparece (exibição), quando é obrigatório (sempre, nunca ou quando uma condição sobre os dados de que ele pode depender for atendida), restrições de valor e quais opções oferece — opções filtradas por uma resposta anterior (os municípios da UF escolhida) ou formadas pelas respostas a campos de seleção do formulário; as opções também podem ser restritas pela configuração do processo, como os municípios configurados no Fator de Atenuação das Desigualdades de Acesso (UNI-REQ-0150), e congelam com ela na publicação (UNI-REQ-0078). O curso da lista de espera é escolha própria da inscrição, não campo do formulário (UNI-REQ-0584). Uma etapa inteira também pode ter exibição condicionada. Os dados de que um campo pode depender são: as respostas a campos anteriores na ordem do formulário; para campo de outro formulário, as respostas de formulário obrigatório que o candidato já enviou, da mesma fase ou de fase anterior, e as respostas importadas do arquivo de importação do resultado, gravadas no momento da importação, inclusive o dado derivado "veio na importação" de cada dado básico importável, de que depende o campo complementar do formulário obrigatório da primeira fase seguinte, porque o campo não pode depender do próprio dado que coleta (UNI-REQ-0144); os dados derivados pelo sistema e conhecidos antes da fase do formulário, como o grupo da convocação (UNI-REQ-0147); e os dados derivados cujas dependências estão todas entre esses (UNI-REQ-0073, UNI-REQ-0077). Num formulário do pedido de isenção (o que tem o bloco de escolha de fundamentos), o campo, a etapa e a exigência de documento também podem citar a escolha de fundamentos do próprio formulário, conhecida imediatamente depois do bloco que a coleta: o item anterior ao bloco não a cita, e o primeiro item e a etapa seguintes ao bloco podem citá-la (UNI-REQ-0144). Esta é a definição a que os demais requisitos do formulário remetem; na habilitação, ela se soma às restrições de UNI-REQ-0147. Campo opcional deixado em branco é tratado como não informado ao concluir a etapa e não impede as regras seguintes (UNI-REQ-0074); se uma resposta anterior muda e a opção escolhida não é mais válida, a resposta do campo é descartada. Definição do PO, 29/09/2026; as respostas que um formulário pode usar de outro: decisão do líder técnico em 02/11/2026, a confirmar pelo PO.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -976,7 +976,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0024',
     titulo: 'Opções de curso estruturais',
     enunciado:
-      'O sistema deve permitir até duas opções de curso por inscrição, com ordem única e mesmo nível de ensino da inscrição. A segunda opção é opcional: o candidato pode se inscrever só com a primeira. A segunda opção só existe se a primeira foi escolhida, tem de ser uma oferta diferente da primeira — curso em um campus e turno — do mesmo processo seletivo (UNI-REQ-0134); no processo que permite uma só opção, não há segunda. Decisão do PO repassada pelo líder técnico em 19/10/2026.',
+      'O sistema deve permitir até duas opções de curso por inscrição, com ordem única e mesmo nível de ensino da inscrição. A segunda opção é opcional: o candidato pode se inscrever só com a primeira. A segunda opção só existe se a primeira foi escolhida, tem de ser uma oferta diferente da primeira — curso em um local de oferta e turno ou regime — do mesmo processo seletivo (UNI-REQ-0134); no processo que permite uma só opção, não há segunda. A indicação do curso para a lista de espera na inscrição segue UNI-REQ-0584; o nome da oferta segue UNI-REQ-0585. Decisão do PO repassada pelo líder técnico em 19/10/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -997,7 +997,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0164',
     titulo: 'Modalidades calculadas e registradas por opção de curso',
     enunciado:
-      'Quando o candidato escolhe duas opções de curso, as informações dele (renda, escola pública, cor/raça, deficiência e as demais) e os documentos são pedidos uma única vez e valem para as duas opções; o formulário e os documentos exigidos consideram os dois cursos escolhidos. A elegibilidade do candidato é uma só e considera todas as modalidades que as regras de distribuição das ofertas do processo admitem, inclusive as institucionais (no PSIQ, por exemplo, o candidato indígena ou quilombola é elegível à ação afirmativa indígena ou quilombola — UNI-REQ-0140, UNI-REQ-0096); as modalidades em que ele concorre são calculadas e registradas separadamente para a primeira e para a segunda opção, porque cada opção é uma oferta do processo (curso em um campus e turno), com a sua própria distribuição de vagas (UNI-REQ-0134): a regra de distribuição, as modalidades ofertadas e o quadro de vagas. Em cada curso, o candidato concorre apenas às modalidades, entre as que a sua elegibilidade permite, que a distribuição da oferta escolhida contempla. O dado MODALIDADE usado nas condições do formulário e dos documentos considera a união das modalidades concorridas nas opções escolhidas, e não as de cursos não escolhidos: só se pede documento de cota que vale em ao menos uma das opções escolhidas (por exemplo, se um curso não escolhido oferece uma cota e os dois escolhidos oferecem só ampla concorrência, nenhum documento dessa cota é pedido). Sem curso escolhido, vale o conjunto sobre o processo (UNI-REQ-0076), só até a escolha. O comprovante de inscrição mostra a primeira e a segunda opção (ou "não declarada") e as modalidades concorridas em cada uma. O candidato pode trocar ou retirar a segunda opção corrigindo a inscrição dentro do prazo do formulário, nos termos de UNI-REQ-0165 (planejado, api#3264). A inscrição segue as regras do edital vigentes quando foi enviada pela primeira vez (UNI-REQ-0084); uma inscrição já enviada com duas opções continua admitindo duas mesmo que uma retificação posterior reduza o processo a uma, enquanto o rascunho acompanha a retificação e perde a segunda opção que a versão nova não admite. Ficam fora deste requisito, como incrementos futuros, aproveitamento das vagas remanescentes da primeira opção pela segunda (UNI-REQ-0045) e lista de espera (UNI-REQ-0047). Decisão do PO repassada pelo líder técnico em 19/10/2026.',
+      'Quando o candidato escolhe duas opções de curso, as informações dele (renda, escola pública, cor/raça, deficiência e as demais) e os documentos são pedidos uma única vez e valem para as duas opções; o formulário e os documentos exigidos consideram os dois cursos escolhidos. A elegibilidade do candidato é uma só e considera todas as modalidades que as regras de distribuição das ofertas do processo admitem, inclusive as institucionais (no PSIQ, por exemplo, o candidato indígena ou quilombola é elegível à ação afirmativa indígena ou quilombola — UNI-REQ-0140, UNI-REQ-0096); as modalidades em que ele concorre são calculadas e registradas separadamente para a primeira e para a segunda opção, porque cada opção é uma oferta do processo (curso em um local de oferta e turno ou regime), com a sua própria distribuição de vagas (UNI-REQ-0134): a regra de distribuição, as modalidades ofertadas e o quadro de vagas. Em cada curso, o candidato concorre apenas às modalidades, entre as que a sua elegibilidade permite, que a distribuição da oferta escolhida contempla. O dado MODALIDADE usado nas condições do formulário e dos documentos considera a união das modalidades concorridas nas opções escolhidas, e não as de cursos não escolhidos: só se pede documento de cota que vale em ao menos uma das opções escolhidas (por exemplo, se um curso não escolhido oferece uma cota e os dois escolhidos oferecem só ampla concorrência, nenhum documento dessa cota é pedido). Sem curso escolhido, vale o conjunto sobre o processo (UNI-REQ-0076), só até a escolha. O comprovante de inscrição mostra a primeira e a segunda opção (ou "não declarada"), as modalidades concorridas em cada uma e, quando o edital pede, o curso da lista de espera ou "Não participa" (UNI-REQ-0584). O candidato pode trocar ou retirar a segunda opção e alterar a indicação do curso da lista de espera corrigindo a inscrição dentro do prazo do formulário, nos termos de UNI-REQ-0165 e UNI-REQ-0584 (planejado, api#3264). A inscrição segue as regras do edital vigentes quando foi enviada pela primeira vez (UNI-REQ-0084); uma inscrição já enviada com duas opções continua admitindo duas mesmo que uma retificação posterior reduza o processo a uma, enquanto o rascunho acompanha a retificação e perde a segunda opção que a versão nova não admite e a indicação do curso da lista de espera que a versão nova não pede ou que deixou de estar entre as opções. Ficam fora deste requisito, como incrementos futuros, o aproveitamento das vagas remanescentes da primeira opção pela segunda (UNI-REQ-0045) e o processamento da lista de espera na classificação (UNI-REQ-0047). Decisão do PO repassada pelo líder técnico em 19/10/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -1009,9 +1009,75 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'As informações e os documentos são pedidos uma só vez para as duas opções; o formulário e os documentos exigidos consideram os dois cursos; as modalidades são registradas separadamente por opção, cada uma restrita ao que o curso oferece; o comprovante mostra as duas opções (ou segunda não declarada) e as modalidades de cada uma; trocar ou retirar a segunda opção dentro do prazo do formulário segue UNI-REQ-0165 (planejado, api#3264); o dado MODALIDADE das condições é a união das modalidades concorridas nas opções escolhidas; retificação que mude o número de opções não altera inscrição já enviada, mas retira do rascunho a segunda opção que a versão nova não admite.',
+      'As informações e os documentos são pedidos uma só vez para as duas opções; o formulário e os documentos exigidos consideram os dois cursos; as modalidades são registradas separadamente por opção, cada uma restrita ao que o curso oferece; o comprovante mostra as duas opções (ou segunda não declarada), as modalidades de cada uma e, quando o edital pede, o curso da lista de espera ou "Não participa"; trocar ou retirar a segunda opção dentro do prazo do formulário segue UNI-REQ-0165 (planejado, api#3264); o dado MODALIDADE das condições é a união das modalidades concorridas nas opções escolhidas; retificação que mude o número de opções não altera inscrição já enviada, mas retira do rascunho a segunda opção que a versão nova não admite e a indicação da lista de espera que deixou de estar entre as opções; retificação que deixa de pedir a indicação da lista de espera retira essa indicação do rascunho, mesmo sem mudar o número de opções, sem alterar a inscrição já enviada; a alteração da indicação na inscrição enviada segue UNI-REQ-0165 e UNI-REQ-0584.',
     verificacao:
-      'Validação automatizada das modalidades por opção de curso (planejada, api#3331) e do comprovante (planejada, api#3330); verificar a troca ou retirada da segunda opção durante o prazo do formulário (planejado, api#3264).',
+      'Validação automatizada das modalidades por opção de curso (planejada, api#3331) e do comprovante (planejada, api#3330); verificar a troca ou retirada da segunda opção durante o prazo do formulário (planejado, api#3264); validar a indicação da lista de espera, sua retirada do rascunho e sua exibição no comprovante (planejado, api#1618).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0583',
+    titulo: 'Declaração do edital sobre o curso da lista de espera',
+    enunciado:
+      'O processo seletivo declara nas opções de curso do edital se pede a indicação do curso da lista de espera na inscrição. Sem declaração, não pede. A declaração fica registrada na publicação (UNI-REQ-0078), e a inscrição segue a versão do primeiro envio (UNI-REQ-0084). Decisão do PO repassada pelo líder técnico em 23/09/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0023',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'criterio_verificacao',
+    tipo_issue_recomendado: 'Task',
+    criterios_aceite:
+      'Dado um edital configurado para pedir a indicação, quando é publicado, então a declaração fica registrada na versão publicada; dado um edital sem declaração, quando é publicado, então não pede a indicação; dada uma inscrição enviada, quando o edital é retificado, então ela segue a versão do primeiro envio.',
+    verificacao:
+      'Validar configuração e publicação da declaração e a versão seguida pela inscrição (planejado, api#1618 e web#864).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0584',
+    titulo: 'Indicação do curso da lista de espera na inscrição',
+    enunciado:
+      'Quando o edital pede, a pessoa candidata pode indicar um só curso entre os escolhidos no início da inscrição, ou não participar. A pergunta oferece "Apenas <nome da oferta da 1ª opção>", "Apenas <nome da oferta da 2ª opção>" quando houver segunda opção, e "Não quero participar". Um texto de ajuda explica que se escolhe um só curso entre os escolhidos. Com uma só opção, a escolha é participar nesse curso ou não. Sem indicação, a pessoa não participa; o outro curso não é considerado para a lista de espera. O edital 50/2026 (PSR 2027), item 2.9, alínea b, permite indicar em qual dos cursos escolhidos participar. O processo de Medicina tem um curso e não tem lista de espera, por isso não apresenta a pergunta. A indicação pode ser alterada até o encerramento das inscrições, observada a correção da inscrição enviada (UNI-REQ-0165), e fica travada depois. Na retificação durante o rascunho, é retirada a indicação que a versão nova não pede ou que deixou de estar entre as opções; a inscrição já enviada segue sua versão. O comprovante mostra o curso indicado ou "Não participa" quando o edital pede. A API recusa com 422 a indicação fora das opções escolhidas (uniplus.selecao.inscricao.lista_de_espera_fora_das_opcoes) e a indicação não pedida pelo edital (uniplus.selecao.inscricao.lista_de_espera_nao_prevista). A inserção na lista durante a classificação é tratada em UNI-REQ-0047. Decisões do líder técnico em 03/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0023',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'criterio_verificacao',
+    tipo_issue_recomendado: 'Task',
+    criterios_aceite:
+      'Dado edital que pede a indicação e duas opções escolhidas, quando a pessoa escolhe "Apenas" a primeira oferta, então só esse curso fica indicado; quando escolhe "Não quero participar", então não participa; dado um edital que pede a indicação do curso da lista de espera e um curso fora das opções, quando ele é indicado, então a API recusa com 422 e lista_de_espera_fora_das_opcoes; dado edital que não pede a indicação, quando ela é enviada, então a API recusa com 422 e lista_de_espera_nao_prevista; dado o processo de Medicina, quando a inscrição é apresentada, então não há pergunta de lista de espera; dada uma opção de curso, quando o edital pede a indicação, então a pessoa pode escolher esse curso ou não participar; sem indicação, não participa; o texto de ajuda explica a escolha de um só curso; a indicação pode ser alterada até o encerramento das inscrições; a retificação retira do rascunho a indicação não prevista ou fora das opções, sem mudar a inscrição enviada; o comprovante mostra o curso ou "Não participa".',
+    verificacao:
+      'Validar indicação, recusas, retificação e comprovante (planejado, api#1618); verificar pergunta, ajuda e processo sem pergunta (planejado, web#1935).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0585',
+    titulo: 'Nome da oferta de curso',
+    enunciado:
+      'Toda tela, comprovante ou consulta que mostra uma oferta usa o mesmo nome, montado com os dados guardados na publicação, e não com o cadastro atual. Para turno único, usa "Curso (Grau) — Unidade — Cidade — Turno", por exemplo "Física (Licenciatura) — (unidade) — Marabá — Matutino". Para regime Integral, usa "Curso (Grau) — Unidade — Cidade — Integral (Turno e Turno)", com os turnos na ordem do cadastro, por exemplo "Direito (Bacharelado) — (unidade) — Marabá — Integral (Vespertino e Noturno)". A cidade é a do local de oferta e está sempre preenchida; o campus só existe quando o local tem campus responsável. O regime é declarado no cadastro, não deduzido do número de turnos. Ofertas do mesmo curso e turno em cidades diferentes têm nomes diferentes. A alteração posterior do local ou regime no cadastro não muda os dados guardados no processo publicado após a distribuição de vagas. Decisão do líder técnico em 03/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0024',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'criterio_verificacao',
+    tipo_issue_recomendado: 'Task',
+    criterios_aceite:
+      'Dada oferta de turno único, quando apresentada, então o nome traz curso, grau, unidade, cidade e turno; dada oferta Integral, então o nome traz os dois turnos na ordem cadastrada; ofertas do mesmo curso e turno em cidades diferentes têm nomes diferentes; escolha, conferência, comprovante e lista de inscrições mostram o mesmo nome; alteração posterior do cadastro não muda o nome guardado no processo publicado.',
+    verificacao:
+      'Validar os nomes de turno único e Integral, a cidade do local de oferta e a preservação dos dados publicados (planejado, api#3372); verificar as telas de escolha, conferência, comprovante e lista (planejado, web#1936).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -2488,7 +2554,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0047',
     titulo: 'Lista de espera',
     enunciado:
-      'Incremento de Classificação deve inserir candidatos em lista de espera conforme opção indicada no ato da inscrição e regras do edital.',
+      'A indicação do curso para a lista de espera é feita na inscrição conforme UNI-REQ-0584. A inserção de candidatos na lista durante a classificação, conforme a opção indicada e as regras do edital, é etapa futura.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -11049,4 +11115,5 @@ export const requisitosMvpSelecao: Requisito[] = [
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe frontend',
   },
+
 ];
