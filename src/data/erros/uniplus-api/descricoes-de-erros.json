@@ -2976,6 +2976,21 @@
       ]
     },
     {
+      "codigo": "uniplus.configuracao.base_legal_do_fada.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0602"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de base legal do Fator de Atenuação das Desigualdades de Acesso (FADA) foi recusada porque sua identidade é citada em configuração do FADA de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar a base legal e os municípios usados na configuração do FADA; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a base legal do FADA, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira ou substitui a base legal na configuração do FADA. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a base legal do FADA faz parte do histórico dele e não pode ser excluída. Depois que nenhum processo não excluído citar a base legal do FADA, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de base legal do Fator de Atenuação das Desigualdades de Acesso (FADA)"
+      ]
+    },
+    {
       "codigo": "uniplus.configuracao.base_legal_do_fada.sem_municipios",
       "requisitos": [],
       "oQueAconteceu": [
@@ -3640,6 +3655,21 @@
       ],
       "ondeAparece": [
         "Remoção de uma condição de atendimento especializado, quando o código é PCD"
+      ]
+    },
+    {
+      "codigo": "uniplus.configuracao.condicao_atendimento.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0604"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de condição de atendimento foi recusada porque sua identidade é citada em oferta de atendimento especializado de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar as condições oferecidas para o atendimento na prova; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a condição de atendimento, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira a condição da oferta de atendimento especializado. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a condição de atendimento faz parte do histórico dele e não pode ser excluída. Depois que nenhum processo não excluído citar a condição de atendimento, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de condição de atendimento"
       ]
     },
     {
@@ -5774,6 +5804,21 @@
       ]
     },
     {
+      "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0599"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de modalidade foi recusada porque sua identidade é citada em qualquer um destes lugares de pelo menos um processo seletivo não excluído: modalidades selecionadas ou distribuição de vagas. O processo guarda essa identidade para definir a concorrência e a distribuição das vagas; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a modalidade, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira a modalidade das modalidades selecionadas e da distribuição de vagas. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a modalidade faz parte do histórico dele e não pode ser excluída. Depois que nenhum processo não excluído citar a modalidade, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de modalidade"
+      ]
+    },
+    {
       "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_referencia",
       "requisitos": [],
       "oQueAconteceu": [
@@ -7792,6 +7837,21 @@
       ]
     },
     {
+      "codigo": "uniplus.configuracao.recurso_acessibilidade.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0605"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de recurso de atendimento foi recusada porque sua identidade é citada em oferta de atendimento especializado de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar os recursos de acessibilidade oferecidos para a prova; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam o recurso de atendimento, e informa quantos outros o citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira o recurso da oferta de atendimento especializado. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: o recurso de atendimento faz parte do histórico dele e não pode ser excluído. Depois que nenhum processo não excluído citar o recurso de atendimento, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de recurso de atendimento"
+      ]
+    },
+    {
       "codigo": "uniplus.configuracao.referencia_reserva_demografica.base_legal_obrigatoria",
       "requisitos": [],
       "oQueAconteceu": [
@@ -7889,6 +7949,21 @@
       "ondeAparece": [
         "Criação de uma referência de reserva demográfica",
         "Atualização de uma referência de reserva demográfica"
+      ]
+    },
+    {
+      "codigo": "uniplus.configuracao.referencia_reserva_demografica.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0603"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de referência demográfica foi recusada porque sua identidade é citada em distribuição de vagas de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar a referência usada no cálculo da reserva de vagas; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a referência demográfica, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira ou substitui a referência na distribuição de vagas. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a referência demográfica faz parte do histórico dele e não pode ser excluída. Depois que nenhum processo não excluído citar a referência demográfica, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de referência demográfica"
       ]
     },
     {
@@ -9038,6 +9113,21 @@
       ]
     },
     {
+      "codigo": "uniplus.configuracao.tipo_documento.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0600"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de tipo de documento foi recusada porque sua identidade é citada em exigências de documentos de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar o documento exigido e conferir a conformidade da configuração; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam o tipo de documento, e informa quantos outros o citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira o tipo das exigências de documentos. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: o tipo de documento faz parte do histórico dele e não pode ser excluído. Depois que nenhum processo não excluído citar o tipo de documento, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de tipo de documento"
+      ]
+    },
+    {
       "codigo": "uniplus.configuracao.tipo_documento.tamanho_maximo_invalido",
       "requisitos": [],
       "oQueAconteceu": [
@@ -9620,6 +9710,21 @@
       "ondeAparece": [
         "Criação de um tipo de fase",
         "Atualização de um tipo de fase"
+      ]
+    },
+    {
+      "codigo": "uniplus.configuracao.tipo_fase.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0601"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de tipo de fase foi recusada porque sua identidade é citada em uma fase do cronograma ou em um motivo de decisão de pelo menos um processo seletivo não excluído. O processo guarda essa identidade para identificar a fase e suas regras ou o motivo de decisão; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam o tipo de fase, e informa quantos outros o citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira a fase do cronograma ou o motivo de decisão que cita o tipo de fase, quando permitido. Num processo publicado, alterações dependem de retificação, e um motivo de decisão mantido no histórico pode continuar impedindo a exclusão. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: o tipo de fase faz parte do histórico dele e não pode ser excluído. Depois que nenhum processo não excluído citar o tipo de fase, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de tipo de fase"
       ]
     },
     {
@@ -12189,6 +12294,21 @@
       ],
       "ondeAparece": [
         "Remoção de unidade"
+      ]
+    },
+    {
+      "codigo": "uniplus.organizacao.unidade.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0606"
+      ],
+      "oQueAconteceu": [
+        "A exclusão de unidade foi recusada porque um processo seletivo não excluído cita sua identidade em qualquer um destes lugares: unidade responsável pelo processo ou unidades responsáveis pelas fases; ou porque ela é a unidade dona de um rascunho ainda não publicado. O processo guarda essa identidade para identificar a unidade responsável pelo processo e pelas ações das fases; excluí-la deixaria o processo apontando para um cadastro inexistente, e um novo cadastro com o mesmo código teria outra identidade. O rascunho ainda não publicado também protege a unidade quando é sua dona; se não for sua dona, a citação nesse documento não impede a exclusão."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a unidade, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira ou substitui a unidade nas responsabilidades do processo e das fases, quando permitido. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a unidade faz parte do histórico dele e não pode ser excluída. O rascunho ainda não publicado do qual a unidade é dona também é apenas contado; quem configura processos na unidade dona transfere o rascunho para outra unidade, observadas as permissões do UNI-REQ-0419, ou o descarta. Depois que nenhum processo não excluído citar a unidade e nenhum rascunho tiver essa unidade como dona, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de unidade"
       ]
     },
     {
