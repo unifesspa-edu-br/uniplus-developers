@@ -3211,6 +3211,85 @@
         ]
       }
     },
+    "/api/selecao/processos-seletivos/{id}/inscricao/correcao-pendente": {
+      "delete": {
+        "tags": [
+          "Inscricoes"
+        ],
+        "operationId": "DescartarCorrecaoPendente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/selecao/processos-seletivos/{id}/inscricao/cancelamento": {
       "post": {
         "tags": [
@@ -14276,7 +14355,9 @@
           "situacao",
           "mensagem",
           "rotulo",
-          "nomeParaDownload"
+          "nomeParaDownload",
+          "daCorrecaoPendente",
+          "retiradoNaCorrecaoPendente"
         ],
         "type": "object",
         "properties": {
@@ -14335,6 +14416,12 @@
               "null",
               "string"
             ]
+          },
+          "daCorrecaoPendente": {
+            "type": "boolean"
+          },
+          "retiradoNaCorrecaoPendente": {
+            "type": "boolean"
           }
         }
       },
@@ -17664,6 +17751,11 @@
             "type": "integer",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422). Aceita 1 ou 2.",
             "format": "int32"
+          },
+          "indicaCursoDaListaDeEspera": {
+            "type": "boolean",
+            "description": "O corpo substitui toda a declara\u00E7\u00E3o; ausente desliga o pedido do curso da lista de espera.",
+            "default": false
           }
         }
       },
@@ -18106,6 +18198,11 @@
                   1,
                   2
                 ]
+              },
+              "indicaCursoDaListaDeEspera": {
+                "title": "Indica\u00E7\u00E3o de curso da lista de espera",
+                "description": "Indica se o edital pede que a pessoa escolha um curso para a lista de espera. Ausente equivale a falso.",
+                "type": "boolean"
               }
             }
           },
@@ -19786,6 +19883,20 @@
             "description": "Nome da unidade que oferta o curso. Campo s\u00F3 de leitura: ignorado na importa\u00E7\u00E3o.",
             "type": "string",
             "maxLength": 250,
+            "readOnly": true
+          },
+          "cidadeDoLocalDeOferta": {
+            "title": "Cidade do local de oferta",
+            "description": "Cidade do local em que o curso \u00E9 ofertado. Campo s\u00F3 de leitura: ignorado na importa\u00E7\u00E3o.",
+            "type": "string",
+            "maxLength": 250,
+            "readOnly": true
+          },
+          "regimeDeTurno": {
+            "title": "Regime de turno",
+            "description": "Regime de turno da oferta de curso. Campo s\u00F3 de leitura: ignorado na importa\u00E7\u00E3o.",
+            "type": "string",
+            "maxLength": 30,
             "readOnly": true
           },
           "turnos": {
@@ -22849,7 +22960,9 @@
           "ofertaCursoId",
           "ofertaCursoSegundaOpcaoId",
           "numeroDeOpcoesDeCurso",
-          "ofertas"
+          "ofertas",
+          "ofertaCursoListaDeEsperaId",
+          "indicaCursoDaListaDeEspera"
         ],
         "type": "object",
         "properties": {
@@ -22876,18 +22989,39 @@
             "items": {
               "$ref": "#/components/schemas/OfertaDeCursoCertameDto"
             }
+          },
+          "ofertaCursoListaDeEsperaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "indicaCursoDaListaDeEspera": {
+            "type": "boolean"
           }
         }
       },
       "EscolhasDeCursoNoComprovanteDto": {
         "required": [
           "numeroDeOpcoesDeCurso",
-          "opcoesDeCurso"
+          "opcoesDeCurso",
+          "indicaCursoDaListaDeEspera"
         ],
         "type": "object",
         "properties": {
           "numeroDeOpcoesDeCurso": {
             "type": "integer",
+            "format": "int32"
+          },
+          "indicaCursoDaListaDeEspera": {
+            "type": "boolean"
+          },
+          "ordemDaOpcaoNaListaDeEspera": {
+            "type": [
+              "null",
+              "integer"
+            ],
             "format": "int32"
           },
           "opcoesDeCurso": {
@@ -23916,6 +24050,7 @@
           "versaoFormularioId",
           "respostas",
           "derivados",
+          "datasDeReferenciaDosDerivados",
           "grupos",
           "aceites"
         ],
@@ -23932,6 +24067,13 @@
           "derivados": {
             "type": "object",
             "description": "O que o sistema calculou das respostas. O munic\u00EDpio de resid\u00EAncia vem na mesma forma do munic\u00EDpio das respostas: { \u0022codigo\u0022, \u0022rotulo\u0022 } na inscri\u00E7\u00E3o enviada."
+          },
+          "datasDeReferenciaDosDerivados": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "date"
+            }
           },
           "grupos": {
             "type": "object",
@@ -25405,6 +25547,13 @@
             }
           },
           "ofertaCursoSegundaOpcaoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "ofertaCursoListaDeEsperaId": {
             "type": [
               "null",
               "string"
@@ -27240,7 +27389,10 @@
           "cursoNome",
           "cursoGrau",
           "unidadeOfertanteNome",
-          "turnos"
+          "cidadeDoLocalDeOferta",
+          "regimeDeTurno",
+          "turnos",
+          "nome"
         ],
         "type": "object",
         "properties": {
@@ -27257,11 +27409,20 @@
           "unidadeOfertanteNome": {
             "type": "string"
           },
+          "cidadeDoLocalDeOferta": {
+            "type": "string"
+          },
+          "regimeDeTurno": {
+            "type": "string"
+          },
           "turnos": {
             "type": "array",
             "items": {
               "type": "string"
             }
+          },
+          "nome": {
+            "type": "string"
           }
         }
       },
@@ -27292,8 +27453,7 @@
       "OpcaoDeCursoDaInscricaoDto": {
         "required": [
           "ordem",
-          "cursoNome",
-          "cursoGrau"
+          "nome"
         ],
         "type": "object",
         "properties": {
@@ -27301,10 +27461,7 @@
             "type": "integer",
             "format": "int32"
           },
-          "cursoNome": {
-            "type": "string"
-          },
-          "cursoGrau": {
+          "nome": {
             "type": "string"
           }
         }
@@ -27458,13 +27615,17 @@
       },
       "OpcoesDeCursoDto": {
         "required": [
-          "numero"
+          "numero",
+          "indicaCursoDaListaDeEspera"
         ],
         "type": "object",
         "properties": {
           "numero": {
             "type": "integer",
             "format": "int32"
+          },
+          "indicaCursoDaListaDeEspera": {
+            "type": "boolean"
           }
         }
       },
