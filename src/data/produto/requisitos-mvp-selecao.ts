@@ -11120,10 +11120,10 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0586',
     titulo: 'Aceite exigido antes das ações do perfil protegido',
     enunciado:
-      'Quem tem perfil protegido aceita a versão exigida do Termo de Confidencialidade e Responsabilidade antes de exercer ações desse perfil. Sem o aceite, somente essas ações são recusadas; a pessoa continua usando o restante do sistema, inclusive a própria inscrição como candidato e o acesso aos próprios dados. A versão nova é exigida de quem já tem perfil quando seu ato de aprovação assim determina. Os dois gestores da instalação seguem o aceite previsto no UNI-REQ-0378. O registro de pessoa, data, hora e versão é dado pessoal, tratado para cumprimento de obrigação legal e execução de políticas públicas (LGPD, art. 7º, II e III, e art. 23); sua consulta exige permissão efetiva para consultar o registro, conferida antes da leitura. Portaria nº 1915/2026, arts. 3º, § 2º, 13, § 3º, 14 e 16; uniplus-api#3104 e #3107.',
+      'Quem tem perfil protegido aceita a versão exigida do Termo de Confidencialidade e Responsabilidade antes de exercer ações desse perfil. Sem o aceite, somente essas ações são recusadas; a pessoa continua usando o restante do sistema, inclusive a própria inscrição como candidato e o acesso aos próprios dados, desde que cumpridas as demais exigências de acesso, como o aceite do Termo de Uso quando houver versão publicada (UNI-REQ-0587). A versão nova é exigida de quem já tem perfil quando seu ato de aprovação assim determina. Os dois gestores da instalação seguem o aceite previsto no UNI-REQ-0378. O registro de pessoa, data, hora e versão é dado pessoal, tratado para cumprimento de obrigação legal e execução de políticas públicas (LGPD, art. 7º, II e III, e art. 23); sua consulta exige permissão efetiva para consultar o registro, conferida antes da leitura. Portaria nº 1915/2026, arts. 3º, § 2º, 13, § 3º, 14 e 16; uniplus-api#3104 e #3107.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sem aceite da versão exigida, a ação protegida é recusada e a inscrição e os próprios dados continuam acessíveis; aceite da versão exigida libera a ação conforme as demais permissões; versão nova só é exigida de quem já tem perfil quando o ato determina; consulta sem permissão efetiva é recusada antes da leitura e não expõe dados do aceite.',
+      'Sem aceite da versão exigida, a ação protegida é recusada e a inscrição e os próprios dados continuam acessíveis, desde que cumpridas as demais exigências de acesso, como o aceite do Termo de Uso quando houver versão publicada (UNI-REQ-0587); aceite da versão exigida libera a ação conforme as demais permissões; versão nova só é exigida de quem já tem perfil quando o ato determina; consulta sem permissão efetiva é recusada antes da leitura e não expõe dados do aceite.',
     verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3104 e #3107).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
@@ -11131,57 +11131,57 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0587',
     titulo: 'Aceite do Termo de Uso por toda pessoa autenticada',
     enunciado:
-      'O Termo de Uso vale para toda pessoa autenticada, inclusive candidatos. Sem versão publicada, o sistema funciona normalmente, sem exigir aceite; quando há versão publicada, seu aceite é obrigatório antes do uso, e cada versão nova exige novo aceite de todos. O registro de pessoa, data, hora e versão é dado pessoal, tratado para execução de políticas públicas (LGPD, art. 7º, III, e art. 23); sua consulta exige permissão efetiva para consultar o registro, conferida antes da leitura. A regra convive com o acesso aos próprios dados previsto na Portaria nº 1915/2026, art. 3º, § 2º; uniplus-api#3106.',
+      'Toda pessoa autenticada, inclusive candidatos, aceita por si a versão vigente do Termo de Uso. Sem versão publicada do Termo de Uso, o sistema funciona normalmente, ninguém fica pendente do Termo de Uso e a janela de aceite não o apresenta; a janela continua a apresentar o Termo de Confidencialidade e Responsabilidade a quem estiver pendente dele (UNI-REQ-0597). Toda versão nova publicada exige novo aceite de todos. Enquanto não aceitar a versão vigente, a pessoa, com ou sem perfil protegido, só pode usar as rotas do próprio aceite, consultar o próprio perfil e acessar páginas públicas; essa restrição também vale para a inscrição e vem antes da restrição por falta de aceite do Termo de Confidencialidade e Responsabilidade (UNI-REQ-0586). O texto integral aparece ao entrar na mesma janela usada para o Termo de Confidencialidade e Responsabilidade e também pode ser consultado em página da versão vigente. O aceite registra pessoa, instante, versão e código de verificação do texto, somente no Uni+; ninguém aceita por outra pessoa. O registro é dado pessoal identificador, não sensível, tratado para cumprimento de obrigação legal e execução de políticas públicas (LGPD, art. 7º, II e III, e art. 23). A pessoa autenticada consulta suas pendências e registra o próprio aceite sem concessão; não há consulta ao aceite de outra pessoa neste requisito.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sem versão publicada, candidato e demais pessoas usam o sistema sem aceite; com versão publicada, o uso exige aceite; nova versão exige novo aceite de todos; consulta sem permissão efetiva é recusada antes da leitura e não expõe dados do aceite.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3106).',
+      'Sem versão publicada do Termo de Uso, ninguém fica pendente do Termo de Uso, a janela não o apresenta e o sistema funciona normalmente, mas quem estiver pendente do Termo de Confidencialidade e Responsabilidade continua a vê-lo na janela; com versão publicada, toda pessoa autenticada, inclusive candidato, vê o texto integral na janela e deve aceitá-lo; toda versão nova exige novo aceite de todos; enquanto pendente, com ou sem perfil protegido, só as rotas do próprio aceite, a consulta do próprio perfil e as páginas públicas ficam acessíveis, inclusive antes da aplicação da restrição do Termo de Confidencialidade; as demais rotas autenticadas, inclusive a inscrição, são recusadas com 403 e o código uniplus.auth.aceite_do_termo_de_uso_pendente antes da leitura; a versão vigente pode ser consultada em sua página; o aceite registra pessoa, instante, versão e código de verificação somente no Uni+; ninguém aceita por outra pessoa; sem autenticação, a consulta das pendências é recusada antes da leitura; tentativa de consultar o aceite de outra pessoa é recusada antes da leitura, sem expor nome, documento, e-mail ou dados do aceite.',
+    verificacao: 'Testes automatizados da pendência, das exceções, do registro e das recusas sem exposição (planejado, uniplus-api#3109); testes da janela e da página de consulta (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
   {
     requisito_id: 'UNI-REQ-0588',
     titulo: 'Conteúdo e natureza do Termo de Uso',
     enunciado:
-      'O Termo de Uso não é consentimento para tratamento de dados pessoais, realizado para execução de políticas públicas conforme a LGPD, art. 7º, III, e art. 23. Seu texto prevê informações verdadeiras; dados de terceiros apenas quando o processo pedir e com ciência ou autorização deles; sigilo e não exposição dos dados de terceiros; uso apenas da própria conta; e comunicação de uso indevido. A regra convive com a proteção dos dados e o acesso aos próprios dados na Portaria nº 1915/2026, arts. 3º, § 2º, e 14; uniplus-api#3106.',
+      'O aceite do Termo de Uso é assinatura eletrônica simples (Lei nº 14.063/2020, art. 4º) e não é consentimento para tratamento de dados pessoais nem se confunde com os termos do formulário de inscrição (UNI-REQ-0086). As bases legais do tratamento constam do Aviso de Privacidade: LGPD, arts. 7º, II e III, 11, II, e 23. O texto prevê informações verdadeiras; dados de outras pessoas apenas quando o processo pedir e com ciência ou autorização delas; sigilo e não exposição desses dados; uso apenas da própria conta e proteção da senha; e comunicação de uso indevido ou suspeita de invasão da conta. O Termo usa o texto formatado do Uni+ (UNI-REQ-0592 a UNI-REQ-0596).',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O texto contém os cinco compromissos e informa que o aceite não é consentimento para tratamento de dados.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3106).',
+      'O texto formatado contém os compromissos, informa que o aceite não é consentimento e distingue os termos da inscrição; o aceite é apresentado como assinatura eletrônica simples e não cria nem altera consentimento ou declaração da inscrição; o Aviso informa as bases legais do tratamento.',
+    verificacao: 'Conferência do conteúdo e testes da separação dos aceites (planejado, uniplus-api#3109); testes da apresentação do texto e da natureza do aceite (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
   {
     requisito_id: 'UNI-REQ-0589',
-    titulo: 'Publicação do Termo de Uso pelo gestor de acessos',
+    titulo: 'Publicação do Termo de Uso',
     enunciado:
-      'O gestor de acessos publica o Termo de Uso aplicado a toda pessoa autenticada (UNI-REQ-0587 e UNI-REQ-0588), usando a mesma permissão de publicar termos do Termo de Confidencialidade e Responsabilidade. A publicação depende dessa permissão, independentemente do papel. O texto é aprovado por ato do Representante do Controlador, ouvido o Encarregado de dados, por analogia ao art. 16 da Portaria. Decisão do líder técnico de 03/12/2026 (uniplus-api#3106).',
+      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Termo de Uso, mediante a permissão efetiva autorizacao:termos:publicar. Cada versão é aprovada por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais; o ato é informado na publicação. A falta de texto aprovado não impede o funcionamento do sistema.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O gestor de acessos com a permissão de publicar termos pode publicar o Termo de Uso; outra pessoa com essa permissão também pode publicá-lo, independentemente do papel; quem não tem a permissão de publicar termos é recusado; o texto é aprovado por ato do Representante do Controlador, ouvido o Encarregado de dados.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3106).',
+      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão; a falta de texto aprovado não impede o funcionamento do sistema.',
+    verificacao: 'Testes da permissão, da recusa e da publicação com o ato (planejado, uniplus-api#3109); testes da apresentação da publicação (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
   {
     requisito_id: 'UNI-REQ-0590',
     titulo: 'Aviso de Privacidade público, sem aceite',
     enunciado:
-      'O Aviso de Privacidade é público e não exige aceite. Sua publicação segue o UNI-REQ-0591 (uniplus-api#3106).',
+      'O Aviso de Privacidade informa sobre o tratamento de dados pessoais e o uso de cookies, sem pedir aceite ou consentimento. A versão vigente fica em página pública, acessível sem login pelo link Aviso de Privacidade no rodapé de todos os aplicativos e do portal. O Aviso usa o texto formatado do Uni+ (UNI-REQ-0592 a UNI-REQ-0596); sua publicação segue o UNI-REQ-0591.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O Aviso de Privacidade pode ser consultado publicamente e não exige aceite.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3106).',
+      'A versão vigente é lida sem login em página pública, pelo link do rodapé de todos os aplicativos e do portal; o texto formatado informa o tratamento de dados e o uso de cookies; não há pedido nem registro de aceite ou consentimento.',
+    verificacao: 'Testes da leitura pública e da ausência de aceite (planejado, uniplus-api#3109); testes da página, do texto e dos links nos rodapés (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
 
 
   {
     requisito_id: 'UNI-REQ-0591',
-    titulo: 'Publicação do Aviso de Privacidade pelo gestor de acessos',
+    titulo: 'Publicação do Aviso de Privacidade',
     enunciado:
-      'O gestor de acessos publica o Aviso de Privacidade público e sem aceite (UNI-REQ-0590), usando a mesma permissão de publicar termos do Termo de Confidencialidade e Responsabilidade. A publicação depende dessa permissão, independentemente do papel. Decisão do líder técnico de 03/12/2026 (uniplus-api#3106).',
+      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Aviso de Privacidade mediante a permissão efetiva autorizacao:termos:publicar. Cada versão é aprovada por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais; o ato é informado na publicação.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O gestor de acessos com a permissão de publicar termos pode publicar o Aviso de Privacidade; outra pessoa com essa permissão também pode publicá-lo, independentemente do papel; quem não tem a permissão de publicar termos é recusado.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-api#3106).',
+      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão.',
+    verificacao: 'Testes da permissão, da recusa e da publicação com o ato (planejado, uniplus-api#3109); testes da apresentação da publicação (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
 
