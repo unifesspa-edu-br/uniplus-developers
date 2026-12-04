@@ -1,11 +1,11 @@
 ---
-title: Termos dos designados e termo de responsabilidade
-description: Minuta do termo de compromisso de quem é designado para a governança de acessos e modelo versionado do termo de responsabilidade aceito por quem recebe acesso a dado protegido.
+title: Termos dos designados e Termo de Confidencialidade e Responsabilidade
+description: Minuta do termo de compromisso de quem é designado para a governança de acessos e modelo versionado do Termo de Confidencialidade e Responsabilidade aceito por quem recebe acesso a dado protegido.
 fonte_canonica: "ADR-0162 do uniplus-api; texto sujeito a aprovação institucional"
 estado_publicacao: "minuta para revisão; sem aprovação institucional"
 ---
 
-# Termos dos designados e termo de responsabilidade
+# Termos dos designados e Termo de Confidencialidade e Responsabilidade
 
 :::warning Minuta, sem aprovação institucional
 O termo de compromisso é minuta para revisão. O Termo de Confidencialidade e Responsabilidade segue a Portaria nº 1915/2026. Acompanhe o estado em [Validações institucionais pendentes](./validacoes-institucionais.md).
@@ -37,7 +37,7 @@ A escrita e a leitura do texto dos termos seguem as regras do texto formatado (U
 
 O beneficiário aceita o texto integral no sistema antes da decisão do pedido e das ações do perfil protegido. Sem o aceite da versão exigida, apenas as ações desse perfil são recusadas; a inscrição como candidato e o acesso aos próprios dados continuam disponíveis. A versão nova não altera a versão fixada em pedidos em andamento; quem já tem perfil deve aceitar a nova versão quando o ato de aprovação assim determinar (arts. 3º, § 2º, 14 e 16; UNI-REQ-0378 e UNI-REQ-0586).
 
-Os dois gestores registrados na instalação aceitam o Termo antes de exercer as ações do perfil: no sistema ou, enquanto o aceite pelo sistema não existir, por assinatura eletrônica no processo de designação; quando disponível, aceitam também no sistema no primeiro acesso. O art. 13, § 3º, admite a assinatura no processo enquanto o aceite pelo sistema não estiver disponível; o art. 14, caput e § 1º, exige o aceite no Uni+ pela própria pessoa com perfil protegido. O aceite é por perfil, no primeiro acesso, por decisão do líder técnico de 27/11/2026 (épica uniplus-api#3103). O aceite registra pessoa, data, hora, pedido quando houver, versão e código que identifica o texto.
+Os dois gestores registrados na instalação aceitam o Termo antes de exercer as ações do perfil: no sistema ou, enquanto o aceite pelo sistema não existir, por assinatura eletrônica no processo de designação; quando disponível, aceitam também no sistema no primeiro acesso. O art. 13, § 3º, admite a assinatura no processo enquanto o aceite pelo sistema não estiver disponível; o art. 14, caput e § 1º, exige o aceite no Uni+ pela própria pessoa com perfil protegido. O aceite é por perfil, no primeiro acesso, por decisão do líder técnico de 27/11/2026 (épica uniplus-api#3103). O aceite registra pessoa, data, hora, pedido quando houver, versão e código que identifica o texto. No uso, o registro fica só no Uni+ (UNI-REQ-0597).
 
 ## Termo de Uso e Aviso de Privacidade
 
