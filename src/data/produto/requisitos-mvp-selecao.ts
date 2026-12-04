@@ -2475,6 +2475,138 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend',
   },
   {
+    requisito_id: 'UNI-REQ-0607',
+    titulo: 'Tipo de deficiência citado por processo seletivo não excluído não pode ser excluído',
+    enunciado:
+      'A exclusão de tipo de deficiência é recusada quando sua identidade é citada nas deficiências atendidas da oferta de atendimento especializado de processo seletivo não excluído, em qualquer situação do processo já registrado: rascunho com o cadastro gravado no próprio processo, publicado, encerrado ou cancelado. O rascunho de processo seletivo ainda não publicado, documento de configuração que ainda não virou processo registrado, cita o cadastro pelo código e não impede a exclusão. A conformidade e a publicação desse rascunho conferem o cadastro de novo; se ele não existir mais, a publicação é recusada e quem elabora troca o cadastro ou pede seu cadastro de novo. Processo excluído não protege o cadastro. A retificação que retira o cadastro libera sua exclusão quando nenhum outro processo não excluído o cita. Enquanto processo publicado, encerrado ou cancelado mantiver a citação, o cadastro faz parte de seu histórico e não pode ser excluído; processo encerrado ou cancelado não tem retificação. O processo guarda a identidade do cadastro para preservar o cadastro usado na configuração; um novo cadastro com o mesmo código teria outra identidade. A recusa retorna 409 com o código uniplus.configuracao.tipo_deficiencia.remocao_bloqueada_por_processo_seletivo. A recusa identifica até cinco processos já publicados, encerrados ou cancelados depois de publicados, e conta os processos ainda não publicados sem identificá-los (UNI-REQ-0327). Os identificadores são apresentados em ordem ordinal; os não publicados, inclusive os cancelados nunca publicados, são contados sem identificador, unidade ou situação. O gestor de Configuração não descobre sozinho qual processo não publicado impede a exclusão de tipo de deficiência; quem resolve é quem configura processos na unidade dona.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0006',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se psr-2027 cita TIPO_DEFICIENCIA nas deficiências atendidas da oferta de atendimento especializado, a exclusão é recusada com 409 e o código previsto em processo registrado na situação rascunho, com o cadastro gravado, e também publicado, encerrado ou cancelado; a mensagem identifica o processo somente se já foi publicado, inclusive quando encerrado ou cancelado depois de publicado. Para os demais, inclusive cancelados nunca publicados, informa apenas a quantidade, sem identificador, unidade ou situação. Exemplos de relação: “1 processo seletivo: psr-2027”, “2 processos seletivos: psm-2027, psr-2027”, “7 processos seletivos: a, b, c, d, e e mais 2”, “3 processos seletivos: psm-2027, psr-2027 e mais 1 não publicado”, “9 processos seletivos: a, b, c, d, e e mais 4, dos quais 2 não publicados”, “1 processo seletivo não publicado” e “3 processos seletivos não publicados”. Processo excluído não impede a exclusão; a retificação que retira a citação a libera quando nenhum outro processo não excluído a mantém. Um cadastro sem processo que o cite pode ser excluído, observadas as demais recusas aplicáveis. Se apenas o documento de configuração ainda não publicado e sem processo registrado cita TIPO_DEFICIENCIA, o cadastro pode ser excluído; a conformidade e a publicação o conferem de novo e, se não existir mais, a publicação é recusada.',
+    verificacao:
+      'Implementada a recusa em RemoverTipoDeficienciaCommandHandler.cs; teste de integração Remover_ProcessoNaoPublicadoCitaTipo_RetornaConflitoEPreservaCadastro em TiposDeficiencia/RemocaoDeTipoDeficienciaCitadoTests.cs. A relação de processos tem teste de unidade Relacao_ComCitacoes_DescreveSemIdentificarNaoPublicados em ProcessosQueCitamCadastroTests.cs. A retificação e a conferência do rascunho após exclusão ainda sem teste próprio.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0608',
+    titulo: 'Tipo de banca citado por processo seletivo não excluído não pode ser excluído',
+    enunciado:
+      'A exclusão de tipo de banca é recusada quando sua identidade é citada nas bancas da etapa ou nas bancas requeridas de processo seletivo não excluído, em qualquer situação do processo já registrado: rascunho com o cadastro gravado no próprio processo, publicado, encerrado ou cancelado. O rascunho de processo seletivo ainda não publicado, documento de configuração que ainda não virou processo registrado, cita o cadastro pelo código e não impede a exclusão. A conformidade e a publicação desse rascunho conferem o cadastro de novo; se ele não existir mais, a publicação é recusada e quem elabora troca o cadastro ou pede seu cadastro de novo. Processo excluído não protege o cadastro. A retificação que retira o cadastro libera sua exclusão quando nenhum outro processo não excluído o cita. Enquanto processo publicado, encerrado ou cancelado mantiver a citação, o cadastro faz parte de seu histórico e não pode ser excluído; processo encerrado ou cancelado não tem retificação. O processo guarda a identidade do cadastro para preservar o cadastro usado na configuração; um novo cadastro com o mesmo código teria outra identidade. A recusa retorna 409 com o código uniplus.configuracao.tipo_banca.remocao_bloqueada_por_processo_seletivo. A recusa identifica até cinco processos já publicados, encerrados ou cancelados depois de publicados, e conta os processos ainda não publicados sem identificá-los (UNI-REQ-0327). Os identificadores são apresentados em ordem ordinal; os não publicados, inclusive os cancelados nunca publicados, são contados sem identificador, unidade ou situação. O gestor de Configuração não descobre sozinho qual processo não publicado impede a exclusão de tipo de banca; quem resolve é quem configura processos na unidade dona.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0139',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se psr-2027 cita BANCA_HETEROIDENTIFICACAO nas bancas da etapa ou nas bancas requeridas, a exclusão é recusada com 409 e o código previsto em processo registrado na situação rascunho, com o cadastro gravado, e também publicado, encerrado ou cancelado; a mensagem identifica o processo somente se já foi publicado, inclusive quando encerrado ou cancelado depois de publicado. Para os demais, inclusive cancelados nunca publicados, informa apenas a quantidade, sem identificador, unidade ou situação. Exemplos de relação: “1 processo seletivo: psr-2027”, “2 processos seletivos: psm-2027, psr-2027”, “7 processos seletivos: a, b, c, d, e e mais 2”, “3 processos seletivos: psm-2027, psr-2027 e mais 1 não publicado”, “9 processos seletivos: a, b, c, d, e e mais 4, dos quais 2 não publicados”, “1 processo seletivo não publicado” e “3 processos seletivos não publicados”. Processo excluído não impede a exclusão; a retificação que retira a citação a libera quando nenhum outro processo não excluído a mantém. Um cadastro sem processo que o cite pode ser excluído, observadas as demais recusas aplicáveis. Se apenas o documento de configuração ainda não publicado e sem processo registrado cita BANCA_HETEROIDENTIFICACAO, o cadastro pode ser excluído; a conformidade e a publicação o conferem de novo e, se não existir mais, a publicação é recusada.',
+    verificacao:
+      'Implementada a recusa em RemoverTipoBancaCommandHandler.cs; teste de integração Remover_ProcessoNaoPublicadoCitaTipo_RetornaConflitoEPreservaCadastro em TiposBanca/RemocaoDeTipoBancaCitadoTests.cs. A relação de processos tem teste de unidade Relacao_ComCitacoes_DescreveSemIdentificarNaoPublicados em ProcessosQueCitamCadastroTests.cs. A retificação e a conferência do rascunho após exclusão ainda sem teste próprio.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0609',
+    titulo: 'Categoria de documento citada por processo seletivo não excluído não pode ser excluída',
+    enunciado:
+      'A exclusão de categoria de documento é recusada quando sua identidade é citada nas categorias de documento julgadas de processo seletivo não excluído, em qualquer situação do processo já registrado: rascunho com o cadastro gravado no próprio processo, publicado, encerrado ou cancelado. O rascunho de processo seletivo ainda não publicado, documento de configuração que ainda não virou processo registrado, cita o cadastro pelo código e não impede a exclusão. A conformidade e a publicação desse rascunho conferem o cadastro de novo; se ele não existir mais, a publicação é recusada e quem elabora troca o cadastro ou pede seu cadastro de novo. Processo excluído não protege o cadastro. A retificação que retira o cadastro libera sua exclusão quando nenhum outro processo não excluído o cita. Enquanto processo publicado, encerrado ou cancelado mantiver a citação, o cadastro faz parte de seu histórico e não pode ser excluído; processo encerrado ou cancelado não tem retificação. O processo guarda a identidade do cadastro para preservar o cadastro usado na configuração; um novo cadastro com o mesmo código teria outra identidade. A recusa retorna 409 com o código uniplus.configuracao.categoria_documento.remocao_bloqueada_por_processo_seletivo. A recusa identifica até cinco processos já publicados, encerrados ou cancelados depois de publicados, e conta os processos ainda não publicados sem identificá-los (UNI-REQ-0327). Os identificadores são apresentados em ordem ordinal; os não publicados, inclusive os cancelados nunca publicados, são contados sem identificador, unidade ou situação. O gestor de Configuração não descobre sozinho qual processo não publicado impede a exclusão de categoria de documento; quem resolve é quem configura processos na unidade dona.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0013',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se psr-2027 cita CATEGORIA_DOCUMENTO nas categorias de documento julgadas, a exclusão é recusada com 409 e o código previsto em processo registrado na situação rascunho, com o cadastro gravado, e também publicado, encerrado ou cancelado; a mensagem identifica o processo somente se já foi publicado, inclusive quando encerrado ou cancelado depois de publicado. Para os demais, inclusive cancelados nunca publicados, informa apenas a quantidade, sem identificador, unidade ou situação. Exemplos de relação: “1 processo seletivo: psr-2027”, “2 processos seletivos: psm-2027, psr-2027”, “7 processos seletivos: a, b, c, d, e e mais 2”, “3 processos seletivos: psm-2027, psr-2027 e mais 1 não publicado”, “9 processos seletivos: a, b, c, d, e e mais 4, dos quais 2 não publicados”, “1 processo seletivo não publicado” e “3 processos seletivos não publicados”. Processo excluído não impede a exclusão; a retificação que retira a citação a libera quando nenhum outro processo não excluído a mantém. Um cadastro sem processo que o cite pode ser excluído, observadas as demais recusas aplicáveis. Se apenas o documento de configuração ainda não publicado e sem processo registrado cita CATEGORIA_DOCUMENTO, o cadastro pode ser excluído; a conformidade e a publicação o conferem de novo e, se não existir mais, a publicação é recusada.',
+    verificacao:
+      'Implementada a recusa em RemoverCategoriaDocumentoCommandHandler.cs; teste de integração Remover_ProcessoNaoPublicadoCitaCategoria_RetornaConflitoEPreservaCadastro em CategoriasDocumento/RemocaoDeCategoriaDocumentoCitadaTests.cs. A relação de processos tem teste de unidade Relacao_ComCitacoes_DescreveSemIdentificarNaoPublicados em ProcessosQueCitamCadastroTests.cs. A retificação e a conferência do rascunho após exclusão ainda sem teste próprio.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0610',
+    titulo: 'Termo de consentimento citado por processo seletivo não excluído não pode ser excluído',
+    enunciado:
+      'A exclusão de termo de consentimento é recusada quando sua identidade é citada nos termos exigidos dos formulários de processo seletivo não excluído, que guardam a identidade do termo e da versão, em qualquer situação do processo já registrado: rascunho com o cadastro gravado no próprio processo, publicado, encerrado ou cancelado. O rascunho de processo seletivo ainda não publicado, documento de configuração que ainda não virou processo registrado, cita o cadastro pelo código e não impede a exclusão. A conformidade e a publicação desse rascunho conferem o cadastro de novo; se ele não existir mais, a publicação é recusada e quem elabora troca o cadastro ou pede seu cadastro de novo. Processo excluído não protege o cadastro. A retificação que retira o cadastro afasta esta recusa quando nenhum outro processo não excluído o cita; a exclusão ainda pode ser recusada por versão promovida (UNI-REQ-0612). Enquanto processo publicado, encerrado ou cancelado mantiver a citação, o cadastro faz parte de seu histórico e não pode ser excluído; processo encerrado ou cancelado não tem retificação. O processo guarda a identidade do cadastro para preservar o cadastro usado na configuração; um novo cadastro com o mesmo código teria outra identidade. A recusa retorna 409 com o código uniplus.configuracao.termo_consentimento.remocao_bloqueada_por_processo_seletivo. A recusa identifica até cinco processos já publicados, encerrados ou cancelados depois de publicados, e conta os processos ainda não publicados sem identificá-los (UNI-REQ-0327). Os identificadores são apresentados em ordem ordinal; os não publicados, inclusive os cancelados nunca publicados, são contados sem identificador, unidade ou situação. O gestor de Configuração não descobre sozinho qual processo não publicado impede a exclusão de termo de consentimento; quem resolve é quem configura processos na unidade dona.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0006',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se psr-2027 cita TERMO_CONSENTIMENTO nos termos exigidos dos formulários, que guardam a identidade do termo e da versão, a exclusão é recusada com 409 e o código previsto em processo registrado na situação rascunho, com o cadastro gravado, e também publicado, encerrado ou cancelado; a mensagem identifica o processo somente se já foi publicado, inclusive quando encerrado ou cancelado depois de publicado. Para os demais, inclusive cancelados nunca publicados, informa apenas a quantidade, sem identificador, unidade ou situação. Exemplos de relação: “1 processo seletivo: psr-2027”, “2 processos seletivos: psm-2027, psr-2027”, “7 processos seletivos: a, b, c, d, e e mais 2”, “3 processos seletivos: psm-2027, psr-2027 e mais 1 não publicado”, “9 processos seletivos: a, b, c, d, e e mais 4, dos quais 2 não publicados”, “1 processo seletivo não publicado” e “3 processos seletivos não publicados”. Processo excluído não impede a exclusão; a retificação que retira a citação afasta esta recusa quando nenhum outro processo não excluído a mantém, mas a versão promovida ainda pode impedir a exclusão (UNI-REQ-0612). Um cadastro sem processo que o cite pode ser excluído, observadas as demais recusas aplicáveis. Se apenas o documento de configuração ainda não publicado e sem processo registrado cita TERMO_CONSENTIMENTO, essa citação não impede a exclusão, observadas as demais recusas aplicáveis, inclusive a da versão promovida (UNI-REQ-0612); a conformidade e a publicação o conferem de novo e, se não existir mais, a publicação é recusada.',
+    verificacao:
+      'Implementada a recusa em RemoverTermoConsentimentoCommandHandler.cs; teste de integração Remover_ProcessoNaoPublicadoEVersaoPromovida_RecusaPorProcesso em TermosConsentimento/RemocaoDeTermoConsentimentoCitadoTests.cs. A relação de processos tem teste de unidade Relacao_ComCitacoes_DescreveSemIdentificarNaoPublicados em ProcessosQueCitamCadastroTests.cs. A retificação e a conferência do rascunho após exclusão ainda sem teste próprio.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0611',
+    titulo: 'Cadastros sem recusa por citação de processo seletivo',
+    enunciado:
+      'Tipo de processo e modelo de formulário são desativados, nunca excluídos; o processo recebe uma cópia do modelo. Quadro de pesos do ENEM pode ser excluído sem recusa por processo, pois o processo guarda o código e uma cópia dos pesos. Calendário de dias úteis pode ser excluído sem recusa por processo, pois o processo guarda os dias por valor; continua recusada a exclusão do calendário vigente. Aplicam-se as demais regras de cada cadastro.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0006',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Desativar tipo de processo ou modelo de formulário preserva o cadastro. Se psm-2027 usa quadro de pesos do ENEM, excluir o quadro não altera sua cópia dos pesos. O calendário não vigente pode ser excluído sem alterar os dias guardados pelo processo; o vigente tem a exclusão recusada.',
+    verificacao:
+      'Implementados a desativação do tipo de processo e do modelo, a remoção do quadro de pesos e a recusa do calendário vigente; as razões constam dos resumos em DesativarTipoProcessoCommandHandler.cs, ModelosFormularioCommandHandlers.cs, RemoverPesoAreaEnemCommandHandler.cs e RemoverCalendarioDiasUteisCommandHandler.cs.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0612',
+    titulo: 'Termo de consentimento com versão promovida não pode ser excluído',
+    enunciado:
+      'A exclusão de termo de consentimento com versão promovida é recusada com 409 e código uniplus.configuracao.termo_consentimento.remocao_bloqueada_com_versao_promovida. Se um processo seletivo não excluído também cita o termo, a recusa por processo do UNI-REQ-0610 vem antes da recusa por versão promovida. A busca do termo precede ambas.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0006',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se um termo tem versão promovida e nenhum processo não excluído o cita, sua exclusão é recusada com 409 e o código de versão promovida. Se psm-2027 também exige o termo, a recusa por processo vem primeiro; retirar a citação não afasta a recusa por versão promovida.',
+    verificacao:
+      'Implementadas a busca e as recusas por processo e por versão promovida, nessa ordem, em RemoverTermoConsentimentoCommandHandler.cs. Teste de integração da precedência: Remover_ProcessoNaoPublicadoEVersaoPromovida_RecusaPorProcesso em TermosConsentimento/RemocaoDeTermoConsentimentoCitadoTests.cs.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
     requisito_id: 'UNI-REQ-0012',
     titulo: 'Atendimento especializado configurável',
     enunciado:
