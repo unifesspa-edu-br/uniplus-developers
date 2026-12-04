@@ -11185,4 +11185,59 @@ export const requisitosMvpSelecao: Requisito[] = [
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
 
+  {
+    requisito_id: 'UNI-REQ-0592',
+    titulo: 'Texto formatado do Uni+',
+    enunciado:
+      'O Uni+ deve oferecer texto formatado institucional e público, sem dado pessoal, com regras compartilhadas de elementos permitidos, leitura acessível, edição e conferência na gravação.',
+    grupo: 'funcional', tipo: 'requisito_funcional', nivel: 'requisito', parent_id: 'UNI-REQ-0002', modulo: 'Compartilhado', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'agregador', tipo_issue_recomendado: 'Feature',
+    criterios_aceite:
+      'As regras de elementos permitidos, leitura acessível, edição e conferência na gravação possuem requisitos filhos rastreáveis com critérios próprios.',
+    verificacao: 'Revisão da decomposição e testes nos requisitos filhos implementáveis.',
+    pagina_developers: '/produto/requisitos/', owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0593',
+    titulo: 'Conjunto permitido no texto formatado',
+    enunciado:
+      'Todo texto formatado do Uni+ usa somente títulos e listas até o quarto nível, parágrafos, negrito, itálico, links para endereço da web (http ou https) ou endereço de e-mail e tabelas, além de quatro destaques: informação, erro, atenção e sucesso. Endereço escrito solto permanece como texto simples e não vira link. O texto é institucional e público, sem dado pessoal. Decisão do líder técnico de 27/11/2026 e de 03/12/2026; uniplus-web#1955 e #1956; uniplus-api#3379.',
+    grupo: 'funcional', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0592', modulo: 'Compartilhado', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O conjunto permitido contém somente os elementos e os quatro destaques definidos; títulos e listas são permitidos até o quarto nível; links são permitidos somente para endereço da web (http ou https) ou endereço de e-mail; endereço escrito solto permanece como texto simples e não vira link. Ficam fora do conjunto imagem; trecho de código dentro da frase ou em bloco; texto riscado; destaque diferente de informação, erro, atenção e sucesso; citação comum; linha de separação; lista ou título com mais de quatro níveis; código de página escrito direto no texto; e link para endereço que não seja da web (http ou https) nem de e-mail. O bloco de destaque dos quatro tipos continua permitido.',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, uniplus-web#1955 e #1956; uniplus-api#3379).',
+    pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0594',
+    titulo: 'Leitura acessível do texto formatado',
+    enunciado:
+      'O leitor vê o texto formatado com os elementos do UNI-REQ-0593. Os destaques têm rótulos em português, com acento, acessíveis a leitores de tela, e seus ícones aparecem também na impressão. A apresentação atende à WCAG 2.1 AA e ao e-MAG 3.1. O texto é institucional e público, sem dado pessoal. Decisão do líder técnico de 27/11/2026; uniplus-web#1955 e #1956; uniplus-api#3379.',
+    grupo: 'funcional', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0592', modulo: 'Compartilhado', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O texto é apresentado formatado; os rótulos Informação, Erro, Atenção e Sucesso são lidos por leitor de tela; os ícones aparecem na impressão; a apresentação atende à WCAG 2.1 AA e ao e-MAG 3.1.',
+    verificacao: 'Testes da apresentação, da impressão e da acessibilidade (planejado, uniplus-web#1955 e #1956; uniplus-api#3379).',
+    pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0595',
+    titulo: 'Edição e pré-visualização do texto formatado',
+    enunciado:
+      'O autor escreve em um editor com barra de formatação que oferece somente os elementos do UNI-REQ-0593 e vê, junto ao texto e antes de gravar, como ele ficará para o leitor. Enquanto escreve, os elementos fora do conjunto aparecem na pré-visualização como texto simples, com um aviso. O texto é institucional e público, sem dado pessoal. Para gravá-lo, é necessária a permissão efetiva para a ação, conferida antes da leitura do texto; no caso dos termos, a permissão é a de publicar termos. Decisão do líder técnico de 27/11/2026; uniplus-web#1955 e #1956; uniplus-api#3379.',
+    grupo: 'funcional', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0592', modulo: 'Compartilhado', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A barra oferece somente os elementos permitidos; o autor vê a pré-visualização junto ao texto antes de gravar; enquanto escreve, os elementos fora do conjunto aparecem na pré-visualização como texto simples, com um aviso; a 320 px de largura, a pré-visualização fica abaixo do texto, sem rolagem horizontal, conforme a WCAG 2.1, critério 1.4.10 de refluxo; sem permissão efetiva para gravar, o acesso é negado antes da leitura do texto, sem expor o texto enviado nem dado pessoal.',
+    verificacao: 'Testes do editor e da pré-visualização e testes automatizados da permissão (planejado, uniplus-web#1955 e #1956; uniplus-api#3379).',
+    pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0596',
+    titulo: 'Conferência do texto formatado na gravação',
+    enunciado:
+      'Ao gravar, o sistema confere o texto e recusa os elementos fora do conjunto do UNI-REQ-0593. A apresentação das recusas segue o princípio das recusas somadas do UNI-REQ-0429: elas são apresentadas juntas, cada uma com a linha do texto já normalizado em que o elemento recusado começa e o motivo, sem repetir o texto enviado nem expor dado pessoal; o texto recusado não é gravado. O texto é institucional e público, sem dado pessoal. Para gravá-lo, é necessária a permissão efetiva para a ação, conferida antes da leitura do texto; no caso dos termos, a permissão é a de publicar termos. Decisão do líder técnico de 27/11/2026 e de 03/12/2026; uniplus-web#1955 e #1956; uniplus-api#3379.',
+    grupo: 'funcional', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0592', modulo: 'Compartilhado', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Texto com elementos permitidos é gravado; todo elemento fora do conjunto do UNI-REQ-0593 é recusado na gravação, incluindo imagem; trecho de código dentro da frase ou em bloco; texto riscado; destaque diferente de informação, erro, atenção e sucesso; citação comum; linha de separação; lista ou título com mais de quatro níveis; código de página escrito direto no texto; e link para endereço que não seja da web (http ou https) nem de e-mail; endereço escrito solto, sem marcação de link, não é recusado, permanece como texto simples e não vira link; as recusas são apresentadas juntas, cada uma com a linha do texto já normalizado em que o elemento recusado começa e o motivo, sem repetir o texto enviado nem expor dado pessoal; texto recusado não é gravado; sem permissão efetiva para gravar, o acesso é negado antes da leitura e da conferência do texto, sem expor o texto enviado nem dado pessoal.',
+    verificacao: 'Testes automatizados da gravação, das recusas somadas e da permissão (planejado, uniplus-web#1955 e #1956; uniplus-api#3379).',
+    pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
+  },
 ];
