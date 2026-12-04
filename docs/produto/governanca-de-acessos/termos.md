@@ -33,6 +33,8 @@ Assinado por quem é designado gestor de acessos, Representante do controlador (
 
 A versão 1 é o texto literal do Anexo I da Portaria nº 1915/2026, que é o ato de sua aprovação. O gestor de acessos publica cada versão numerada e imutável; alterações seguem a aprovação prevista no art. 16 da Portaria (UNI-REQ-0377; uniplus-api#3104 e #3107).
 
+A escrita e a leitura do texto dos termos seguem as regras do texto formatado (UNI-REQ-0593 a UNI-REQ-0596).
+
 O beneficiário aceita o texto integral no sistema antes da decisão do pedido e das ações do perfil protegido. Sem o aceite da versão exigida, apenas as ações desse perfil são recusadas; a inscrição como candidato e o acesso aos próprios dados continuam disponíveis. A versão nova não altera a versão fixada em pedidos em andamento; quem já tem perfil deve aceitar a nova versão quando o ato de aprovação assim determinar (arts. 3º, § 2º, 14 e 16; UNI-REQ-0378 e UNI-REQ-0586).
 
 Os dois gestores registrados na instalação aceitam o Termo antes de exercer as ações do perfil: no sistema ou, enquanto o aceite pelo sistema não existir, por assinatura eletrônica no processo de designação; quando disponível, aceitam também no sistema no primeiro acesso. O art. 13, § 3º, admite a assinatura no processo enquanto o aceite pelo sistema não estiver disponível; o art. 14, caput e § 1º, exige o aceite no Uni+ pela própria pessoa com perfil protegido. O aceite é por perfil, no primeiro acesso, por decisão do líder técnico de 27/11/2026 (épica uniplus-api#3103). O aceite registra pessoa, data, hora, pedido quando houver, versão e código que identifica o texto.
