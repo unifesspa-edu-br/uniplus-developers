@@ -25,7 +25,7 @@ O [CARGO DA AUTORIDADE SIGNATÁRIA] da Universidade Federal do Sul e Sudeste do 
 
 I - **gestor de acessos**, que mantém os perfis de acesso, aprova a adequação funcional dos pedidos, revoga concessões e publica as versões do termo de responsabilidade;
 
-II - **Representante do controlador**, que decide, em nome da Universidade, a etapa de proteção de dados dos pedidos que envolvem dado pessoal, as versões protegidas de perfil, a janela de migração dos perfis e a proteção do catálogo de tipos de documento e de fatos do candidato, e que conduz a revisão periódica dos acessos, cujos itens referentes a concessões de quem é Representante do controlador, conforme a condição no momento da decisão do item, são decididos pelos gestores de acessos;
+II - **Representante do controlador**, que decide, em nome da Universidade, a etapa de proteção de dados dos pedidos que envolvem dado pessoal, as versões protegidas de perfil, o período de migração dos perfis e a proteção do catálogo de tipos de documento e de fatos do candidato, e que conduz a revisão periódica dos acessos, cujos itens referentes a concessões de quem é Representante do controlador, conforme a condição no momento da decisão do item, são decididos pelos gestores de acessos;
 
 III - **Encarregado de dados**, que consulta pedidos, concessões, revisões, versões de perfil e a proteção do catálogo de tipos de documento e de fatos do candidato, se manifesta tecnicamente sobre essa proteção e solicita providências sobre concessões, sem aprovar, recusar ou revogar acesso.
 
@@ -37,13 +37,11 @@ III - **Encarregado de dados**, que consulta pedidos, concessões, revisões, ve
 
 § 3º A unidade de lotação do designado comunica ao gestor de acessos, em até [PRAZO] dias, a mudança de lotação, o afastamento ou qualquer fato que encerre ou altere a designação, e a mudança ou o fim da própria designação, para que a concessão no Uni+ seja revogada pelo gestor de acessos.
 
-**Art. 4º** Uma mesma pessoa não exerce simultaneamente as funções de Representante do controlador e de Encarregado de dados.
-
-**Parágrafo único.** Recomenda-se que as funções de gestor de acessos e de Representante do controlador sejam exercidas por pessoas distintas. Quando a mesma pessoa as acumular, as duas etapas de um mesmo pedido continuam sendo decididas por pessoas diferentes.
+**Art. 4º** Uma mesma pessoa não exerce simultaneamente quaisquer duas funções entre gestor de acessos, Representante do Controlador e Encarregado de dados, conforme a Portaria nº 1915/2026, art. 8º, § 2º. Concessão revogada ou vencida não conta.
 
 **Art. 5º** Ninguém decide pedido, etapa de aprovação ou revisão da qual seja beneficiário.
 
-**Art. 6º** Quem recebe acesso a dado pessoal, identificador ou sensível aceita, antes da decisão do gestor de acessos, a versão do termo de responsabilidade vigente na criação do pedido e nele fixada, aprovada por [ATO DE APROVAÇÃO DO TERMO].
+**Art. 6º** O beneficiário aceita o Termo de Confidencialidade e Responsabilidade antes da decisão do pedido e das ações do perfil protegido. A versão 1 é o texto literal do Anexo I da Portaria nº 1915/2026, que a aprova. A versão nova é exigida de quem já tem perfil quando o ato de aprovação assim determinar. Sem aceite, apenas as ações do perfil protegido são recusadas; o acesso aos próprios dados e a inscrição como candidato continuam disponíveis. Os dois gestores registrados na instalação aceitam o Termo antes de exercer as ações do perfil: no sistema ou, enquanto esse aceite não existir, por assinatura eletrônica no processo de designação; quando disponível, aceitam também no sistema no primeiro acesso. A assinatura no processo é admitida enquanto o aceite pelo sistema não estiver disponível (art. 13, § 3º); o aceite no Uni+ pela própria pessoa com perfil protegido decorre do art. 14, caput e § 1º, e o aceite por perfil no primeiro acesso, da decisão do líder técnico de 27/11/2026 (épica uniplus-api#3103). Aplicam-se também os arts. 3º, § 2º, e 16.
 
 **Art. 7º** Esta Portaria entra em vigor em [DATA DE VIGÊNCIA].
 
@@ -71,7 +69,7 @@ O [CARGO DA AUTORIDADE SIGNATÁRIA] da Universidade Federal do Sul e Sudeste do 
 
 **Art. 4º** A unidade de lotação dos designados comunica ao gestor de acessos a mudança ou o fim da designação, para que a concessão no Uni+ seja revogada, nos termos do art. 3º, § 3º, da Portaria Normativa nº [Nº DA PORTARIA NORMATIVA].
 
-**Art. 5º** Os designados não podem exercer, simultaneamente, a função de Encarregado de dados.
+**Art. 5º** Os designados não podem exercer, simultaneamente, as funções de gestor de acessos ou Encarregado de dados.
 
 [LOCAL], [DATA].
 
@@ -83,10 +81,11 @@ O [CARGO DA AUTORIDADE SIGNATÁRIA] da Universidade Federal do Sul e Sudeste do 
 | Regra da minuta | Onde o Uni+ a aplica |
 |---|---|
 | Acesso só por pedido aprovado e sem autoaprovação, ressalvada a instalação dos dois primeiros gestores | [UNI-REQ-0184](../requisitos/index.mdx) |
-| A instalação concede só o perfil de gestor de acessos e não confere a incompatibilidade entre Representante e Encarregado | UNI-REQ-0370 |
-| Três funções e incompatibilidade entre Representante e Encarregado | UNI-REQ-0369, UNI-REQ-0370 e [ADR-0162](https://github.com/unifesspa-edu-br/uniplus-api/blob/main/docs/adrs/0162-separacao-das-atribuicoes-de-governanca.md) |
+| A instalação dos gestores confere a incompatibilidade das três funções | UNI-REQ-0370 |
+| Três funções incompatíveis em qualquer combinação | UNI-REQ-0369, UNI-REQ-0370 e [ADR-0162](https://github.com/unifesspa-edu-br/uniplus-api/blob/main/docs/adrs/0162-separacao-das-atribuicoes-de-governanca.md) |
 | Titular e substituto com o mesmo perfil | ADR-0162: o sistema não tem ato de substituição; dois Representantes vigentes permitem que um decida o pedido do outro |
 | Prazo da designação e revogação | UNI-REQ-0200 e UNI-REQ-0394: a concessão de Representante não admite prazo, mesmo quando a designação tem; termina pela revogação do gestor, feita quando a designação muda ou acaba, e a revogação que deixaria a instituição sem Representante vigente é recusada, de modo que quem assume recebe o perfil antes |
 | Comunicação pela unidade | Regra institucional, fora do sistema: a revogação decorrente é feita pelo gestor de acessos |
-| Termo antes da decisão do gestor, na versão fixada no pedido | UNI-REQ-0377 e UNI-REQ-0378 |
+| Termo antes da decisão e das ações do perfil protegido | UNI-REQ-0377, UNI-REQ-0378 e UNI-REQ-0586 |
+| Termo de Uso para pessoas autenticadas e Aviso de Privacidade público, publicados pelo gestor de acessos com a permissão de publicar termos | UNI-REQ-0587 a UNI-REQ-0591; decisão do líder técnico de 03/12/2026 (uniplus-api#3106) |
 | Itens da revisão periódica de quem é Representante decididos pelos gestores | UNI-REQ-0202 e ADR-0162 |
