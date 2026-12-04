@@ -907,6 +907,11 @@
       "titulo": "Base legal do Fator de Atenuação das Desigualdades de Acesso (FADA) não encontrada"
     },
     {
+      "codigo": "uniplus.configuracao.base_legal_do_fada.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Base legal do FADA citada por processo seletivo"
+    },
+    {
       "codigo": "uniplus.configuracao.base_legal_do_fada.sem_municipios",
       "status": 422,
       "titulo": "A base legal do Fator de Atenuação das Desigualdades de Acesso (FADA) deve abranger pelo menos um município"
@@ -1130,6 +1135,11 @@
       "codigo": "uniplus.configuracao.condicao_atendimento.remocao_bloqueada_codigo_protegido",
       "status": 409,
       "titulo": "A condição reservada não pode ser removida"
+    },
+    {
+      "codigo": "uniplus.configuracao.condicao_atendimento.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Condição de atendimento citada por processo seletivo"
     },
     {
       "codigo": "uniplus.configuracao.curso.codigo_formato_invalido",
@@ -1775,6 +1785,11 @@
       "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_codigo_protegido",
       "status": 409,
       "titulo": "A modalidade legal fixa não pode ser removida"
+    },
+    {
+      "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Modalidade citada por processo seletivo"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_referencia",
@@ -2427,6 +2442,11 @@
       "titulo": "Tamanho do nome do recurso de acessibilidade inválido"
     },
     {
+      "codigo": "uniplus.configuracao.recurso_acessibilidade.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Recurso de atendimento citado por processo seletivo"
+    },
+    {
       "codigo": "uniplus.configuracao.referencia_reserva_demografica.base_legal_obrigatoria",
       "status": 422,
       "titulo": "Base legal é obrigatória"
@@ -2460,6 +2480,11 @@
       "codigo": "uniplus.configuracao.referencia_reserva_demografica.percentual_fora_de_faixa",
       "status": 422,
       "titulo": "Percentual fora do intervalo válido (0 a 100)"
+    },
+    {
+      "codigo": "uniplus.configuracao.referencia_reserva_demografica.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Referência demográfica citada por processo seletivo"
     },
     {
       "codigo": "uniplus.configuracao.termo_consentimento.base_legal_tamanho",
@@ -2827,6 +2852,11 @@
       "titulo": "Classificação, finalidade e hipótese legal do tipo de documento são obrigatórias"
     },
     {
+      "codigo": "uniplus.configuracao.tipo_documento.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Tipo de documento citado por processo seletivo"
+    },
+    {
       "codigo": "uniplus.configuracao.tipo_documento.tamanho_maximo_invalido",
       "status": 422,
       "titulo": "Tamanho máximo em MB do tipo de documento deve ser positivo"
@@ -3020,6 +3050,11 @@
       "codigo": "uniplus.configuracao.tipo_fase.origem_data_obrigatoria",
       "status": 422,
       "titulo": "Origem da data do tipo de fase é obrigatória"
+    },
+    {
+      "codigo": "uniplus.configuracao.tipo_fase.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Tipo de fase citado por processo seletivo"
     },
     {
       "codigo": "uniplus.configuracao.tipo_fase.solicitacao_isencao_apenas_na_fase_de_isencao",
@@ -3760,6 +3795,11 @@
       "codigo": "uniplus.organizacao.unidade.remocao_bloqueada_por_instituicao",
       "status": 409,
       "titulo": "Não é possível remover uma unidade que é raiz de uma instituição"
+    },
+    {
+      "codigo": "uniplus.organizacao.unidade.remocao_bloqueada_por_processo_seletivo",
+      "status": 409,
+      "titulo": "Unidade citada por processo seletivo"
     },
     {
       "codigo": "uniplus.organizacao.unidade.remocao_bloqueada_por_subordinadas",
