@@ -2,19 +2,19 @@
 title: Validações institucionais pendentes
 description: Checklist das validações institucionais exigidas antes da produção para os atos de governança de acessos e o termo de responsabilidade, com campos para registrar cada resultado.
 fonte_canonica: "ADR-0162 do uniplus-api; resultados registrados a partir dos atos da Unifesspa"
-estado_publicacao: "pendente; nenhuma validação concluída"
+estado_publicacao: "versão 1 do termo aprovada; demais validações pendentes"
 ---
 
 # Validações institucionais pendentes
 
-As minutas desta seção não presumem aprovação. A implementação e a HML seguem sem estes atos, mas a entrada em produção depende de todos eles ([ADR-0162](https://github.com/unifesspa-edu-br/uniplus-api/blob/main/docs/adrs/0162-separacao-das-atribuicoes-de-governanca.md)). Preencha cada campo com o número e a data do ato ou do documento que registra o resultado; enquanto o campo estiver em aberto, a validação está pendente.
+As demais minutas desta seção não presumem aprovação. A versão 1 do Termo de Confidencialidade e Responsabilidade foi aprovada pela Portaria nº 1915/2026, Anexo I. A implementação e a HML seguem sem os atos pendentes, mas a entrada em produção depende deles ([ADR-0162](https://github.com/unifesspa-edu-br/uniplus-api/blob/main/docs/adrs/0162-separacao-das-atribuicoes-de-governanca.md)). Preencha cada campo com o número e a data do ato ou do documento que registra o resultado; enquanto o campo estiver em aberto, a validação está pendente.
 
 ## Checklist
 
 - [ ] **Indicação do Representante do controlador pela Reitoria**, titular e substituto.
-- [ ] **Aprovação institucional do texto** da [portaria normativa](./portaria-e-designacao.md), da [designação](./portaria-e-designacao.md#minuta-de-designação-do-representante-do-controlador) e dos [termos](./termos.md), com orientação dos Encarregados de dados.
+- [ ] **Aprovação institucional das demais minutas** da [portaria normativa](./portaria-e-designacao.md), da [designação](./portaria-e-designacao.md#minuta-de-designação-do-representante-do-controlador) e dos [termos](./termos.md), com orientação dos Encarregados de dados, e de eventuais versões posteriores do Termo de Confidencialidade e Responsabilidade.
 - [ ] **Validação do nível de assinatura pela Procuradoria**, para os atos e para o aceite eletrônico do termo de responsabilidade.
-- [ ] **Ato de aprovação do termo de responsabilidade** informado na versão publicada no Uni+.
+- [x] **Versão 1 do Termo de Confidencialidade e Responsabilidade e ato de aprovação** definidos pela Portaria nº 1915/2026, Anexo I.
 
 ## Indicação pela Reitoria
 
@@ -23,7 +23,7 @@ As minutas desta seção não presumem aprovação. A implementação e a HML se
 | Documento de indicação | [Nº E DATA DO DOCUMENTO], em aberto |
 | Titular indicado | [NOME], [SIAPE] |
 | Substituto indicado | [NOME], [SIAPE] |
-| Gestor e Representante são pessoas distintas? | [SIM \| NÃO, COM JUSTIFICATIVA] |
+| Gestor de acessos, Representante do Controlador e Encarregado de dados são pessoas distintas? | [CONFIRMAR], obrigatório: funções incompatíveis (Portaria nº 1915/2026, art. 8º, § 2º; UNI-REQ-0370) |
 
 ## Aprovação do texto
 
@@ -32,8 +32,9 @@ As minutas desta seção não presumem aprovação. A implementação e a HML se
 | Orientação dos Encarregados de dados | [Nº E DATA DO DOCUMENTO], em aberto |
 | Ato de aprovação da portaria normativa | [Nº DA PORTARIA], em aberto |
 | Ato de designação do Representante | [Nº DA PORTARIA], em aberto |
-| Ato de aprovação do termo de responsabilidade | [ATO DE APROVAÇÃO DO TERMO], em aberto |
-| Versão do termo aprovada | [VERSÃO], em aberto |
+| Ato de aprovação da versão 1 do Termo de Confidencialidade e Responsabilidade | Portaria nº 1915/2026, Anexo I |
+| Versão do termo aprovada | Versão 1, texto do Anexo I da Portaria nº 1915/2026 |
+| Eventuais versões posteriores e respectivos atos de aprovação | [VERSÃO E ATO], em aberto quando houver |
 
 ## Validação do nível de assinatura
 
