@@ -2277,6 +2277,28 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend; Equipe frontend',
   },
   {
+    requisito_id: 'UNI-REQ-0598',
+    titulo: 'Oferta de curso citada pela distribuição de vagas de processo seletivo não excluído não pode ser excluída',
+    enunciado:
+      'A exclusão de oferta de curso é recusada quando sua identidade é citada pela distribuição de vagas de processo seletivo não excluído, em qualquer situação do processo seletivo já registrado no sistema: na situação rascunho, com a distribuição de vagas gravada no próprio processo, publicado, encerrado ou cancelado. O rascunho em documento de processo seletivo que ainda não foi publicado cita a oferta pelo código e não impede a exclusão. A conformidade e a publicação do rascunho conferem a oferta de novo: se ela não existir mais, a publicação é recusada (uniplus.selecao.configuracao_distribuicao_vagas.oferta_curso_nao_encontrada), apontando a distribuição, e quem elabora troca a oferta ou pede o cadastro de novo. Esse rascunho é o documento de configuração ainda não publicado, que ainda não virou processo seletivo registrado; ele é diferente do processo registrado na situação rascunho. Processo excluído não protege a oferta, e a retificação que a retira da distribuição libera sua exclusão quando nenhum outro processo não excluído a cita. Enquanto um processo publicado, encerrado ou cancelado mantiver a oferta, ela faz parte do histórico dele e não pode ser excluída; processo encerrado ou cancelado não tem retificação. O processo guarda a identidade da oferta para decidir inscrição, convocação e matrícula; uma nova oferta com o mesmo código teria outra identidade. A recusa retorna 409 com o código uniplus.configuracao.oferta_curso.remocao_bloqueada_por_processo_seletivo. A recusa identifica até cinco processos já publicados, encerrados ou cancelados depois de publicados, e conta os processos ainda não publicados sem identificá-los (UNI-REQ-0327). Os identificadores são apresentados em ordem ordinal; os não publicados, inclusive os cancelados nunca publicados, são contados sem identificador, unidade ou situação. O gestor de Configuração não descobre sozinho qual processo não publicado impede a exclusão de oferta de curso; quem resolve é quem configura processos na unidade dona. Curso, local de oferta e campus ficam protegidos indiretamente pela oferta. A emenda à ADR-0061 de 04/12/2026 fundamenta a proteção; os demais cadastros são tratados na uniplus-api#3390 e a trava contra exclusão simultânea na uniplus-api#3391.',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0010',
+    modulo: 'Configuração; Seleção',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Se psm-2027 cita MED_BACH_IESB na distribuição de vagas, excluir a oferta é recusado com 409 e o código previsto, tanto em processo seletivo registrado na situação rascunho, com a distribuição gravada no processo, quanto publicado, encerrado ou cancelado; a mensagem identifica o processo somente se já foi publicado, inclusive quando encerrado ou cancelado depois de publicado. Para os demais, inclusive cancelados nunca publicados, informa apenas a quantidade, sem identificador, unidade ou situação. Exemplos de relação: “1 processo seletivo: psr-2027”, “2 processos seletivos: psm-2027, psr-2027”, “7 processos seletivos: a, b, c, d, e e mais 2”, “3 processos seletivos: psm-2027, psr-2027 e mais 1 não publicado”, “9 processos seletivos: a, b, c, d, e e mais 4, dos quais 2 não publicados”, “1 processo seletivo não publicado” e “3 processos seletivos não publicados”. Um processo excluído não impede a exclusão; retirar a oferta da distribuição por retificação também a libera, desde que nenhum outro processo não excluído a cite. Uma oferta sem processo que a cite pode ser excluída. Se o documento de configuração ainda não publicado e sem processo seletivo registrado cita MED_BACH_IESB e nenhum processo não excluído a protege, a oferta pode ser excluída; ao conferir a conformidade ou tentar publicar o rascunho, a oferta é conferida de novo e a publicação é recusada com uniplus.selecao.configuracao_distribuicao_vagas.oferta_curso_nao_encontrada, apontando a distribuição. Quem elabora troca a oferta ou pede seu cadastro de novo.',
+    verificacao:
+      'Testes automatizados da uniplus-api (uniplus-api#3384): de unidade, para a montagem da relação de processos e para a recusa da exclusão; de integração, para a leitura dos processos que citam a oferta e para a exclusão recusada ou permitida pela API.',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend',
+  },
+  {
     requisito_id: 'UNI-REQ-0012',
     titulo: 'Atendimento especializado configurável',
     enunciado:
