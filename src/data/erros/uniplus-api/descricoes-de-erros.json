@@ -715,12 +715,12 @@
         "UNI-REQ-0184"
       ],
       "oQueAconteceu": [
-        "Uma mesma pessoa não pode ter, ao mesmo tempo, concessões vigentes de Representante do controlador e de Gestor de proteção de dados. O beneficiário tem concessão vigente do outro papel; ela precisa ser revogada ou vencer antes desta designação.",
-        "Quem decide a etapa da proteção de dados não fiscaliza a própria decisão. Gestor de acessos e Representante do controlador podem ser a mesma pessoa. Concessão vencida ou revogada não conta."
+        "Uma mesma pessoa não pode ter, ao mesmo tempo, concessões vigentes de dois papéis de governança: gestor de acessos, Representante do controlador e Gestor de proteção de dados. O beneficiário tem concessão vigente de outro desses papéis; ela precisa ser revogada antes desta designação, ou vencer, quando tiver prazo.",
+        "Os três papéis são incompatíveis entre si, em qualquer ordem. Concessão vencida ou revogada não conta."
       ],
       "comoResolver": [
         "Depende do momento em que a recusa aconteceu:",
-        "- **Na criação do pedido próprio:** o pedido não foi criado. Revogue a concessão do outro papel, ou aguarde que ela vença, e só então faça o pedido de novo.\n- **No aceite da pessoa beneficiária ou na aprovação de um pedido já existente:** o aceite ou a aprovação foi recusado, mas o pedido continua em andamento. Revogue a concessão do outro papel, ou aguarde que ela vença, e depois repita o aceite ou a aprovação no mesmo pedido. Não faça outro pedido enquanto este estiver em andamento, porque ele seria recusado como [pedido duplicado](/erros/uniplus.autorizacao.pedido.pedido_duplicado); se a intenção for pedir de novo, cancele antes o pedido existente."
+        "- **Na criação do pedido próprio:** o pedido não foi criado. Revogue a concessão do outro papel, ou, se for uma concessão com prazo de gestor de proteção de dados, aguarde que ela vença, e só então faça o pedido de novo.\n- **No aceite da pessoa beneficiária ou na aprovação de um pedido já existente:** o aceite ou a aprovação foi recusado, mas o pedido continua em andamento. Revogue a concessão do outro papel, ou, se for uma concessão com prazo de gestor de proteção de dados, aguarde que ela vença, e depois repita o aceite ou a aprovação no mesmo pedido. Não faça outro pedido enquanto este estiver em andamento, porque ele seria recusado como [pedido duplicado](/erros/uniplus.autorizacao.pedido.pedido_duplicado); se a intenção for pedir de novo, cancele antes o pedido existente."
       ],
       "ondeAparece": [
         "Criação do pedido próprio de concessão de acesso",
@@ -2450,6 +2450,7 @@
       "oQueAconteceu": [
         "O texto do termo é obrigatório, tem entre 200 e 20 000 caracteres depois de normalizado e não contém caractere de controle além da quebra de linha e da tabulação.",
         "A normalização junta as formas compostas dos caracteres, troca as quebras de linha por uma só forma, tira os espaços do fim das linhas e das pontas do texto. O texto gravado é o normalizado, e é sobre ele que se calcula o código de verificação (SHA-256). Nenhuma versão foi publicada.",
+        "O texto usa o formato aceito na ADR-0184. Cada trecho recusado aparece em `errors` com o campo `texto`, o motivo e `posicaoNoArquivo.linha`, contada a partir de 1 no texto normalizado; a coluna não é informada.",
         "Regra do termo de responsabilidade definida na ADR-0162 da uniplus-api."
       ],
       "comoResolver": [
@@ -6496,6 +6497,21 @@
       "ondeAparece": [
         "Criação de uma oferta de curso",
         "Atualização de uma oferta de curso"
+      ]
+    },
+    {
+      "codigo": "uniplus.configuracao.oferta_curso.remocao_bloqueada_por_processo_seletivo",
+      "requisitos": [
+        "UNI-REQ-0598"
+      ],
+      "oQueAconteceu": [
+        "A oferta de curso que a operação tentou excluir é citada pela distribuição de vagas de pelo menos um processo seletivo. O processo guarda a identidade da oferta para decidir inscrição, convocação e matrícula; excluí-la deixaria o processo apontando para uma oferta que não existe mais, e uma oferta nova com o mesmo código teria outra identidade. O rascunho de processo seletivo ainda não publicado, documento de configuração em elaboração, não impede a exclusão; impedem os processos seletivos registrados que a mensagem identifica ou conta."
+      ],
+      "comoResolver": [
+        "A mensagem mostra, pelo identificador, até cinco processos já publicados que citam a oferta, e informa quantos outros a citam. Os processos ainda não publicados são apenas contados, porque só quem configura processos na unidade dona pode vê-los. Num processo ainda não publicado e não cancelado, quem configura na unidade dona retira a oferta da distribuição de vagas. Num processo publicado, a retirada só é possível por retificação. Num processo encerrado ou cancelado, publicado antes ou não, não há retificação nem outra alteração: a oferta faz parte do histórico dele e não pode ser excluída. Depois que nenhum processo não excluído citar a oferta, tente excluir de novo."
+      ],
+      "ondeAparece": [
+        "Exclusão de uma oferta de curso"
       ]
     },
     {
@@ -16216,18 +16232,22 @@
     {
       "codigo": "uniplus.selecao.configuracao_distribuicao_vagas.oferta_curso_nao_encontrada",
       "requisitos": [
-        "UNI-REQ-0134"
+        "UNI-REQ-0134",
+        "UNI-REQ-0598"
       ],
       "oQueAconteceu": [
         "A oferta de curso (`ofertaCursoId`) de uma das distribuições de vagas do pedido não existe no cadastro de ofertas de curso de Configuração ou foi removida. A mensagem não repete o identificador. Esta é a primeira consulta a outro módulo na resolução de cada distribuição: roda antes de resolver a regra de distribuição, a referência demográfica e as modalidades da mesma distribuição.",
-        "As recusas de todas as distribuições do pedido são reunidas e saem juntas em `errors`, cada uma com o campo da distribuição a que pertence; uma distribuição recusada não impede a conferência das demais."
+        "As recusas de todas as distribuições do pedido são reunidas e saem juntas em `errors`, cada uma com o campo da distribuição a que pertence; uma distribuição recusada não impede a conferência das demais.",
+        "A conformidade e a publicação do rascunho de processo seletivo conferem novamente a oferta. Se ela foi excluída depois de escolhida no rascunho, a publicação é recusada com este código, apontando a distribuição."
       ],
       "comoResolver": [
-        "Confirme, no cadastro de ofertas de curso de Configuração, que a oferta indicada existe. Se a oferta foi encerrada ou removida, ou foi escolhida por engano, corrija o pedido antes de reenviar. Corrija também as demais recusas que a resposta trouxer."
+        "Confirme, no cadastro de ofertas de curso de Configuração, que a oferta indicada existe. Se a oferta foi encerrada ou removida, ou foi escolhida por engano, corrija o pedido antes de reenviar. Corrija também as demais recusas que a resposta trouxer.",
+        "No rascunho, troque a oferta na distribuição ou peça que a oferta seja cadastrada de novo."
       ],
       "ondeAparece": [
         "Definição de distribuição de vagas do processo seletivo",
-        "Simulação da distribuição de vagas do processo seletivo"
+        "Simulação da distribuição de vagas do processo seletivo",
+        "Conformidade e publicação do rascunho de processo seletivo"
       ]
     },
     {
@@ -22005,7 +22025,7 @@
     {
       "codigo": "uniplus.selecao.inscricao.lista_de_espera_fora_das_opcoes",
       "requisitos": [
-        "UNI-REQ-0047"
+        "UNI-REQ-0584"
       ],
       "oQueAconteceu": [
         "O curso indicado para a lista de espera não está entre as opções escolhidas na inscrição."
@@ -22021,7 +22041,7 @@
     {
       "codigo": "uniplus.selecao.inscricao.lista_de_espera_nao_prevista",
       "requisitos": [
-        "UNI-REQ-0047"
+        "UNI-REQ-0584"
       ],
       "oQueAconteceu": [
         "O edital não pede a indicação de curso para a lista de espera, mas a inscrição trouxe essa escolha."
