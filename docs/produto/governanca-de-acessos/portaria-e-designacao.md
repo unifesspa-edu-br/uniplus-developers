@@ -87,5 +87,5 @@ O [CARGO DA AUTORIDADE SIGNATÁRIA] da Universidade Federal do Sul e Sudeste do 
 | Prazo da designação e revogação | UNI-REQ-0200 e UNI-REQ-0394: a concessão de Representante não admite prazo, mesmo quando a designação tem; termina pela revogação do gestor, feita quando a designação muda ou acaba, e a revogação que deixaria a instituição sem Representante vigente é recusada, de modo que quem assume recebe o perfil antes |
 | Comunicação pela unidade | Regra institucional, fora do sistema: a revogação decorrente é feita pelo gestor de acessos |
 | Termo antes da decisão e das ações do perfil protegido | UNI-REQ-0377, UNI-REQ-0378 e UNI-REQ-0586 |
-| Termo de Uso para pessoas autenticadas e Aviso de Privacidade público, publicados pelo gestor de acessos com a permissão de publicar termos | UNI-REQ-0587 a UNI-REQ-0591; decisão do líder técnico de 03/12/2026 (uniplus-api#3106) |
+| Termo de Uso para pessoas autenticadas e Aviso de Privacidade público, publicados por quem detém a permissão de publicar termos (hoje, o gestor de acessos), após aprovação de cada versão por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais | UNI-REQ-0587 a UNI-REQ-0591 |
 | Itens da revisão periódica de quem é Representante decididos pelos gestores | UNI-REQ-0202 e ADR-0162 |
