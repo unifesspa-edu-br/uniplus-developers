@@ -1,6 +1,6 @@
 ---
 title: Validações institucionais pendentes
-description: Checklist das validações institucionais exigidas antes da produção para os atos de governança de acessos e o termo de responsabilidade, com campos para registrar cada resultado.
+description: Checklist das validações institucionais exigidas antes da produção para os atos de governança de acessos e o Termo de Confidencialidade e Responsabilidade, com campos para registrar cada resultado.
 fonte_canonica: "ADR-0162 do uniplus-api; resultados registrados a partir dos atos da Unifesspa"
 estado_publicacao: "versão 1 do termo aprovada; demais validações pendentes"
 ---
@@ -13,7 +13,7 @@ As demais minutas desta seção não presumem aprovação. A versão 1 do Termo 
 
 - [ ] **Indicação do Representante do controlador pela Reitoria**, titular e substituto.
 - [ ] **Aprovação institucional das demais minutas** da [portaria normativa](./portaria-e-designacao.md), da [designação](./portaria-e-designacao.md#minuta-de-designação-do-representante-do-controlador) e dos [termos](./termos.md), com orientação dos Encarregados de dados, e de eventuais versões posteriores do Termo de Confidencialidade e Responsabilidade.
-- [ ] **Validação do nível de assinatura pela Procuradoria**, para os atos e para o aceite eletrônico do termo de responsabilidade.
+- [ ] **Validação do nível de assinatura pela Procuradoria**, para os atos e para o aceite eletrônico do Termo de Confidencialidade e Responsabilidade.
 - [x] **Versão 1 do Termo de Confidencialidade e Responsabilidade e ato de aprovação** definidos pela Portaria nº 1915/2026, Anexo I.
 
 ## Indicação pela Reitoria
@@ -42,7 +42,7 @@ As demais minutas desta seção não presumem aprovação. A versão 1 do Termo 
 |---|---|
 | Manifestação da Procuradoria | [Nº E DATA DO PARECER], em aberto |
 | Nível exigido para os atos e termos dos designados | [SIMPLES \| AVANÇADA \| QUALIFICADA], em aberto |
-| Nível exigido para o aceite do termo de responsabilidade | [SIMPLES \| AVANÇADA \| QUALIFICADA], em aberto |
+| Nível exigido para o aceite do Termo de Confidencialidade e Responsabilidade | [SIMPLES \| AVANÇADA \| QUALIFICADA], em aberto |
 | Necessidade de desenho de assinatura avançada no Uni+ | [NÃO \| SIM, COM ISSUE Nº], em aberto |
 
 O desenho atual do aceite corresponde à assinatura eletrônica simples. Se a Procuradoria exigir assinatura avançada ou qualificada para o aceite, abre-se issue própria para o desenho antes da produção, e o número dela é registrado acima.
