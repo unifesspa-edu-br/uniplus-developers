@@ -47,17 +47,19 @@ A elegibilidade sozinha **não** coloca o candidato na cota — a escolha de con
 
 ## 3. O formulário é condicional
 
-Nem toda pergunta aparece para todo candidato. Cada campo pode ter **pré-condições** sobre respostas anteriores: ele só é apresentado quando as respostas já dadas as satisfazem (`UNI-REQ-0073`). É o que faz o formulário:
+Nem toda pergunta aparece para todo candidato. Cada campo pode ter **pré-condições** sobre os dados que o `UNI-REQ-0145` permite citar: ele só é apresentado quando essas condições são satisfeitas (`UNI-REQ-0073`). É o que faz o formulário:
 
 - abrir a pergunta "concorrer à cota X?" só para quem é elegível a X — pelo "sim" na autodeclaração ou, no caso da escola pública, pelo cálculo a partir da origem escolar;
 - ocultar o bloco quilombola para quem se declara indígena (exclusão mútua);
 - só perguntar o opt-in de cor/raça e as perguntas de quilombola e renda para quem optou pelas cotas da lei, isto é, é de escola pública e deseja concorrer às vagas de escola pública (verificação de escola pública). A pergunta de deficiência fica fora dessa verificação: a pessoa com deficiência pode concorrer à ação afirmativa `AC_PCD` tenha ou não optado pelas cotas da lei (`UNI-REQ-0142`, `UNI-REQ-0266`).
 
-A mesma dependência vale para as outras regras do campo (`UNI-REQ-0145`): uma pergunta pode ser **obrigatória** só para quem deu determinada resposta antes, e as **opções** de uma pergunta podem vir de respostas anteriores — os municípios da UF escolhida, ou a opção de lista de espera escolhida entre as opções de curso que o próprio candidato marcou. A regra pertence ao formulário, não ao dado: o mesmo dado pode ter regras diferentes em outro modelo de formulário ou em outro processo.
+As regras também valem para a obrigatoriedade e as opções do campo (`UNI-REQ-0145`): uma pergunta pode ser **obrigatória** só para quem deu determinada resposta antes, e as **opções** de uma pergunta podem vir de respostas anteriores — os municípios da UF escolhida, ou a opção de lista de espera escolhida entre as opções de curso que o próprio candidato marcou. A regra pertence ao formulário, não ao dado: o mesmo dado pode ter regras diferentes em outro modelo de formulário ou em outro processo.
+
+Os dados calculados que o modelo pode citar seguem o `UNI-REQ-0145`: o processo precisa calculá-los, e o modelo de inscrição só cita o que a inscrição já conhece. A regra geral ainda não é inteiramente cumprida pela API (planejado, uniplus-api#3442). O modelo é gravado sem conferir as modalidades do processo. Ao aplicá-lo, o processo precisa ter a distribuição de vagas definida (a recusa quando o modelo não cita modalidade está planejada, api#3431) e ofertar as modalidades citadas em termo, item, página ou documento; caso contrário, a aplicação é recusada e, para modalidade não ofertada, a recusa informa código — nome (o nome quando a modalidade não tem cadastro ativo está planejado, api#3431). Nenhuma parte do modelo é aplicada quando há recusa (a garantia em todas as recusas está planejada, api#3431). A alteração da distribuição que deixe de ofertar modalidade citada em condição de formulário ou de documento de um modelo já aplicado também é recusada, informando a modalidade como código — nome (o nome está planejado, api#3431). Decisão do líder técnico em 05/12/2026 (`UNI-REQ-0145`).
 
 Quando o dado aceita **vários valores** e as opções vêm do processo, as opções aceitas e as quantidades mínima e máxima de escolhas são configuradas **por processo e por dado** (`UNI-REQ-0438`), não por formulário: o formulário só as recebe para orientar o preenchimento. O rascunho pode ficar incompleto, mas a publicação exige opções e limites completos, e a inscrição é conferida pela versão publicada que ela fixou no primeiro envio. Para as edições do ENEM, só o máximo é configurável e o mínimo é sempre 1, porque um mínimo maior excluiria quem fez o exame uma vez (`UNI-REQ-0439`); é assim que o processo define se a pessoa informa só uma edição ou até um máximo delas.
 
-As pré-condições são **configuradas**, não programadas, e ficam congeladas na publicação. Uma regra importante de integridade: uma pergunta só pode depender de respostas **anteriores** ou de fatos que o sistema já conhece antes daquela fase, como o grupo da convocação — o formulário tem uma ordem, e nenhuma pergunta depende de algo que ainda virá (seção 6).
+As pré-condições são **configuradas**, não programadas, e ficam congeladas na publicação. Uma regra importante de integridade: o formulário tem uma ordem, e nenhuma pergunta depende de algo que ainda virá (seção 6).
 
 ## 4. "Não se aplica" é diferente de "pendente"
 
@@ -121,7 +123,7 @@ Cada comportamento acima corresponde a um requisito com código estável na [tab
 | `UNI-REQ-0077` | Ordem de coleta, grafo conjunto e máscara de emissão | Ordem lógica, encadeamento sem ciclos e máscara de emissão bloqueada — documento não cobrado antes de o fato poder resolver (seção 6). |
 | `UNI-REQ-0078` | Determinismo e congelamento conjunto do grafo de coleta e derivação | Congelamento e reprodutibilidade na publicação (seção 7). |
 | `UNI-REQ-0143` | Catálogo de fatos do candidato administrável | Quem cadastra os fatos e os seus valores (seção 1). |
-| `UNI-REQ-0145` | Regras do campo condicionadas às respostas anteriores | Exibição, obrigatoriedade e opções de cada campo; opcional não informado (seções 3 e 4). |
+| `UNI-REQ-0145` | Regras do campo condicionadas às respostas anteriores | Dados citáveis conforme o enunciado; aplicação do modelo, exibição, obrigatoriedade e opções; opcional não informado (seções 3 e 4). |
 | `UNI-REQ-0147` | Documentos da habilitação seguem o grupo de vagas da convocação | Cobrança de documento na habilitação (seção 6). |
 | `UNI-REQ-0148` | Origem escolar em duas perguntas | Egresso de escola pública calculado (seções 1 e 2). |
 | `UNI-REQ-0438` | Opções e quantidades de escolhas de um dado de vários valores são configuradas por processo e por dado | Opções e limites por processo e dado, rascunho incompleto e conferência pela versão publicada (seção 3). |

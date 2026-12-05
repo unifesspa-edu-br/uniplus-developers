@@ -303,7 +303,7 @@ A opção de concorrer às vagas de escola pública é a **opção pelas cotas d
 
 ### 7.4 Regras de exibição das perguntas
 
-As perguntas não aparecem todas de uma vez: a exibição de cada uma depende das respostas anteriores. Essas regras vêm do próprio formulário oficial:
+As perguntas não aparecem todas de uma vez: a exibição de cada uma depende das condições definidas com os dados citáveis no enunciado do `UNI-REQ-0145`. Essas regras vêm do próprio formulário oficial:
 
 - A opção de concorrer a uma cota só aparece para quem é elegível a ela — pela autodeclaração ou, no caso da escola pública, pelo cálculo a partir da origem escolar.
 - Se as respostas de origem escolar mostram que o candidato não é egresso de escola pública, ou ele é egresso mas não deseja concorrer às vagas de escola pública, as perguntas de opt-in de cor/raça, quilombola e renda não aparecem (a autodeclaração de cor/raça do conjunto básico continua) — ele não optou pelas cotas da lei e segue para a ampla concorrência. A dimensão de deficiência é exceção: a pessoa com deficiência que deseja concorrer como tal concorre também à ação afirmativa `AC_PCD` (rotulada V), qualquer que seja a escola em que estudou.
@@ -368,9 +368,9 @@ O sistema distingue três tipos de informação sobre o candidato:
 
 > Por que essa distinção importa. Modelar a modalidade como dado calculado — e não como uma escolha direta do candidato — evita erros e fraudes, garante que a Lei de Cotas seja aplicada de forma uniforme e permite mudar as regras de composição por configuração, sem desenvolvimento. A regra de cálculo é parte da configuração e é congelada na publicação (`UNI-REQ-0019`).
 
-### 8.2 Campos condicionais (o que aparece depende do que foi respondido)
+### 8.2 Campos condicionais
 
-Cada campo do formulário pode ter pré-condições: ele só é apresentado ao candidato quando as respostas anteriores as satisfazem. Isso é o que faz o formulário abrir a pergunta de concorrer só para quem é elegível à cota, ou ocultar o bloco quilombola para quem se declara indígena. As pré-condições são configuradas (não programadas) e ficam congeladas na publicação.
+Cada campo do formulário pode ter pré-condições: ele só é apresentado ao candidato quando essas condições são satisfeitas. Os dados citáveis são os do enunciado do `UNI-REQ-0145`. Isso é o que faz o formulário abrir a pergunta de concorrer só para quem é elegível à cota, ou ocultar o bloco quilombola para quem se declara indígena. As pré-condições são configuradas (não programadas) e ficam congeladas na publicação.
 
 ### 8.3 Não se aplica é diferente de pendente
 
