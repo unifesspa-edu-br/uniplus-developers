@@ -24,6 +24,8 @@ As regras de negócio institucionais são as do Uni+ que valem para mais de um r
 
 ## Concorrência dupla e modalidade derivada
 
+Cada modalidade ofertada tem uma só regra de aplicabilidade no processo, a do seu cadastro congelada na oferta (ADR-0144), igual em todas as ofertas que a trazem. A gravação da distribuição de vagas recusa a modalidade com regras diferentes entre ofertas, e a publicação também (planejado, api#3450).
+
 A concorrência dupla reúne duas camadas distintas. A derivação de **MODALIDADE** produz, a partir de elegibilidade e opt-in, o conjunto multivalorado das modalidades de concorrência ativas; quando a inscrição for implementada, seu registro terá no máximo um papel de ampla concorrência e um papel reservado. A cardinalidade desses papéis não limita, substitui nem altera o conjunto derivado. A relação entre o papel reservado e o conjunto será definida pela [Decisão sobre a representação reservada](../requisitos/index.mdx), proposta ao PO com validação jurídica. Veja também [Concorrência dupla na inscrição](../requisitos/index.mdx) e [Derivação de modalidade de concorrência](../requisitos/index.mdx).
 
 ## Congelamento na publicação
