@@ -257,7 +257,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0566',
     titulo: 'O tipo de fase declara se permite pedir reenvio de documento, sem lista fixa',
     enunciado:
-      'Cada tipo de fase declara se, nas fases desse tipo, quem analisa um documento pode pedir que a pessoa candidata o reenvie (UNI-REQ-0567). Qualquer tipo de fase pode permitir: não há lista fixa de fases que permitem ou não, e a permissão não depende do código da fase. A indicação é sempre informada ao criar ou alterar o tipo de fase, junto com as demais marcas dele (UNI-REQ-0139), e a falta dela é recusada no campo, sem valor assumido. A fase do cronograma do processo recebe a indicação do seu tipo de fase, e a versão publicada guarda o valor da publicação: mudar o cadastro do tipo de fase depois não muda processo publicado. O cadastro inicial deve ligar a indicação na homologação das inscrições e na habilitação; os demais tipos de fase podem ligá-la por configuração. A inclusão da habilitação segue a decisão da pessoa responsável pelo produto em 30/11/2026, repassada pelo líder técnico em 01/12/2026 (UNI-REQ-0581). O reenvio pelo recurso não depende desta indicação: segue a exigência documental própria do recurso (UNI-REQ-0271). Esta configuração não tem dado pessoal. Decisão do líder técnico em 28/11/2026.',
+      'Cada tipo de fase declara se, nas fases desse tipo, quem analisa um documento pode pedir que a pessoa candidata o reenvie (UNI-REQ-0567). Qualquer tipo de fase pode permitir: não há lista fixa de fases que permitem ou não, e a permissão não depende do código da fase. A indicação é sempre informada ao criar ou alterar o tipo de fase, junto com as demais marcas dele (UNI-REQ-0139), e a falta dela é recusada no campo, sem valor assumido. A fase do cronograma do processo recebe a indicação do seu tipo de fase, e a versão publicada guarda o valor da publicação: mudar o cadastro do tipo de fase depois não muda processo publicado. O cadastro inicial deve ligar a indicação na homologação das inscrições e na habilitação; os demais tipos de fase podem ligá-la por configuração. A inclusão da habilitação segue a decisão da pessoa responsável pelo produto em 30/11/2026, repassada pelo líder técnico em 01/12/2026 (UNI-REQ-0581). O reenvio pelo recurso não depende desta indicação: segue o que a banca marcou no parecer desfavorável e a exigência documental própria do recurso (UNI-REQ-0629 e UNI-REQ-0133), e não se mistura com o pedido de reenvio. Esta configuração não tem dado pessoal. Decisão do líder técnico em 28/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -279,7 +279,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0567',
     titulo: 'Quem analisa pede o reenvio de um documento, com data limite e motivo opcional',
     enunciado:
-      'Quem analisa os documentos de uma inscrição pode pedir que a pessoa candidata reenvie um documento. O pedido tem três dados: o documento, obrigatório; a data limite para reenviar, obrigatória (UNI-REQ-0569); e o motivo, opcional, em texto livre. O pedido vale antes do resultado final, observada a regra específica da habilitação (UNI-REQ-0581), desde que o tipo da fase em que o documento é analisado permita pedir reenvio (UNI-REQ-0566); em fase que não permite, o pedido é recusado. O pedido é para uma pessoa e um documento: não abre período de reenvio para as demais pessoas candidatas e, por si só, não gera consequência. O reenvio pelo recurso é outro caminho e segue como está (UNI-REQ-0271). Não confundir com a verificação automática do arquivo, que marca o arquivo ilegível sem analista, data limite nem motivo. O pedido é dado pessoal da pessoa candidata e tem a mesma proteção do documento a que se refere: só quem pode ler aquele documento vê o pedido. A base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão é a de analisar documentos na unidade responsável pela fase em que o documento é analisado, e quem não a tem é recusado antes de qualquer leitura do documento ou da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Ainda por definir: se o resultado final é o do processo ou o da fase em que o documento é analisado, e se quem fez o pedido pode retirá-lo antes do reenvio. Decisão do líder técnico em 28/11/2026.',
+      'Quem analisa os documentos de uma inscrição pode pedir que a pessoa candidata reenvie um documento. O pedido tem três dados: o documento, obrigatório; a data limite para reenviar, obrigatória (UNI-REQ-0569); e o motivo, opcional, em texto livre. O pedido vale antes do resultado final, observada a regra específica da habilitação (UNI-REQ-0581), desde que o tipo da fase em que o documento é analisado permita pedir reenvio (UNI-REQ-0566); em fase que não permite, o pedido é recusado. O pedido é para uma pessoa e um documento: não abre período de reenvio para as demais pessoas candidatas e, por si só, não gera consequência. O reenvio pelo recurso é outro caminho e não se mistura com este: depende do que a banca marcou no parecer desfavorável (UNI-REQ-0629), segue o prazo do recurso e não precisa de pedido de quem analisa. Não confundir com a verificação automática do arquivo, que marca o arquivo ilegível sem analista, data limite nem motivo. O pedido é dado pessoal da pessoa candidata e tem a mesma proteção do documento a que se refere: só quem pode ler aquele documento vê o pedido. A base legal é a execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão é a de analisar documentos na unidade responsável pela fase em que o documento é analisado, e quem não a tem é recusado antes de qualquer leitura do documento ou da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Ainda por definir: se o resultado final é o do processo ou o da fase em que o documento é analisado, e se quem fez o pedido pode retirá-lo antes do reenvio. Decisão do líder técnico em 28/11/2026.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -4862,7 +4862,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0130',
     titulo: 'Acesso restrito ao documento apresentado pelo candidato',
     enunciado:
-      'O documento de comprovação e o anexo de recurso são acessíveis ao próprio candidato, quanto aos seus, e por três caminhos, cada um com o seu limite: a consulta administrativa auditada, na unidade responsável pelo processo e com a permissão de consultar inscrições (a barreira de acesso é da uniplus-api#2192); a banca designada pela unidade responsável pela fase ou pela etapa, no que a etapa analisa (UNI-REQ-0330); e a unidade responsável pela fase, só para quem ela convocou (UNI-REQ-0336). A consulta administrativa não é trocada pela unidade da fase. O candidato visualiza e baixa o arquivo que ele mesmo enviou, depois de verificado, para ter certeza de que mandou o arquivo correto, inclusive depois do envio da inscrição; o arquivo em verificação, recusado ou excluído não fica disponível. Exemplo: Leandro anexa por engano o PDF de outro exame no lugar do laudo médico, abre o arquivo pela tela, percebe o erro e o troca antes de enviar a inscrição. Visualização pelo candidato: definição repassada pelo líder técnico em 23/10/2026. o acesso da unidade responsável pelo processo aos comprovantes do atendimento especializado, por consulta administrativa auditada, entra antes da análise do atendimento (uniplus-api#2040), e o da banca fica para a homologação documental. Até lá, a unidade ainda não consulta esses comprovantes pelo sistema (risco registrado). Conteúdo e localização técnica não aparecem em log, evento ou resposta destinada a terceiro. Decisão do líder técnico em 20/10/2026, a confirmar pelo PO.',
+      'O documento de comprovação e o anexo de recurso são acessíveis ao próprio candidato, quanto aos seus, e por três caminhos, cada um com o seu limite: a consulta administrativa auditada, na unidade responsável pelo processo e com a permissão de consultar inscrições (a barreira de acesso é da uniplus-api#2192); a banca designada pela unidade responsável pela fase ou pela etapa, no que a etapa analisa (UNI-REQ-0330); e a unidade responsável pela fase, só para quem ela convocou (UNI-REQ-0336). A consulta administrativa não é trocada pela unidade da fase. O acesso ao documento adicional e aos documentos reenviados no recurso segue o UNI-REQ-0631. O candidato visualiza e baixa o arquivo que ele mesmo enviou, depois de verificado, para ter certeza de que mandou o arquivo correto, inclusive depois do envio da inscrição; o arquivo em verificação, recusado ou excluído não fica disponível. Exemplo: Leandro anexa por engano o PDF de outro exame no lugar do laudo médico, abre o arquivo pela tela, percebe o erro e o troca antes de enviar a inscrição. Visualização pelo candidato: definição repassada pelo líder técnico em 23/10/2026. o acesso da unidade responsável pelo processo aos comprovantes do atendimento especializado, por consulta administrativa auditada, entra antes da análise do atendimento (uniplus-api#2040), e o da banca fica para a homologação documental. Até lá, a unidade ainda não consulta esses comprovantes pelo sistema (risco registrado). Conteúdo e localização técnica não aparecem em log, evento ou resposta destinada a terceiro. Decisão do líder técnico em 20/10/2026, a confirmar pelo PO.',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'requisito',
@@ -4902,9 +4902,9 @@ export const requisitosMvpSelecao: Requisito[] = [
   },
   {
     requisito_id: 'UNI-REQ-0132',
-    titulo: 'Dados usados pelo recurso são os da inscrição enviada',
+    titulo: 'O recurso lê os dados da inscrição enviada e só corrige o dado que a banca marcou',
     enunciado:
-      'Os dados do candidato usados por qualquer recurso são exclusivamente os coletados e resolvidos na inscrição enviada, imutáveis após o envio. O recurso não abre nova coleta nem admite corrigir, complementar ou substituir dado; no protocolo, o conjunto vigente é lido da inscrição e congelado, e atualizações posteriores não o recalculam. Dado ausente ou indeterminado não é convertido em não aplicável: o grupo de comprovação que dele depende permanece aplicável, porém opcional, e não bloqueia o protocolo.',
+      'Os dados do candidato usados por qualquer recurso são os coletados e resolvidos na inscrição enviada, imutáveis após o envio; no protocolo, o conjunto vigente é lido da inscrição e congelado, e atualizações posteriores não o recalculam. O recurso não abre nova coleta nem admite complementar ou substituir dado, com uma única exceção: o dado que a banca marcou, no parecer desfavorável, como "corrigir o dado" (UNI-REQ-0629) pode ser corrigido pela pessoa no recurso dela. A correção fica no recurso e só passa a valer se o recurso for deferido (UNI-REQ-0632); enquanto isso, a inscrição enviada continua como foi enviada. Dado ausente ou indeterminado não é convertido em não aplicável: o grupo de comprovação que dele depende permanece aplicável, porém opcional, e não bloqueia o protocolo. Decisão do líder técnico em 06/12/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -4916,16 +4916,17 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'criterio_verificacao',
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
-      'O recurso não oferece coleta nem edição de dado; o conjunto congelado não é recalculado em atualização; grupo de comprovação dependente de dado indeterminado não impede o protocolo.',
-    verificacao: 'Testes de congelamento, de ausência de coleta no recurso e de grupo de comprovação opcional.',
+      'O recurso não oferece coleta nem edição de dado, salvo o dado que a banca marcou para correção; a correção fica no recurso e a inscrição enviada não muda antes do deferimento; o conjunto congelado não é recalculado em atualização; grupo de comprovação dependente de dado indeterminado não impede o protocolo.',
+    verificacao:
+      'Testes de congelamento, de ausência de coleta no recurso, da correção só do dado marcado e de grupo de comprovação opcional.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'PO',
   },
   {
     requisito_id: 'UNI-REQ-0133',
-    titulo: 'Exigência documental própria do recurso',
+    titulo: 'Exigência documental própria do recurso e documento marcado pela banca',
     enunciado:
-      'A exigência documental de recurso possui finalidade própria, distinta da exigência da inscrição, e não é herdada automaticamente da inscrição nem da decisão contestada. Tipos documentais alternativos para a mesma comprovação compõem grupo de comprovação com alternativas simples, em que a obrigatoriedade pertence ao grupo: grupo obrigatório exige exatamente uma alternativa válida e grupo opcional não bloqueia o protocolo. Comprovações distintas usam grupos de comprovação obrigatórios independentes.',
+      'A exigência documental de recurso possui finalidade própria, distinta da exigência da inscrição, e nada é herdado automaticamente da inscrição nem da decisão contestada. O documento passa a ser obrigatório no recurso de uma pessoa somente quando a banca o marcou, no parecer desfavorável, como "reenviar o arquivo" (UNI-REQ-0629); os tipos de documento aceitos são os das exigências do processo que comprovam o dado marcado (UNI-REQ-0628). Documento já enviado e validado não é pedido de novo. Fora do que a banca marcou, as regras de comprovação próprias do recurso podem exigir ou dispensar outros anexos. Tipos documentais alternativos para a mesma comprovação compõem grupo de comprovação com alternativas simples, em que a obrigatoriedade pertence ao grupo: grupo obrigatório exige exatamente uma alternativa válida e grupo opcional não bloqueia o protocolo. Comprovações distintas usam grupos de comprovação obrigatórios independentes. Decisão do líder técnico em 06/12/2026.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -4937,8 +4938,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Exigência da inscrição não é herdada; uma alternativa válida satisfaz o grupo obrigatório; quantidade mínima maior que um e grupos aninhados não são configuráveis no recurso.',
-    verificacao: 'Testes de não herança, de satisfação por alternativa e de recusa de configuração inválida.',
+      'Exigência da inscrição não é herdada; o documento que a banca marcou é obrigatório no recurso da pessoa marcada e só nele; documento já enviado e validado não é pedido de novo; uma alternativa válida satisfaz o grupo obrigatório; quantidade mínima maior que um e grupos aninhados não são configuráveis no recurso.',
+    verificacao:
+      'Testes de não herança, de obrigatoriedade só do documento marcado, de satisfação por alternativa e de recusa de configuração inválida.',
     pagina_developers: '/produto/requisitos/',
     owner: 'PO',
   },
@@ -7559,7 +7561,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0271',
     titulo: 'Formulário de recurso é configurado pelo administrador do processo',
     enunciado:
-      'Todo recurso indica um formulário criado pelo administrador do processo, sem modelo fixo. O formulário do recurso, que quem recorre preenche para protocolar o recurso, pertence à fase do recurso; para recurso de etapa, pertence à fase dessa etapa. Na publicação ou retificação, o sistema confere se o formulário foi indicado, existe no processo e pertence à fase correspondente, e se não está marcado para preenchimento por todos os candidatos da fase. A justificativa é exigida em todo recurso. Os documentos seguem as regras de comprovação próprias do recurso, que podem exigir ou dispensar anexos (UNI-REQ-0133). As respostas e os anexos ficam no recurso, sem alterar a inscrição (UNI-REQ-0132).',
+      'Todo recurso indica um formulário criado pelo administrador do processo, sem modelo fixo. O formulário do recurso, que quem recorre preenche para protocolar o recurso, pertence à fase do recurso; para recurso de etapa, pertence à fase dessa etapa. Na publicação ou retificação, o sistema confere se o formulário foi indicado, existe no processo e pertence à fase correspondente, e se não está marcado para preenchimento por todos os candidatos da fase. A justificativa é exigida em todo recurso. Os documentos seguem as regras de comprovação próprias do recurso, que podem exigir ou dispensar anexos, e o que a banca marcou para a pessoa (UNI-REQ-0133). Além deles, quem recorre pode anexar documento adicional, opcional (UNI-REQ-0630). As respostas e os anexos ficam no recurso, sem alterar a inscrição enviada (UNI-REQ-0132); só a correção de dado ou o arquivo reenviado que a banca marcou e o julgamento deferiu passa a valer para o resultado (UNI-REQ-0632).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7571,9 +7573,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Recurso sem justificativa é recusado; regra de comprovação obrigatória sem alternativa válida impede o envio e a opcional não; as respostas ficam no recurso e a inscrição não muda.',
+      'Recurso sem justificativa é recusado; regra de comprovação obrigatória sem alternativa válida impede o envio e a opcional não; as respostas ficam no recurso e a inscrição enviada não muda; o documento adicional é opcional e a falta dele não impede o envio.',
     verificacao:
-      'Testes: Publicação sem formulário: Publicar_RecursoSemFormulario_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário inexistente: Publicar_FormularioInexistente_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário válido: Publicar_FormularioValido_Publica em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Formulário sem fase: Causas_FormularioSemFase_NaoJulgaFase em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Recursos/FormulariosDosRecursosTests.cs. Testes do preenchimento, da justificativa, dos anexos e da guarda das respostas (planejado, api#58).',
+      'Testes: Publicação sem formulário: Publicar_RecursoSemFormulario_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário inexistente: Publicar_FormularioInexistente_RecusaNoCampo em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Publicação com formulário válido: Publicar_FormularioValido_Publica em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/RolDeRegras/PublicacaoDoFormularioDoRecursoTests.cs; Formulário sem fase: Causas_FormularioSemFase_NaoJulgaFase em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Recursos/FormulariosDosRecursosTests.cs. Testes do preenchimento, da justificativa, dos anexos, do documento adicional e da guarda das respostas (planejado, api#58).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -7626,7 +7628,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     titulo:
       'Todo recurso exige uma banca que o julgue, prevista no edital',
     enunciado:
-      'Todo recurso previsto no edital tem uma banca que o julga, prevista na fase ou na etapa do recurso e designada formalmente pela unidade responsável pela fase do recurso ou, na etapa, pela unidade da fase da etapa (UNI-REQ-0330 e UNI-REQ-0331), porque os integrantes têm acesso a dados pessoais, inclusive sensíveis, dos candidatos. A banca que julga é a banca de análise de recursos dedicada, quando o edital a prevê (UNI-REQ-0473), ou, sem dedicada, a própria banca avaliadora, quando é a única daquela competência; havendo duas ou mais bancas da mesma competência, julga a próxima delas, pela ordem declarada no edital. Havendo dedicada na etapa e na fase, o recurso contra item da etapa vai à dedicada da etapa, que é a mais específica, e a da fase julga os itens que não têm dedicada própria na etapa (decisão do líder técnico de 20/11/2026). Para cada item que admite recurso, a banca que o julga é verificada pelo item recorrido: é preciso existir quem julgue a 1ª instância, que é a banca avaliadora do mérito do item (de tipo diferente de análise de recursos e de 2ª instância), onde há avaliação por banca, ou a dedicada de recursos, que é a única possibilidade para o item recorrível cujo mérito nenhuma banca avalia, como a classificação, sem exigir avaliadora; a banca de 2ª instância não conta como avaliadora nem como julgadora da 1ª instância (UNI-REQ-0454), e a banca avaliadora de outro item da mesma fase não satisfaz. O edital em que nenhuma banca julgue um recurso previsto não é publicado, e a análise só é feita por quem integra a banca designada; a consulta dos recursos por outros servidores segue a permissão de cada um (UNI-REQ-0291). O pedido de quem não foi importado, por protocolo ou e-mail, não é recurso no sistema e fica fora desta regra (UNI-REQ-0343). Confirmado pelo PO em 10/11/2026.',
+      'Todo recurso previsto no edital tem uma banca que o julga, prevista na fase ou na etapa do recurso e designada formalmente pela unidade responsável pela fase do recurso ou, na etapa, pela unidade da fase da etapa (UNI-REQ-0330 e UNI-REQ-0331), porque os integrantes têm acesso a dados pessoais, inclusive sensíveis, dos candidatos. A banca que julga é a banca de análise de recursos dedicada, quando o edital a prevê (UNI-REQ-0473), ou, sem dedicada, a própria banca avaliadora, quando é a única daquela competência; havendo duas ou mais bancas da mesma competência, julga a próxima delas, pela ordem declarada no edital. Havendo dedicada na etapa e na fase, o recurso contra item da etapa vai à dedicada da etapa, que é a mais específica, e a da fase julga os itens que não têm dedicada própria na etapa (decisão do líder técnico de 20/11/2026). Para cada item que admite recurso, a banca que o julga é verificada pelo item recorrido: é preciso existir quem julgue a 1ª instância, que é a banca avaliadora do mérito do item (de tipo diferente de análise de recursos e de 2ª instância), onde há avaliação por banca, ou a dedicada de recursos, que é a única possibilidade para o item recorrível cujo mérito nenhuma banca avalia, como a classificação, sem exigir avaliadora; a banca de 2ª instância não conta como avaliadora nem como julgadora da 1ª instância (UNI-REQ-0454), e a banca avaliadora de outro item da mesma fase não satisfaz. O edital em que nenhuma banca julgue um recurso previsto não é publicado, e a análise só é feita por quem integra a banca designada; a consulta dos recursos por outros servidores segue a permissão de cada um (UNI-REQ-0291), e o acesso ao documento adicional e aos documentos reenviados no recurso segue o UNI-REQ-0631. O pedido de quem não foi importado, por protocolo ou e-mail, não é recurso no sistema e fica fora desta regra (UNI-REQ-0343). Confirmado pelo PO em 10/11/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7638,7 +7640,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'o edital com recurso previsto e sem banca dedicada nem banca avaliadora que o julgue é recusado na publicação, com erro nomeado; o edital em que a banca avaliadora do item julga o recurso (a própria banca, quando é a única daquela competência; havendo duas ou mais da mesma competência, a próxima delas, pela ordem declarada no edital) é aceito sem banca dedicada; com dedicada na etapa e na fase, o recurso contra item da etapa é da dedicada da etapa, e a da fase julga os itens sem dedicada própria na etapa; o recurso previsto com apenas a banca de 2ª instância, ou com banca avaliadora apenas de outro item, é recusado; a classificação sem avaliadora, com a dedicada de recursos e a banca de 2ª instância, é aceita; a etapa continua podendo usar a banca de recursos prevista na fase; a análise do recurso só é feita por integrante designado.',
+      'o edital com recurso previsto e sem banca dedicada nem banca avaliadora que o julgue é recusado na publicação, com erro nomeado; o edital em que a banca avaliadora do item julga o recurso (a própria banca, quando é a única daquela competência; havendo duas ou mais da mesma competência, a próxima delas, pela ordem declarada no edital) é aceito sem banca dedicada; com dedicada na etapa e na fase, o recurso contra item da etapa é da dedicada da etapa, e a da fase julga os itens sem dedicada própria na etapa; o recurso previsto com apenas a banca de 2ª instância, ou com banca avaliadora apenas de outro item, é recusado; a classificação sem avaliadora, com a dedicada de recursos e a banca de 2ª instância, é aceita; a etapa continua podendo usar a banca de recursos prevista na fase; a análise do recurso só é feita por integrante designado; o acesso aos documentos do recurso segue o UNI-REQ-0631.',
     verificacao:
       'Testes: Publicação sem banca que julgue: RecursosSemBanca_FaseSemBanca_Recusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/ConferenciaDasBancasTests.cs; Recurso da etapa usa banca de recursos da fase: RecursoDaEtapa_SemBancaPropria_JulgaABancaDaFaseEADispensaAAvaliadora em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/QuemJulgaORecursoTests.cs; Somente banca de segunda instância: Fase_SoComBancaDeSegundaInstancia_RecursoSemBanca em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Banca avaliadora de outro item: AvaliadoraDeOutroItemEBancaDeSegundaInstancia_RecursoSemBanca em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Uma banca avaliadora sem dedicada: Homologacao_ComBancaDaCompetenciaEDeSegundaInstancia_AAvaliadoraJulgaEASegundaNaoFormaGrupo em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs; Publicação com banca dedicada: Classificacao_ComDedicadaEBancaDeSegundaInstancia_SemRecusa em tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/FasesEEtapas/SegundaInstanciaNaoDecideAPrimeiraTests.cs. Teste da escolha da próxima entre várias bancas avaliadoras da mesma competência, pela ordem declarada no edital (planejado, api#3324).',
     pagina_developers: '/produto/regras-negocio/',
@@ -7760,7 +7762,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0280',
     titulo: 'Resultado definitivo é o preliminar com as decisões dos recursos',
     enunciado:
-      'O resultado definitivo de uma matéria com recurso é o resultado preliminar com as decisões dos recursos aplicadas. No recurso contra o próprio resultado, quem teve recurso deferido passa à situação pedida, e quem teve recurso indeferido ou não recorreu mantém a situação do preliminar. No recurso contra ato que alcança todos os participantes, como o gabarito preliminar, o deferimento altera o resultado de todos os que o ato alcança, tenham ou não recorrido. O recurso não altera a inscrição (UNI-REQ-0132); a decisão entra no resultado definitivo. Exemplo, na homologação das inscrições: Marlene, não homologada no preliminar, tem o recurso deferido e consta como homologada no definitivo; quem não é homologado no definitivo é eliminado (UNI-REQ-0232). Confirmado pelo PO em 10/11/2026.',
+      'O resultado definitivo de uma matéria com recurso é o resultado preliminar com as decisões dos recursos aplicadas. No recurso contra o próprio resultado, quem teve recurso deferido passa à situação pedida, e quem teve recurso indeferido ou não recorreu mantém a situação do preliminar. No recurso contra ato que alcança todos os participantes, como o gabarito preliminar, o deferimento altera o resultado de todos os que o ato alcança, tenham ou não recorrido. O recurso não apaga nem reescreve o que a pessoa enviou na inscrição (UNI-REQ-0132); a decisão entra no resultado definitivo. Quando o recurso deferido trouxe a correção de um dado ou o arquivo reenviado que a banca marcou, o dado corrigido e o arquivo reenviado passam a valer para o resultado definitivo e para as fases seguintes (UNI-REQ-0632). Exemplo, na homologação das inscrições: Marlene, não homologada no preliminar, tem o recurso deferido e consta como homologada no definitivo; quem não é homologado no definitivo é eliminado (UNI-REQ-0232). Confirmado pelo PO em 10/11/2026; a correção de dado pelo recurso, decisão do líder técnico em 06/12/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7772,7 +7774,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O definitivo reproduz o preliminar e muda só as situações alcançadas por recurso deferido, inclusive as de quem não recorreu quando o deferimento altera ato comum a todos; nenhuma inscrição é alterada pelo julgamento do recurso.',
+      'O definitivo reproduz o preliminar e muda só as situações alcançadas por recurso deferido, inclusive as de quem não recorreu quando o deferimento altera ato comum a todos; o julgamento do recurso não apaga nenhum dado nem arquivo enviado na inscrição, e o dado corrigido ou o arquivo reenviado, deferidos, valem a partir do definitivo (UNI-REQ-0632).',
     verificacao:
       'Teste automatizado da composição do definitivo com recurso deferido, indeferido e sem recurso (planejado, api#2330).',
     pagina_developers: '/produto/regras-negocio/',
@@ -11925,6 +11927,139 @@ export const requisitosMvpSelecao: Requisito[] = [
     verificacao:
       'Na API (uniplus-api#3491): tests/Unifesspa.UniPlus.Selecao.Domain.UnitTests/ProcessosSeletivos/Exigencias/DocumentosSemRegraDeDocumentoTests.cs: DocumentosSemRegraDeDocumento_SemRegraNoTopo_ApontaDocumento, DocumentosSemRegraDeDocumento_CitadoEmGrupoAninhado_NaoAponta e DocumentosSemRegraDeDocumento_DoisPendentes_PreservaOrdem; tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Rascunhos/Publicacao/PublicacaoComExigenciaSemRegraTests.cs: DocumentoSemRegra_PublicacaoRecusadaERascunhoPreservado e DocumentoCitado_PublicaEPermiteLerProcesso.',
     pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0628',
+    titulo: 'O recurso de cada matéria declara os dados que se espera comprovar',
+    enunciado:
+      'Na configuração da fase ou da etapa, cada matéria do recurso (o tipo da decisão recorrida e, quando houver, o alvo, como no UNI-REQ-0383) declara os dados do candidato que o recurso pode comprovar: são os dados que a fase ou a etapa avaliou e que a banca pode mandar corrigir ou comprovar de novo (UNI-REQ-0629). Ao configurar, o sistema sugere os dados que as exigências de documento avaliadas pela banca daquela matéria comprovam; quem configura aceita, retira ou acrescenta. A publicação e a retificação recusam dado que nenhum formulário do processo coleta nem o sistema calcula, com o mesmo critério da exigência de documento. O tipo de banca não guarda lista de dados, porque o mesmo tipo de banca avalia dados diferentes conforme o processo, a modalidade e os candidatos atendidos. A lista é configuração, congelada na publicação junto com o recurso: mudar o cadastro depois não altera processo publicado. Matéria sem dado declarado não admite correção nem reenvio pelo recurso; a pessoa ainda pode recorrer com justificativa e documento adicional (UNI-REQ-0630). Exemplo: na matéria "homologação das inscrições", a banca de análise documental avaliou a exigência do histórico escolar, que comprova o ano de conclusão do ensino médio e o tipo de escola de origem; o sistema sugere esses dois dados, e quem configura os confirma. Esta configuração não tem dado pessoal. Decisão do líder técnico em 06/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0048',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A matéria do recurso aceita uma lista de dados esperados, inclusive vazia; ao configurar, o sistema sugere os dados comprovados pelas exigências avaliadas pela banca da matéria; a publicação e a retificação recusam dado que o processo não coleta nem calcula, com erro nomeado e sem outro conteúdo além do nome do dado; a lista fica congelada na versão publicada e mudar o cadastro depois não a muda; o cadastro do tipo de banca não traz lista de dados; a matéria sem dado declarado não admite marca no parecer.',
+    verificacao:
+      'Testes da sugestão a partir das exigências avaliadas pela banca, da recusa na publicação e na retificação, do congelamento e da ausência de lista de dados no tipo de banca (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0629',
+    titulo: 'O parecer desfavorável marca, por pessoa, o que ela pode corrigir no recurso',
+    enunciado:
+      'No parecer desfavorável de uma matéria que admite recurso, a banca que avaliou a matéria marca, para cada pessoa e dentro dos dados que a matéria declara comprovar (UNI-REQ-0628), o que ela pode fazer no recurso: "corrigir o dado" ou "reenviar o arquivo", uma das duas para cada dado (as duas no mesmo dado ficam fora desta regra, melhoria planejada na uniplus-api#3497). Não existe indeferimento sem pessoa: o sistema confere e gera o resultado, mas a publicação do indeferimento é sempre feita por uma pessoa da banca, que faz as marcas no parecer, como em qualquer matéria. O dado marcado como "corrigir o dado" pode ser corrigido pela pessoa no recurso dela (UNI-REQ-0132). O dado marcado como "reenviar o arquivo" torna obrigatório, no recurso daquela pessoa, o documento que o comprova (UNI-REQ-0133). Só o marcado se corrige ou se reenvia: documento já enviado e validado não é pedido de novo, e dado fora do conjunto da matéria não pode ser marcado. Depois da publicação do resultado, a pessoa vê o motivo e o que pode fazer em cada dado marcado (UNI-REQ-0289), para saber o que corrigir ou reenviar sem precisar adivinhar. A marca é da pessoa e do parecer: não abre correção nem reenvio para as demais. O parecer sem marca é válido; então a pessoa recorre só com justificativa e documento adicional (UNI-REQ-0630). A marca vale só no recurso e é outro caminho que o pedido de reenvio de quem analisa o documento durante a fase (UNI-REQ-0567): os dois não se misturam, e nenhum substitui o outro. A marca e o motivo são dado pessoal da pessoa candidata e podem revelar dado sensível; têm a mesma classificação do dado marcado (sensível, quando ele é), a finalidade de permitir ao candidato recorrer com conhecimento do que está errado e a base legal da execução de política pública pela universidade, a confirmar pela proteção de dados. A permissão efetiva necessária é a de registrar o parecer da matéria na unidade responsável pela fase em que ela foi avaliada, e quem não a tem é recusado antes de qualquer leitura da inscrição. O motivo é texto livre e nunca aparece em mensagem de erro, registro técnico, métrica nem exemplo; nenhuma recusa traz nome, CPF, documento nem motivo. Exemplo: Marlene teve a homologação indeferida porque o ano de conclusão do ensino médio que informou não confere com o histórico escolar; a banca marca "corrigir o dado" nesse ano, e Marlene só pode corrigir esse dado no recurso. Decisão do líder técnico em 29/11/2026 e 06/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0048',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A banca da matéria marca, por pessoa, "corrigir o dado" ou "reenviar o arquivo" para dado do conjunto declarado, uma marca por dado; dado fora do conjunto é recusado na marcação; só o dado marcado "corrigir o dado" é editável no recurso e só o documento marcado "reenviar o arquivo" é obrigatório; documento já enviado e validado não é pedido de novo; a pessoa vê o motivo e o que pode fazer depois da publicação do resultado, e só do próprio resultado; a marca de uma pessoa não alcança outra; o parecer sem marca é aceito; o pedido de reenvio de quem analisa (UNI-REQ-0567) não cria nem cancela a marca; quem não tem a permissão de registrar o parecer da matéria na unidade da fase é recusado antes de qualquer leitura, sem dado pessoal na resposta; servidor sem permissão de ver o dado sensível não vê a marca dele.',
+    verificacao:
+      'Testes da marcação, da recusa de dado fora do conjunto, da obrigatoriedade só do marcado, da separação do pedido de reenvio, da visão da própria pessoa e da recusa sem permissão e sem dado pessoal na resposta (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0630',
+    titulo: 'O recurso aceita documento adicional opcional, para esclarecer o caso',
+    enunciado:
+      'Além do documento que a banca marcou (UNI-REQ-0629) e dos que o formulário do recurso exige (UNI-REQ-0133), quem recorre pode anexar documento adicional, opcional, para esclarecer o caso: até 3 arquivos, em PDF, JPG ou PNG, de até 20 MB cada. A quantidade, os formatos e o tamanho ficam no cadastro do tipo de documento do documento adicional, como em todo tipo de documento (cada tipo define formatos e tamanho, decisão do líder técnico de 29/11/2026), e esses são os valores do cadastro inicial; o tipo é indicado na configuração do recurso, sem tipo fixo no código, e os limites são congelados na publicação do processo; a regra dos limites no cadastro do tipo vale quando a uniplus-api#3498 for entregue. O documento adicional não comprova dado do processo e ninguém o defere ou indefere: serve para a banca que julga o recurso ler. O arquivo passa só pela conferência de formato, de tamanho e de senha e pela verificação de segurança (UNI-REQ-0027 e UNI-REQ-0173), sem análise documental. Pode ser incluído, trocado ou retirado junto com o recurso enquanto o prazo está aberto, e cada versão fica registrada (UNI-REQ-0272). Fica no recurso, sem alterar a inscrição, e segue a retenção do documento de recurso (UNI-REQ-0131). O arquivo é livre e pode trazer mais do que o caso exige, como laudo ou dado de outras pessoas; por isso o tipo é cadastrado com a classificação de proteção sensível, a finalidade de instruir o julgamento do recurso e a base legal da execução de política pública pela universidade, a confirmar pela proteção de dados, e a classificação é aprovada pelo Representante do controlador (UNI-REQ-0183 e UNI-REQ-0205). O arquivo é guardado cifrado, e quem pode vê-lo está no UNI-REQ-0631. A recusa de arquivo diz o motivo (formato, tamanho, quantidade, senha ou verificação de segurança) sem nomear a ameaça e sem repetir dado do arquivo. Decisão do líder técnico em 06/12/2026.',
+    grupo: 'funcional',
+    tipo: 'requisito_funcional',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0048',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O recurso aceita até 3 arquivos adicionais em PDF, JPG ou PNG, de até 20 MB cada, nos valores do cadastro do tipo; o 4º arquivo, o formato fora do tipo, o arquivo maior que o limite, o PDF com senha de abertura e o arquivo com ameaça são recusados com o motivo e nada é guardado; o documento adicional é opcional e a falta dele não impede o envio; ninguém o defere nem indefere; os limites ficam congelados na publicação e mudar o cadastro do tipo depois não altera processo publicado; o arquivo é guardado cifrado, e a classificação do tipo é declarada no cadastro.',
+    verificacao:
+      'Testes do limite de quantidade, de formato e de tamanho, da recusa de senha e de ameaça, do congelamento dos limites e da cifra do arquivo (planejado, api#58).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0631',
+    titulo: 'Quem vê o documento adicional e os documentos reenviados no recurso',
+    enunciado:
+      'O documento adicional do recurso (UNI-REQ-0630) e os documentos reenviados no recurso (UNI-REQ-0629) só são vistos: pela própria pessoa que recorreu, quanto aos seus; pela banca que julga o recurso, no recurso que lhe cabe julgar; pela banca de análise documental, somente no recurso contra matéria que ela avaliou ou em que há arquivo reenviado para ela reexaminar (UNI-REQ-0633), e nesse segundo caso apenas o arquivo reenviado, nunca o recurso inteiro de outra matéria; pela banca de 2ª instância, no que precisa para julgar o recurso que lhe cabe, sem herdar o acesso que a 1ª instância teve, de modo que o acesso dela é concedido para o recurso que ela julga; e pela consulta administrativa auditada, nos termos do UNI-REQ-0130. Nenhum outro servidor os vê. A permissão efetiva é conferida na unidade responsável pela fase de origem do ato recorrido, e quem não a tem é recusado antes de qualquer leitura do recurso ou do documento, sem dado pessoal na resposta. A classificação é a do tipo de documento (UNI-REQ-0183): sensível no documento adicional, e a do tipo exigido no documento reenviado. Exemplo: Fernanda recorre contra o indeferimento da comprovação de renda e anexa um laudo como documento adicional. Paulo, da banca de análise documental de renda, vê o recurso dela, porque a matéria é a que ele avaliou. No recurso de Fernanda contra a classificação, o mesmo Paulo é recusado antes da leitura, e a resposta não traz nome, CPF nem conteúdo do arquivo. Decisão do líder técnico em 06/12/2026.',
+    grupo: 'seguranca',
+    tipo: 'requisito_seguranca',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0130',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A própria pessoa vê os seus arquivos; a banca que julga vê os do recurso que julga; a banca de análise documental vê só o recurso contra matéria que avaliou, ou só o documento que precisa reexaminar, e é recusada no restante; a banca de 2ª instância vê o do recurso que julga e não herda o acesso da 1ª instância; servidor sem permissão na unidade responsável pela fase de origem do ato recorrido é recusado antes de qualquer leitura, sem dado pessoal na resposta; nenhum registro técnico, evento ou mensagem traz o conteúdo ou o caminho do arquivo.',
+    verificacao:
+      'Testes de autorização por banca e por instância, com e sem permissão, da recusa antes da leitura e da ausência de dado pessoal em resposta, registro e evento (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0632',
+    titulo: 'O dado corrigido e o arquivo reenviado, deferidos pelo recurso, valem para o resultado do processo e ficam registrados como correção pelo recurso',
+    enunciado:
+      'Quando o recurso que trouxe a correção de um dado ou o reenvio de um arquivo é deferido, em qualquer instância, o dado corrigido e o arquivo reenviado passam a valer para o resultado definitivo e para as fases seguintes do processo (UNI-REQ-0280); o arquivo reenviado vale no lugar do original, para que não se cobre da pessoa o que ela já corrigiu. O sistema não apaga o que foi enviado: a correção é gravada à parte, marcada como correção pelo recurso, e o valor ou o arquivo da inscrição enviada permanece no histórico, com quem corrigiu e quando. O dado calculado a partir do dado corrigido é recalculado e vale daí em diante, com o valor anterior no histórico. Enquanto o recurso não é deferido, a correção e o arquivo ficam só no recurso e nada muda para o resultado; recurso indeferido não altera o que vale. A correção alcança só a pessoa que recorreu e só o que a banca marcou (UNI-REQ-0629). O dado corrigido tem a mesma classificação e a mesma cifra do dado original, e o histórico tem a mesma proteção: quem não pode ler o dado é recusado antes da leitura, sem dado pessoal na resposta, e não vê nem o valor corrigido nem o enviado. Exemplo: a banca marcou "corrigir o dado" no ano de conclusão do ensino médio de Marlene; ela informa o ano certo e o recurso é deferido. O ano corrigido vale na homologação definitiva e nas fases seguintes, e o ano informado na inscrição continua no histórico. Se o recurso fosse indeferido, o ano informado na inscrição continuaria valendo. Decisão do líder técnico em 06/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0132',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Recurso deferido com correção ou reenvio: o dado corrigido e o arquivo reenviado valem no definitivo e nas fases seguintes, o arquivo no lugar do original, marcados como correção pelo recurso; o valor e o arquivo enviados na inscrição permanecem no histórico e nunca são apagados; o dado calculado a partir do dado corrigido é recalculado e vale daí em diante, com o anterior no histórico; recurso indeferido ou ainda não julgado não muda o que vale; a correção alcança só a pessoa que recorreu e só o que foi marcado; o dado corrigido e o histórico têm a proteção do dado original, e quem não pode ler o dado é recusado antes da leitura, sem dado pessoal na resposta.',
+    verificacao:
+      'Testes do deferimento em 1ª e em 2ª instância, do indeferimento, da gravação como correção pelo recurso, do arquivo reenviado no lugar do original, do recálculo do dado calculado, da permanência do valor e do arquivo enviados no histórico e da recusa sem permissão (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0633',
+    titulo: 'O recurso com arquivo reenviado passa primeiro pela análise documental e depois pela banca do recurso',
+    enunciado:
+      'Todo recurso que traz arquivo reenviado, marcado pela banca no parecer desfavorável (UNI-REQ-0629), vai primeiro à análise documental da fase de origem do ato recorrido, que reexamina o arquivo, e só depois à banca que julga o recurso. O reexame é automático: não depende de pedido de quem julga nem de quem analisa. A banca de análise documental vê, no recurso contra matéria que ela não avaliou, apenas o arquivo reenviado, e não o recurso inteiro (UNI-REQ-0631). Recurso sem arquivo reenviado vai direto à banca que julga. Exemplo: Leandro reenvia o histórico escolar que a banca marcou; o recurso dele vai à análise documental, que reexamina o arquivo, e depois à banca que julga o recurso. Decisão do líder técnico em 06/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0048',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'O recurso com arquivo reenviado só chega à banca que julga depois de passar pela análise documental; o recurso sem arquivo reenviado vai direto à banca que julga; o reexame não depende de pedido; a banca de análise documental que não avaliou a matéria vê apenas o arquivo reenviado.',
+    verificacao:
+      'Testes do encaminhamento do recurso com e sem arquivo reenviado e do acesso da análise documental só ao arquivo (planejado).',
+    pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
 
