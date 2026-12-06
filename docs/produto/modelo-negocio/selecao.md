@@ -140,7 +140,7 @@ Quando for implementada, a inscrição será possível quando existir um process
 | `UNI-REQ-0033` | Cancelar e refazer | O candidato pode cancelar a inscrição enviada enquanto as inscrições estiverem abertas, sabendo que, para voltar a participar, terá de fazer uma inscrição nova, do zero (seção 6.2). O cancelamento registra quem cancelou, a data e o motivo, que é opcional para o candidato. |
 | `UNI-REQ-0164` | Modalidades por opção de curso | As modalidades em que o candidato concorre são calculadas e registradas por opção de curso (seção 6.1); a segunda opção é opcional (`UNI-REQ-0024`). |
 | `UNI-REQ-0165` | Correção da inscrição enviada | Dentro do prazo do formulário, o candidato corrige a mesma inscrição, que gera novo comprovante a cada correção (seção 6.1; planejado, api#3264). |
-| `UNI-REQ-0047` | Lista de espera | O candidato pode indicar na inscrição o curso para a lista de espera quando o edital pede (UNI-REQ-0584). A inserção na lista durante a classificação é etapa futura. |
+| `UNI-REQ-0047` | Lista de espera | Quando o edital pede, o candidato indica na inscrição o curso para a lista de espera, e a indicação é obrigatória para enviar (UNI-REQ-0584). A inserção na lista durante a classificação é etapa futura. |
 
 **Definição posterior sobre nível de ensino.** O UNI-REQ-0031 ainda conserva a
 redação anterior que permite inscrições em níveis distintos. Posteriormente, o
@@ -168,7 +168,7 @@ Quando o processo seletivo permite duas opções de curso, valem as regras abaix
 **O que estas regras ainda não cobrem.** Elas tratam da escolha das opções na inscrição e do que fica registrado. O uso dessa escolha acontece depois, na classificação, e será definido em etapas futuras:
 
 - **Aproveitamento das vagas pela segunda opção** ([`UNI-REQ-0045`](../requisitos/index.mdx)). A classificação preenche primeiro as vagas de cada curso com quem o escolheu como primeira opção. Se sobrarem vagas, elas são oferecidas, pela ordem de classificação, a quem escolheu aquele curso como segunda opção. Exemplo: Direito tem 30 vagas e só 25 candidatos aprovados em primeira opção; as 5 vagas restantes vão para os mais bem classificados que indicaram Direito como segunda opção.
-- **Lista de espera** ([`UNI-REQ-0047`](../requisitos/index.mdx)). É a fila de quem não entrou nas vagas iniciais e aguarda ser chamado se alguém desistir ou não fizer a matrícula. O edital define se há lista de espera e como o candidato a indica na inscrição.
+- **Lista de espera** ([`UNI-REQ-0047`](../requisitos/index.mdx)). É a fila de quem não entrou nas vagas iniciais e aguarda ser chamado se alguém desistir ou não fizer a matrícula. O edital define se há lista de espera; quando há, o candidato escolhe na inscrição o curso em que quer ficar nela, e a escolha é obrigatória para enviar.
 
 Até essas etapas existirem, a segunda opção fica registrada na inscrição e no comprovante, mas ainda não muda o resultado da classificação.
 
