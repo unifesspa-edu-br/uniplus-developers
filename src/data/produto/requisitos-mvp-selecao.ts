@@ -2611,7 +2611,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0613',
     titulo: 'Cadastro do modelo de documento',
     enunciado:
-      'O gestor com permissão cadastra modelo de documento com nome, descrição, situação ativa ou inativa, tipo de documento e um ou mais arquivos. Escolhe o tipo em lista pesquisável por nome ou código. O modelo continua ligado ao mesmo tipo de documento mesmo quando o código do tipo é editado; o código aparece apenas na tela. Nome e descrição podem mudar a qualquer momento; o tipo só muda com o modelo inativo. O cadastro guarda apenas informação institucional pública. O modelo não traz dado pessoal real como exemplo, nem de pessoa candidata nem de outra pessoa. A leitura e a escrita administrativas exigem a permissão própria na unidade; a página pública é anônima e lista apenas modelos ativos.',
+      'O gestor com permissão cadastra modelo de documento com nome, descrição, situação ativa ou inativa, tipo de documento e um ou mais arquivos. Escolhe o tipo em lista pesquisável por nome ou código. O modelo continua ligado ao mesmo tipo de documento mesmo quando o código do tipo é editado; o código aparece apenas na tela. Nome e descrição podem mudar a qualquer momento; o tipo só muda com o modelo inativo. O cadastro guarda apenas informação institucional pública. O modelo não traz dado pessoal real como exemplo, nem de pessoa candidata nem de outra pessoa. A leitura e a escrita administrativas exigem a permissão própria com escopo da instituição; a página pública é anônima e lista apenas modelos ativos.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -2743,7 +2743,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0619',
     titulo: 'Permissão para manter os modelos de documento',
     enunciado:
-      'A leitura e a manutenção administrativas dos modelos exigem permissão própria na unidade. A permissão é necessária para cadastrar, editar, ativar, inativar, enviar e retirar arquivos. Sem ela, o acesso é recusado antes de qualquer leitura do cadastro.',
+      'A leitura e a manutenção administrativas dos modelos exigem permissão própria com escopo da instituição. A permissão é necessária para cadastrar, editar, ativar, inativar, enviar e retirar arquivos. Sem ela, o acesso é recusado antes de qualquer leitura do cadastro.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -2755,7 +2755,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Com permissão na unidade, o gestor consulta e mantém os modelos; sem ela, a consulta e cada alteração são recusadas antes de ler o cadastro.',
+      'Com permissão com escopo da instituição, o gestor consulta e mantém os modelos; sem ela, a consulta e cada alteração são recusadas antes de ler o cadastro.',
     verificacao:
       'Testes planejados de permissão na API (uniplus-api#3437) e na tela de administração (uniplus-web#2013).',
     pagina_developers: '/produto/requisitos/',
