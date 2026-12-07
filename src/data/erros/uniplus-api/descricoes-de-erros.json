@@ -5853,40 +5853,10 @@
         "UNI-REQ-0614"
       ],
       "oQueAconteceu": [
-        "O arquivo informado não existe neste modelo ou ainda não foi confirmado."
+        "O arquivo informado não existe neste modelo ou ainda não está disponível."
       ],
       "comoResolver": [
-        "Confira a lista de arquivos do modelo e escolha um que esteja nela."
-      ],
-      "ondeAparece": [
-        "Cadastro de modelos de documento."
-      ]
-    },
-    {
-      "codigo": "uniplus.configuracao.modelo_documento.contem_macro",
-      "requisitos": [
-        "UNI-REQ-0613"
-      ],
-      "oQueAconteceu": [
-        "O arquivo enviado contém macro, que não é aceita."
-      ],
-      "comoResolver": [
-        "Gere o arquivo de novo, sem macro (por exemplo, salvando o documento sem macros), e envie."
-      ],
-      "ondeAparece": [
-        "Cadastro de modelos de documento."
-      ]
-    },
-    {
-      "codigo": "uniplus.configuracao.modelo_documento.conteudo_diverge_do_formato",
-      "requisitos": [
-        "UNI-REQ-0613"
-      ],
-      "oQueAconteceu": [
-        "O conteúdo do arquivo não corresponde ao formato informado."
-      ],
-      "comoResolver": [
-        "Salve ou exporte o arquivo de verdade no formato desejado e envie de novo."
+        "Confira a lista de arquivos do modelo. O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo."
       ],
       "ondeAparece": [
         "Cadastro de modelos de documento."
@@ -5913,10 +5883,10 @@
         "UNI-REQ-0613"
       ],
       "oQueAconteceu": [
-        "O modelo já tem um arquivo confirmado neste formato, e cada formato aceita um só arquivo."
+        "Já existe um arquivo neste formato confirmado ou em verificação."
       ],
       "comoResolver": [
-        "Para trocar o arquivo desse formato, retire-o do modelo e envie o novo; ou envie o arquivo em outro formato."
+        "Se o arquivo estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se for recusado, consulte o motivo no estado do arquivo e envie outro no mesmo formato. Para trocar um arquivo confirmado, retire-o antes de enviar outro, ou escolha outro formato."
       ],
       "ondeAparece": [
         "Cadastro de modelos de documento."
@@ -5998,30 +5968,15 @@
       ]
     },
     {
-      "codigo": "uniplus.configuracao.modelo_documento.objeto_nao_encontrado",
-      "requisitos": [
-        "UNI-REQ-0614"
-      ],
-      "oQueAconteceu": [
-        "O arquivo não foi enviado ao armazenamento ou o prazo de envio terminou."
-      ],
-      "comoResolver": [
-        "O envio expirou ou nunca foi feito: inicie um novo envio do arquivo."
-      ],
-      "ondeAparece": [
-        "Cadastro de modelos de documento."
-      ]
-    },
-    {
       "codigo": "uniplus.configuracao.modelo_documento.sem_arquivo_confirmado",
       "requisitos": [
         "UNI-REQ-0613"
       ],
       "oQueAconteceu": [
-        "Foi solicitada a ativação de um modelo sem nenhum arquivo confirmado."
+        "O modelo ainda não tem um arquivo aprovado pelo serviço de verificação. Só é possível ativar o modelo com um arquivo aprovado."
       ],
       "comoResolver": [
-        "Envie e confirme ao menos um arquivo e ative o modelo de novo."
+        "Envie e confirme ao menos um arquivo. O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Depois da aprovação, ative o modelo de novo."
       ],
       "ondeAparece": [
         "Cadastro de modelos de documento."
@@ -6033,25 +5988,10 @@
         "UNI-REQ-0613"
       ],
       "oQueAconteceu": [
-        "Foi solicitada a confirmação de um envio que já foi confirmado ou retirado."
+        "A confirmação foi solicitada para um arquivo que já saiu da situação pendente ou foi retirado."
       ],
       "comoResolver": [
-        "Confira a lista de arquivos do modelo: se o arquivo já aparece confirmado, não há mais nada a fazer; se foi retirado, inicie um novo envio."
-      ],
-      "ondeAparece": [
-        "Cadastro de modelos de documento."
-      ]
-    },
-    {
-      "codigo": "uniplus.configuracao.modelo_documento.tamanho_excedido",
-      "requisitos": [
-        "UNI-REQ-0613"
-      ],
-      "oQueAconteceu": [
-        "O arquivo passa de 10 MB."
-      ],
-      "comoResolver": [
-        "Reduza o arquivo para até 10 MB (por exemplo, comprimindo as imagens) e envie de novo."
+        "Consulte o estado do arquivo na lista do modelo. O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Se ele foi retirado, inicie um novo envio."
       ],
       "ondeAparece": [
         "Cadastro de modelos de documento."
@@ -11307,8 +11247,8 @@
       ],
       "oQueAconteceu": [
         "Uma regra de item, de grupo, de campo de outro grupo ou de exibição de seção cita um campo que pertence a um grupo repetível, como a composição familiar. Fora do grupo, esse campo existe uma vez por ocorrência e não tem um valor único: só as regras do próprio grupo, e dos campos dele, podem citá-lo (UNI-REQ-0146). A mensagem é \"Uma regra `{de quem cita\\}` cita '`{campo\\}`', campo do grupo '`{grupo\\}`' — fora do grupo ele existe uma vez por ocorrência e não tem valor único.\"",
-        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e o `detail` com a mensagem, sem lista `errors`. Nada é gravado.",
-        "Esta recusa vem antes das citações a dado desconhecido, porque o campo do grupo existe, só não vale fora dele. As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
+        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e a mensagem; se houver mais de uma recusa ou campo indicado, elas vêm na lista `errors`. Nada é gravado.",
+        "Esta recusa vem antes das citações a dado desconhecido, porque o campo do grupo existe, só não vale fora dele. Nos modelos de formulário, as dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Na gravação dos itens e grupos do processo, códigos repetidos impedem a conferência das citações; a ordem repetida pode sair junto com outras recusas. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Na publicação do processo seletivo, a conferência das regras dos formulários traz todas as recusas juntas, uma por citação, e o campo da recusa aponta a condição que cita o dado, como `formularios[0].itens[1].obrigatoriedade.quando[0][1].codigoDoDado`."
       ],
       "comoResolver": [
@@ -11328,10 +11268,10 @@
         "UNI-REQ-0086"
       ],
       "oQueAconteceu": [
-        "Uma regra do formulário cita um dado que ele não coleta, não deriva e não conhece antes dele (UNI-REQ-0145). Os dados que uma regra pode citar são os campos anteriores na ordem do formulário, os coletados pela inscrição quando o formulário é de outra finalidade, nos modelos os pressupostos que o modelo declara, e os derivados cujas dependências estão entre esses. A mensagem varia com quem cita: \"Uma regra do dado '`{X\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva, nem é conhecido antes dele.\"; para a exibição de uma seção, \"A exibição da seção '`{S\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva antes dela.\"; para o termo, \"A condição do termo '`{T\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva, nem é conhecido antes dele.\"; e, nos modelos, a condição de um documento exigido tem mensagem própria, com o `documentosExigidos[i]` que a cita.",
+        "Você incluiu em uma regra do formulário um dado que ele não coleta, não deriva e não conhece antes dele (UNI-REQ-0145). Os dados que uma regra pode citar são os campos anteriores na ordem do formulário, os coletados pela inscrição quando o formulário é de outra finalidade, nos modelos os pressupostos que o modelo declara, e os derivados cujas dependências estão entre esses. Na gravação e na publicação do processo, a mensagem é \"A regra cita dado que não é conhecido no formulário.\" Nos modelos, a mensagem varia com quem cita: \"Uma regra do dado '`{X\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva, nem é conhecido antes dele.\"; para um grupo, \"Uma regra do grupo '`{G\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva, nem é conhecido antes do grupo.\"; para a exibição de uma seção, \"A exibição da página '`{S\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva antes dela.\"; para o termo, \"A condição do termo '`{T\\}`' cita '`{Y\\}`', que o formulário não coleta nem deriva, nem é conhecido antes dele.\"; e a condição de um documento exigido tem mensagem própria, com o `documentosExigidos[i]` que a cita.",
         "A recusa também sai quando uma mudança deixaria sem o dado uma regra que já existia. Ao trocar os itens do formulário de inscrição, ou removê-lo, ou aplicar nele um modelo, a recusa é a da citação que a mudança invalidaria em outro formulário do processo: \"O dado '`{Y\\}`', citado por `{quem cita\\}` do formulário de `{finalidade\\}`, deixaria de ser conhecido por ele.\" Na publicação inicial e na retificação em ato único, as regras dos itens, as exibições das seções e as condições dos termos são conferidas de novo, porque os itens e as derivações podem ter mudado depois que a regra foi gravada.",
-        "Nos modelos de formulário, a recusa vem na lista `errors`, com `field` igual a `conteudo`. Na gravação dos itens do processo, na remoção do formulário, na aplicação do modelo e na publicação, a resposta traz o código e a mensagem da recusa. Na gravação do formulário do processo, a recusa é da exibição de uma seção, com `field` igual a `paginas[i].exibicao`; na gravação dos termos, o `field` é `termos[i]`. Nada é gravado.",
-        "As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Essa precedência vale para os modelos e para a gravação dos itens. Na gravação do formulário do processo, a conferência da exibição das seções não espera a estrutura das páginas do formulário: ela roda mesmo quando a estrutura foi recusada, e a lista `errors` pode trazer a recusa da exibição junto com as da estrutura. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
+        "Nos modelos de formulário, a recusa vem na lista `errors`, com `field` igual a `conteudo`. Na gravação dos itens do processo, na remoção do formulário, na aplicação do modelo e na publicação, a resposta traz o código e a mensagem da recusa. Na gravação do formulário do processo, a recusa é da exibição de uma seção, com `field` igual a `paginas[i].exibicao[0][0].dado`; na gravação dos termos, o `field` aponta a condição enviada, por exemplo `termos[i].regras.exibicao[0][0].dado`. Nada é gravado.",
+        "Nos modelos, as dependências são conferidas depois da forma e da estrutura, com uma única recusa: primeiro [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) e [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), depois [ciclo](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, outra pode aparecer. No processo, recusas independentes são acumuladas; códigos repetidos podem impedir a conferência das citações. Cada parte enviada é conferida; uma parte preservada é recusada quando a mudança invalida uma citação antes válida. Nos modelos, a conferência só ocorre quando o conteúdo foi lido sem recusa, como [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada); na atualização, um `{id}` inexistente é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Na publicação do processo seletivo, a conferência das regras dos formulários traz todas as recusas juntas, uma por citação, e o campo da recusa aponta a condição que cita o dado, como `formularios[0].itens[1].obrigatoriedade.quando[0][1].codigoDoDado`."
       ],
       "comoResolver": [
@@ -11357,8 +11297,8 @@
       ],
       "oQueAconteceu": [
         "Uma regra cita um dado que o formulário coleta, mas só no próprio campo ou depois dele (UNI-REQ-0145). Vale para as regras de exibição, obrigatoriedade e restrição dos itens, para as dos grupos e dos campos de grupo e para a exibição das seções; no campo de um grupo, os campos anteriores do mesmo grupo podem ser citados. A mensagem varia com quem cita, e termina em \"... que só fica conhecido nesse campo ou depois dele — o campo dependeria de uma resposta ainda não dada.\" para o item; para a seção, em \"... que só fica conhecido na própria seção ou depois dela.\"; para o grupo, em \"... que só fica conhecido na posição do grupo ou depois dela.\"; e para o campo de um grupo que cita campo posterior do mesmo grupo, em \"... campo do grupo '`{grupo\\}`' que vem nele ou depois dele — o campo dependeria de uma resposta ainda não dada na ocorrência.\"",
-        "Nos modelos de formulário e na gravação dos itens, a recusa vem como descrito para os demais códigos do grafo: nos modelos, na lista `errors`, com `field` igual a `conteudo`; na gravação dos itens do processo, com o código e o `detail`, sem lista `errors`. Na gravação do formulário do processo, a recusa é da exibição de uma seção e vem na lista `errors`, com `field` igual a `paginas[i].exibicao`. Nada é gravado.",
-        "A condição de um termo não tem esta recusa: o termo vem depois de todos os campos, e a citação a dado que o formulário não conhece é a de [dado não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido). As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Essa precedência vale para os modelos e para a gravação dos itens. Na gravação do formulário do processo, a conferência da exibição das seções não espera a estrutura das páginas do formulário: ela roda mesmo quando a estrutura foi recusada, e a lista `errors` pode trazer a recusa da exibição junto com as da estrutura. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
+        "Nos modelos de formulário e na gravação dos itens, a recusa vem como descrito para os demais códigos do grafo: nos modelos, na lista `errors`, com `field` igual a `conteudo`; na gravação dos itens do processo, com o código e a mensagem; se houver mais de uma recusa ou campo indicado, elas vêm na lista `errors`. Na gravação do formulário do processo, a recusa é da exibição de uma seção e vem na lista `errors`, com `field` igual a `paginas[i].exibicao`. Nada é gravado.",
+        "A condição de um termo não tem esta recusa: o termo vem depois de todos os campos, e a citação a dado que o formulário não conhece é a de [dado não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido). Nos modelos de formulário, as dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Na gravação dos itens e grupos do processo, códigos repetidos impedem a conferência das citações; a ordem repetida pode sair junto com outras recusas. Na gravação do formulário do processo, a conferência da exibição das seções não espera a estrutura das páginas do formulário: ela roda mesmo quando a estrutura foi recusada, e a lista `errors` pode trazer a recusa da exibição junto com as da estrutura. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Na publicação do processo seletivo, a conferência das regras dos formulários traz todas as recusas juntas, uma por citação, e o campo da recusa aponta a condição que cita o dado, como `formularios[0].itens[1].obrigatoriedade.quando[0][1].codigoDoDado`."
       ],
       "comoResolver": [
@@ -11379,8 +11319,8 @@
       ],
       "oQueAconteceu": [
         "Um código aparece mais de uma vez entre os itens, os grupos e os campos dos grupos do mesmo formulário. Valem como repetição: dois itens com o mesmo dado; um campo de grupo que repete um item, outro campo ou um grupo; e um grupo com o código de um item, de outro grupo, de um dado derivado ou de um dado já conhecido antes do formulário. O código de cada nó é único no formulário (UNI-REQ-0078). A mensagem é \"O código '`{código\\}`' aparece mais de uma vez no formulário, entre dados e grupos.\"",
-        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e o `detail` com a mensagem, sem lista `errors`. Nada é gravado.",
-        "As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
+        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e a mensagem; se houver mais de uma recusa ou campo indicado, elas vêm na lista `errors`. Nada é gravado.",
+        "Nos modelos de formulário, as dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Na gravação dos itens e grupos do processo, códigos repetidos impedem a conferência das citações; a ordem repetida pode sair junto com outras recusas. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Um dado que outro formulário do mesmo processo já coleta tem recusa própria, a de [dado já coletado por outro formulário](/erros/uniplus.selecao.dado_coletado.dado_duplicado)."
       ],
       "comoResolver": [
@@ -11399,8 +11339,8 @@
       ],
       "oQueAconteceu": [
         "As regras dos campos citam respostas de outros campos, e essas citações formam um círculo: o campo A depende de B, e B, direta ou por outros campos, depende de A. O grafo de dependência do formulário é acíclico (UNI-REQ-0077), porque num círculo nenhum dos campos poderia ser avaliado primeiro. A mensagem traz o caminho inteiro, como \"As regras dos campos formam um ciclo: A → B → A.\", com os códigos dos dados.",
-        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e o `detail` com a mensagem, sem lista `errors`. Nada é gravado.",
-        "As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
+        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e a mensagem; se houver mais de uma recusa ou campo indicado, elas vêm na lista `errors`. Nada é gravado.",
+        "Nos modelos de formulário, as dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Na gravação dos itens e grupos do processo, códigos repetidos impedem a conferência das citações; a ordem repetida pode sair junto com outras recusas. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado).",
         "Na publicação do processo seletivo, o ciclo é uma recusa por formulário, no campo `formularios[i]`, e as citações a dado derivado que dependem do ciclo não recebem outra recusa."
       ],
       "comoResolver": [
@@ -11420,8 +11360,8 @@
       ],
       "oQueAconteceu": [
         "Dois itens, ou um item e um grupo, têm o mesmo valor de `ordem`; ou dois campos do mesmo grupo têm a mesma `ordem` dentro dele. A ordem de coleta define o que o candidato já respondeu quando chega a cada campo, e por isso é total (UNI-REQ-0077). A mensagem diz qual dos dois casos ocorreu: \"A ordem `{n\\}` é usada por mais de um item ou grupo — a ordem de coleta precisa ser total.\" ou \"A ordem `{n\\}` é usada por mais de um campo do grupo '`{grupo\\}`' — a ordem dentro do grupo precisa ser total.\"",
-        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e o `detail` com a mensagem, sem lista `errors`. Nada é gravado.",
-        "As dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado)."
+        "Nos modelos de formulário a recusa vem na lista `errors` da resposta, com `field` igual a `conteudo`. Na gravação dos itens do processo, a resposta traz o código e a mensagem; se houver mais de uma recusa ou campo indicado, elas vêm na lista `errors`. Nada é gravado.",
+        "Nos modelos de formulário, as dependências do formulário são conferidas só depois de a forma e a estrutura do formulário passarem, e responde com uma única recusa, a primeira que encontrar. Primeiro percorre os itens e os grupos, um a um, e em cada um confere o [código de dado repetido](/erros/uniplus.grafo_formulario.dado_duplicado) antes da [ordem repetida](/erros/uniplus.grafo_formulario.ordem_duplicada), e a primeira repetição encerra a conferência. Depois vêm, nesta ordem, o [ciclo entre as regras](/erros/uniplus.grafo_formulario.grafo_com_ciclo), [campo de grupo citado fora do grupo](/erros/uniplus.grafo_formulario.cita_dado_de_membro_fora_do_grupo) e, por fim, as citações a dado [não conhecido](/erros/uniplus.grafo_formulario.cita_dado_nao_conhecido) ou [posterior](/erros/uniplus.grafo_formulario.cita_dado_posterior). Corrigida a primeira, a seguinte pode aparecer. Na gravação dos itens e grupos do processo, códigos repetidos impedem a conferência das citações; a ordem repetida pode sair junto com outras recusas. Nos modelos de formulário, a conferência só ocorre quando o conteúdo foi lido sem recusa de leitura (como a de [conteúdo malformado](/erros/uniplus.configuracao.modelo_formulario.entrada_malformada)), e na atualização um `{id}` que não existe é recusado antes, como [modelo de formulário não encontrado](/erros/uniplus.configuracao.modelo_formulario.nao_encontrado)."
       ],
       "comoResolver": [
         "Dê a cada item e a cada grupo uma `ordem` distinta, em sequência, e o mesmo a cada campo dentro de um grupo."
@@ -12941,14 +12881,13 @@
       "oQueAconteceu": [
         "Uma condição cita um dado que existe no catálogo, mas que o processo seletivo não coleta, não deriva nem obtém do candidato. Uma condição assim nunca se resolveria para ninguém, e a API a recusa em vez de deixar a regra pendente para sempre. Na gravação e nas definições, a mensagem é `O dado '{dado}' não é coletado por este processo.`, com o código enviado no lugar de `{dado}`; no congelamento, é a mensagem descrita no último item da lista a seguir. O dado que não existe no catálogo recebe antes a recusa de [dado desconhecido](/erros/uniplus.predicado_dnf.dado_desconhecido).",
         "O conjunto de dados admitidos depende da operação:",
-        "- Gravação dos termos do formulário: os dados que os formulários do processo coletam, os derivados por regra do processo e os derivados pelo sistema cujas dependências o processo coleta. A recusa vem em `errors`, com `field` `termos[i].exibicao` ou `termos[i].predicadoObrigatoriedade`.\n- Definição de regras de derivação de dados do processo seletivo: os dados coletados pelo processo, os derivados definidos no mesmo pedido e os que a oferta fornece. O `field` é `configuracoes[i].regras[j].quando[c][k].dado`.\n- Definição de documentos exigidos do processo seletivo: os dados que o processo resolve para a exigência e, na exigência repetida por grupo, os campos do grupo. A resposta traz o código e a mensagem, sem apontar um campo.\n- Publicação inicial e retificação em ato único: antes de congelar a configuração, a API confere de novo cada dado citado pelo gatilho de cada documento exigido contra o que o processo coleta ou deriva naquele momento (e, na exigência repetida por grupo, contra os campos do grupo), porque o processo pode ter mudado depois que o documento foi definido. O dado que deixou de ser coletado ou derivado é recusado com a mensagem `O dado citado na condição de aplicação da exigência não é coletado nem derivado por este processo.` O dado derivado por regra que o processo não deriva também cai aqui. Cada ocorrência recebe uma recusa, em `errors`, com `field` `/documentosExigidos/exigencias/e/condicoes/c/k/codigoDoDado` (`e` é a posição da exigência, `c` a alternativa e `k` a condição dentro dela), junto das demais recusas do congelamento, e nada é congelado.",
-        "Na conferência semântica, cada predicado é percorrido cláusula a cláusula e condição a condição, na ordem em que foram enviadas, e o validador devolve a primeira recusa dele. Dentro da condição a ordem é: dado conhecido, dado coletado pelo processo (onde essa conferência existe), operador contra o tipo do dado, valor contra o tipo do dado. Quando o pedido traz mais de um predicado, a gravação dos termos confere todos e devolve as recusas juntas em `errors`; a definição de regras de derivação reúne as recusas das regras, e a definição de documentos exigidos pode parar na primeira recusa semântica. Nada é gravado."
+        "- Definição de regras de derivação de dados do processo seletivo: os dados coletados pelo processo, os derivados definidos no mesmo pedido e os que a oferta fornece. O `field` é `configuracoes[i].regras[j].quando[c][k].dado`.\n- Definição de documentos exigidos do processo seletivo: os dados que o processo resolve para a exigência e, na exigência repetida por grupo, os campos do grupo. A resposta traz o código e a mensagem, sem apontar um campo.\n- Publicação inicial e retificação em ato único: antes de congelar a configuração, a API confere de novo cada dado citado pelo gatilho de cada documento exigido contra o que o processo coleta ou deriva naquele momento (e, na exigência repetida por grupo, contra os campos do grupo), porque o processo pode ter mudado depois que o documento foi definido. O dado que deixou de ser coletado ou derivado é recusado com a mensagem `O dado citado na condição de aplicação da exigência não é coletado nem derivado por este processo.` O dado derivado por regra que o processo não deriva também cai aqui. Cada ocorrência recebe uma recusa, em `errors`, com `field` `/documentosExigidos/exigencias/e/condicoes/c/k/codigoDoDado` (`e` é a posição da exigência, `c` a alternativa e `k` a condição dentro dela), junto das demais recusas do congelamento, e nada é congelado.",
+        "Na conferência semântica, cada predicado é percorrido cláusula a cláusula e condição a condição, na ordem em que foram enviadas, e o validador devolve a primeira recusa dele. Dentro da condição a ordem é: dado conhecido, dado coletado pelo processo (onde essa conferência existe), operador contra o tipo do dado, valor contra o tipo do dado. Quando o pedido traz mais de um predicado, a definição de regras de derivação reúne as recusas das regras, e a definição de documentos exigidos pode parar na primeira recusa semântica. Nada é gravado."
       ],
       "comoResolver": [
         "Inclua no processo o campo que coleta o dado (ou a regra que o deriva) antes de citá-lo, ou cite outro dado que o processo já tenha. Se a recusa vier da publicação ou da retificação, volte a coletar ou a derivar o dado no processo, ou ajuste o gatilho do documento exigido, e repita a operação."
       ],
       "ondeAparece": [
-        "Gravação dos termos do formulário",
         "Definição de regras de derivação de dados do processo seletivo",
         "Definição de documentos exigidos do processo seletivo",
         "Publicação inicial do processo seletivo",
@@ -13981,10 +13920,10 @@
         "UNI-REQ-0154"
       ],
       "oQueAconteceu": [
-        "O documento indicado em um dos anexos existe, mas o envio dele ainda não foi confirmado. Só\no documento confirmado, que já passou pela conferência de formato, tamanho e conteúdo e é\nimutável, pode ser anexado ao edital."
+        "O arquivo indicado em um dos anexos ainda não foi aprovado pelo serviço de verificação. Só um arquivo aprovado pode ser anexado ao edital."
       ],
       "comoResolver": [
-        "Confirme o envio do documento e repita o pedido. Se a URL de envio já venceu, a confirmação\nrecusa com\n[`documento_a_publicar.objeto_nao_encontrado`](/erros/uniplus.selecao.documento_a_publicar.objeto_nao_encontrado):\ninicie um novo envio, confirme e use o novo identificador."
+        "O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Depois da aprovação, repita o pedido com o documento aprovado."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -14505,11 +14444,11 @@
         "UNI-REQ-0155"
       ],
       "oQueAconteceu": [
-        "O documento principal ou um dos anexos existe, mas o envio dele ainda não foi confirmado. Só\no documento confirmado, já conferido e imutável, pode ser referenciado no ato.",
-        "A recusa aponta o campo do documento no pedido, `documentoPrincipalId` ou\n`anexos[n].documentoId`, com uma causa por documento."
+        "O documento principal ou um dos anexos ainda não foi aprovado pelo serviço de verificação. Só um arquivo aprovado pode ser usado no ato.",
+        "A resposta aponta o campo do documento no pedido, `documentoPrincipalId` ou `anexos[n].documentoId`, com uma causa por documento."
       ],
       "comoResolver": [
-        "Confirme o envio do documento e repita a publicação. Se a URL de envio já venceu, a\nconfirmação recusa com\n[`documento_a_publicar.objeto_nao_encontrado`](/erros/uniplus.selecao.documento_a_publicar.objeto_nao_encontrado):\ninicie um novo envio, confirme e use o novo identificador."
+        "O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Depois da aprovação, repita a publicação com o documento aprovado."
       ],
       "ondeAparece": [
         "Publicação de documento avulso do processo"
@@ -16324,19 +16263,22 @@
       "codigo": "uniplus.selecao.configuracao_derivacao_dado.codigo_dado_duplicado",
       "requisitos": [],
       "oQueAconteceu": [
-        "Um mesmo dado derivado ficou com mais de uma configuração de derivação no processo, ou o\ncódigo dele coincide com o de um grupo repetível ou de um campo de grupo do processo. A\nmensagem do erro distingue as causas, e o que conta como conflito depende de onde o erro\napareceu. Na definição das regras de derivação, a mensagem não traz o código do dado, que veio no\npedido. Na aplicação de modelo de formulário, o código vem da cópia do catálogo e a mensagem o cita.",
+        "Um mesmo dado derivado ficou com mais de uma configuração de derivação no processo, ou o\ncódigo dele coincide com o de um dado coletado, grupo repetível ou campo de grupo do processo. A\nmensagem do erro distingue as causas, e o que conta como conflito depende de onde o erro\napareceu. Na definição das regras de derivação, a mensagem não traz o código do dado, que veio no\npedido. Na aplicação de modelo de formulário, o código vem da cópia do catálogo e a mensagem o cita.",
         "**Definição das regras de derivação.** O conjunto de configurações enviado tem um conflito de\ncódigo, de duas formas:",
-        "- **Dado com mais de uma configuração:** o mesmo `codigoDado` aparece em duas ou mais\n  configurações da lista. Cada dado derivado tem uma só configuração no processo, com todas as\n  regras dele.\n- **Código que já é de um grupo ou de um campo de grupo:** o `codigoDado` coincide com o código\n  de um grupo repetível ou de um campo de grupo coletado no processo.",
-        "A conferência roda sobre o conjunto, depois de a forma e o catálogo terem sido aceitos, e\nrecusa na primeira configuração que conflita. A definição substitui integralmente as regras de\nderivação do processo, de modo que a lista enviada é a única que conta: configurações de\nenvios anteriores não participam do conflito.",
+        "- **Dado com mais de uma configuração:** o mesmo `codigoDado` aparece em duas ou mais\n  configurações da lista. Cada dado derivado tem uma só configuração no processo, com todas as\n  regras dele.\n- **Código que já é de um grupo ou de um campo de grupo:** o `codigoDado` coincide com o código\n  de um dado coletado, grupo repetível ou campo de grupo no processo.",
+        "A conferência roda sobre o conjunto, depois de a forma e o catálogo terem sido aceitos, e\nacumula as recusas das configurações que conflitam, com a posição de cada cálculo. A definição substitui integralmente as regras de\nderivação do processo, de modo que a lista enviada é a única que conta: configurações de\nenvios anteriores não participam do conflito.",
+        "**Painel e publicação.** A mesma colisão com dado ou grupo aparece como pendência no painel e impede a publicação. Na publicação, o campo aponta `coleta.calculosDosDados[i].codigoDoDado`.",
         "**Aplicação de modelo de formulário.** A cópia traz derivações do catálogo para o processo, e o\nconflito é com o que o processo já tem: uma derivação copiada repete o dado de outra já\nconfigurada no processo, ou duas derivações copiadas repetem o mesmo dado. O erro vem no campo\n`derivacoes` e acumula, no array `errors[]`, com as demais recusas da cópia. A seleção das\nderivações a copiar já mantém as que o processo configurou e copia cada dado uma só vez; por\nisso esse conflito não é esperado nessa operação, e a conferência existe como proteção."
       ],
       "comoResolver": [
         "Conforme a origem e a causa:",
-        "- **Definição, dado repetido:** reúna todas as regras do dado numa única configuração e envie\n  cada `codigoDado` uma só vez.\n- **Definição, código de grupo ou de campo de grupo:** a derivação deve ser de um dado cujo\n  código não coincida com o de grupo ou campo de grupo do processo; revise a coleta de dados\n  para que os códigos deixem de coincidir.\n- **Aplicação de modelo de formulário:** o pedido enviado não é a causa, porque a escolha das\n  derivações a copiar é feita pelo sistema. A causa é investigada pela equipe técnica do Uni+."
+        "- **Definição, dado repetido:** reúna todas as regras do dado numa única configuração e envie\n  cada `codigoDado` uma só vez.\n- **Definição, código de dado, grupo ou campo de grupo:** a derivação deve ser de um dado cujo\n  código não coincida com o de dado, grupo ou campo de grupo do processo; revise a coleta de dados\n  para que os códigos deixem de coincidir.\n- **Aplicação de modelo de formulário:** o pedido enviado não é a causa, porque a escolha das\n  derivações a copiar é feita pelo sistema. A causa é investigada pela equipe técnica do Uni+."
       ],
       "ondeAparece": [
         "Definição de regras de derivação de dados do processo seletivo",
-        "Aplicação de modelo de formulário"
+        "Aplicação de modelo de formulário",
+        "Painel de conformidade do processo seletivo",
+        "Publicação da configuração do processo seletivo"
       ]
     },
     {
@@ -18807,51 +18749,6 @@
       ]
     },
     {
-      "codigo": "uniplus.selecao.documento_a_publicar.arquivo_vazio",
-      "requisitos": [
-        "UNI-REQ-0154"
-      ],
-      "oQueAconteceu": [
-        "O objeto no armazenamento existe, mas não tem nenhum byte. Costuma acontecer quando o envio\nfoi interrompido ou o arquivo de origem estava vazio."
-      ],
-      "comoResolver": [
-        "Confira que o arquivo de origem abre e tem conteúdo, inicie um novo envio e confirme."
-      ],
-      "ondeAparece": [
-        "Confirmação do envio de documento a publicar"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_a_publicar.contem_macro",
-      "requisitos": [
-        "UNI-REQ-0154"
-      ],
-      "oQueAconteceu": [
-        "O documento enviado em DOCX ou ODT contém macro. O documento vai a público com a chancela da\ninstituição, e conteúdo executável não é aceito nele."
-      ],
-      "comoResolver": [
-        "Salve uma cópia sem macros (em DOCX ou ODT comum) ou exporte o documento para PDF. Inicie um\nnovo envio com a cópia e confirme."
-      ],
-      "ondeAparece": [
-        "Confirmação do envio de documento a publicar"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_a_publicar.conteudo_diverge_do_formato",
-      "requisitos": [
-        "UNI-REQ-0154"
-      ],
-      "oQueAconteceu": [
-        "Na confirmação, o servidor confere o conteúdo e não se contenta com o que o cliente\ndeclarou. A recusa vem quando o tipo de mídia com que o arquivo foi enviado à URL difere do\ndeclarado no início do envio, quando um PDF não começa com a assinatura de PDF ou quando um\nDOCX ou ODT não tem a estrutura de um documento de texto desse formato. Renomear a extensão\nde um arquivo não o converte."
-      ],
-      "comoResolver": [
-        "Gere o arquivo de novo no formato declarado, por exemplo exportando o documento para PDF a\npartir do editor. Inicie um novo envio e, ao enviar o arquivo à URL, use o `Content-Type`\nque o início do envio devolveu."
-      ],
-      "ondeAparece": [
-        "Confirmação do envio de documento a publicar"
-      ]
-    },
-    {
       "codigo": "uniplus.selecao.documento_a_publicar.filtro_de_finalidade_invalido",
       "requisitos": [],
       "oQueAconteceu": [
@@ -18900,10 +18797,10 @@
         "UNI-REQ-0154"
       ],
       "oQueAconteceu": [
-        "O documento existe, mas o envio dele ainda não foi confirmado. Enquanto está pendente, o\narquivo no armazenamento não passou pela conferência de formato, tamanho e conteúdo e pode\nter sido substituído enquanto a URL de envio valia. Por isso a API não entrega um link de\nleitura para ele."
+        "O arquivo ainda não foi aprovado pelo serviço de verificação e não está disponível para acesso."
       ],
       "comoResolver": [
-        "Confirme o envio do documento. Se a URL de envio já venceu sem o arquivo ter sido enviado, a\nconfirmação recusa com\n[`objeto_nao_encontrado`](/erros/uniplus.selecao.documento_a_publicar.objeto_nao_encontrado):\ninicie um novo envio."
+        "O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo."
       ],
       "ondeAparece": [
         "Acesso ao documento a publicar"
@@ -18941,45 +18838,15 @@
       ]
     },
     {
-      "codigo": "uniplus.selecao.documento_a_publicar.objeto_nao_encontrado",
-      "requisitos": [
-        "UNI-REQ-0154"
-      ],
-      "oQueAconteceu": [
-        "A confirmação foi pedida, mas não há arquivo no armazenamento para esse documento. Ou o\nenvio do arquivo à URL não aconteceu, ou a URL de envio venceu antes e o documento pendente\nexpirou. O documento chega ao processo em três passos: o início do envio, que devolve uma\nURL de envio válida por 15 minutos; o envio do arquivo direto ao armazenamento, sem passar\npela API; e a confirmação, em que o servidor lê o arquivo, confere o conteúdo e guarda o\ndocumento como imutável."
-      ],
-      "comoResolver": [
-        "Inicie um novo envio do documento, envie o arquivo à nova URL dentro do prazo e só então\nconfirme."
-      ],
-      "ondeAparece": [
-        "Confirmação do envio de documento a publicar"
-      ]
-    },
-    {
       "codigo": "uniplus.selecao.documento_a_publicar.status_invalido_para_confirmacao",
       "requisitos": [
         "UNI-REQ-0154"
       ],
       "oQueAconteceu": [
-        "A confirmação do envio foi pedida para um documento que não está pendente: ele já foi\nconfirmado, inclusive por outra confirmação feita ao mesmo tempo. O documento confirmado é\nimutável, e um novo envio cria outro documento, sem sobrescrever o anterior."
+        "A confirmação foi solicitada para um documento que já saiu da situação pendente."
       ],
       "comoResolver": [
-        "Não repita a confirmação. Consulte o documento na lista do processo: se a situação é\nconfirmado, ele já pode ser usado no edital, nos anexos ou no ato. Para publicar outro\narquivo, inicie um novo envio."
-      ],
-      "ondeAparece": [
-        "Confirmação do envio de documento a publicar"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_a_publicar.tamanho_excedido",
-      "requisitos": [
-        "UNI-REQ-0154"
-      ],
-      "oQueAconteceu": [
-        "O arquivo enviado ao armazenamento tem mais de 20 MB. O limite vale para todo documento a\npublicar, seja o edital, um anexo ou o documento de um ato, e é conferido na confirmação,\nsobre o arquivo que de dado foi enviado."
-      ],
-      "comoResolver": [
-        "Reduza o arquivo para até 20 MB, por exemplo exportando o PDF com menos resolução nas\nimagens, inicie um novo envio e confirme."
+        "Consulte o estado do documento na lista do processo. O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Para publicar outro arquivo, inicie um novo envio."
       ],
       "ondeAparece": [
         "Confirmação do envio de documento a publicar"
@@ -19143,7 +19010,7 @@
         "UNI-REQ-0423"
       ],
       "oQueAconteceu": [
-        "Um campo ou nome de propriedade não atende a uma regra do formato. A causa descreve a regra e aponta o caminho correspondente.",
+        "Um campo ou nome de propriedade não atende a uma regra do formato. Quando um número passa do máximo ou tem casas decimais demais, ou um texto passa do tamanho aceito, a causa informa o limite e aponta o campo no documento.",
         "Na resposta HTTP, essa causa acompanha o código principal `uniplus.selecao.documento_da_configuracao.forma_invalida`."
       ],
       "comoResolver": [
@@ -19378,7 +19245,7 @@
       ],
       "oQueAconteceu": [
         "Um documento exigido `CONDICIONAL` é cobrado só de quem satisfaz as condições dele, e o sistema\ntrata a exigência condicional sem nenhuma condição como exigida de ninguém. Ao mesmo tempo, o\ndocumento determina resultado: é obrigatório ou tem consequência de indeferimento. Uma\nexigência que decide o resultado e nunca é cobrada é quase certamente um erro de configuração,\ne por isso a configuração não é congelada com ela.",
-        "A conferência acontece quando a configuração vai ser congelada, na publicação do processo ou na\nretificação em ato único. Entre as conferências das\nexigências documentais, é a primeira."
+        "A conferência acontece quando a configuração vai ser congelada, na publicação do processo ou na\nretificação em ato único. Entre as conferências das\nexigências documentais, é a primeira. Cada exigência recusada aponta o ponteiro `/documentosExigidos/exigencias/{n}`, na posição dela no documento."
       ],
       "comoResolver": [
         "Escolha o que o documento deve ser:",
@@ -25265,26 +25132,18 @@
         "UNI-REQ-0175"
       ],
       "oQueAconteceu": [
-        "O processo tentou congelar uma nova versão de configuração — publicar\nou retificar em ato único —, mas ao\nmenos um item do checklist estrutural de conformidade reprovou. Esta é a\ncausa **agregadora**: a mensagem lista, por nome, cada item reprovado, para\nque a resposta sozinha já diga o que falta, sem obrigar o cliente a\ninspecionar a configuração inteira em busca do problema. O mesmo checklist\nvale para as duas transições, não só para a publicação.",
-        "O checklist estrutural reúne os itens abaixo. Cada um tem um **código** estável,\nque identifica o que reprovou, e uma **dimensão**, que diz em qual seção da\nconfiguração corrigir. A mensagem lista, por nome, os itens reprovados, e os\nitens acumulam: uma tentativa devolve de uma vez tudo o que falta.",
-        "| Código | Dimensão | O que confere |\n|---|---|---|\n| `atendimento_especializado_ausente` | `atendimento_especializado` | Atendimento especializado |\n| `distribuicao_vagas_ausente` | `distribuicao_vagas` | Distribuição de vagas |\n| `distribuicao_vagas_oferta_sem_nome` | `distribuicao_vagas` | Nome de cada oferta congelado na distribuição de vagas |\n| `opcoes_de_curso_nao_declaradas` | `distribuicao_vagas` | Número de opções de curso |\n| `opcoes_de_curso_acima_das_ofertas` | `distribuicao_vagas` | A distribuição de vagas tem ao menos tantos cursos quanto o número de opções |\n| `classificacao_ausente` | `classificacao` | Classificação |\n| `cronograma_fases_ausente` | `cronograma` | Cronograma de fases |\n| `taxa_inscricao_nao_declarada` | `taxa_inscricao` | Taxa de inscrição e isenção |\n| `taxa_inscricao_sem_fundamento_de_isencao` | `taxa_inscricao` | Fundamentos de isenção do processo que cobra taxa |\n| `exigencias_base_legal_nao_resolvida` | `exigencias_documentais` | Base legal das exigências documentais |\n| `exigencia_sem_regra_de_documento` | `exigencias_documentais` | Cada documento exigido é citado por uma regra de documento |\n| `fada_nao_declarado` | `fada` | Fator de Atenuação das Desigualdades de Acesso (FADA): aplica ou não aplica |\n| `fada_dado_de_elegibilidade` | `fada` | Com inscrição própria, o dado booleano que decide quem recebe o acréscimo |\n| `criterios_desempate_ausentes` | `desempate` | Critérios de desempate (inscrição própria) |\n| `etapa_com_nota_sem_nota_maxima` | `etapas` | Nota máxima de cada etapa com nota que não é do ENEM |\n| `etapa_sem_nota_com_escala` | `etapas` | Nota máxima e passo só em etapa com nota |\n| `etapa_do_enem_com_escala` | `etapas` | Etapa de nota do ENEM sem nota máxima nem passo |\n| `nota_minima_da_regra_acima_da_nota_maxima` | `etapas` | Nota mínima da regra de eliminação até a nota máxima da etapa |\n| `etapa_com_nota_sem_forma_de_avaliacao` | `etapas` | Forma de avaliação de cada etapa com nota que não é do ENEM |\n| `etapa_sem_nota_com_forma_de_avaliacao` | `etapas` | Forma de avaliação e regra de consolidação só em etapa com nota |\n| `etapa_sem_nota_com_itens_de_avaliacao` | `etapas` | Itens de avaliação e escala de atendimento só em etapa com nota |\n| `etapa_com_itens_fora_da_nota_maxima` | `etapas` | Soma das pontuações dos itens igual à nota máxima de cada etapa com itens |\n| `etapa_humana_sem_regra_de_consolidacao` | `etapas` | Regra de consolidação de cada etapa de avaliação humana |\n| `etapa_humana_sem_passo_do_lancamento` | `etapas` | Passo do lançamento de cada etapa de avaliação humana sem escala de atendimento |\n| `etapa_humana_sem_banca` | `etapas` | Ao menos uma banca em cada etapa de avaliação humana |",
-        "Alguns itens só entram quando a exigência existe:",
-        "| Código | Dimensão | Quando entra |\n|---|---|---|\n| `classificacao_divisor_media_invalido` | `classificacao` | A classificação usa fórmula de média ponderada local (o divisor da média tem de ser maior que zero) |\n| `classificacao_resolucao_peso_area_enem_ausente` | `classificacao` | A média usa os pesos por área do ENEM: resolução com o quadro de pesos congelado |\n| `distribuicao_vagas_oferta_sem_grupo_area_enem` | `distribuicao_vagas` | A média usa os pesos por área do ENEM: grupo de área congelado em toda oferta |\n| `classificacao_grupo_area_enem_da_oferta_fora_do_quadro` | `classificacao` | A média usa os pesos por área do ENEM: o grupo de cada oferta consta no quadro |\n| `classificacao_edicao_enem_nao_declarada` | `classificacao` | Inscrição própria com classificação baseada em ENEM: edições do ENEM admitidas |",
-        "A dimensão `etapas` é a seção estrutural sobre o que a etapa declara de si mesma,\ncomo a escala em que a nota dela é lançada. Ela é distinta do `cronograma`, que\ndiz quando a etapa acontece. Cada item lista as etapas que reprovam na forma\n`(etapas: \"A\"; \"B\")`, e os itens acumulam entre si e com os demais.",
-        "A etapa **tem nota** quando entra na média (caráter classificatório ou ambos, com\npeso), tem nota mínima, ou é citada pela eliminação por nota mínima da etapa ou\npelo desempate pela maior nota da etapa.",
-        "| Código | Como resolver |\n|---|---|\n| `etapa_com_nota_sem_nota_maxima` | Declare a nota máxima da etapa listada, maior que zero, múltipla do passo e não menor que a nota mínima. |\n| `etapa_sem_nota_com_escala` | Remova a nota máxima e o passo da etapa listada, ou faça a etapa ter nota (peso, nota mínima ou regra); nesse caso a nota máxima volta a ser obrigatória. |\n| `etapa_do_enem_com_escala` | Remova a nota máxima e o passo da etapa listada: a escala do ENEM vem do INEP. |\n| `nota_minima_da_regra_acima_da_nota_maxima` | Reduza a nota mínima da regra de eliminação por nota da etapa listada, ou suba a nota máxima da etapa. Sem nota máxima declarada, quem reprova é o primeiro item. |",
-        "Os valores contraditórios dentro de uma só etapa (nota máxima ou passo menores ou\niguais a zero, nota mínima acima da máxima, nota máxima fora do passo) não chegam\naqui: são recusados já na gravação, também em rascunho, por\n[`nota_maxima_invalida`](/erros/uniplus.selecao.etapa_processo.nota_maxima_invalida),\n[`passo_do_lancamento_invalido`](/erros/uniplus.selecao.etapa_processo.passo_do_lancamento_invalido),\n[`nota_minima_acima_da_nota_maxima`](/erros/uniplus.selecao.etapa_processo.nota_minima_acima_da_nota_maxima) e\n[`nota_maxima_fora_do_passo`](/erros/uniplus.selecao.etapa_processo.nota_maxima_fora_do_passo).",
-        "Ainda na dimensão `etapas`, estes itens conferem como a nota de cada etapa é obtida.\nA forma de avaliação é **objetiva** (gabarito ou leitora óptica, sem avaliador) ou\n**humana** (a banca da etapa lança as notas); na forma humana, a etapa declara também a\nregra que consolida as notas dos avaliadores (avaliação única, ou correção independente\ncom terceiro corretor por discrepância), o passo do lançamento e ao menos uma banca. Os\nitens listam as etapas que reprovam na forma `(etapas: \"A\"; \"B\")` e acumulam entre si e\ncom os demais.",
-        "| Código | Como resolver |\n|---|---|\n| `etapa_com_nota_sem_forma_de_avaliacao` | Declare a forma de avaliação (`OBJETIVA` ou `HUMANA`) da etapa listada. A etapa de nota do ENEM não entra aqui: a nota dela vem do INEP. |\n| `etapa_sem_nota_com_forma_de_avaliacao` | Remova a forma de avaliação e a regra de consolidação da etapa listada, ou faça a etapa ter nota (peso, nota mínima ou regra); nesse caso a forma volta a ser obrigatória. |\n| `etapa_humana_sem_regra_de_consolidacao` | Escolha, no catálogo, a regra de consolidação da etapa listada: avaliação única ou correção independente. |\n| `etapa_humana_sem_passo_do_lancamento` | Declare o passo do lançamento da etapa listada (por exemplo, 0,5), que divide a nota máxima, ou declare uma escala de atendimento: com ela a banca escolhe o nível e não digita a nota, e o passo deixa de ser exigido. |\n| `etapa_humana_sem_banca` | Cadastre ao menos uma banca na etapa listada, que é quem lança as notas. |",
-        "A contradição entre o que a etapa declara sobre a avaliação não chega aqui: é recusada\njá na gravação, também em rascunho, por\n[`forma_de_avaliacao_desconhecida`](/erros/uniplus.selecao.etapa_processo.forma_de_avaliacao_desconhecida),\n[`avaliacao_na_etapa_do_enem`](/erros/uniplus.selecao.etapa_processo.avaliacao_na_etapa_do_enem),\n[`regra_de_consolidacao_fora_da_forma_humana`](/erros/uniplus.selecao.etapa_processo.regra_de_consolidacao_fora_da_forma_humana),\n[`regra_de_consolidacao_invalida`](/erros/uniplus.selecao.etapa_processo.regra_de_consolidacao_invalida) e\n[`passo_na_forma_objetiva`](/erros/uniplus.selecao.etapa_processo.passo_na_forma_objetiva).\nA falta, ao contrário, não impede a gravação em rascunho; só a publicação e a\nretificação a cobram.",
-        "Uma etapa com nota pode se dividir em itens de avaliação (critérios ou blocos), cada um\ncom a sua pontuação máxima, e pode declarar uma escala de atendimento: os níveis (por\nexemplo, \"Atendeu\", \"Atendeu parcialmente\" e \"Não atendeu\") com a fração da pontuação\ndo item que cada um vale. Os dois itens abaixo listam as etapas que reprovam, no mesmo\nformato dos demais.",
-        "| Código | Como resolver |\n|---|---|\n| `etapa_sem_nota_com_itens_de_avaliacao` | Remova os itens de avaliação e a escala de atendimento da etapa listada, ou faça a etapa ter nota (peso, nota mínima ou regra). |\n| `etapa_com_itens_fora_da_nota_maxima` | Ajuste as pontuações dos itens da etapa listada para que a soma seja igual à nota máxima da etapa, ou ajuste a nota máxima. Só é conferido quando a etapa declara a nota máxima: a falta dela tem item próprio. |",
-        "A contradição entre o que a etapa declara sobre os itens e a escala não chega aqui: é\nrecusada já na gravação, também em rascunho, por\n[`itens_na_etapa_do_enem`](/erros/uniplus.selecao.etapa_processo.itens_na_etapa_do_enem),\n[`escala_sem_itens`](/erros/uniplus.selecao.etapa_processo.escala_sem_itens),\n[`escala_na_forma_objetiva`](/erros/uniplus.selecao.etapa_processo.escala_na_forma_objetiva),\n[`passo_com_escala_de_atendimento`](/erros/uniplus.selecao.etapa_processo.passo_com_escala_de_atendimento),\n[`rotulo_invalido`](/erros/uniplus.selecao.item_de_avaliacao.rotulo_invalido),\n[`rotulo_duplicado`](/erros/uniplus.selecao.item_de_avaliacao.rotulo_duplicado),\n[`id_duplicado`](/erros/uniplus.selecao.item_de_avaliacao.id_duplicado),\n[`pontuacao_maxima_invalida`](/erros/uniplus.selecao.item_de_avaliacao.pontuacao_maxima_invalida),\n[`pontuacao_fora_do_passo`](/erros/uniplus.selecao.item_de_avaliacao.pontuacao_fora_do_passo), e,\nna escala, por\n[`rotulo_invalido`](/erros/uniplus.selecao.nivel_de_atendimento.rotulo_invalido),\n[`fracao_invalida`](/erros/uniplus.selecao.nivel_de_atendimento.fracao_invalida),\n[`duplicado`](/erros/uniplus.selecao.nivel_de_atendimento.duplicado) e\n[`sem_nivel_completo`](/erros/uniplus.selecao.nivel_de_atendimento.sem_nivel_completo).",
-        "A **cascata de remanejamento** e a coerência fina das regras de comprovação\ndocumental (condicional vazia que determina resultado, consequência de\nindeferimento coerente com a ação da vaga) têm verificações de conformidade\npróprias, com causas nomeadas específicas — não entram nesta lista, para que\no erro específico de cada uma nunca fique mascarado pelo agregador genérico."
+        "A publicação ou a retificação foi recusada por pendências na configuração. Para cada item pendente das tabelas abaixo, a resposta traz uma recusa no campo do bloco correspondente, com a mensagem “Item de conformidade pendente: ...”.",
+        "A falta de base legal resolvida e o documento exigido sem regra de documento também geram uma recusa por ponto, no campo correspondente. Todas as recusas aparecem na mesma resposta.",
+        "Os itens do checklist que geram este código são:",
+        "| Código | Dimensão | O que confere |\n|---|---|---|\n| `atendimento_especializado_ausente` | `atendimento_especializado` | Atendimento especializado |\n| `distribuicao_vagas_ausente` | `distribuicao_vagas` | Distribuição de vagas |\n| `distribuicao_vagas_oferta_sem_nome` | `distribuicao_vagas` | Nome de cada oferta congelado na distribuição de vagas |\n| `opcoes_de_curso_nao_declaradas` | `distribuicao_vagas` | Número de opções de curso |\n| `opcoes_de_curso_acima_das_ofertas` | `distribuicao_vagas` | A distribuição de vagas tem ao menos tantos cursos quanto o número de opções |\n| `classificacao_ausente` | `classificacao` | Classificação |\n| `taxa_inscricao_nao_declarada` | `taxa_inscricao` | Taxa de inscrição e isenção |\n| `taxa_inscricao_sem_fundamento_de_isencao` | `taxa_inscricao` | Fundamentos de isenção do processo que cobra taxa |\n| `fada_nao_declarado` | `fada` | Fator de Atenuação das Desigualdades de Acesso (FADA): aplica ou não aplica |\n| `fada_dado_de_elegibilidade` | `fada` | Com inscrição própria, o dado booleano que decide quem recebe o acréscimo |\n| `criterios_desempate_ausentes` | `desempate` | Critérios de desempate (inscrição própria) |\n| `etapa_com_nota_sem_nota_maxima` | `etapas` | Nota máxima de cada etapa com nota que não é do ENEM |\n| `etapa_sem_nota_com_escala` | `etapas` | Nota máxima e passo só em etapa com nota |\n| `etapa_do_enem_com_escala` | `etapas` | Etapa de nota do ENEM sem nota máxima nem passo |\n| `nota_minima_da_regra_acima_da_nota_maxima` | `etapas` | Nota mínima da regra de eliminação até a nota máxima da etapa |\n| `etapa_com_nota_sem_forma_de_avaliacao` | `etapas` | Forma de avaliação de cada etapa com nota ou conceito que não é do ENEM |\n| `etapa_sem_nota_com_forma_de_avaliacao` | `etapas` | Forma de avaliação e regra de consolidação só em etapa com nota ou conceito |\n| `etapa_sem_nota_com_itens_de_avaliacao` | `etapas` | Itens de avaliação e escala de atendimento só em etapa com nota |\n| `etapa_com_itens_fora_da_nota_maxima` | `etapas` | Soma das pontuações dos itens igual à nota máxima de cada etapa com itens |\n| `etapa_humana_sem_regra_de_consolidacao` | `etapas` | Regra de consolidação de cada etapa de avaliação humana |\n| `etapa_humana_sem_passo_do_lancamento` | `etapas` | Passo do lançamento de cada etapa de avaliação humana com nota e sem escala de atendimento |\n| `etapa_humana_sem_banca` | `etapas` | Ao menos uma banca em cada etapa de avaliação humana |",
+        "Os itens abaixo só são verificados quando a exigência se aplica:",
+        "| Código | Dimensão | Quando entra |\n|---|---|---|\n| `classificacao_divisor_media_invalido` | `classificacao` | A classificação usa fórmula de média ponderada local (o divisor da média tem de ser maior que zero) |\n| `classificacao_escala_nota_final_nao_declarada` | `classificacao` | A classificação usa fórmula de média ponderada local: escala da nota final |\n| `classificacao_resolucao_peso_area_enem_ausente` | `classificacao` | A média usa os pesos por área do ENEM: resolução com o quadro de pesos congelado |\n| `distribuicao_vagas_oferta_sem_grupo_area_enem` | `distribuicao_vagas` | A média usa os pesos por área do ENEM: grupo de área congelado em toda oferta |\n| `classificacao_grupo_area_enem_da_oferta_fora_do_quadro` | `classificacao` | A média usa os pesos por área do ENEM: o grupo de cada oferta consta no quadro |\n| `classificacao_edicao_enem_nao_declarada` | `classificacao` | Inscrição própria com cálculo local pelos pesos por área do ENEM: edições do ENEM admitidas |",
+        "Nas etapas, a mensagem identifica as etapas pendentes e as que têm declaração recusada. A falta de fases no cronograma tem código próprio."
       ],
       "comoResolver": [
-        "Leia a lista de itens reprovados na mensagem — cada um nomeia a área da\nconfiguração que precisa de ajuste. Corrija cada item e tente a transição de\nnovo; a resposta reflete o estado da configuração no momento da tentativa,\nentão itens já corrigidos deixam de aparecer na próxima resposta.",
-        "Para um diagnóstico mais amplo, consulte\n`GET /api/selecao/processos-seletivos/{id}/conformidade` — além dos mesmos\nitens desta causa, ela também mostra os itens das\noutras verificações estruturais (cascata de remanejamento, cronograma, coerência das\nregras de comprovação documental, referência temporal de dados e regras de\nderivação), que têm causas nomeadas próprias e não aparecem na mensagem desta\nentrada. É a mesma família de predicados, disponível como leitura sem tentar\na transição."
+        "Corrija cada pendência indicada. Na exigência documental ou regra de quantidade mínima que determina o resultado, informe ao menos uma base legal resolvida.",
+        "Para cada documento exigido sem regra, cite-o em uma regra de documento. Se for opcional, declare também na exigência a consequência «Sem efeito no resultado». Depois, tente publicar ou retificar novamente.",
+        "Para consultar as pendências e outras verificações, use `GET /api/selecao/processos-seletivos/{id}/conformidade`."
       ],
       "ondeAparece": [
         "Publicação do processo seletivo",
@@ -25618,12 +25477,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.documento_nao_confirmado",
       "requisitos": [],
       "oQueAconteceu": [
-        "O documento indicado como documento do edital existe e é do processo, mas o envio dele\nainda não foi confirmado. A conferência acontece antes de qualquer gravação e é a mesma\nna publicação e na retificação em ato único; a mensagem de detalhe diz em qual dos dois o documento foi referenciado. A recusa sai\ncom **422**.",
-        "A recusa aponta o campo `documentoEditalId`. Se o tipo do ato também for recusado no mesmo pedido, as duas recusas vêm juntas na resposta, cada uma no seu campo. O código da resposta é o da primeira causa da lista, na ordem dos campos do pedido: as ausências de campo vêm antes da recusa do documento e da do tipo."
+        "O documento indicado como documento do edital ainda não foi aprovado pelo serviço de verificação. Só um arquivo aprovado pode ser usado na publicação ou retificação.",
+        "A resposta aponta o campo `documentoEditalId`. Se o tipo do ato também for recusado, as duas causas aparecem na resposta, cada uma no seu campo."
       ],
       "comoResolver": [
-        "Confirme o envio do documento e repita a operação. Se o envio não chegou a ser concluído, inicie um novo envio como documento do edital, confirme e use o novo identificador.",
-        "Se o documento já está confirmado e o erro persiste, confira se o identificador é o do\ndocumento certo: um identificador que não existe no processo é recusado por outro\ncódigo\n([`documento_nao_encontrado`](/erros/uniplus.selecao.processo_seletivo.documento_nao_encontrado))."
+        "O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Depois da aprovação, repita a operação com o documento aprovado."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -29673,7 +29531,7 @@
       "codigo": "uniplus.validacao.formato",
       "requisitos": [],
       "oQueAconteceu": [
-        "Na validação do pedido, um valor não atende ao formato ou à precisão exigida. Este código aparece em uma entrada de `errors[]` da resposta de [validação](/erros/uniplus.validacao). O campo `field` identifica o campo e `message` descreve a correção necessária."
+        "Na validação do pedido, um valor não atende ao formato ou à precisão exigida, inclusive quando os valores de uma etapa ou de um item não cabem na precisão aceita pelo domínio. Este código aparece em uma entrada de `errors[]` da resposta de [validação](/erros/uniplus.validacao). O campo `field` identifica o campo e `message` descreve a correção necessária."
       ],
       "comoResolver": [
         "Consulte a mensagem da entrada, corrija os dados indicados e envie o pedido novamente."
