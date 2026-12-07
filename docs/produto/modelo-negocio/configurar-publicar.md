@@ -110,6 +110,15 @@ Além do edital de abertura, o administrador publica, pela interface:
 
 Um ato publicado não é apagado nem alterado. A correção é um novo ato, errata ou retificação, que aponta o ato corrigido e o motivo; errata e retificação dividem a mesma cadeia, e cada ato só é corrigido uma vez (`UNI-REQ-0156`). O ato corretor tem a mesma classe de congelamento do corrigido: o edital só se corrige por retificação, com nova versão de configuração, e errata e documento avulso corrigem apenas ato que não congela. A correção de resultado, que não congela configuração, não cria nova versão, e o recurso cabe contra o resultado corrigido, e não contra a errata.
 
+Os seis requisitos a seguir são propostos. A API já permite remover documento ainda não publicado (UNI-REQ-0634) e guarda a ordem e o nome dos anexos (UNI-REQ-0636); as telas desses dois requisitos e os outros quatro requisitos ainda não estão implementados:
+
+- `UNI-REQ-0634`: Remoção do documento do processo ainda não publicado.
+- `UNI-REQ-0635`: Arquivos corrigidos continuam visíveis, com aviso e link para a publicação que corrigiu.
+- `UNI-REQ-0636`: A ordem e o nome dos anexos ficam guardados no rascunho do processo.
+- `UNI-REQ-0637`: A tela mostra a situação de cada documento enviado ao processo.
+- `UNI-REQ-0638`: Não se publica o edital sem ter lido a lista dos anexos.
+- `UNI-REQ-0639`: O resultado preliminar publicado de novo mostra o aviso "substituída por", com link para a nova publicação.
+
 > **Fora do escopo: assinatura digital.** O sistema não exige, não aplica e não verifica assinatura digital nos documentos publicados. O PDF assinado fora do sistema é publicado sem alteração de nenhum byte, e a assinatura continua válida.
 
 ---
@@ -188,6 +197,12 @@ Cada comportamento acima corresponde a um requisito com código estável no acer
 | `UNI-REQ-0154` | Anexos do edital de abertura e do edital de retificação | Formatos, tamanho e herança dos anexos na retificação (seção 4.1). |
 | `UNI-REQ-0155` | Documento avulso do processo seletivo | Aviso, comunicado e errata na linha do tempo do certame (seção 4.1). |
 | `UNI-REQ-0156` | Correção de ato publicado por novo ato | Ato publicado não se altera; a correção é um novo ato, uma vez por ato (seção 4.1). |
+| `UNI-REQ-0634` | Remoção do documento do processo ainda não publicado | Remoção definitiva a pedido (seção 4.1, proposta). |
+| `UNI-REQ-0635` | Arquivos corrigidos continuam visíveis, com aviso e link para a publicação que corrigiu | Exibição dos documentos corrigidos e ligação à correção (seção 4.1, proposta). |
+| `UNI-REQ-0636` | A ordem e o nome dos anexos ficam guardados no rascunho do processo | Arquivos, ordem e nomes guardados para publicação (seção 4.1, proposta). |
+| `UNI-REQ-0637` | A tela mostra a situação de cada documento enviado ao processo | Situação dos documentos ainda não publicados (seção 4.1, proposta). |
+| `UNI-REQ-0638` | Não se publica o edital sem ter lido a lista dos anexos | Publicação impedida enquanto a leitura não termina ou falha (seção 4.1, proposta). |
+| `UNI-REQ-0639` | O resultado preliminar publicado de novo mostra o aviso "substituída por", com link para a nova publicação | Aviso no preliminar substituído por publicação de novo ciclo (seção 4.1, proposta). |
 | `UNI-REQ-0157` | Publicação de resultado declarado no edital | Preliminar e definitivo declarados pela fase e pela etapa (seção 4.1). |
 | `UNI-REQ-0158` | Política de divulgação confirmada na publicação de resultado | Confirmação da política de divulgação antes de publicar (seção 4.1). |
 | `UNI-REQ-0210` | Quem retifica o processo seletivo, até quando e o que o ato de retificação informa | Quem retifica, até quando e o prazo das fases de outras unidades (seção 4.2, proposta). |
