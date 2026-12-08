@@ -2721,7 +2721,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0618',
     titulo: 'Página pública de modelos de documento',
     enunciado:
-      'Qualquer pessoa, sem login, consulta os modelos ativos e vê nome, descrição, tipo de documento e, para cada arquivo, formato, tamanho e link para baixar. Cada formato aparece assim que sua cópia para acesso público termina. A lista não mostra quem cadastrou nem dados internos.',
+      'Qualquer pessoa, sem login, consulta somente os modelos ativos e vê o nome, a descrição, quando houver, e o tipo de documento de cada um, em ordem alfabética por tipo de documento e nome. Cada arquivo disponível tem a própria opção de baixar, identificada pelo formato e acompanhada do tamanho. O modelo com DOCX e PDF mostra os dois, com DOCX primeiro; o modelo com um só formato mostra somente esse. Cada formato aparece assim que sua cópia para acesso público termina. O tamanho aparece em unidade legível, nunca em quantidade de bytes: abaixo de 1 KB, em KB com uma casa decimal, e o valor que arredondaria para zero aparece como «< 0,1 KB». A pessoa busca por nome ou tipo de documento, sem precisar de acentos nem de maiúsculas, e pode limpar a busca. A página informa, também a quem usa leitor de tela, quando está carregando, quando a lista está vazia, quando a busca não tem resultado e quando a consulta falha, caso em que permite tentar novamente. Para quem usa leitor de tela, cada opção de baixar identifica o modelo e o formato, e modelos de mesmo nome se distinguem pelo tipo de documento. A lista não mostra quem cadastrou nem dados internos.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -2733,9 +2733,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sem login, a pessoa vê somente modelos ativos, com os dados e um link por formato já disponível; um formato aparece quando sua cópia termina; a lista não mostra quem cadastrou nem dados internos.',
+      'Lista: dados modelos ativos e inativos, quando a pessoa abre a página sem login, então vê somente os ativos, com nome, descrição, quando houver, e tipo de documento, em ordem alfabética por tipo e nome, sem quem cadastrou nem dados internos. Dois formatos: dado um modelo com DOCX e PDF disponíveis, então vê duas opções de baixar, DOCX primeiro, cada uma com o formato e o tamanho, e cada uma baixa o próprio arquivo. Um formato: dado um modelo com um só arquivo disponível, então vê somente a opção desse formato. Cópia em andamento: dado que a cópia do DOCX terminou e a do PDF não, então vê somente o DOCX; terminada a do PDF, a consulta seguinte mostra os dois. Tamanho: um arquivo menor que 1 KB aparece como, por exemplo, «0,8 KB», o que arredondaria para zero aparece como «< 0,1 KB» e nenhum tamanho aparece em bytes. Busca: quando a pessoa busca por parte do nome ou do tipo, como «declaracao» para «Declaração», então vê somente os modelos correspondentes; ao limpar a busca, volta a ver a lista completa. Situações: durante a consulta, a página informa que está carregando; sem modelos, que a lista está vazia; busca sem correspondência, que não há resultado, com a opção de limpar; falha na consulta, que não foi possível carregar, com a opção de tentar novamente; cada situação é anunciada a quem usa leitor de tela. Identificação: dados dois modelos de mesmo nome e tipos diferentes, quando a pessoa percorre as opções de baixar com leitor de tela, então cada opção informa o modelo, o formato e o tipo que os distingue.',
     verificacao:
-      'Testes planejados da lista pública e das cópias (uniplus-api#3438), da página (uniplus-web#2014) e do acesso público (uniplus-infra#869).',
+      'Testes planejados da lista pública e das cópias (uniplus-api#3438), da página (uniplus-web#2014), da opção de baixar por formato, do tamanho, da busca e das situações da consulta (uniplus-web#2096) e do acesso público (uniplus-infra#869).',
     pagina_developers: '/produto/requisitos/',
     owner: 'Equipe backend; Equipe frontend',
   },
