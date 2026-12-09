@@ -2917,11 +2917,6 @@
       "titulo": "Os formatos aceitos do tipo de documento são obrigatórios"
     },
     {
-      "codigo": "uniplus.configuracao.tipo_documento.formatos_aceitos_tamanho",
-      "status": 422,
-      "titulo": "Tamanho dos formatos aceitos do tipo de documento inválido"
-    },
-    {
       "codigo": "uniplus.configuracao.tipo_documento.hipotese_legal_incompativel_com_classificacao",
       "status": 422,
       "titulo": "A hipótese legal não cabe na classificação de proteção do tipo de documento"
@@ -5790,6 +5785,11 @@
       "codigo": "uniplus.selecao.documento_exigido.fase_nao_pertence_ao_processo",
       "status": 422,
       "titulo": "A fase informada não pertence ao cronograma deste processo"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.formato_do_tipo_fora_do_envio",
+      "status": 422,
+      "titulo": "Formato do tipo de documento não recebido no envio"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.geral_com_condicao",
