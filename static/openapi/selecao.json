@@ -11584,6 +11584,92 @@
         ]
       }
     },
+    "/api/selecao/processos-seletivos/{id}/andamento-fases": {
+      "get": {
+        "tags": [
+          "ProcessoSeletivo"
+        ],
+        "operationId": "ObterAndamentoDasFases",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.andamento-fases-do-processo.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/AndamentoFasesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/produtos-previstos": {
       "get": {
         "tags": [
@@ -12288,7 +12374,7 @@
             }
           },
           "409": {
-            "description": "O rascunho j\u00E1 foi publicado e virou o processo seletivo de mesmo identificador (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado).",
+            "description": "O rascunho j\u00E1 virou processo de mesmo identificador, publicado (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado) ou em rascunho (uniplus.selecao.rascunho_de_processo_seletivo.ja_cadastrado).",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -12414,7 +12500,7 @@
             }
           },
           "409": {
-            "description": "O rascunho j\u00E1 foi publicado e virou o processo seletivo de mesmo identificador (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado).",
+            "description": "O rascunho j\u00E1 virou processo de mesmo identificador, publicado (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado) ou em rascunho (uniplus.selecao.rascunho_de_processo_seletivo.ja_cadastrado).",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -12699,6 +12785,172 @@
         ]
       }
     },
+    "/api/selecao/rascunhos-de-processos-seletivos/{id}/cadastro": {
+      "post": {
+        "tags": [
+          "RascunhoDeProcessoSeletivo"
+        ],
+        "operationId": "CadastrarProcessoDoRascunho",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "Location": {
+                "description": "Endere\u00E7o do processo criado.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessoCadastradoDoRascunhoResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessoCadastradoDoRascunhoResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessoCadastradoDoRascunhoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "O rascunho j\u00E1 virou processo publicado (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado) ou em rascunho (uniplus.selecao.rascunho_de_processo_seletivo.ja_cadastrado), o identificador leg\u00EDvel est\u00E1 em uso ou h\u00E1 conflito de idempot\u00EAncia.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Autenticado, mas sem a autoriza\u00E7\u00E3o exigida pela rota (ex.: a role plataforma-admin).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
     "/api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao": {
       "post": {
         "tags": [
@@ -12808,7 +13060,7 @@
             }
           },
           "409": {
-            "description": "O rascunho j\u00E1 virou processo (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado), o identificador leg\u00EDvel j\u00E1 \u00E9 de outro certame (uniplus.selecao.processo_seletivo.identificador_legivel_em_uso), o objeto j\u00E1 tem ato vivo do tipo ou outra requisi\u00E7\u00E3o com a mesma Idempotency-Key ainda est\u00E1 em processamento.",
+            "description": "O rascunho j\u00E1 virou processo (uniplus.selecao.rascunho_de_processo_seletivo.ja_publicado ou uniplus.selecao.rascunho_de_processo_seletivo.ja_cadastrado), o identificador leg\u00EDvel j\u00E1 \u00E9 de outro certame (uniplus.selecao.processo_seletivo.identificador_legivel_em_uso), o objeto j\u00E1 tem ato vivo do tipo ou outra requisi\u00E7\u00E3o com a mesma Idempotency-Key ainda est\u00E1 em processamento.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -14060,6 +14312,68 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "AndamentoDaFase": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/AndamentoDaFaseCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "AndamentoDaFaseCodigo": {
+        "enum": [
+          "POR_COMECAR",
+          "EM_ANDAMENTO",
+          "CONCLUIDA"
+        ],
+        "type": "string",
+        "description": "- \u0060POR_COMECAR\u0060: Por come\u00E7ar\n- \u0060EM_ANDAMENTO\u0060: Em andamento\n- \u0060CONCLUIDA\u0060: Conclu\u00EDda"
+      },
+      "AndamentoDaFaseDto": {
+        "required": [
+          "chave",
+          "tipoFaseCodigo",
+          "andamento"
+        ],
+        "type": "object",
+        "properties": {
+          "chave": {
+            "type": "string"
+          },
+          "tipoFaseCodigo": {
+            "type": "string"
+          },
+          "andamento": {
+            "$ref": "#/components/schemas/AndamentoDaFase"
+          }
+        }
+      },
+      "AndamentoFasesDto": {
+        "required": [
+          "numeroDaVersao",
+          "fases"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaVersao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AndamentoDaFaseDto"
+            }
           }
         }
       },
@@ -15959,6 +16273,35 @@
           },
           "papel": {
             "description": "Obrigat\u00F3rio; ausente ou desconhecido \u00E9 recusado (422).",
+            "$ref": "#/components/schemas/PapelDaPublicacaoPrevistaCodigo"
+          }
+        }
+      },
+      "CicloNovoNaRetificacaoDto": {
+        "required": [
+          "faseChave",
+          "etapaChave",
+          "atoCodigo",
+          "papel"
+        ],
+        "type": "object",
+        "properties": {
+          "faseChave": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "etapaChave": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "atoCodigo": {
+            "type": "string"
+          },
+          "papel": {
             "$ref": "#/components/schemas/PapelDaPublicacaoPrevistaCodigo"
           }
         }
@@ -29148,6 +29491,18 @@
           }
         }
       },
+      "ProcessoCadastradoDoRascunhoResponse": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "ProcessoDaInscricaoDto": {
         "required": [
           "id",
@@ -29218,6 +29573,7 @@
           "regrasDeComprovacao",
           "referenciaTemporalDados",
           "regrasDerivacao",
+          "derivacoesDaOferta",
           "formularios",
           "opcoesDosDados",
           "configuracaoDivulgacao",
@@ -29394,6 +29750,12 @@
             ]
           },
           "regrasDerivacao": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfiguracaoDerivacaoDto"
+            }
+          },
+          "derivacoesDaOferta": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConfiguracaoDerivacaoDto"
@@ -29595,7 +29957,8 @@
           "publicacoesAnteriores",
           "correcoes",
           "podePublicar",
-          "impedimento"
+          "impedimento",
+          "cicloNovoNaRetificacao"
         ],
         "type": "object",
         "properties": {
@@ -29661,6 +30024,17 @@
               },
               {
                 "$ref": "#/components/schemas/ImpedimentoDoProdutoDto"
+              }
+            ]
+          },
+          "cicloNovoNaRetificacao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Resultado preliminar que aceita novo ciclo de recurso. Para declarar o novo ciclo deste resultado, inclua este objeto como est\u00E1 em ciclosNovos ao retificar. Nulo quando o item n\u00E3o aceita novo ciclo.",
+                "$ref": "#/components/schemas/CicloNovoNaRetificacaoDto"
               }
             ]
           }
