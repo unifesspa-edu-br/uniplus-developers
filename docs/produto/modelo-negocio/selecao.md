@@ -426,7 +426,7 @@ O administrador pode declarar uma consequência para cada exigência documental 
 | Consequência | Efeito |
 |---|---|
 | Eliminação do processo | A pessoa é eliminada após os procedimentos e o resultado definitivo dos recursos cabíveis. |
-| Retirada da modalidade | A pessoa perde a modalidade em questão e continua nas demais modalidades em que concorre segundo a inscrição e na ampla concorrência (Edital 50/2026, itens 9.5, 9.6 e 9.14). A modalidade em questão é a modalidade de vaga que exige a condição não comprovada e em que a pessoa concorre. |
+| Retirada da modalidade | A pessoa perde a modalidade em questão e continua nas demais modalidades em que concorre segundo a inscrição e na ampla concorrência (Edital 50/2026; as modalidades que cada causa retira estão no UNI-REQ-0641). A modalidade em questão é a modalidade de vaga que exige a condição não comprovada e em que a pessoa concorre. |
 | Retirada do acréscimo | A pessoa perde somente o acréscimo do Fator de Atenuação das Desigualdades de Acesso, permanece nas modalidades e não é eliminada por essa perda. Na habilitação, a habilitação é indeferida naquela chamada e a nota sem acréscimo vale a partir da chamada seguinte (UNI-REQ-0496 e UNI-REQ-0498). |
 | Sem efeito no resultado | O que foi exigido continua avaliado e validado pela banca; o não envio, a ausência ou a não aceitação não muda o resultado da pessoa candidata. |
 
