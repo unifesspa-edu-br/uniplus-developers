@@ -3708,7 +3708,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0068',
     titulo: 'Cardinalidade qualificada da exigência documental',
     enunciado:
-      'A exigência deve distinguir apresentação (unidade lógica, multi-arquivo) de arquivo, contando apresentações na quantidade mínima. Para os padrões de distinção, a chave de distinção pertence a um catálogo fechado: chaves de calendário derivável (competência mensal, exercício anual) definem as últimas N identificações das apresentações exigidas regulares até a referência; a chave de ocorrência usa uma lista de identificações das apresentações exigidas esperadas congelada quando a recência precisa ser verificável (por exemplo, os dois últimos comprovantes), ou distinção pura quando não.',
+      'A exigência deve distinguir apresentação (unidade lógica, multi-arquivo) de arquivo, contando apresentações na quantidade mínima. A quantidade de arquivos por apresentação é configurada conforme o UNI-REQ-0666. Para os padrões de distinção, a chave de distinção pertence a um catálogo fechado: chaves de calendário derivável (competência mensal, exercício anual) definem as últimas N identificações das apresentações exigidas regulares até a referência; a chave de ocorrência usa uma lista de identificações das apresentações exigidas esperadas congelada quando a recência precisa ser verificável (por exemplo, os dois últimos comprovantes), ou distinção pura quando não.',
     grupo: 'funcional',
     tipo: 'requisito_funcional',
     nivel: 'requisito',
@@ -12768,6 +12768,28 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'Dado um único histórico enviado pela pessoa candidata que comprova a conclusão do ensino médio, mas não que ele foi cursado integralmente em escola pública, quando as finalidades são julgadas, então a conclusão é aceita e a escola pública não é comprovada; cada resultado é registrado separadamente e somente a consequência da condição não comprovada é aplicada, após os recursos cabíveis. A finalidade comprovada não é recusada pela falta de comprovação da outra, e não se exige outro histórico para os dois julgamentos, com identificação e motivo da finalidade indeferida. No recurso, pode-se enviar documento para a finalidade indeferida sem obrigação; recurso só com argumentos é aceito, e a finalidade deferida não aceita novo envio (UNI-REQ-0353).',
     verificacao: 'Testes automatizados dos julgamentos e consequências independentes com um único histórico (planejado, uniplus-api#3443, uniplus-api#3696, uniplus-api#3715 e uniplus-api#3719); detalhamento da escola pública em uniplus-api#3718.',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0666',
+    titulo: 'Cada documento exigido declara quantos arquivos aceita em cada entrega',
+    enunciado:
+      'Cada exigência de documento define o mínimo e o máximo de arquivos por apresentação. O tipo de documento fornece os dois valores, e a exigência pode substituir o par completo; os valores efetivos e sua origem ficam registrados na versão publicada do processo. Frente e verso formam uma apresentação, e cada ocorrência de uma exigência repetida é contada separadamente. O máximo é conferido ao reservar o envio, contando os arquivos verificados, os em verificação e as reservas de envio ainda válidas (na correção, o conjunto que ficará depois das retiradas propostas, e o arquivo cuja retirada foi proposta continua valendo até o envio da correção), e o mínimo de arquivos verificados ao concluir o formulário ou a correção; uma apresentação abaixo do mínimo não conta. Na retificação, a exigência mantida conserva o par congelado e a exigência nova recebe o par resolvido. Uma exigência já publicada sem o par mantém a regra anterior: sem máximo configurado, uma apresentação conta com ao menos um arquivo verificado. Para todo documento, a pessoa candidata pode baixar cada arquivo e, enquanto o período estiver aberto, excluir e enviar novo arquivo, nas condições de estado do documento e de correção já vigentes (UNI-REQ-0625). Quando houver mais de um arquivo, a tela mostra cada um. Decisão do líder técnico de 13/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0068',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Dado um tipo com mínimo 2 e máximo 3, quando a exigência omite o par, então herda os dois valores e a publicação registra os valores e sua origem; quando a exigência declara outro par, os dois valores declarados são registrados. Dada uma apresentação de frente e verso com mínimo 2, quando os dois arquivos são verificados, então conta como uma apresentação; com apenas um arquivo verificado, não conta ao concluir o formulário ou a correção. Dada uma apresentação no máximo, contando arquivos verificados, em verificação e reservas válidas, quando se reserva outro envio, então ele é recusado; dadas duas reservas simultâneas que disputam o último lugar, então apenas uma é aceita; dada uma apresentação no máximo em que a pessoa candidata, na correção, propõe a retirada de um arquivo, quando reserva o envio do substituto, então a reserva é aceita, e o arquivo anterior continua valendo até o envio da correção; as ocorrências de uma exigência repetida são contadas separadamente. Dada uma exigência já publicada sem o par, quando uma apresentação tem um arquivo verificado, então ela conta sem máximo configurado. Dado um documento com um ou mais arquivos, quando a pessoa candidata o acessa, então pode baixar cada arquivo e, enquanto o período estiver aberto e nas condições de estado e de correção vigentes, excluir e enviar novo arquivo; havendo mais de um, a tela mostra cada arquivo.',
+    verificacao: 'Planejado: uniplus-api#1220 e uniplus-web#545.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
