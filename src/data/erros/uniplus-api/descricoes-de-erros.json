@@ -15693,17 +15693,19 @@
         "UNI-REQ-0407"
       ],
       "oQueAconteceu": [
-        "O sistema confere no Geo, o cadastro de localidades do Uni+, os\nmunicípios e os endereços informados, e não aceita um município ou um\nendereço sem essa conferência. O Geo não respondeu. Este aviso é\ntemporário e não aponta erro nos dados informados.",
+        "O serviço que confere municípios e endereços não respondeu. A conferência\nnão pôde ser concluída. Este aviso é temporário e não aponta erro nos\ndados informados.",
+        "Na análise da retificação a resposta é a mesma do envio: este aviso interrompe a análise e quer dizer que não foi possível conferir, não que o documento esteja errado. Nada é gravado. Tente de novo em alguns minutos.",
         "O que vale depende de onde a conferência foi pedida:",
-        "- **Envio da inscrição:** o envio foi recusado por inteiro e nada desta\n  tentativa foi gravado. No primeiro envio, a inscrição não foi enviada, e o\n  que fica é a última versão salva do rascunho; se você alterou respostas\n  depois do último salvamento e as mandou junto com o pedido de envio,\n  essas alterações não foram gravadas. Na correção de inscrição já\n  enviada, a correção não foi gravada, e a inscrição e o comprovante do\n  envio anterior continuam valendo. Este aviso só é dado quando não há\n  nenhuma outra recusa que o candidato possa corrigir: se houvesse, o\n  envio seria recusado com 422 e a lista dessas recusas.\n- **Publicação e retificação do processo seletivo:** a conferência dos\n  municípios de prova não foi feita, e nada foi gravado.\n- **Salvamento e importação do rascunho da configuração do processo:** o\n  rascunho é salvo. O aviso vem uma só vez, no campo dos municípios de\n  prova (`/provaPresencial/municipios`), no lugar de um aviso por\n  município, e nenhum município fica aprovado por falta de conferência.\n  No painel de conformidade, o item da prova presencial fica pendente."
+        "- **Envio da inscrição:** o envio foi recusado por inteiro e nada desta\n  tentativa foi gravado. No primeiro envio, a inscrição não foi enviada, e o\n  que fica é a última versão salva do rascunho; se você alterou respostas\n  depois do último salvamento e as mandou junto com o pedido de envio,\n  essas alterações não foram gravadas. Na correção de inscrição já\n  enviada, a correção não foi gravada, e a inscrição e o comprovante do\n  envio anterior continuam valendo. Este aviso só é dado quando não há\n  nenhuma outra recusa que o candidato possa corrigir: se houvesse, o\n  envio seria recusado com 422 e a lista dessas recusas.\n- **Publicação, retificação e análise da retificação do processo seletivo:** a conferência dos\n  municípios de prova não foi feita, e nada foi gravado.\n- **Salvamento e importação do rascunho da configuração do processo:** o\n  rascunho é salvo. O aviso vem uma só vez, no campo dos municípios de\n  prova (`/provaPresencial/municipios`), no lugar de um aviso por\n  município, e nenhum município fica aprovado por falta de conferência.\n  No painel de conformidade, o item da prova presencial fica pendente."
       ],
       "comoResolver": [
         "Aguarde alguns minutos e tente de novo. Se for o primeiro envio de\ninscrição, abra o rascunho e confira as respostas que você alterou desde o\núltimo salvamento, refazendo as que faltarem. Se for a correção de uma\ninscrição já enviada, refaça a correção a partir da inscrição como ela\nestá. Em seguida, envie outra vez. Se o prazo de inscrição estiver perto\ndo fim, tente de novo o quanto antes.",
-        "Na configuração do processo seletivo, salve o rascunho outra vez ou\ntente publicar de novo quando o Geo voltar: a conferência dos municípios\nde prova se repete a cada salvamento e na publicação. Se o aviso\npersistir por muito tempo, procure o canal de suporte do processo\nseletivo."
+        "Na configuração do processo seletivo, salve o rascunho outra vez ou\ntente novamente a operação quando o serviço voltar: a conferência dos municípios\nde prova se repete a cada salvamento e nas operações que a exigem. Se o aviso\npersistir por muito tempo, procure o canal de suporte do processo\nseletivo."
       ],
       "ondeAparece": [
         "Envio da inscrição do candidato",
         "Publicação e retificação do processo seletivo",
+        "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Salvamento e importação do rascunho da configuração do processo"
       ]
     },
@@ -24806,6 +24808,7 @@
         "Para quem integra: leia de novo o rascunho (`GET /api/selecao/rascunhos-de-processos-seletivos/{id}`)\npara ver o que mudou. Refaça a alteração sobre esse estado, com `If-Match` igual\nao `ETag` que acabou de ler. Repetir o pedido igual, sem reler, é recusado de\nnovo. Para retificar, exporte a versão atual (`GET /api/selecao/processos-seletivos/{id}/configuracao`) e envie o `ETag` recebido em `If-Match` na retificação. Para publicar, use o `ETag` da leitura do rascunho no pedido de publicação."
       ],
       "ondeAparece": [
+        "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Substituição do rascunho (`PUT /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
@@ -24828,6 +24831,7 @@
         "Para quem integra: envie o `ETag` exatamente como a resposta o devolveu, com as aspas, por\nexemplo `If-Match: \"0193...:3\"`, e repita o pedido. Para ler o `ETag` atual,\nconsulte o rascunho (`GET /api/selecao/rascunhos-de-processos-seletivos/{id}`)\nou a inscrição (`GET /api/selecao/processos-seletivos/{id}/inscricao`). Para retificar, exporte a versão atual (`GET /api/selecao/processos-seletivos/{id}/configuracao`) e envie o `ETag` recebido em `If-Match` na retificação. Para publicar, use o `ETag` da leitura do rascunho no pedido de publicação."
       ],
       "ondeAparece": [
+        "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Substituição do rascunho (`PUT /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
@@ -24852,6 +24856,7 @@
         "Para quem integra: leia o rascunho (`GET /api/selecao/rascunhos-de-processos-seletivos/{id}`),\nguarde o `ETag` da resposta e repita o pedido com `If-Match: <ETag>`. Cada\nalteração aceita devolve um `ETag` novo: use-o no pedido seguinte. Para retificar, exporte a versão atual (`GET /api/selecao/processos-seletivos/{id}/configuracao`) e envie o `ETag` recebido em `If-Match` na retificação. Para publicar, use o `ETag` da leitura do rascunho no pedido de publicação."
       ],
       "ondeAparece": [
+        "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Substituição do rascunho (`PUT /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
@@ -27192,13 +27197,14 @@
       "oQueAconteceu": [
         "O comando pedido exige que o processo seletivo esteja numa situação que ele não\ntem agora. A mesma causa cobre as duas transições do ciclo de vida:",
         "- **Publicar** só é permitido com o processo em **rascunho**. Um processo já\n  publicado, encerrado ou cancelado recusa uma nova publicação.\n- **Retificar** só é permitido com o processo **publicado**. Um processo ainda\n  em rascunho não tem o que retificar.",
-        "O título emitido no corpo de erro (\"Só é possível publicar um processo em\nrascunho\") é fixo por `code` e não muda conforme a transição — mesmo numa\nfalha de retificação, o título é esse. É o campo `detail` que distingue as\nduas: ele sempre inclui a situação atual do processo e a transição que foi de\ndado tentada, e é onde a causa real fica clara."
+        "O título é neutro: \"A situação do processo seletivo não permite esta operação\". Conferir a situação atual do processo: para publicar, ele precisa estar em rascunho; para retificar, precisa estar publicado."
       ],
       "comoResolver": [
         "Confirme a situação atual do processo (`GET /api/selecao/processos-seletivos/{id}`)\nantes de tentar a transição:",
         "- Para publicar, o processo precisa estar em rascunho — sem publicação\n  anterior.\n- Para retificar, o processo precisa já estar publicado — a retificação altera\n  uma configuração que já existe, não substitui um rascunho."
       ],
       "ondeAparece": [
+        "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Publicação do processo seletivo",
         "Retificação em ato único"
       ]
@@ -28791,11 +28797,25 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças de prazos e inclusão e retirada de exigência de documento em fase não concluída.",
+        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, inclusão e retirada de exigência de documento em fase não concluída, inclusão de fases e etapas novas ao fim com seus motivos de decisão, inclusão de bancas novas em fases não concluídas e a declaração da manifestação de interesse quando o processo ainda não a previa.",
         "A recusa é **422** e aponta, no campo, o lugar do documento que foi alterado. Se houver mais de uma alteração recusada, as causas são devolvidas juntas."
       ],
       "comoResolver": [
-        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas, e as regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências."
+        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas, e as regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências. A reserva por número da chamada e a retirada de fases, etapas ou motivos já publicados ainda não são aceitas."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.banca_nova_em_fase_concluida",
+      "requisitos": [
+        "UNI-REQ-0106",
+        "UNI-REQ-0211"
+      ],
+      "oQueAconteceu": [
+        "O documento inclui uma banca nova em uma fase já concluída, diretamente na fase ou em uma etapa dela.",
+        "A recusa é **422** e aponta a banca no documento, em `/cronograma/fases/N/bancasRequeridas/M` ou `/etapas/N/bancas/M`, em que N é a posição da fase ou da etapa enviada e M é a posição da banca."
+      ],
+      "comoResolver": [
+        "Inclua a banca somente em uma fase que ainda não foi concluída."
       ]
     },
     {
@@ -28890,6 +28910,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.retificacao.etapa_nova_em_fase_iniciada",
+      "requisitos": [
+        "UNI-REQ-0106",
+        "UNI-REQ-0211"
+      ],
+      "oQueAconteceu": [
+        "O documento enviado inclui uma etapa nova em uma fase que já foi concluída ou está em andamento. Uma etapa nova só pode ser incluída em uma fase que ainda não começou ou em uma fase incluída no mesmo envio.",
+        "A recusa é **422** e aponta a fase da etapa no documento, em `/etapas/N/faseCodigo`, em que N é a posição da etapa enviada."
+      ],
+      "comoResolver": [
+        "Inclua a etapa em uma fase que ainda não começou ou em uma fase nova do mesmo envio."
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.retificacao.fase_concluida_alterada",
       "requisitos": [
         "UNI-REQ-0106",
@@ -28901,6 +28935,20 @@
       ],
       "comoResolver": [
         "Mantenha o prazo e as exigências de documento da fase concluída como estão na versão publicada."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.fase_nova_ja_iniciada",
+      "requisitos": [
+        "UNI-REQ-0106",
+        "UNI-REQ-0211"
+      ],
+      "oQueAconteceu": [
+        "O documento enviado inclui uma fase nova cujo início não é posterior ao momento do envio. A fase incluída precisa ser futura.",
+        "A recusa é **422** e aponta o início da fase nova no documento, em `/cronograma/fases/N/inicio`, em que N é a posição da fase enviada."
+      ],
+      "comoResolver": [
+        "Informe para a fase nova um início depois do momento da retificação. Se a fase já deveria estar em andamento, ela não pode ser incluída por retificação."
       ]
     },
     {
