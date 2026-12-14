@@ -12794,4 +12794,26 @@ export const requisitosMvpSelecao: Requisito[] = [
     owner: 'Equipe backend; Equipe frontend',
   },
 
+  {
+    requisito_id: 'UNI-REQ-0667',
+    titulo: 'O formulário de habilitação coleta e valida o e-mail Google para a banca por videoconferência',
+    enunciado:
+      'A sala da banca de heteroidentificação por videoconferência no Google Meet é restrita: só entram as pessoas convidadas. O formulário de habilitação coleta, em campo próprio, o e-mail da conta Google para o convite; ele pode ser igual ao e-mail de contato da inscrição. Quem não tem conta Google deve criar uma. O item aparece e é obrigatório somente para a pessoa candidata que passa por banca de heteroidentificação com sessão por videoconferência, conforme a condição configurada no próprio item do formulário (a mesma das exigências das fotos da heteroidentificação), sem regra fixa no código. Antes de concluir o envio, a pessoa candidata confirma o endereço com um código enviado a ele; o convite só é enviado ao endereço validado. O endereço informado só pode ser alterado e enviado enquanto o prazo de alteração dos dados do formulário estiver aberto, e o endereço novo também precisa ser confirmado. Depois do prazo, vale o endereço enviado; se a pessoa candidata usar outra conta para a entrevista, não entra na sala restrita, perde a entrevista e fica com falta registrada. O endereço é dado pessoal: fica guardado de forma protegida e não aparece em logs, diagnósticos nem mensagens de erro. Decisão do líder técnico de 14/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0552',
+    modulo: 'Seleção',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Dada Helena Bianca Sueli Rezende sujeita à banca de heteroidentificação por videoconferência conforme a condição configurada, quando abre a habilitação, então vê o campo obrigatório de e-mail Google, em campo próprio, que pode ter o mesmo endereço do e-mail de contato; dada uma pessoa candidata que não atende à condição, quando abre o formulário, então o campo não aparece nem é obrigatório. Dado um e-mail Google informado por Helena, quando ela tenta concluir sem confirmar o código enviado ao endereço, então o envio não é concluído nem o convite é enviado; quando confirma o código, então pode concluir e o convite é enviado somente ao endereço validado. Dada a sala restrita, quando alguém sem convite tenta entrar, então não entra. Dado o prazo de alteração aberto, quando Helena troca o e-mail, então deve confirmar o novo endereço antes de concluir o envio e o convite só vai ao endereço validado; encerrado o prazo, a alteração do endereço não é aceita e vale o endereço enviado; se Helena usar outra conta para a entrevista, não entra na sala, perde a entrevista e fica com falta registrada. O endereço fica protegido e não aparece em logs, diagnósticos nem mensagens de erro.',
+    verificacao: 'Planejado: issue a abrir para a validação do e-mail por código; uniplus-api#3714 (sessão e falta).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+
 ];
