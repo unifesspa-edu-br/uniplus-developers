@@ -4709,7 +4709,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0241',
     titulo: 'Assinatura fora do sistema segue a ordem e o documento publicado é o emitido',
     enunciado:
-      'Enquanto a assinatura for fora do sistema, o responsável baixa o documento emitido, coleta as assinaturas no gov.br na ordem definida e envia o arquivo assinado. Nos itens cujo documento é gerado pelo sistema, o documento publicado precisa ser o da emissão mais recente da lista fechada, e os assinantes do ato são os gravados nela. Os demais itens continuam publicados com o PDF enviado pelo administrador. Com a integração ao gov.br, o sistema seguirá a mesma ordem.',
+      'Enquanto a assinatura for fora do sistema, o responsável baixa o documento emitido, coleta as assinaturas na ordem definida, pelo gov.br ou com certificado ICP-Brasil, e envia o arquivo assinado. Nos itens cujo documento é gerado pelo sistema, o documento publicado precisa ser o da emissão mais recente da lista fechada, e os assinantes do ato são os gravados nela. Os demais itens continuam publicados com o PDF enviado pelo administrador. Com a integração ao gov.br, o sistema seguirá a mesma ordem.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -4721,9 +4721,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A publicação sem emissão e a de emissão substituída são recusadas, e a correção do ato exige nova emissão; a tela mostra os assinantes da emissão em modo leitura. A forma de conferir que o arquivo enviado veio da emissão depende do teste com assinaturas gov.br em sequência; se o teste não comprovar uma conferência segura, este requisito é revisto antes de ser implementado. Nesta etapa, o sistema não confere quantas pessoas assinaram: isso é responsabilidade de quem coleta.',
+      'A publicação sem emissão e a de emissão substituída são recusadas, e a correção do ato exige nova emissão; a tela mostra os assinantes da emissão em modo leitura. O sistema confere que o arquivo enviado contém, intacto, o documento emitido, com as assinaturas acrescentadas ao final, e confere todas as assinaturas declaradas para a fase, na ordem declarada: cada uma íntegra, com certificado do gov.br ou da ICP-Brasil, e da pessoa declarada naquela posição, pelo CPF do certificado. Falta de assinatura, ordem diferente, assinatura de outra pessoa ou certificado que não seja do gov.br nem da ICP-Brasil recusam o arquivo. Do certificado, o sistema lê só o CPF, compara e descarta, sem guardar nem registrar; os demais dados pessoais do certificado não são lidos. Decisões do líder técnico de 14/12/2026, depois de conferir arquivos reais com uma e com três assinaturas.',
     verificacao:
-      'Prova de conceito com duas assinaturas gov.br em sequência e testes automatizados das recusas de publicação (planejado, api#3110 e api#3326).',
+      'Prova com arquivos reais de uma e de três assinaturas em sequência, inclusive ICP-Brasil (feita em 14/12/2026), e testes automatizados das recusas de publicação e da conferência de cada assinatura (planejado, api#3110, api#3113 e api#3326).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
