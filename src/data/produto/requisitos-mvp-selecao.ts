@@ -7122,7 +7122,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0246',
     titulo: 'O tipo de etapa admite ao menos um caráter',
     enunciado:
-      'O tipo de etapa deve admitir compor a nota final, eliminar candidato, ou os dois. O tipo que declara não admitir nenhum dos dois é recusado, porque toda etapa de um processo seletivo tem um caráter e nenhum sobraria para escolher. Um quarto caráter, «Conferência», confere o que a pessoa candidata enviou e pode pedir correção, sem pontuar nem eliminar; ele é próprio do tipo de etapa da pré-análise documental (UNI-REQ-0642), e a recusa acima, que protege os caracteres que pontuam ou eliminam, não o alcança. Decisão do líder técnico de 12/12/2026.',
+      'O tipo de etapa deve admitir ao menos um de três caracteres: compor a nota final, eliminar candidato ou conferir o que a pessoa candidata enviou. O tipo pode admitir um deles, dois ou os três, e a indicação de cada um é editada no cadastro de tipos de etapa. O tipo que não admite nenhum dos três é recusado, porque toda etapa de um processo seletivo tem um caráter e nenhum sobraria para escolher. O caráter «Conferência» confere o que a pessoa candidata enviou e pede o reenvio do que estiver errado, sem pontuar nem eliminar; é o caráter da pré-análise documental (UNI-REQ-0642). Um tipo pode admitir só a conferência, sem admitir pontuação nem eliminação. Decisão do líder técnico de 12/12/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7134,9 +7134,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
-      'Declarar que o tipo não compõe a nota final e não elimina candidato é recusado com uniplus.configuracao.tipo_etapa.sem_carater_admitido (422), na criação e na atualização; declarar só um dos dois, ou os dois, é aceito. O caráter Conferência é aceito no cadastro de tipos de etapa e na cópia congelada, e a etapa desse caráter não pontua nem elimina.',
+      'Declarar que o tipo não compõe a nota final, não elimina candidato e não admite conferência é recusado com uniplus.configuracao.tipo_etapa.sem_carater_admitido (422), na criação e na atualização; declarar só um dos três, dois deles ou os três é aceito, inclusive admitir só a conferência. A indicação «Admitir conferência» existe no cadastro de tipos de etapa, vale também na cópia congelada no edital, e a etapa desse caráter não pontua nem elimina.',
     verificacao:
-      'Testes automatizados de domínio dos quatro pares de declarações (planejados, api#3329). Caráter Conferência: planejado, uniplus-api#3701.',
+      'Testes automatizados de domínio das combinações das três indicações (planejados, api#3329). Caráter Conferência: planejado, uniplus-api#3701. Caixa «Admitir conferência» no cadastro de tipos de etapa: uniplus-web#2328.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
