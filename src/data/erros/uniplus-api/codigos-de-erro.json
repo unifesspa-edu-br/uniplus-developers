@@ -2667,6 +2667,11 @@
       "titulo": "Tamanho da fase típica do tipo de banca inválido"
     },
     {
+      "codigo": "uniplus.configuracao.tipo_banca.marca_incompativel_com_conferencia",
+      "status": 422,
+      "titulo": "Uma opção da banca não é permitida para conferência"
+    },
+    {
       "codigo": "uniplus.configuracao.tipo_banca.nao_encontrado",
       "status": 404,
       "titulo": "Tipo de banca não encontrado"
@@ -4537,6 +4542,11 @@
       "titulo": "A banca que julga recurso não define candidatos atendidos"
     },
     {
+      "codigo": "uniplus.selecao.banca.competencias_sobrepostas",
+      "status": 422,
+      "titulo": "Duas bancas atendem a mesma modalidade"
+    },
+    {
       "codigo": "uniplus.selecao.banca.consequencia_da_ausencia_invalida",
       "status": 422,
       "titulo": "A consequência da ausência não é uma opção conhecida"
@@ -4582,6 +4592,16 @@
       "titulo": "O recurso admite instância superior, e nem a etapa nem a fase preveem banca que o julgue em 2ª instância"
     },
     {
+      "codigo": "uniplus.selecao.banca.faixa_de_integrantes_invalida",
+      "status": 422,
+      "titulo": "Faixa de integrantes inválida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.faixa_exige_ato_individual_sem_votacao",
+      "status": 422,
+      "titulo": "A banca não admite faixa de integrantes"
+    },
+    {
       "codigo": "uniplus.selecao.banca.fase_com_banca_da_segunda_instancia_sem_recurso_para_julgar",
       "status": 422,
       "titulo": "A fase prevê banca que julga o recurso em 2ª instância, e não há recurso para ela julgar"
@@ -4597,6 +4617,16 @@
       "titulo": "O recurso admite instância superior, e a fase não prevê banca que o julgue em 2ª instância"
     },
     {
+      "codigo": "uniplus.selecao.banca.forma_da_sessao_incoerente",
+      "status": 422,
+      "titulo": "O local ou endereço da sessão não corresponde à forma escolhida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.forma_de_atribuicao_invalida",
+      "status": 422,
+      "titulo": "A forma de distribuir os cadastros não é reconhecida"
+    },
+    {
       "codigo": "uniplus.selecao.banca.id_duplicado",
       "status": 422,
       "titulo": "Duas bancas da mesma fase ou etapa têm o mesmo identificador"
@@ -4607,14 +4637,49 @@
       "titulo": "A banca declara menos integrantes que o mínimo exigido"
     },
     {
+      "codigo": "uniplus.selecao.banca.integrantes_exatos_com_faixa",
+      "status": 422,
+      "titulo": "A quantidade de integrantes foi informada de duas maneiras"
+    },
+    {
       "codigo": "uniplus.selecao.banca.integrantes_invalidos",
       "status": 422,
       "titulo": "A banca deve ter ao menos um integrante"
     },
     {
+      "codigo": "uniplus.selecao.banca.liberacao_da_declaracao_incoerente",
+      "status": 422,
+      "titulo": "Não foi possível definir quando liberar a declaração"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.limite_de_cadastros_invalido",
+      "status": 422,
+      "titulo": "Limite de cadastros inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_desconhecida",
+      "status": 422,
+      "titulo": "Modalidade da convocação desconhecida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_repetida",
+      "status": 422,
+      "titulo": "Modalidade da convocação repetida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_sem_atendimento",
+      "status": 422,
+      "titulo": "Modalidade sem banca responsável"
+    },
+    {
       "codigo": "uniplus.selecao.banca.modo_de_deliberacao_invalido",
       "status": 422,
       "titulo": "O modo de deliberação deve ser colegiada com votação ou ato individual"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.papel_incompativel_com_etapa_de_conferencia",
+      "status": 422,
+      "titulo": "O tipo de banca não pode ficar na etapa de conferência"
     },
     {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
@@ -5759,17 +5824,12 @@
     {
       "codigo": "uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado",
       "status": 422,
-      "titulo": "O dado citado na condição de aplicação da exigência não é conhecido no formulário que a entrega"
+      "titulo": "O dado citado na condição não é conhecido no ponto em que ela é usada"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.dado_de_membro_fora_da_repeticao",
       "status": 422,
       "titulo": "O campo de grupo repetível só é citado pela exigência que repete por esse grupo"
-    },
-    {
-      "codigo": "uniplus.selecao.documento_exigido.dado_resolvido_em_fase_posterior",
-      "status": 422,
-      "titulo": "O documento é exigido por um dado que só se conhece numa fase posterior"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.dados_comprovados_invalidos",
@@ -5800,11 +5860,6 @@
       "codigo": "uniplus.selecao.documento_exigido.geral_com_condicao",
       "status": 422,
       "titulo": "A exigência geral não pode ter condição de aplicação ativa"
-    },
-    {
-      "codigo": "uniplus.selecao.documento_exigido.ponto_resolucao_fora_do_cronograma",
-      "status": 422,
-      "titulo": "A fase em que o dado citado na condição de aplicação é conhecido não pertence ao cronograma deste processo"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.tamanho_maximo_bytes_invalido",
@@ -5922,6 +5977,11 @@
       "titulo": "Caráter da etapa é obrigatório (classificatória, eliminatória ou ambas)"
     },
     {
+      "codigo": "uniplus.selecao.etapa_processo.conferencia_com_datas",
+      "status": 422,
+      "titulo": "A etapa de conferência tem datas próprias"
+    },
+    {
       "codigo": "uniplus.selecao.etapa_processo.correcao_independente_com_menos_de_dois_corretores",
       "status": 422,
       "titulo": "O tipo da etapa exige correção independente, e a regra de consolidação congelada tem menos de dois corretores distintos"
@@ -6020,6 +6080,11 @@
       "codigo": "uniplus.selecao.etapa_processo.peso_sem_carater_que_pontua",
       "status": 422,
       "titulo": "Peso só se aplica a etapa cujo caráter compõe a nota final"
+    },
+    {
+      "codigo": "uniplus.selecao.etapa_processo.produtoras_de_dados_simultaneas",
+      "status": 422,
+      "titulo": "Foram informadas duas origens para os dados da conferência"
     },
     {
       "codigo": "uniplus.selecao.etapa_processo.recurso_duplicado_na_etapa",
@@ -6967,11 +7032,6 @@
       "titulo": "O processo não escolheu este motivo nesta fase ou etapa"
     },
     {
-      "codigo": "uniplus.selecao.motivo_de_decisao.retirada_apos_publicacao",
-      "status": 422,
-      "titulo": "Motivo publicado não é retirado do processo"
-    },
-    {
       "codigo": "uniplus.selecao.motivo_de_decisao.sentido_nao_admitido",
       "status": 422,
       "titulo": "O tipo não admite motivo neste sentido"
@@ -7467,6 +7527,11 @@
       "titulo": "Dado citado em condição do processo não encontrado no catálogo de dados do candidato"
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.dado_conhecido_em_fase_posterior",
+      "status": 422,
+      "titulo": "A condição cita um dado que só fica conhecido numa fase posterior"
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.dado_de_selecao_sem_origem_de_valores",
       "status": 422,
       "titulo": "Dado de seleção sem origem conhecida de valores selecionáveis"
@@ -7645,6 +7710,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.fase_com_preliminar_sem_definitivo",
       "status": 422,
       "titulo": "A fase publica resultado preliminar sem o definitivo do mesmo tipo de ato"
+    },
+    {
+      "codigo": "uniplus.selecao.processo_seletivo.fase_do_dado_fora_do_cronograma",
+      "status": 422,
+      "titulo": "A fase em que o dado da condição fica conhecido não está no cronograma deste processo"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.fase_que_coleta_inscricao_sem_janela",
@@ -7942,6 +8012,11 @@
       "titulo": "A mesma modalidade foi copiada com regras de aplicabilidade diferentes em ofertas do processo"
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.regra_de_divisao_de_votos_invalida",
+      "status": 422,
+      "titulo": "Regra de divisão de votos inválida"
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.regra_de_modalidade_cita_dado_nao_coletado",
       "status": 422,
       "titulo": "A regra de aplicabilidade de uma modalidade ofertada cita um dado que o processo não coleta nem deriva"
@@ -8052,6 +8127,11 @@
       "titulo": "Versão do processo seletivo não encontrada"
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.vinculo_de_pre_analise_incoerente",
+      "status": 422,
+      "titulo": "A ligação entre a análise e a conferência precisa ser corrigida"
+    },
+    {
       "codigo": "uniplus.selecao.produto_da_etapa.ato_nao_encontrado_no_catalogo",
       "status": 422,
       "titulo": "O tipo de ato declarado pela etapa não tem versão vigente no catálogo de Publicações"
@@ -8122,6 +8202,11 @@
       "titulo": "Município de prova não informado"
     },
     {
+      "codigo": "uniplus.selecao.publicacao_prevista.banca_fora_do_contexto",
+      "status": 422,
+      "titulo": "A banca não pode publicar este resultado"
+    },
+    {
       "codigo": "uniplus.selecao.rascunho_de_processo_seletivo.conteudo_do_documento_ausente",
       "status": 422,
       "titulo": "O documento do rascunho veio sem conteúdo"
@@ -8150,6 +8235,11 @@
       "codigo": "uniplus.selecao.rascunho_de_processo_seletivo.unidade_fora_da_permissao",
       "status": 403,
       "titulo": "Sem permissão para configurar processos na unidade informada"
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.forma_de_abertura_desconhecida",
+      "status": 422,
+      "titulo": "A forma de abertura do recurso não é aceita"
     },
     {
       "codigo": "uniplus.selecao.recurso_da_etapa.alvo_do_procedimento_de_recurso_inexistente",
@@ -8504,7 +8594,7 @@
     {
       "codigo": "uniplus.selecao.retificacao.alteracao_ainda_nao_aceita",
       "status": 422,
-      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, exigências de documento, fases e etapas novas com seus motivos, bancas novas e manifestação de interesse"
+      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, exigências de documento, fases e etapas novas com seus motivos, motivos em fase ou etapa cuja avaliação não começou, bancas novas e manifestação de interesse"
     },
     {
       "codigo": "uniplus.selecao.retificacao.banca_nova_em_fase_concluida",
@@ -8544,7 +8634,12 @@
     {
       "codigo": "uniplus.selecao.retificacao.fase_concluida_alterada",
       "status": 422,
-      "titulo": "A fase concluída não pode ter o prazo ou as exigências de documento alterados"
+      "titulo": "Esta alteração não é aceita numa fase concluída"
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.fase_em_andamento_alterada",
+      "status": 422,
+      "titulo": "Esta configuração não muda numa fase que já começou"
     },
     {
       "codigo": "uniplus.selecao.retificacao.fase_nova_ja_iniciada",

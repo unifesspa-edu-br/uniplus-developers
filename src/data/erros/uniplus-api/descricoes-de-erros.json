@@ -8514,6 +8514,21 @@
       ]
     },
     {
+      "codigo": "uniplus.configuracao.tipo_banca.marca_incompativel_com_conferencia",
+      "requisitos": [
+        "UNI-REQ-0139"
+      ],
+      "oQueAconteceu": [
+        "Uma opção incompatível com o papel de conferência foi ligada: «Exige duas ou mais bancas» ou «Encerra o recurso na 1ª instância»."
+      ],
+      "comoResolver": [
+        "Desligue as opções «Exige duas ou mais bancas» e «Encerra o recurso na 1ª instância»."
+      ],
+      "ondeAparece": [
+        "- Criação de um tipo de banca\n- Atualização de um tipo de banca"
+      ]
+    },
+    {
       "codigo": "uniplus.configuracao.tipo_banca.nao_encontrado",
       "requisitos": [],
       "oQueAconteceu": [
@@ -14819,6 +14834,27 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.competencias_sobrepostas",
+      "requisitos": [
+        "UNI-REQ-0470",
+        "UNI-REQ-0474",
+        "UNI-REQ-0476"
+      ],
+      "oQueAconteceu": [
+        "Duas bancas do mesmo tipo e do mesmo lugar (fase ou etapa) atendem algumas modalidades da convocação em comum, mas não atendem o mesmo conjunto. Bancas com o mesmo conjunto julgam em paralelo; bancas sem modalidade em comum julgam públicos diferentes. A banca sem lista de modalidades atende todas. A recusa aponta a posição da lista de modalidades posterior que conflita e cita as modalidades em comum."
+      ],
+      "comoResolver": [
+        "Para bancas do mesmo tipo e lugar, use conjuntos iguais ou sem modalidades em comum."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração",
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.consequencia_da_ausencia_invalida",
       "requisitos": [],
       "oQueAconteceu": [
@@ -14975,6 +15011,40 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.faixa_de_integrantes_invalida",
+      "requisitos": [
+        "UNI-REQ-0275",
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "Os limites da faixa de integrantes são inválidos."
+      ],
+      "comoResolver": [
+        "Informe limites positivos, com o mínimo menor ou igual ao máximo."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.faixa_exige_ato_individual_sem_votacao",
+      "requisitos": [
+        "UNI-REQ-0275",
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "A composição declara faixa para banca que não atua por ato individual sem votação."
+      ],
+      "comoResolver": [
+        "A faixa só é aceita em ato individual sem votação, inclusive no recurso."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.fase_com_banca_da_segunda_instancia_sem_recurso_para_julgar",
       "requisitos": [
         "UNI-REQ-0454",
@@ -15034,6 +15104,33 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.forma_da_sessao_incoerente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O local ou o endereço da sessão não corresponde à forma escolhida. Para sessão presencial, informe só o local; para videoconferência, informe só o endereço institucional de acesso."
+      ],
+      "comoResolver": [
+        "Informe apenas o local para sessão presencial ou apenas o endereço institucional HTTPS para videoconferência."
+      ],
+      "ondeAparece": [
+        "Configuração de bancas da fase ou da etapa."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.forma_de_atribuicao_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A forma de distribuir os cadastros entre os avaliadores não é reconhecida."
+      ],
+      "comoResolver": [
+        "Use automática, manual ou escolha pelo avaliador."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.id_duplicado",
       "requisitos": [
         "UNI-REQ-0470"
@@ -15074,6 +15171,23 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.integrantes_exatos_com_faixa",
+      "requisitos": [
+        "UNI-REQ-0275",
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "A quantidade de integrantes da banca foi informada de duas maneiras: número exato e faixa."
+      ],
+      "comoResolver": [
+        "Declare o número exato de titulares ou a faixa de integrantes."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.integrantes_invalidos",
       "requisitos": [
         "UNI-REQ-0275",
@@ -15089,6 +15203,90 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.liberacao_da_declaracao_incoerente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Não foi possível definir quando liberar a declaração: a data de liberação não foi informada, não está em UTC ou veio com outra forma de liberação."
+      ],
+      "comoResolver": [
+        "Informe uma data de liberação."
+      ],
+      "ondeAparece": [
+        "Configuração de bancas da fase ou da etapa."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.limite_de_cadastros_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O limite de cadastros por avaliador é inválido."
+      ],
+      "comoResolver": [
+        "Informe um número inteiro de cadastros por avaliador maior que zero."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_desconhecida",
+      "requisitos": [
+        "UNI-REQ-0470",
+        "UNI-REQ-0474"
+      ],
+      "oQueAconteceu": [
+        "A banca declara uma modalidade da convocação que não existe no cadastro ou está desativada. A mensagem cita a banca e o código recebido; só as comparações de competência que dependem desse código ficam suspensas."
+      ],
+      "comoResolver": [
+        "Selecione um código de modalidade do catálogo."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_repetida",
+      "requisitos": [
+        "UNI-REQ-0470",
+        "UNI-REQ-0474"
+      ],
+      "oQueAconteceu": [
+        "A mesma modalidade da convocação aparece mais de uma vez na lista de uma banca. A recusa aponta a posição de cada repetição."
+      ],
+      "comoResolver": [
+        "Declare cada modalidade uma única vez nesta lista."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_sem_atendimento",
+      "requisitos": [
+        "UNI-REQ-0470",
+        "UNI-REQ-0474",
+        "UNI-REQ-0476"
+      ],
+      "oQueAconteceu": [
+        "O processo oferece uma modalidade da convocação que nenhuma banca do grupo atende, embora outras bancas do mesmo tipo e lugar declarem modalidades. A conferência fica pendente quando alguma banca da lista foi recusada, porque ela ainda pode atender a modalidade."
+      ],
+      "comoResolver": [
+        "Inclua uma banca para cada modalidade do público sujeito a esta conferência ou análise."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração",
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
       ]
     },
     {
@@ -15109,6 +15307,23 @@
       ],
       "ondeAparece": [
         "- Definição do cronograma de fases do processo seletivo\n- Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.papel_incompativel_com_etapa_de_conferencia",
+      "requisitos": [
+        "UNI-REQ-0139"
+      ],
+      "oQueAconteceu": [
+        "A etapa é de conferência ou pré-análise, mas uma banca informada nela tem um tipo destinado a outra função."
+      ],
+      "comoResolver": [
+        "Na etapa de conferência, use somente um tipo de banca que confira os documentos e peça o reenvio quando necessário. Se essa não for a função da banca, mude o caráter da etapa ou coloque a banca na etapa adequada."
+      ],
+      "ondeAparece": [
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração",
+        "Retificação em ato único"
       ]
     },
     {
@@ -15228,16 +15443,13 @@
         "UNI-REQ-0476"
       ],
       "oQueAconteceu": [
-        "O cadastro de tipos de banca diz, para alguns tipos, que o tipo exige duas ou\nmais bancas na fase ou na etapa em que é usado (UNI-REQ-0476). O edital usa um\ndesses tipos e prevê só uma banca dele. A publicação é recusada.",
-        "Há dois casos:",
-        "- **Falta no lugar.** A fase ou a etapa tem uma única banca do tipo. A mensagem\n  cita a fase pelo nome, ou a etapa pela posição, e a banca pelo nome do tipo\n  e pelo número dela, por exemplo \"Banca de heteroidentificação 1\".\n- **Falta no grupo (só na fase).** As bancas do tipo atendem candidatos\n  diferentes, isto é, cada uma declara as suas categorias de documento\n  (UNI-REQ-0470), e um dos grupos de candidatos atendidos fica com uma banca só.\n  Nesse caso a exigência vale para cada grupo, e não para a fase inteira.",
-        "A característica \"exige duas ou mais bancas\" é do cadastro do tipo e fica\nregistrada no processo quando a banca é criada. Mudar o cadastro depois não\naltera uma banca que já está configurada: a regra olha o que foi registrado em\ncada banca, e a recusa cita a primeira banca que traz a exigência. A conferência\nconta todas as bancas do mesmo tipo.",
-        "A conferência é de completude: o rascunho é salvo com uma banca só, e a recusa\nvem na publicação e na retificação em ato único. A recusa vem como o código\ndesta página no corpo da resposta, e não na lista `errors[]`. O campo apontado é\n`fases[i].bancasRequeridas[p]` na fase e `etapas[i].bancas[p]` na etapa, com a\nidentificação da banca para a tela ligar a recusa à banca certa."
+        "O tipo da banca exige duas ou mais bancas na mesma fase ou etapa para cada competência. Na fase, a competência também depende das categorias de documento atendidas; na fase e na etapa, depende do conjunto de modalidades da convocação.",
+        "A exigência é a registrada na cópia do tipo de cada banca. Outra banca da mesma competência conta mesmo que sua cópia não traga a exigência. Uma lista de modalidades omitida atende todas; uma lista vazia não atende nenhuma.",
+        "O rascunho pode permanecer incompleto. Na publicação ou na retificação, a resposta informa a banca e seu campo em `errors[]`, inclusive quando essa é a única causa com campo."
       ],
       "comoResolver": [
-        "Acrescente outra banca do mesmo tipo ao lugar. Quando a falta é no grupo,\nacrescente a banca com as mesmas categorias de documento do grupo, para que as\nduas atendam os mesmos candidatos e julguem em paralelo.",
-        "Exemplo: o edital do \"PSR 2027\" prevê só a \"Banca de heteroidentificação 1\". A\npublicação é aceita depois que a \"Banca de heteroidentificação 2\" é acrescentada.",
-        "O painel de conformidade aponta a pendência antes da publicação, no item\n`cronograma_tipo_de_banca_com_o_minimo_de_bancas`."
+        "Acrescente outra banca do mesmo tipo que atenda as mesmas modalidades e, na fase, as mesmas categorias de documento.",
+        "Consulte o item `cronograma_tipo_de_banca_com_o_minimo_de_bancas` no painel de conformidade."
       ],
       "ondeAparece": [
         "- Publicação inicial do processo seletivo\n- Retificação em ato único"
@@ -18984,11 +19196,11 @@
         "UNI-REQ-0423"
       ],
       "oQueAconteceu": [
-        "Um campo do documento cita a chave local de uma parte (por exemplo, a fase ou a etapa de um motivo de decisão) e nenhuma parte do documento tem essa chave. A causa aponta o campo que cita a chave, e é esse campo que diz de qual parte se trata. A mensagem não repete o valor digitado. O código é o mesmo para todas as partes do documento. O campo que cita a chave é a `faseChave` ou a `etapaChave` do motivo de decisão, da exigência de documento, da etapa, da data de referência, do critério de desempate e da regra de eliminação; a `exigenciaChave` da regra de comprovação; o `itemChave` do alvo do procedimento de recurso; e a `primeiraFaseDepoisDaImportacaoChave` da importação do resultado.",
+        "Um campo do documento cita a chave local de uma parte (por exemplo, a fase ou a etapa de um motivo de decisão) e nenhuma parte do documento tem essa chave. A causa aponta o campo que cita a chave, e é esse campo que diz de qual parte se trata. Para uma banca citada na publicação prevista, a mensagem apresenta o nome-chave informado. O código é o mesmo para todas as partes do documento. O campo que cita a chave é a `faseChave` ou a `etapaChave` do motivo de decisão, da exigência de documento, da etapa, da data de referência, do critério de desempate e da regra de eliminação; a `exigenciaChave` da regra de comprovação; o `itemChave` do alvo do procedimento de recurso; e a `primeiraFaseDepoisDaImportacaoChave` da importação do resultado.",
         "A causa não impede salvar o rascunho: aparece no diagnóstico da resposta de criação e de substituição, e a publicação e a retificação a recusam."
       ],
       "comoResolver": [
-        "Cite a chave de uma parte que exista no documento ou inclua a parte que falta."
+        "Escolha uma parte declarada, corrija o nome-chave ou inclua a parte que falta."
       ],
       "ondeAparece": [
         "Criação de rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos`)",
@@ -19374,11 +19586,10 @@
         "UNI-REQ-0144"
       ],
       "oQueAconteceu": [
-        "A condição de aplicação de um documento exigido só pode citar dado que o candidato já informou no formulário que entrega o documento, ou num formulário obrigatório respondido antes dele. A condição da exigência apontada cita um dado que esse formulário não conhece: o dado é coletado por outro formulário que o candidato não responde antes, ou pela mesma fase mas por formulário que não alcança este. O mesmo vale para o dado calculado a partir de outros que o processo não coleta e para o dado que reúne as respostas de um grupo cujo campo não é campo de grupo do processo.",
-        "Na publicação e na retificação, a recusa aponta a exigência, a alternativa e a condição pelo campo `/documentosExigidos/exigencias/e/condicoes/c/k/codigoDoDado`, uma por ocorrência do dado, sem repetir o dado nem o valor de nenhuma resposta. A conferência vem depois da que verifica se o processo coleta ou calcula o dado."
+        "A condição cita um dado que o formulário, a fase ou a etapa em que ela é usada ainda não conhece."
       ],
       "comoResolver": [
-        "Troque a condição por um dado conhecido no formulário da exigência, ou passe o documento para o formulário que coleta o dado, ou faça o formulário que coleta o dado ser obrigatório e respondido antes. Depois repita a operação."
+        "Cite um dado conhecido nesse ponto, ou mova a condição para uma fase ou etapa posterior à que fornece o dado."
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo",
@@ -19397,26 +19608,6 @@
       ],
       "comoResolver": [
         "Vincule a exigência ao grupo repetível do campo, retire a repetição por grupo e cite outro dado, ou troque a condição por um dado coletado fora de grupo. Depois repita a operação."
-      ],
-      "ondeAparece": [
-        "Definição de documentos exigidos do processo seletivo",
-        "Aplicação de modelo de formulário",
-        "Publicação inicial do processo seletivo",
-        "Retificação em ato único"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_exigido.dado_resolvido_em_fase_posterior",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "Nenhum documento é pedido antes de o dado de que ele depende ser conhecido. A exigência\ndepende de um dado que só passa a ser conhecido numa fase com ordem posterior à da fase em que\no documento é exigido. O dado pode vir da condição do documento ou de um campo do grupo\nrepetível pelo qual a exigência se repete; no segundo caso, a condição do documento não é a\ncausa. A mensagem de detalhe nomeia o dado e a fase dele, com a ordem de cada fase.",
-        "O dado é conhecido na mais tardia entre: a fase em que o catálogo de dados o situa, a fase do\nformulário que o coleta e, para o dado derivado por regra, as fases dos dados de que ele\ndepende. Para o campo de grupo repetível, vale a fase do formulário que coleta o grupo.",
-        "A ordem das fases é a **ordem derivada do cronograma**: a posição de cada fase na\nlista, somada à escolha \"no mesmo momento da anterior\" (UNI-REQ-0485), que faz duas\nfases ocuparem o mesmo momento. Uma fase que acontece no mesmo momento da fase da\nexigência não é posterior a ela, então não causa esta recusa. Por isso, o pedido de\nisenção ordenado antes da inscrição só pode exigir documento por um dado coletado\nna inscrição se o edital deixar as duas no mesmo momento: a inscrição, e cada fase\nque ficar entre ela e a isenção, precisam estar marcadas com \"no mesmo momento da\nanterior\". Sem isso, a inscrição vem depois e a recusa sai. A mensagem da resposta diz: \"O dado '*código do dado*' só é conhecido na fase '*nome da\nfase*' (ordem N), posterior à fase em que o documento é exigido (ordem M).\" Vale na gravação,\nna publicação e na retificação.",
-        "A conferência acontece na definição dos documentos exigidos, na aplicação de um modelo de\nformulário e, com o catálogo de dados, na publicação e na retificação em ato único. Ela vem depois de\n[`ponto_resolucao_fora_do_cronograma`](/erros/uniplus.selecao.documento_exigido.ponto_resolucao_fora_do_cronograma)\ne antes de\n[`dado_de_formulario_nao_alcancado`](/erros/uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado)."
-      ],
-      "comoResolver": [
-        "Conforme a origem do dado:",
-        "- se ele está numa condição do documento, passe a exigência para uma fase em que o dado já seja\n  conhecido, ou troque a condição por um dado conhecido até a fase do documento;\n- se é de campo de um grupo repetível, trocar a condição não resolve: passe a exigência para\n  uma fase em que o grupo já seja conhecido, vincule-a a um grupo coletado até a fase dela ou\n  retire a repetição por grupo."
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo",
@@ -19552,27 +19743,6 @@
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.documento_exigido.ponto_resolucao_fora_do_cronograma",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "O catálogo de dados situa cada dado numa fase em que ele passa a ser conhecido (o ponto de\nresolução). Há um dado cuja fase não está no cronograma deste\nprocesso, e o sistema não consegue dizer quando o dado é conhecido nem se ele já o é na fase\ndo documento.",
-        "O erro aparece em dois grupos de operações:",
-        "- na definição dos documentos exigidos e na aplicação de um modelo de formulário, a conferência\n  das condições de cada exigência lê o catálogo de dados;\n- na publicação e na retificação em ato único, a\n  conferência dos dados das condições repete essa leitura com o catálogo. Nelas, o mesmo erro\n  também aparece quando o dado que decide quem recebe o acréscimo do Fator de Atenuação das Desigualdades de Acesso (FADA) é conhecido numa fase\n  que o cronograma não tem.",
-        "Quando a fase do dado está no cronograma, a conferência segue para os erros\n[`dado_resolvido_em_fase_posterior`](/erros/uniplus.selecao.documento_exigido.dado_resolvido_em_fase_posterior)\ne\n[`dado_de_formulario_nao_alcancado`](/erros/uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado)."
-      ],
-      "comoResolver": [
-        "A mensagem de detalhe diz: \"O dado '*código do dado*' resolve na fase '*código da fase*', que não\npertence ao cronograma deste processo.\" Ela nomeia o dado e a fase em que o catálogo o situa. Em qualquer caso, incluir\nessa fase no cronograma do processo resolve. A outra saída depende da causa:",
-        "- dado citado na condição de um documento exigido: troque a condição por um dado conhecido numa\n  fase que o processo tem;\n- dado que decide quem recebe o acréscimo do Fator de Atenuação das Desigualdades de Acesso (FADA) (só nos congelamentos): trocar a condição de\n  qualquer exigência não resolve; troque o dado de elegibilidade na configuração do Fator de Atenuação das Desigualdades de Acesso (FADA) do processo.",
-        "Depois, repita a operação."
-      ],
-      "ondeAparece": [
-        "Definição de documentos exigidos do processo seletivo",
-        "Aplicação de modelo de formulário",
-        "Publicação inicial do processo seletivo",
-        "Retificação em ato único"
       ]
     },
     {
@@ -19944,7 +20114,7 @@
         "A conferência é uma passada própria, depois da conferência da forma de todas as\netapas e antes de qualquer alteração no processo, e acumula as recusas de todas as\netapas no array `errors[]`. Só é feita para a etapa nova, para a que troca de tipo\ne para a que muda de caráter: a etapa que mantém o tipo e o caráter não é\nreavaliada. Se o tipo foi desativado depois que a etapa o escolheu e o vínculo se\nmantém, a conferência usa o que o tipo admitia quando a etapa o escolheu; com tipo\nque não existe ou não está ativo e vínculo novo, a recusa é outra\n([`tipo_etapa_nao_encontrado_ou_inativo`](/erros/uniplus.selecao.processo_seletivo.tipo_etapa_nao_encontrado_ou_inativo))."
       ],
       "comoResolver": [
-        "Mude o caráter para um que o tipo admite, ou escolha outro tipo de etapa que\nadmita pontuar ou eliminar conforme a etapa precisa. Se o tipo deveria admitir o\ncaráter, o ajuste é no cadastro de tipos de etapa, feito por quem o gere."
+        "Mude o caráter para um que o tipo admite, ou escolha outro tipo de etapa que\nadmita pontuar, eliminar ou realizar conferência conforme a etapa precisa. Se o tipo deveria admitir o\ncaráter, o ajuste é no cadastro de tipos de etapa, feito por quem o gere."
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
@@ -19964,6 +20134,19 @@
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.etapa_processo.conferencia_com_datas",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A etapa de conferência declarou início ou fim próprios. O prazo vem dos formulários cujos dados ela confere."
+      ],
+      "comoResolver": [
+        "Retire as datas da etapa."
+      ],
+      "ondeAparece": [
+        "Declaração da etapa de conferência."
       ]
     },
     {
@@ -20303,6 +20486,20 @@
       ],
       "ondeAparece": [
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.etapa_processo.produtoras_de_dados_simultaneas",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Foram informadas duas origens para os dados da etapa de conferência: uma fase e uma etapa ao mesmo tempo. Os dados conferidos têm uma única origem."
+      ],
+      "comoResolver": [
+        "Indique a fase produtora ou a etapa produtora."
+      ],
+      "ondeAparece": [
+        "Definição de etapas do processo seletivo",
+        "Salvamento e importação do documento de configuração (diagnóstico do rascunho)"
       ]
     },
     {
@@ -23250,7 +23447,7 @@
         "UNI-REQ-0285"
       ],
       "oQueAconteceu": [
-        "Depois da publicação, o motivo novo só entra antes do início da avaliação daquela decisão (UNI-REQ-0124 e UNI-REQ-0285). A avaliação começa no que vier primeiro: o início do período da fase em que a decisão é avaliada, ou de uma etapa dela, no cronograma, ou o primeiro registro de decisão daquele tipo. É a mesma regra de fase iniciada do UNI-REQ-0333. O pedido de `PUT /api/selecao/processos-seletivos/{id}/motivos-de-decisao/{motivoId}` chegou depois desse instante, que conta como já começado. A recusa sai com **422**, e o `detail` diz o tipo da decisão."
+        "Depois da publicação, o motivo novo só entra antes do início da avaliação daquela decisão (UNI-REQ-0124 e UNI-REQ-0285). A avaliação começa no que vier primeiro: o início do período da fase em que a decisão é avaliada, ou de uma etapa dela, no cronograma, ou o primeiro registro de decisão daquele tipo. É a mesma regra de fase iniciada do UNI-REQ-0333. O pedido de `PUT /api/selecao/processos-seletivos/{id}/motivos-de-decisao/{motivoId}`, ou a retificação que inclui ou retira o motivo, chegou depois desse instante, que conta como já começado. A recusa sai com **422**, e o `detail` diz o tipo da decisão."
       ],
       "comoResolver": [
         "A avaliação já em curso usa só os motivos publicados. Se falta motivo para um caso, a decisão usa o motivo mais próximo da lista, com a justificativa explicando o caso (UNI-REQ-0286)."
@@ -23267,11 +23464,11 @@
       ],
       "oQueAconteceu": [
         "Na isenção da taxa, cada fase ou etapa que declara essa decisão precisa ter, para cada fundamento habilitado quando há cobrança, pelo menos um motivo favorável e um desfavorável escolhidos nela. A falta aparece no ponteiro `/motivosDeDecisao`, com uma entrada para cada combinação de fase ou etapa, fundamento e sentido que falta (UNI-REQ-0123).",
-        "Na homologação das inscrições, cada condição da regra de uma fase que declara essa decisão precisa informar o código de um motivo desfavorável desse tipo escolhido na própria fase. A falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao/alternativas/a/condicoes/c/motivoDesfavoravelCodigo`, com uma entrada para cada condição descoberta, mesmo que várias apontem para o mesmo código.",
+        "Na homologação das inscrições, o deferimento exige ao menos um motivo favorável desse tipo escolhido na própria fase; a falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao`. Cada condição da regra de uma fase que declara essa decisão precisa informar o código de um motivo desfavorável desse tipo escolhido na própria fase. A falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao/alternativas/a/condicoes/c/motivoDesfavoravelCodigo`, com uma entrada para cada condição descoberta, mesmo que várias apontem para o mesmo código.",
         "A cobertura é conferida antes de congelar a configuração, na publicação e na retificação em ato único. As faltas são reunidas com as demais pendências da conferência; a recusa sai com **422**. O painel de conformidade também indica cobertura pendente."
       ],
       "comoResolver": [
-        "Para a isenção, escolha na fase ou etapa indicada um motivo do tipo `ISENCAO_DA_TAXA` para cada fundamento e sentido que faltam. Para a homologação, informe em cada condição o código de um motivo desfavorável do tipo de homologação escolhido na mesma fase. Se necessário, peça a quem mantém o cadastro que crie o motivo e escolha-o no rascunho.",
+        "Para a isenção, escolha na fase ou etapa indicada um motivo do tipo `ISENCAO_DA_TAXA` para cada fundamento e sentido que faltam. Para a homologação, escolha ao menos um motivo favorável na fase e informe em cada condição o código de um motivo desfavorável do tipo de homologação escolhido na mesma fase. Se necessário, peça a quem mantém o cadastro que crie o motivo e escolha-o no rascunho.",
         "Para escolher o motivo, use `PUT /api/selecao/processos-seletivos/{id}/fases/{tipoFaseOrigemId}/motivos-de-decisao/{motivoId}` ou, para a isenção em uma etapa, `PUT /api/selecao/processos-seletivos/{id}/etapas/{etapaId}/motivos-de-decisao/{motivoId}`. Corrija as demais pendências e tente publicar ou retificar novamente."
       ],
       "ondeAparece": [
@@ -23580,22 +23777,6 @@
       ],
       "ondeAparece": [
         "Retirada de motivo do processo"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.motivo_de_decisao.retirada_apos_publicacao",
-      "requisitos": [
-        "UNI-REQ-0124"
-      ],
-      "oQueAconteceu": [
-        "Em processo publicado, o conjunto de motivos só cresce (UNI-REQ-0124). A\nconferência recusa o documento novo que deixa de trazer, em `motivos`, um motivo\nque já consta do edital publicado. A recusa sai com **422**, e a mensagem diz o\ncódigo do motivo.",
-        "A regra que a conferência aplica: em processo publicado o conjunto de motivos só\ncresce, e cada inclusão exige justificativa. A retirada de motivo, pelas rotas de\nretirada do processo, só vale enquanto o processo está em rascunho."
-      ],
-      "comoResolver": [
-        "Hoje não há o que corrigir, porque nenhuma operação chega a esta recusa. Pela\nregra, o motivo publicado permanece no processo. Se ele não deve mais ser usado\nem processos novos, peça a desativação no cadastro: o processo publicado\ncontinua com ele (UNI-REQ-0122)."
-      ],
-      "ondeAparece": [
-        "Retificação em ato único"
       ]
     },
     {
@@ -25290,6 +25471,25 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.dado_conhecido_em_fase_posterior",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Um dado necessário à condição ou à repetição por grupo só fica conhecido depois da fase de uso. Isso pode ocorrer em uma exigência de documento ou em um item da lista de conferência da banca. A mensagem identifica o nome-chave do dado e as fases envolvidas.",
+        "A fase em que o dado fica conhecido é a mais tardia entre a fase indicada no catálogo, a fase do formulário que o coleta e as fases dos dados necessários ao seu cálculo. Para um campo de grupo repetível, considera-se a fase do formulário que coleta o grupo.",
+        "A ordem considera a posição no cronograma e a opção de ocorrer no mesmo momento da fase anterior (UNI-REQ-0485). Fases no mesmo momento não são posteriores entre si. Por exemplo, uma fase de isenção anterior à inscrição só pode usar um dado coletado na inscrição quando ambas e as fases intermediárias ocorrerem no mesmo momento.",
+        "A conferência ocorre depois de [fase_do_dado_fora_do_cronograma](/erros/uniplus.selecao.processo_seletivo.fase_do_dado_fora_do_cronograma) e antes de [dado_de_formulario_nao_alcancado](/erros/uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado). O dado de elegibilidade ao FADA também é conferido quanto à presença de sua fase no cronograma; a ausência produz o primeiro desses erros."
+      ],
+      "comoResolver": [
+        "Escolha um dado conhecido até a fase de uso ou passe o uso para uma fase em que ele já seja conhecido. Na repetição por grupo, vincule um grupo conhecido até essa fase ou retire a repetição. Depois, repita a operação."
+      ],
+      "ondeAparece": [
+        "Definição de exigências do processo seletivo",
+        "Aplicação de modelo de formulário",
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.dado_de_selecao_sem_origem_de_valores",
       "requisitos": [],
       "oQueAconteceu": [
@@ -25869,6 +26069,24 @@
         "Acrescente aos produtos da fase o resultado definitivo do mesmo tipo de ato do preliminar, com o papel definitivo. Se o edital não quer ciclo de recurso para aquela matéria, retire o resultado preliminar. O painel de conformidade mostra esta pendência antes da publicação, no item `cronograma_conclusao_do_ciclo_recursal`. Para a etapa, a recusa equivalente é [etapa com preliminar sem definitivo](/erros/uniplus.selecao.processo_seletivo.etapa_com_preliminar_sem_definitivo)."
       ],
       "ondeAparece": [
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.processo_seletivo.fase_do_dado_fora_do_cronograma",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O catálogo situa um dado em uma fase que não está no cronograma do processo. Assim, não é possível determinar quando ele fica conhecido. A mensagem identifica o nome-chave do dado e a fase informada.",
+        "A conferência alcança a condição de exigência de documento, a repetição por grupo e a condição de item da lista de conferência da banca. Também alcança o dado que decide a elegibilidade ao Fator de Atenuação das Desigualdades de Acesso (FADA), durante a publicação ou a retificação.",
+        "Quando a fase está no cronograma, a conferência pode apontar [dado_conhecido_em_fase_posterior](/erros/uniplus.selecao.processo_seletivo.dado_conhecido_em_fase_posterior) ou [dado_de_formulario_nao_alcancado](/erros/uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado)."
+      ],
+      "comoResolver": [
+        "Inclua a fase indicada no cronograma ou escolha outro dado conhecido em uma fase já presente. Para a repetição por grupo, também é possível usar um grupo coletado em fase presente ou retirar a repetição. Para o FADA, confira o dado de elegibilidade na configuração do processo. Depois, repita a operação."
+      ],
+      "ondeAparece": [
+        "Definição de exigências do processo seletivo",
+        "Aplicação de modelo de formulário",
         "Publicação inicial do processo seletivo",
         "Retificação em ato único"
       ]
@@ -26890,6 +27108,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.regra_de_divisao_de_votos_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A regra de divisão de votos declarada na etapa é desconhecida."
+      ],
+      "comoResolver": [
+        "Selecione uma regra que resolva a divisão a favor da pessoa candidata: Resultado favorável à pessoa candidata. Para a etapa seguir o comportamento anterior, retire a declaração."
+      ],
+      "ondeAparece": [
+        "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.regra_de_modalidade_cita_dado_nao_coletado",
       "requisitos": [],
       "oQueAconteceu": [
@@ -27281,6 +27512,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.vinculo_de_pre_analise_incoerente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A fase, a etapa ou o formulário ligado à pré-análise não existe no processo, não combina com a ligação (por exemplo, a análise aponta para uma etapa que não é de conferência) ou depende de si mesmo."
+      ],
+      "comoResolver": [
+        "Vincule a análise a uma etapa de conferência e os formulários à produtora correspondente, sem referências circulares."
+      ],
+      "ondeAparece": [
+        "Publicação da configuração do processo seletivo",
+        "Salvamento e importação do documento de configuração (diagnóstico do rascunho)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.produto_da_etapa.ato_nao_encontrado_no_catalogo",
       "requisitos": [
         "UNI-REQ-0546"
@@ -27513,6 +27758,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.publicacao_prevista.banca_fora_do_contexto",
+      "requisitos": [
+        "UNI-REQ-0157",
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "A banca indicada não pode publicar o resultado neste contexto."
+      ],
+      "comoResolver": [
+        "Indique uma banca responsável pela matéria e alcançada pelo item previsto."
+      ],
+      "ondeAparece": [
+        "Configuração de publicações previstas da fase ou da etapa."
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.rascunho_de_processo_seletivo.conteudo_do_documento_ausente",
       "requisitos": [
         "UNI-REQ-0416"
@@ -27584,6 +27845,22 @@
       "ondeAparece": [
         "Criação (`POST /api/selecao/rascunhos-de-processos-seletivos`)",
         "Substituição (`PUT /api/selecao/rascunhos-de-processos-seletivos/{id}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.forma_de_abertura_desconhecida",
+      "requisitos": [
+        "UNI-REQ-0660"
+      ],
+      "oQueAconteceu": [
+        "A forma de abertura declarada no recurso da fase ou da etapa é desconhecida."
+      ],
+      "comoResolver": [
+        "Selecione uma forma de abertura reconhecida: Resultado preliminar consolidado. Para o recurso seguir a forma anterior, retire a declaração."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma (`PUT /api/selecao/processos-seletivos/{id}/cronograma-fases`)",
+        "Definição de etapas do processo seletivo"
       ]
     },
     {
@@ -28798,11 +29075,11 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, inclusão e retirada de exigência de documento em fase não concluída, inclusão de fases e etapas novas ao fim com seus motivos de decisão, inclusão de bancas novas em fases não concluídas e a declaração da manifestação de interesse quando o processo ainda não a previa.",
+        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, inclusão e retirada de exigência de documento em fase não concluída, inclusão de fases e etapas novas ao fim com seus motivos de decisão, inclusão e retirada de motivos de decisão em fase ou etapa cuja avaliação ainda não começou, inclusão de bancas novas em fases não concluídas e a declaração da manifestação de interesse quando o processo ainda não a previa.",
         "A recusa é **422** e aponta, no campo, o lugar do documento que foi alterado. Se houver mais de uma alteração recusada, as causas são devolvidas juntas."
       ],
       "comoResolver": [
-        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas, e as regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências. A reserva por número da chamada e a retirada de fases, etapas ou motivos já publicados ainda não são aceitas."
+        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas, e as regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências. A reserva por número da chamada e a retirada de fases ou etapas já publicadas ainda não são aceitas."
       ]
     },
     {
@@ -28931,11 +29208,24 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "O documento enviado muda o prazo ou inclui, retira ou altera uma exigência de documento de uma fase concluída.",
-        "A recusa é **422** e aponta o prazo ou a exigência no documento."
+        "A fase já foi concluída e a alteração indicada não é aceita nela."
       ],
       "comoResolver": [
-        "Mantenha o prazo e as exigências de documento da fase concluída como estão na versão publicada."
+        "Mantenha o valor atual da fase."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.fase_em_andamento_alterada",
+      "requisitos": [
+        "UNI-REQ-0106",
+        "UNI-REQ-0211"
+      ],
+      "oQueAconteceu": [
+        "O documento enviado altera uma configuração que não pode mudar em uma fase que já começou.",
+        "A recusa é **422** e aponta a configuração alterada no documento da retificação."
+      ],
+      "comoResolver": [
+        "Mantenha a configuração apontada como está na versão publicada."
       ]
     },
     {
