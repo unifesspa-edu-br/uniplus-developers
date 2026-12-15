@@ -12688,7 +12688,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0662',
     titulo: 'A unidade agenda a sessão da banca por chamada, avisa a pessoa convocada e registra a presença',
     enunciado:
-      'A unidade responsável pela fase agenda a sessão de cada banca por chamada, com data, hora e participantes; a pessoa convocada recebe o aviso e consulta, na Área do Candidato, só o local ou o link da própria sessão, com data e hora; a presidência, ou pessoa autorizada, registra a presença, e a lista de frequência fica guardada. A sessão que decide não pode ser agendada antes do dia permitido (UNI-REQ-0550), e o convite de uma chamada é inacessível em outra. Alterar o local ou o endereço de acesso da sessão não exige motivo; registra o valor anterior, o autor e o instante e avisa as pessoas convocadas. O link restrito anterior é registrado cifrado. Trocar entre presencial e videoconferência exige configuração publicada (uniplus-api#3714). A consequência da ausência é a declarada no edital (UNI-REQ-0501). O Uni+ oferece os meios, e não decide a forma (UNI-REQ-0661). A sessão se liga à agenda da chamada (UNI-REQ-0344). Dado pessoal: o link e o horário são só da pessoa convocada e dos participantes; nenhuma mensagem, erro ou registro técnico traz o link em claro nem dado de outra pessoa. Decisão do líder técnico de 12/12/2026.',
+      'A unidade responsável pela fase agenda a sessão de cada banca por chamada, com data, hora e participantes; a pessoa convocada recebe o aviso e consulta, na Área do Candidato, só o local ou o link da própria sessão, com data e hora; a presidência, ou pessoa autorizada, registra a presença, e a lista de frequência fica guardada. A sessão que decide não pode ser agendada antes do dia permitido (UNI-REQ-0550), e o convite de uma chamada é inacessível em outra. Alterar o local ou o endereço de acesso da sessão não exige motivo; registra o valor anterior, o autor e o instante e avisa as pessoas convocadas. O link restrito anterior é registrado cifrado. Trocar entre presencial e videoconferência exige configuração publicada (uniplus-api#3714). O aviso por e-mail do Uni+ à pessoa candidata traz a data, o horário, as orientações para a entrevista e o link para a tela da área da pessoa candidata onde ela vê a agenda e o link da sala; o link da sala não vai no e-mail do Uni+ e fica só no convite do Google e nessa tela, e o reagendamento da sessão envia novo e-mail com a data e o horário atuais. A sala da sessão por videoconferência é a do UNI-REQ-0669. A consequência da ausência é a declarada no edital (UNI-REQ-0501). O Uni+ oferece os meios, e não decide a forma (UNI-REQ-0661). A sessão se liga à agenda da chamada (UNI-REQ-0344). Dado pessoal: o link e o horário são só da pessoa convocada e dos participantes; nenhuma mensagem, erro ou registro técnico traz o link em claro nem dado de outra pessoa. Decisão do líder técnico de 12/12/2026, e de 14/12/2026 quanto ao e-mail.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -12700,8 +12700,8 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A sessão é agendada por chamada e banca; a pessoa convocada vê só a própria sessão; sessão que decide antes do dia permitido é recusada; o convite de outra chamada é inacessível; alterar o local ou o endereço de acesso dispensa motivo, registra o valor anterior, o autor e o instante e gera aviso; o link restrito, inclusive o valor anterior, fica cifrado por cifra de campo e só é aberto com autorização; trocar entre presencial e videoconferência exige configuração publicada; a presença fica guardada. Dada uma sessão por videoconferência para Bruno Vasconcelos Machado, quando ele abre a habilitação, então vê a data, a hora e o link da sessão dele e mais ninguém vê o link; dado o período de envio em andamento, quando a unidade agenda uma sessão que decide, então é recusada.',
-    verificacao: 'Testes automatizados do agendamento, do aviso, da consulta restrita e da frequência (planejado, uniplus-api#3714 e uniplus-api#2249); das telas (planejado, uniplus-web#2293 e uniplus-web#2294).',
+      'A sessão é agendada por chamada e banca; a pessoa convocada vê só a própria sessão; sessão que decide antes do dia permitido é recusada; o convite de outra chamada é inacessível; alterar o local ou o endereço de acesso dispensa motivo, registra o valor anterior, o autor e o instante e gera aviso; o link restrito, inclusive o valor anterior, fica cifrado por cifra de campo e só é aberto com autorização; trocar entre presencial e videoconferência exige configuração publicada; a presença fica guardada; o e-mail do aviso traz data, horário, orientações e o link da tela da agenda, nunca o link da sala, e o reagendamento envia novo e-mail sem duplicar o anterior. Dada uma sessão por videoconferência para Bruno Vasconcelos Machado, quando ele abre a habilitação, então vê a data, a hora e o link da sessão dele e mais ninguém vê o link; dado o período de envio em andamento, quando a unidade agenda uma sessão que decide, então é recusada.',
+    verificacao: 'Testes automatizados do agendamento, do aviso, da consulta restrita e da frequência (planejado, uniplus-api#3714 e uniplus-api#2249); das telas (planejado, uniplus-web#2293 e uniplus-web#2294); do e-mail do aviso sem o link da sala (planejado, uniplus-api#3714).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -12836,6 +12836,94 @@ export const requisitosMvpSelecao: Requisito[] = [
     verificacao: 'Planejado: issue da API do cadastro de listas de conferência e da cópia para a banca (filha de uniplus-api#3696); uniplus-web#2299 (copiar do cadastro e editar a cópia na banca) e issue da web da tela do cadastro.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0669',
+    titulo: 'A sessão por videoconferência acontece numa sala individual restrita do Meet, criada pelo Uni+ e gravada',
+    enunciado:
+      'Quando a banca declara a sessão por videoconferência (UNI-REQ-0661) e a unidade agenda a sessão (UNI-REQ-0662), o Uni+ cria, no Google Meet da Unifesspa, uma sala individual para cada pessoa candidata, sem ninguém criá-la à mão. A sala é criada pela API do Google, por uma conta de serviço com delegação em todo o domínio, que age como uma conta própria do Workspace da Unifesspa, sem poder de administrador e sem chave de acesso guardada. A sala é restrita: só entram as pessoas convidadas, que são a pessoa candidata e a banca; quem abre o link sem ter sido convidado não entra. Para a pessoa candidata que passa por banca de heteroidentificação com sessão por videoconferência, conforme a condição configurada, o convite parte só do endereço Gmail confirmado, nos termos do UNI-REQ-0667; essa exigência vale só nesse alcance e não se estende a toda sessão por videoconferência. O Uni+ liga a gravação automática da sala, e o Google envia o convite. Dado pessoal: o nome e o endereço Gmail são compartilhados com o Google só para o convite; a imagem e a voz gravadas são dado pessoal e, na heteroidentificação, sensível; o endereço, o link da sala e a gravação não aparecem em mensagens, erros ou registros técnicos. A permissão de agendar a sessão na unidade responsável pela fase recusa, antes de qualquer leitura, só a operação de agendamento; a pessoa candidata e a banca continuam com acesso autorizado à própria sessão e ao link dela. Decisão do líder técnico de 14/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0662',
+    modulo: 'Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Agendar a sessão por videoconferência cria uma sala própria para cada pessoa candidata, pela API do Google, por conta de serviço com delegação que age como conta própria sem poder de administrador e sem chave guardada; a sala é restrita aos convidados, e quem não foi convidado não entra; o Uni+ liga a gravação automática da sala; onde vale o UNI-REQ-0667, só o endereço Gmail confirmado recebe o convite; quem não tem a permissão de agendar é recusado na operação de agendamento antes de qualquer leitura, enquanto a pessoa candidata e a banca continuam com acesso à própria sessão e ao link; nenhum registro técnico traz o endereço nem o link. Dada Helena Bianca Sueli Rezende, com o endereço Gmail confirmado, quando a unidade agenda a sessão dela, então é criada uma sala só dela, restrita e com a gravação automática ligada, e o convite vai a ela e à banca; dada uma conta não convidada, quando abre o link da sala, então não entra; dada uma pessoa sem a permissão de agendar, quando tenta agendar uma sessão, então é recusada antes de qualquer leitura; dada Helena, quando abre a própria sessão, então vê o link da própria sala.',
+    verificacao: 'Testes automatizados da criação da sala, da restrição, da gravação e da recusa antes da leitura (planejado, uniplus-api#3780); prova em homologação com uma conta não convidada (planejado, uniplus-api#3780).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0670',
+    titulo: 'O sistema mostra à banca quem está na sala e indica a falta, que só a banca confirma',
+    enunciado:
+      'Na sessão por videoconferência (UNI-REQ-0669), o Uni+ recebe os avisos de entrada e saída da sala e mostra, na tela da banca, que a pessoa candidata está na sala. O sistema indica à banca a falta de quem não entrou, e a banca a confirma com um clique: a falta só vale depois da confirmação, e o sistema nunca a lança sozinho. O momento em que o sistema indica a falta fica a definir pelo líder técnico. A consequência da falta é a declarada no edital (UNI-REQ-0501 e UNI-REQ-0502); quem usa uma conta diferente da convidada não entra na sala restrita, e a banca decide a falta conforme o edital (UNI-REQ-0667). A presença da sessão fica guardada (UNI-REQ-0662). Dado pessoal: quem entrou e quando é dado pessoal da pessoa candidata e dos integrantes da banca, com a base legal do processo seletivo e da reserva de vagas; ver a presença e confirmar a falta exige a permissão de conduzir a sessão na unidade responsável pela fase, conferida antes de qualquer leitura, sem revelar se a pessoa entrou; nenhum registro técnico traz nome ou endereço. Decisão do líder técnico de 14/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0662',
+    modulo: 'Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A tela da banca mostra que a pessoa candidata está na sala depois do aviso de entrada e que saiu depois do aviso de saída; o sistema indica à banca a falta de quem não entrou, no momento a definir pelo líder técnico; a falta só vale e só é registrada com a confirmação da banca, com o autor e o instante; sem a confirmação, não há falta nem consequência; aviso repetido não duplica a presença; quem não tem a permissão é recusado antes da leitura, sem revelar se a pessoa entrou. Dada a sessão de Helena Bianca Sueli Rezende marcada para as 9h e Helena sem ter entrado na sala, quando o sistema indica a falta e a banca de Betina a confirma, então a falta fica registrada e a consequência é a do edital; quando a banca não confirma, então nenhuma falta é registrada.',
+    verificacao: 'Testes automatizados da presença, da indicação e da confirmação da falta (planejado, uniplus-api#3782); prova em homologação dos avisos de entrada e saída e de como o Meet identifica quem entrou (planejado, uniplus-api#3782 e uniplus-api#3783); da tela da banca (planejado, uniplus-web#2294).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0671',
+    titulo: 'Se a banca não entra na sala, o sistema reagenda a sessão e avisa a pessoa candidata',
+    enunciado:
+      'Se a banca não entrar na sala da sessão por videoconferência (UNI-REQ-0669), o sistema reagenda a sessão e avisa a pessoa candidata. O convite do Google é atualizado com a nova data e o novo horário; se a sessão for desmarcada, o convite é cancelado. Toda alteração de data ou horário da sessão atualiza o convite e envia o aviso do UNI-REQ-0662. O momento em que se considera que a banca não entrou fica a definir pelo líder técnico, e a forma de definir o novo horário também. Dado pessoal: o e-mail do Uni+ leva só a data, o horário e as orientações, sem o link da sala e sem CPF (UNI-REQ-0662); o convite do Google continua com o link da sala. Decisão do líder técnico de 14/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0662',
+    modulo: 'Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A banca que não entrou na sala leva ao reagendamento da sessão e ao aviso à pessoa candidata; o convite do Google é atualizado com a nova data e o novo horário; sessão desmarcada cancela o convite; reentregar o mesmo reagendamento não duplica o convite nem o aviso; o e-mail do Uni+ não traz o link da sala, e o convite do Google o traz. Dada a sessão de Helena Bianca Sueli Rezende, quando a banca de Betina não entrou na sala, então o sistema reagenda a sessão, avisa Helena e atualiza o convite; dada a sessão desmarcada, então o convite é cancelado.',
+    verificacao: 'Testes automatizados do reagendamento, da atualização e do cancelamento do convite (planejado, uniplus-api#3780).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
+  },
+
+  {
+    requisito_id: 'UNI-REQ-0672',
+    titulo: 'A gravação da sessão é guardada pelo Uni+ como arquivo privado da entrevista, e a banca de recurso a revê',
+    enunciado:
+      'A gravação da sessão por videoconferência (UNI-REQ-0669) é copiada para o armazenamento privado do Uni+ como arquivo da entrevista da pessoa candidata, com a mesma proteção dos demais documentos da inscrição, e o original no Google é apagado depois de a cópia estar guardada e conferida; se a cópia não confere, o original não é apagado e a unidade responsável pela fase é avisada. A banca da sessão e a banca de recurso, que precisa rever a gravação para o parecer, acessam a gravação. A guarda é a dos demais documentos da inscrição, conforme o UNI-REQ-0131; nenhuma rotina de eliminação faz parte desta regra. Dado pessoal: a imagem e a voz da pessoa candidata são dado pessoal e, na heteroidentificação, sensível; o tratamento da gravação se apoia na obrigação legal de gravar a sessão, e não há parecer novo da proteção de dados, por decisão do líder técnico de 14/12/2026, porque a lei obriga a gravação e a sala restrita é mais segura que um link aberto; ler a gravação exige a permissão de leitura da gravação na unidade responsável pela fase, conferida antes de qualquer leitura, e quem não a tem não descobre se a gravação existe; nenhuma mensagem, erro ou registro técnico traz o nome do arquivo ou o conteúdo. Decisão do líder técnico de 14/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0662',
+    modulo: 'Ingresso',
+    recorte: 'mvp',
+    status: 'proposto',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A gravação pronta no Google é copiada como arquivo privado da entrevista; o original só é apagado depois de a cópia ser conferida; a cópia que não confere mantém o original e avisa a unidade; a banca da sessão e a banca de recurso acessam a gravação; qualquer outra pessoa é recusada antes da leitura, sem saber se a gravação existe; a guarda é a dos demais documentos da inscrição (UNI-REQ-0131), sem rotina de eliminação; reprocessar a mesma gravação não cria segunda cópia. Dada a gravação da sessão de Helena Bianca Sueli Rezende pronta no Google, quando o Uni+ a processa, então a cópia fica guardada e o original é apagado; dado o recurso de Helena contra o parecer da banca de Betina, quando a banca de recurso abre a gravação, então ela é entregue; dada uma pessoa sem a permissão, quando tenta abrir a gravação, então é recusada antes da leitura.',
+    verificacao: 'Testes automatizados da cópia, da conferência, do apagamento do original, do acesso das duas bancas e da recusa antes da leitura (planejado, uniplus-api#3781).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
   },
 
 ];
