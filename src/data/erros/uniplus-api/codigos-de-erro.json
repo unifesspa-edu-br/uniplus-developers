@@ -4612,6 +4612,11 @@
       "titulo": "Uma regra de documento não indica a exigência documental"
     },
     {
+      "codigo": "uniplus.selecao.banca.atua_em_banca_paralela_no_periodo",
+      "status": 422,
+      "titulo": "A pessoa substituta atua em outra banca paralela no período"
+    },
+    {
       "codigo": "uniplus.selecao.banca.candidatos_atendidos_em_banca_de_recursos",
       "status": 422,
       "titulo": "A banca que julga recurso não define candidatos atendidos"
@@ -4620,6 +4625,16 @@
       "codigo": "uniplus.selecao.banca.competencias_sobrepostas",
       "status": 422,
       "titulo": "Duas bancas atendem a mesma modalidade"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.configuracao_nao_publicada",
+      "status": 409,
+      "titulo": "A banca não consta na configuração publicada"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.conflito_de_concorrencia",
+      "status": 409,
+      "titulo": "A banca foi alterada por outra pessoa; tente novamente"
     },
     {
       "codigo": "uniplus.selecao.banca.consequencia_da_ausencia_invalida",
@@ -4645,6 +4660,26 @@
       "codigo": "uniplus.selecao.banca.desempate_obrigatorio",
       "status": 422,
       "titulo": "O critério de maioria, em banca com mais de um integrante, declara o desempate"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_em_montagem",
+      "status": 422,
+      "titulo": "A designação ainda está em montagem"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_ja_registrada",
+      "status": 422,
+      "titulo": "A designação já foi registrada"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_ja_revogada",
+      "status": 409,
+      "titulo": "A designação já foi revogada"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_nao_encontrada",
+      "status": 404,
+      "titulo": "A designação não foi encontrada"
     },
     {
       "codigo": "uniplus.selecao.banca.encerramento_obrigatorio",
@@ -4697,14 +4732,44 @@
       "titulo": "O local ou endereço da sessão não corresponde à forma escolhida"
     },
     {
+      "codigo": "uniplus.selecao.banca.forma_da_substituta_invalida",
+      "status": 422,
+      "titulo": "Informe uma forma de substituta"
+    },
+    {
       "codigo": "uniplus.selecao.banca.forma_de_atribuicao_invalida",
       "status": 422,
       "titulo": "A forma de distribuir os cadastros não é reconhecida"
     },
     {
+      "codigo": "uniplus.selecao.banca.funcao_desconhecida",
+      "status": 422,
+      "titulo": "A função informada não existe"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.funcao_incompativel",
+      "status": 422,
+      "titulo": "A função exige titularidade válida"
+    },
+    {
       "codigo": "uniplus.selecao.banca.id_duplicado",
       "status": 422,
       "titulo": "Duas bancas da mesma fase ou etapa têm o mesmo identificador"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.identificacao_da_pessoa_invalida",
+      "status": 422,
+      "titulo": "A identificação da pessoa é inválida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.impedida_por_inscricao_no_processo",
+      "status": 422,
+      "titulo": "A pessoa tem inscrição enviada no processo"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.inicio_da_vigencia_obrigatorio",
+      "status": 422,
+      "titulo": "O início da vigência é obrigatório"
     },
     {
       "codigo": "uniplus.selecao.banca.integrantes_abaixo_do_minimo",
@@ -4737,9 +4802,19 @@
       "titulo": "Modalidade da convocação desconhecida"
     },
     {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_obrigatoria",
+      "status": 422,
+      "titulo": "A banca precisa declarar ao menos uma modalidade da convocação que atende"
+    },
+    {
       "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_repetida",
       "status": 422,
       "titulo": "Modalidade da convocação repetida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.modalidade_fora_do_publico",
+      "status": 422,
+      "titulo": "Modalidade fora do público"
     },
     {
       "codigo": "uniplus.selecao.banca.modalidade_sem_atendimento",
@@ -4752,9 +4827,49 @@
       "titulo": "O modo de deliberação deve ser colegiada com votação ou ato individual"
     },
     {
+      "codigo": "uniplus.selecao.banca.motivo_invalido",
+      "status": 422,
+      "titulo": "O motivo é inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.nao_encontrada",
+      "status": 404,
+      "titulo": "A banca não foi encontrada"
+    },
+    {
       "codigo": "uniplus.selecao.banca.papel_incompativel_com_etapa_de_conferencia",
       "status": 422,
       "titulo": "O tipo de banca não pode ficar na etapa de conferência"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_da_substituicao_invalido",
+      "status": 422,
+      "titulo": "O período da substituição é inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_fora_da_vigencia",
+      "status": 422,
+      "titulo": "O período está fora da vigência da designação"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_sobreposto",
+      "status": 422,
+      "titulo": "O período se sobrepõe ao de outra substituição"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.pessoa_repetida_na_composicao",
+      "status": 422,
+      "titulo": "A pessoa já consta na composição"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.portaria_invalida",
+      "status": 422,
+      "titulo": "O número da portaria é inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.presidencia_fora_do_declarado",
+      "status": 422,
+      "titulo": "A presidência não confere com o declarado pela banca"
     },
     {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
@@ -4772,6 +4887,11 @@
       "titulo": "A banca não declara a regra de deliberação, ou a votação do recurso que julga por ato individual"
     },
     {
+      "codigo": "uniplus.selecao.banca.sem_designacao_em_montagem",
+      "status": 422,
+      "titulo": "Não há designação em montagem para confirmar"
+    },
+    {
       "codigo": "uniplus.selecao.banca.sem_unanimidade_nao_se_aplica",
       "status": 422,
       "titulo": "O resultado sem unanimidade só se aplica ao critério de unanimidade, em banca com mais de um integrante"
@@ -4780,6 +4900,36 @@
       "codigo": "uniplus.selecao.banca.sem_unanimidade_obrigatoria",
       "status": 422,
       "titulo": "O critério de unanimidade, em banca com mais de um integrante, declara o resultado sem unanimidade"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituicao_nao_encontrada",
+      "status": 404,
+      "titulo": "A substituição não foi encontrada"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituicao_sem_efeito",
+      "status": 409,
+      "titulo": "A substituição não pode ser encerrada"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituida_nao_e_titular",
+      "status": 422,
+      "titulo": "A designação substituída não é de titular da banca"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituta_nao_e_suplente",
+      "status": 422,
+      "titulo": "A designação substituta não é de suplente da banca"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituta_nao_e_vice",
+      "status": 422,
+      "titulo": "A designação substituta não é da vice-presidência"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.suplentes_acima_do_declarado",
+      "status": 422,
+      "titulo": "Os suplentes passam do máximo declarado pela banca"
     },
     {
       "codigo": "uniplus.selecao.banca.suplentes_invalidos",
@@ -4795,6 +4945,31 @@
       "codigo": "uniplus.selecao.banca.tipo_nao_admite_instancia_superior",
       "status": 422,
       "titulo": "O recurso admite instância superior, mas o item avaliado se encerra na 1ª instância"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titular_em_banca_paralela",
+      "status": 422,
+      "titulo": "A pessoa já é titular de outra banca paralela"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titulares_fora_do_declarado",
+      "status": 422,
+      "titulo": "Os titulares não conferem com o declarado pela banca"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titularidade_desconhecida",
+      "status": 422,
+      "titulo": "A titularidade informada não existe"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.vice_fora_do_declarado",
+      "status": 422,
+      "titulo": "A vice-presidência não confere com o declarado pela banca"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.vigencia_invalida",
+      "status": 422,
+      "titulo": "A vigência é inválida"
     },
     {
       "codigo": "uniplus.selecao.banca.votacao_do_recurso_incompleta",
@@ -5877,6 +6052,11 @@
       "titulo": "A aplicabilidade da exigência documental é obrigatória"
     },
     {
+      "codigo": "uniplus.selecao.documento_exigido.condicional_sem_condicao",
+      "status": 422,
+      "titulo": "A exigência condicional precisa de ao menos uma condição de aplicação"
+    },
+    {
       "codigo": "uniplus.selecao.documento_exigido.condicional_vazia_determina_resultado",
       "status": 422,
       "titulo": "Exigência CONDICIONAL sem condição ativa que determina resultado nunca seria cobrada de ninguém"
@@ -6025,6 +6205,16 @@
       "codigo": "uniplus.selecao.envelope_codec.versao_desconhecida",
       "status": 422,
       "titulo": "O sistema não reconhece a versão da configuração publicada"
+    },
+    {
+      "codigo": "uniplus.selecao.etapa.condicao_do_publico_impossivel",
+      "status": 422,
+      "titulo": "Condição de público impossível"
+    },
+    {
+      "codigo": "uniplus.selecao.etapa.condicao_do_publico_obrigatoria",
+      "status": 422,
+      "titulo": "A etapa precisa declarar a condição de público"
     },
     {
       "codigo": "uniplus.selecao.etapa_processo.ancora_nao_eh_produto_preliminar_da_etapa",
@@ -8669,7 +8859,7 @@
     {
       "codigo": "uniplus.selecao.retificacao.alteracao_ainda_nao_aceita",
       "status": 422,
-      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, exigências de documento, fases e etapas novas com seus motivos, motivos em fase ou etapa cuja avaliação não começou, bancas novas e manifestação de interesse"
+      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, exigências de documento, fases e etapas novas com seus motivos, motivos em fase ou etapa cuja avaliação não começou, bancas novas, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, a opção de enviar com o cadastro em análise em formulário de fase não concluída e manifestação de interesse"
     },
     {
       "codigo": "uniplus.selecao.retificacao.banca_nova_em_fase_concluida",
