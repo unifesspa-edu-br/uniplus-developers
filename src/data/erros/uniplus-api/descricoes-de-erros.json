@@ -2767,7 +2767,7 @@
       ],
       "oQueAconteceu": [
         "O `valor` de uma condição não tem a forma que o operador pede (UNI-REQ-0064). Na Seleção, há dois casos principais, e a mensagem diz qual ocorreu:",
-        "- com `ALGUM_DE` ou `NENHUM_DE`, o valor precisa ser uma lista, sem texto em branco entre os itens (a lista vazia é aceita); a mensagem é `Os operadores ALGUM_DE e NENHUM_DE exigem um array JSON, sem itens de texto em branco (array vazio é aceito).`\n- com `IGUAL`, `DIFERENTE`, `MAIOR_IGUAL` ou `MENOR_IGUAL`, o valor precisa ser um valor único (texto, número ou verdadeiro/falso), sem lista nem objeto e sem texto em branco. O tratamento de `null` depende da entrada que recebe a condição; a mensagem é `Os operadores IGUAL, DIFERENTE, MAIOR_IGUAL e MENOR_IGUAL exigem um valor JSON escalar não branco.`",
+        "- com `ALGUM_DE` ou `NENHUM_DE`, o valor precisa ser uma lista de textos, sem textos em branco; a mensagem é `Os operadores ALGUM_DE e NENHUM_DE exigem uma lista de textos, sem textos em branco.`\n- com `IGUAL`, `DIFERENTE`, `MAIOR_IGUAL` ou `MENOR_IGUAL`, o valor precisa ser um valor único (texto, número ou verdadeiro/falso), sem lista nem objeto e sem texto em branco. O tratamento de `null` depende da entrada que recebe a condição; a mensagem é `Os operadores IGUAL, DIFERENTE, MAIOR_IGUAL e MENOR_IGUAL exigem um valor JSON escalar não branco.`",
         "A forma é conferida quando o operador é reconhecido e sua recusa pode vir junto com a de [dado](/erros/uniplus.condicao_dnf.dado_obrigatorio). Só a forma é conferida aqui: o tipo do valor contra o tipo do dado é outra recusa, de [valor incompatível com o tipo do dado](/erros/uniplus.predicado_dnf.valor_incompativel_com_tipo).",
         "A recusa vem na lista `errors` da resposta, com `field` apontando `[c][i].valor` sob o caminho do predicado ou, no critério de desempate, o campo do critério:",
         "- Nos modelos de formulário (criação e atualização): `paginas[i].exibicao`, `itens[i].precondicao`, `itens[i].predicadoObrigatoriedade`, `itens[i].impedimento.quando`, `itens[i].restricoes[j]` (a condição de um grupo de opções), `grupos[g].exibicao`, `grupos[g].predicadoObrigatoriedade`, `termos[i].exibicao`, `termos[i].predicadoObrigatoriedade` e `documentosExigidos[i].quando`, mais os mesmos caminhos do item sob `grupos[g].subitens[j]`.\n- Na gravação dos termos do formulário: `termos[i].exibicao` e `termos[i].predicadoObrigatoriedade`.\n- Na gravação das páginas do formulário: `paginas[i].exibicao`.\n- Na gravação dos itens do formulário: `itens[i].predicadoObrigatoriedade`, `itens[i].impedimento.quando`, `itens[i].restricoes[j]`, `grupos[g].exibicao` e `grupos[g].predicadoObrigatoriedade`, e os mesmos caminhos do item sob `grupos[g].subitens[j]` nos campos de grupo. A pré-condição do item tem recusas próprias, que não são as deste catálogo.\n- Na criação e na atualização de uma modalidade de concorrência: `regraDeAplicabilidade`.\n- Na definição das regras padrão de um dado derivado por regra: `regras[i]`.\n- Na definição dos critérios de desempate, no critério que testa um dado (regra de predicado sobre dado): `criterios[i].valor`. O valor do critério é um texto: se ele é um JSON válido (como `[\"A\",\"B\"]`), é lido como tal, e o texto que não é JSON vale como texto simples.\n- Na definição de documentos exigidos do processo seletivo, na condição do gatilho da exigência: as recusas de forma vêm em `errors`, com o campo da condição e de seu valor.",
@@ -14971,6 +14971,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.atua_em_banca_paralela_no_periodo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A pessoa que entraria como substituta é titular, ou já substitui, em outra banca paralela no período informado. Bancas paralelas são as do mesmo tipo e da mesma competência, na mesma fase ou na mesma etapa."
+      ],
+      "comoResolver": [
+        "Escolha outra pessoa para substituir, ou outro período em que ela não atue em banca paralela."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.candidatos_atendidos_em_banca_de_recursos",
       "requisitos": [
         "UNI-REQ-0274",
@@ -15010,6 +15023,34 @@
         "Importação do documento da configuração",
         "Publicação inicial do processo seletivo",
         "Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.configuracao_nao_publicada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca não consta na versão publicada vigente do processo seletivo, ou a versão publicada não declara a composição dela. Sem essa declaração não há como conferir quantos titulares e suplentes a banca admite, e nada é gravado."
+      ],
+      "comoResolver": [
+        "Publique o processo seletivo com a banca declarada, ou aguarde a retificação que a inclui, e confirme a composição de novo."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.conflito_de_concorrencia",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Outra pessoa alterou a mesma banca ao mesmo tempo, e a sua operação não foi gravada."
+      ],
+      "comoResolver": [
+        "Consulte a banca de novo e repita a operação se ela ainda for necessária."
+      ],
+      "ondeAparece": [
+        "Ao incluir, confirmar ou revogar uma designação da banca",
+        "Ao registrar a substituição na banca"
       ]
     },
     {
@@ -15091,6 +15132,58 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_em_montagem",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A designação ainda está em montagem e por isso não pode ser revogada."
+      ],
+      "comoResolver": [
+        "Faça a retirada da designação, em vez de revogá-la."
+      ],
+      "ondeAparece": [
+        "Ao revogar uma designação da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_ja_registrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A designação já foi registrada e não pode ser retirada da composição."
+      ],
+      "comoResolver": [
+        "Para encerrá-la, faça a revogação da designação."
+      ],
+      "ondeAparece": [
+        "Ao retirar uma designação da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_ja_revogada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A designação já foi revogada antes, e uma revogação não se repete."
+      ],
+      "comoResolver": [
+        "Consulte a banca para conferir a situação atual da designação."
+      ],
+      "ondeAparece": [
+        "Ao revogar uma designação da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_nao_encontrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A designação não foi encontrada nesta banca."
+      ],
+      "comoResolver": [
+        "Confira o endereço da banca e o identificador da designação e tente de novo."
+      ],
+      "ondeAparece": [
+        "Ao incluir, retirar ou revogar uma designação da banca"
       ]
     },
     {
@@ -15275,6 +15368,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.forma_da_substituta_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido de substituição deve indicar a pessoa substituta de uma só forma: a designação de suplente já registrada ou os dados de um suplente novo da portaria. Foram informadas as duas formas ou nenhuma delas."
+      ],
+      "comoResolver": [
+        "Informe apenas uma das formas: a designação de suplente já registrada ou os dados do suplente novo."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.forma_de_atribuicao_invalida",
       "requisitos": [],
       "oQueAconteceu": [
@@ -15286,6 +15392,32 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.funcao_desconhecida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O código de função informado não existe."
+      ],
+      "comoResolver": [
+        "Use PRESIDENCIA, VICE_PRESIDENCIA ou INTEGRANTE."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.funcao_incompativel",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A função ou a titularidade informada não é válida, ou a presidência ou vice-presidência foi atribuída a uma pessoa suplente."
+      ],
+      "comoResolver": [
+        "Confira a função e a titularidade. A presidência e a vice-presidência devem ser atribuídas a uma pessoa titular."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca"
       ]
     },
     {
@@ -15302,6 +15434,48 @@
       ],
       "ondeAparece": [
         "- Definição do cronograma de fases do processo seletivo\n- Gravação das bancas da fase e da etapa"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.identificacao_da_pessoa_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O emissor ou a conta da pessoa está em branco, passa de 255 caracteres ou tem caractere inválido."
+      ],
+      "comoResolver": [
+        "Informe o emissor e a conta da pessoa com até 255 caracteres, sem caracteres de controle."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca",
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.impedida_por_inscricao_no_processo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A pessoa tem uma inscrição enviada no processo seletivo e não pode ser incluída na banca desse processo."
+      ],
+      "comoResolver": [
+        "Escolha outra pessoa para compor a banca."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca",
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.inicio_da_vigencia_obrigatorio",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O início da vigência da designação não foi informado."
+      ],
+      "comoResolver": [
+        "Informe a data e a hora em que a designação começa a valer."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca"
       ]
     },
     {
@@ -15409,6 +15583,25 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_obrigatoria",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A banca não informa as modalidades da convocação que atende. Uma lista ausente ou vazia não define esse atendimento."
+      ],
+      "comoResolver": [
+        "Informe ao menos uma modalidade da convocação atendida pela banca."
+      ],
+      "ondeAparece": [
+        "Definição do cronograma de fases do processo seletivo",
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração",
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_repetida",
       "requisitos": [
         "UNI-REQ-0470",
@@ -15427,6 +15620,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.modalidade_fora_do_publico",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A banca declara uma modalidade que não faz parte do público da fase ou da etapa."
+      ],
+      "comoResolver": [
+        "Retire a modalidade da banca ou revise o público da etapa e as modalidades oferecidas pelo processo."
+      ],
+      "ondeAparece": [
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.modalidade_sem_atendimento",
       "requisitos": [
         "UNI-REQ-0470",
@@ -15434,7 +15643,7 @@
         "UNI-REQ-0476"
       ],
       "oQueAconteceu": [
-        "O processo oferece uma modalidade da convocação que nenhuma banca do grupo atende, embora outras bancas do mesmo tipo e lugar declarem modalidades. A conferência fica pendente quando alguma banca da lista foi recusada, porque ela ainda pode atender a modalidade."
+        "Uma modalidade do público da fase ou da etapa não é atendida por nenhuma banca de um grupo. A conferência fica pendente quando há banca recusada ou sem modalidades declaradas, pois ainda não é possível determinar seu atendimento."
       ],
       "comoResolver": [
         "Inclua uma banca para cada modalidade do público sujeito a esta conferência ou análise."
@@ -15468,6 +15677,35 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.motivo_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O motivo deve ser preenchido e ter até 500 caracteres."
+      ],
+      "comoResolver": [
+        "Informe um motivo válido."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.nao_encontrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca informada não existe neste processo, fase ou etapa, ou você não tem acesso a ela."
+      ],
+      "comoResolver": [
+        "Confira os identificadores do processo, da fase, da etapa e da banca."
+      ],
+      "ondeAparece": [
+        "Ao consultar a composição da banca",
+        "Ao incluir uma pessoa na composição da banca",
+        "Ao registrar a substituição na banca",
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.papel_incompativel_com_etapa_de_conferencia",
       "requisitos": [
         "UNI-REQ-0139"
@@ -15482,6 +15720,89 @@
         "Definição de etapas do processo seletivo",
         "Importação do documento da configuração",
         "Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_da_substituicao_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O fim da substituição deve ser posterior ao início."
+      ],
+      "comoResolver": [
+        "Informe um período válido."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_fora_da_vigencia",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O período da substituição deve estar dentro da vigência das designações."
+      ],
+      "comoResolver": [
+        "Ajuste as datas da substituição."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.periodo_sobreposto",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O período informado se sobrepõe ao de outra substituição da mesma pessoa substituída ou da mesma pessoa substituta."
+      ],
+      "comoResolver": [
+        "Escolha um período que não coincida com o de outra substituição já registrada."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.pessoa_repetida_na_composicao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A pessoa já faz parte da composição desta banca em datas que coincidem com as informadas."
+      ],
+      "comoResolver": [
+        "Confira a composição e ajuste o período ou escolha outra pessoa."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca",
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.portaria_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O número da portaria está vazio, tem mais de 60 caracteres ou contém caractere inválido. O número é conferido sem diferenciar maiúsculas de minúsculas e sem espaços repetidos, e a mesma portaria vale para as bancas do mesmo processo seletivo."
+      ],
+      "comoResolver": [
+        "Informe o número completo da portaria, com 1 a 60 caracteres."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.presidencia_fora_do_declarado",
+      "requisitos": [
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "A composição não confere com a presidência que a banca declara. Quando a função da banca exige presidência, a composição precisa ter exatamente uma pessoa titular na presidência; quando a função dispensa, pode ter no máximo uma. A presidência é sempre titular."
+      ],
+      "comoResolver": [
+        "Inclua ou retire a presidência até que reste uma só, titular, e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
       ]
     },
     {
@@ -15542,6 +15863,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.sem_designacao_em_montagem",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca não tem nenhuma pessoa em montagem para confirmar. A confirmação designa as pessoas incluídas e ainda não designadas; se todas já foram confirmadas, não há o que fazer."
+      ],
+      "comoResolver": [
+        "Inclua as pessoas que faltam na composição e confirme de novo. Para conferir o resultado de uma confirmação anterior, consulte a composição da banca."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.sem_unanimidade_nao_se_aplica",
       "requisitos": [
         "UNI-REQ-0401"
@@ -15575,6 +15909,90 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituicao_nao_encontrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A substituição informada não foi encontrada."
+      ],
+      "comoResolver": [
+        "Confira a substituição e o acesso à banca."
+      ],
+      "ondeAparece": [
+        "Ao encerrar antes do prazo a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituicao_sem_efeito",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A substituição não tem período restante para encerrar."
+      ],
+      "comoResolver": [
+        "Confira o período da substituição."
+      ],
+      "ondeAparece": [
+        "Ao encerrar antes do prazo a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituida_nao_e_titular",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A designação substituída deve ser de titular da banca, registrada e não revogada. A presidência e a vice-presidência também são titulares."
+      ],
+      "comoResolver": [
+        "Escolha a designação de uma pessoa titular da banca que esteja registrada e vigente."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituta_nao_e_suplente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Quando a pessoa substituída é titular e não é a presidência, a designação substituta deve ser a de um suplente da mesma banca, registrada e não revogada.",
+        "Também sai quando o pedido não informa a designação substituta nem os dados do suplente da portaria, ou informa os dois: informe só um deles."
+      ],
+      "comoResolver": [
+        "Escolha a designação de um suplente registrado e vigente da banca.",
+        "Informe a designação substituta, ou então os dados do suplente que só consta na portaria geral."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.substituta_nao_e_vice",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Quando a pessoa substituída é a presidência, a designação substituta deve ser a da vice-presidência registrada e vigente."
+      ],
+      "comoResolver": [
+        "Escolha a designação da vice-presidência registrada e vigente."
+      ],
+      "ondeAparece": [
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.suplentes_acima_do_declarado",
+      "requisitos": [
+        "UNI-REQ-0276",
+        "UNI-REQ-0477"
+      ],
+      "oQueAconteceu": [
+        "A composição tem mais suplentes do que o máximo que a banca declara. O máximo vale mesmo quando os suplentes ficam só na portaria geral: a banca pode ter menos suplentes designados, inclusive nenhum, mas não mais do que o declarado."
+      ],
+      "comoResolver": [
+        "Retire os suplentes que passam do máximo e confirme de novo, ou peça a retificação do processo seletivo para ampliar o máximo de suplentes da banca."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
       ]
     },
     {
@@ -15631,6 +16049,78 @@
       ],
       "ondeAparece": [
         "- Publicação inicial do processo seletivo\n- Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titular_em_banca_paralela",
+      "requisitos": [
+        "UNI-REQ-0477"
+      ],
+      "oQueAconteceu": [
+        "A pessoa já é titular, inclusive na presidência ou na vice-presidência, de outra banca do mesmo tipo e da mesma competência, na mesma fase ou na mesma etapa. A mesma pessoa não pode ser titular de duas bancas paralelas. A pessoa pode ser suplente em várias, e pode ser titular em bancas de tipo ou competência diferentes."
+      ],
+      "comoResolver": [
+        "Escolha outra pessoa como titular, ou retire a designação da pessoa na outra banca antes de confirmar."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titulares_fora_do_declarado",
+      "requisitos": [
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "O número de titulares da composição, contando a presidência e a vice-presidência, não confere com o que a banca declara: o número exato ou o intervalo que o processo seletivo publicou. O mínimo de integrantes que o quórum e os corretores pedem já foi conferido na publicação sobre o limite inferior declarado."
+      ],
+      "comoResolver": [
+        "Inclua ou retire titulares até o número declarado, e confirme de novo."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.titularidade_desconhecida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O código de titularidade informado não existe."
+      ],
+      "comoResolver": [
+        "Use TITULAR ou SUPLENTE."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.vice_fora_do_declarado",
+      "requisitos": [
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "A composição não confere com a vice-presidência que a banca declara. Só pode haver vice-presidência quando a banca a declara, no máximo uma, e sempre titular."
+      ],
+      "comoResolver": [
+        "Retire a vice-presidência que a banca não declara ou que passa de uma e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca",
+        "Ao registrar a substituição na banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.vigencia_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A data de fim informada não é posterior à data de início."
+      ],
+      "comoResolver": [
+        "Informe uma data de fim posterior ao início ou deixe o fim em aberto."
+      ],
+      "ondeAparece": [
+        "Ao incluir uma pessoa na composição da banca"
       ]
     },
     {
@@ -19670,6 +20160,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.documento_exigido.condicional_sem_condicao",
+      "requisitos": [
+        "UNI-REQ-0674"
+      ],
+      "oQueAconteceu": [
+        "A exigência foi declarada como CONDICIONAL sem nenhuma condição de aplicação."
+      ],
+      "comoResolver": [
+        "Inclua ao menos uma condição de aplicação ou torne a exigência GERAL."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.documento_exigido.condicional_vazia_determina_resultado",
       "requisitos": [
         "UNI-REQ-0057"
@@ -19897,7 +20403,7 @@
       ],
       "comoResolver": [
         "Se o documento é exigido de todos, retire as condições dele. Se é exigido só de quem satisfaz\nas condições, troque a aplicabilidade para `CONDICIONAL`.",
-        "Cuidado ao trocar para `CONDICIONAL` sem manter condição alguma: uma exigência condicional sem\ncondições não é exigida de ninguém, e a publicação a recusa quando ela é obrigatória ou tem\nconsequência de indeferimento (ver\n[`condicional_vazia_determina_resultado`](/erros/uniplus.selecao.documento_exigido.condicional_vazia_determina_resultado))."
+        "Ao trocar para `CONDICIONAL`, inclua ao menos uma condição de aplicação (ver\n[`condicional_sem_condicao`](/erros/uniplus.selecao.documento_exigido.condicional_sem_condicao))."
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo"
@@ -20206,6 +20712,36 @@
       ],
       "ondeAparece": [
         "Leitura da configuração publicada do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.etapa.condicao_do_publico_impossivel",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A condição de público da etapa não alcança nenhuma das modalidades oferecidas pelo processo."
+      ],
+      "comoResolver": [
+        "Revise a condição de público ou as modalidades oferecidas para que ao menos uma modalidade possa alcançar a etapa."
+      ],
+      "ondeAparece": [
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.etapa.condicao_do_publico_obrigatoria",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A etapa não informa a condição que define seu público."
+      ],
+      "comoResolver": [
+        "Declare a condição de público da etapa de acordo com as regras do edital."
+      ],
+      "ondeAparece": [
+        "Definição de etapas do processo seletivo",
+        "Importação do documento da configuração",
+        "Publicação inicial do processo seletivo",
+        "Retificação em ato único"
       ]
     },
     {
@@ -25632,7 +26168,7 @@
       "codigo": "uniplus.selecao.processo_seletivo.dado_conhecido_em_fase_posterior",
       "requisitos": [],
       "oQueAconteceu": [
-        "Um dado necessário à condição ou à repetição por grupo só fica conhecido depois da fase de uso. Isso pode ocorrer em uma exigência de documento ou em um item da lista de conferência da banca. A mensagem identifica o nome-chave do dado e as fases envolvidas.",
+        "Um dado necessário à condição ou à repetição por grupo só fica conhecido depois da fase de uso. Isso pode ocorrer na condição de público de uma etapa, em uma exigência de documento ou em um item da lista de conferência da banca. A mensagem identifica o nome-chave do dado e as fases envolvidas.",
         "A fase em que o dado fica conhecido é a mais tardia entre a fase indicada no catálogo, a fase do formulário que o coleta e as fases dos dados necessários ao seu cálculo. Para um campo de grupo repetível, considera-se a fase do formulário que coleta o grupo.",
         "A ordem considera a posição no cronograma e a opção de ocorrer no mesmo momento da fase anterior (UNI-REQ-0485). Fases no mesmo momento não são posteriores entre si. Por exemplo, uma fase de isenção anterior à inscrição só pode usar um dado coletado na inscrição quando ambas e as fases intermediárias ocorrerem no mesmo momento.",
         "A conferência ocorre depois de [fase_do_dado_fora_do_cronograma](/erros/uniplus.selecao.processo_seletivo.fase_do_dado_fora_do_cronograma) e antes de [dado_de_formulario_nao_alcancado](/erros/uniplus.selecao.documento_exigido.dado_de_formulario_nao_alcancado). O dado de elegibilidade ao FADA também é conferido quanto à presença de sua fase no cronograma; a ausência produz o primeiro desses erros."
@@ -28014,7 +28550,7 @@
         "A forma de abertura declarada no recurso da fase ou da etapa é desconhecida."
       ],
       "comoResolver": [
-        "Selecione uma forma de abertura reconhecida: Resultado preliminar consolidado. Para o recurso seguir a forma anterior, retire a declaração."
+        "Selecione uma forma de abertura reconhecida: Resultado preliminar consolidado ou Resultado por banca. Para o recurso seguir a forma anterior, retire a declaração."
       ],
       "ondeAparece": [
         "Definição do cronograma (`PUT /api/selecao/processos-seletivos/{id}/cronograma-fases`)",
@@ -29233,7 +29769,7 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, inclusão e retirada de exigência de documento em fase não concluída, inclusão de fases e etapas novas ao fim com seus motivos de decisão, inclusão e retirada de motivos de decisão em fase ou etapa cuja avaliação ainda não começou, inclusão de bancas novas em fases não concluídas e a declaração da manifestação de interesse quando o processo ainda não a previa.",
+        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, inclusão e retirada de exigência de documento em fase não concluída, inclusão de fases e etapas novas ao fim com seus motivos de decisão, inclusão e retirada de motivos de decisão em fase ou etapa cuja avaliação ainda não começou, inclusão de bancas novas em fases não concluídas, mudança da composição, do modo de decisão, dos itens de conferência e da declaração de impedimento de quem avaliou em banca mantida de fase não iniciada, indicação, troca ou retirada da banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, mudança da opção de enviar com o cadastro em análise em formulário mantido de fase não concluída e a declaração da manifestação de interesse quando o processo ainda não a previa.",
         "A recusa é **422** e aponta, no campo, o lugar do documento que foi alterado. Se houver mais de uma alteração recusada, as causas são devolvidas juntas."
       ],
       "comoResolver": [
