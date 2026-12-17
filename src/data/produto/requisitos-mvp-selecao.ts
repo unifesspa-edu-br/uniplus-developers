@@ -8500,7 +8500,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A importação do arquivo de candidatos, enviado pela presidência da banca de importação de candidatos, é aceita dentro do período da fase de inscrição e recusada fora dele; o registro do ato segue o UNI-REQ-0338.',
     verificacao:
-      'Testes automatizados da importação dentro e fora do período da fase de inscrição (planejado, api#2320).',
+      'Testes automatizados da importação dentro e fora do período da fase de inscrição (planejado, api#2224).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
