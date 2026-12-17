@@ -922,6 +922,91 @@
       "titulo": "Tipo de instrumento normativo inválido ou não informado"
     },
     {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.campo_nao_aceita_nulo",
+      "status": 422,
+      "titulo": "O campo informado como nulo não pode ser apagado"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.conflito_de_concorrencia",
+      "status": 409,
+      "titulo": "O cadastro foi alterado ao mesmo tempo por outra operação"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.convite_indisponivel",
+      "status": 404,
+      "titulo": "O convite não está disponível"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.convite_sem_pendencia",
+      "status": 409,
+      "titulo": "Só se reenvia o convite de quem está ativo e com o aceite pendente"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.cpf_ja_cadastrado",
+      "status": 409,
+      "titulo": "Já existe um cadastro de assinante com o CPF informado"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.nao_encontrado",
+      "status": 404,
+      "titulo": "O cadastro de assinante informado não existe"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.nome_obrigatorio",
+      "status": 422,
+      "titulo": "O nome do assinante é obrigatório"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.nome_tamanho",
+      "status": 422,
+      "titulo": "O tamanho do nome do assinante é inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.pessoa_ja_ativa",
+      "status": 409,
+      "titulo": "O cadastro já está ativo"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.pessoa_ja_inativa",
+      "status": 409,
+      "titulo": "O cadastro já está inativo"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.precondicao_falhou",
+      "status": 412,
+      "titulo": "O cadastro mudou desde que foi lido"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.precondicao_malformada",
+      "status": 400,
+      "titulo": "O If-Match não traz uma única versão forte do cadastro"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.precondicao_requerida",
+      "status": 428,
+      "titulo": "A versão do cadastro precisa ser informada no If-Match"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.remocao_de_quem_ja_aceitou",
+      "status": 409,
+      "titulo": "Só se remove o cadastro de quem nunca aceitou o papel"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.unidade_de_destino_igual_atual",
+      "status": 422,
+      "titulo": "A unidade de destino é a unidade atual do cadastro"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.unidade_nao_ativa",
+      "status": 422,
+      "titulo": "A unidade informada não existe ou não está ativa"
+    },
+    {
+      "codigo": "uniplus.configuracao.cadastro_de_assinantes.unidade_obrigatoria",
+      "status": 422,
+      "titulo": "A unidade é obrigatória"
+    },
+    {
       "codigo": "uniplus.configuracao.calendario_dias_uteis.abrangencia_invalida",
       "status": 422,
       "titulo": "Abrangência do dia não útil não é um dos códigos aceitos"
@@ -7702,6 +7787,11 @@
       "titulo": "Fase que agrupa etapas sem nenhuma etapa que aconteça nela"
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.banca_da_consulta_do_inep_ambigua",
+      "status": 422,
+      "titulo": "A banca da consulta ao INEP é ambígua"
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.calendario_vigente_ausente",
       "status": 422,
       "titulo": "Não há calendário de dias úteis vigente cadastrado"
@@ -8170,11 +8260,6 @@
       "codigo": "uniplus.selecao.processo_seletivo.nome_ausente",
       "status": 422,
       "titulo": "Nome do processo não declarado"
-    },
-    {
-      "codigo": "uniplus.selecao.processo_seletivo.nota_do_enem_sem_banca_de_importacao_das_notas",
-      "status": 422,
-      "titulo": "O processo que usa a nota do ENEM com inscrição própria não prevê a banca de importação das notas do INEP"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.ocorrencia_simulada_invalida",
@@ -8859,7 +8944,12 @@
     {
       "codigo": "uniplus.selecao.retificacao.alteracao_ainda_nao_aceita",
       "status": 422,
-      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, exigências de documento, fases e etapas novas com seus motivos, motivos em fase ou etapa cuja avaliação não começou, bancas novas, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, a opção de enviar com o cadastro em análise em formulário de fase não concluída e manifestação de interesse"
+      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, pré-análise e público de etapa em fase não iniciada, inclusão e retirada de exigências de documento, inclusão de novas fases e etapas ao fim com seus motivos, inclusão de bancas novas, retirada de banca sem designação de pessoa em fase ou etapa não iniciada, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, modalidades da convocação atendidas por essas bancas, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, inclusão de formulário ao fim, retirada de formulário facultativo e mudança de formulário facultativo para obrigatório, mudança da opção de enviar com o cadastro em análise em formulário de fase não concluída e declaração de manifestação de interesse quando não prevista"
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.banca_com_designacao_nao_sai",
+      "status": 422,
+      "titulo": "A banca tem designação de pessoa e não pode ser retirada."
     },
     {
       "codigo": "uniplus.selecao.retificacao.banca_nova_em_fase_concluida",
