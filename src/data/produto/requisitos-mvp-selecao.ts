@@ -13070,11 +13070,11 @@ export const requisitosMvpSelecao: Requisito[] = [
   },
   {
     requisito_id: 'UNI-REQ-0679',
-    titulo: 'O calendário de dias úteis declara até quando está completo, e sem essa data não é usado pelo processo',
+    titulo: 'O calendário de dias úteis declara o período que cobre, e sem esse período não é usado pelo processo',
     enunciado:
-      'Na contagem dos prazos de recurso, sábado e domingo não são dias úteis, e os feriados nacionais e os municipais da localidade regente do processo (UNI-REQ-0111) também não. O calendário de dias úteis registra esses dias e declara a data até a qual está completo. A data é informada por quem tem a permissão de cadastrar e editar o calendário, sem perfil nem periodicidade próprios. ' +
-      'O calendário sem essa data não pode ser usado pelo processo. A divulgação do ato que abre o prazo de recurso copia a data junto com o calendário (UNI-REQ-0080) e é recusada quando o fim do prazo cai depois dela; nesse caso, nada é divulgado e nenhum prazo é aberto, para que uma data que o calendário não cobre nunca seja tratada como dia útil. A correção do calendário depois da divulgação, inclusive para estender a data, não muda o prazo já aberto. ' +
-      'Exemplo: com o calendário completo até 31/12/2026, o preliminar cujo prazo de recurso terminaria em janeiro de 2027 não é divulgado; depois que o calendário é completado até 31/12/2027, a divulgação acontece. ' +
+      'Na contagem dos prazos de recurso, sábado e domingo não são dias úteis, e os feriados nacionais e os municipais da localidade regente do processo (UNI-REQ-0111) também não. O calendário de dias úteis registra esses dias e declara o período que cobre: o primeiro e o último dia em que está completo, os dois incluídos, e nenhum dia não útil fica fora desse período. O período é informado por quem tem a permissão de cadastrar e editar o calendário, sem perfil nem periodicidade próprios; para ampliá-lo ou corrigi-lo, cadastra-se um novo calendário com a lista completa e marca-se esse calendário como vigente. ' +
+      'O calendário sem esse período não pode ser usado pelo processo nem marcado como vigente. A divulgação do ato que abre o prazo de recurso copia o período junto com o calendário (UNI-REQ-0080) e é recusada quando o fim do prazo cai depois do último dia coberto; nesse caso, nada é divulgado e nenhum prazo é aberto, para que uma data que o calendário não cobre nunca seja tratada como dia útil. A troca do calendário depois da divulgação, inclusive para ampliar o período, não muda o prazo já aberto. ' +
+      'Exemplo: com o calendário que cobre de 01/01/2026 a 31/12/2026, o preliminar cujo prazo de recurso terminaria em janeiro de 2027 não é divulgado; depois que um novo calendário, de 01/01/2026 a 31/12/2027, é marcado como vigente, a divulgação acontece. ' +
       'Decisão do líder técnico de 18/12/2026.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
@@ -13087,9 +13087,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sábado, domingo, feriado nacional e feriado municipal da localidade regente não contam como dia útil; o calendário sem a data até a qual está completo não é usado pelo processo; com o fim do prazo de recurso até essa data, a divulgação acontece; com o fim depois dela, a divulgação é recusada com recusa nomeada, sem divulgar nem abrir prazo; a correção do calendário depois da divulgação não muda o prazo aberto; a data é informada por quem tem a permissão de cadastrar e editar o calendário.',
+      'Sábado, domingo, feriado nacional e feriado municipal da localidade regente não contam como dia útil; o calendário declara o primeiro e o último dia que cobre, e o dia não útil fora desse período é recusado; o calendário sem o período não é usado pelo processo nem marcado como vigente; com o fim do prazo de recurso até o último dia coberto, a divulgação acontece; com o fim depois dele, a divulgação é recusada com recusa nomeada, sem divulgar nem abrir prazo; a troca do calendário depois da divulgação não muda o prazo aberto; o período é informado por quem tem a permissão de cadastrar e editar o calendário.',
     verificacao:
-      'Testes automatizados da contagem com fim de semana e feriados nacional e municipal, da divulgação dentro e fora da data de cobertura, do calendário sem a data e da correção do calendário com prazo aberto (planejado, uniplus-api#2326).',
+      'Testes automatizados da contagem com fim de semana e feriados nacional e municipal, da divulgação dentro e fora da data de cobertura, do calendário sem o período, do dia não útil fora do período e da troca do calendário com prazo aberto (planejado, uniplus-api#2326; tela na uniplus-web#2380).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
