@@ -13068,5 +13068,30 @@ export const requisitosMvpSelecao: Requisito[] = [
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend',
   },
+  {
+    requisito_id: 'UNI-REQ-0679',
+    titulo: 'O calendário de dias úteis declara até quando está completo, e sem essa data não é usado pelo processo',
+    enunciado:
+      'Na contagem dos prazos de recurso, sábado e domingo não são dias úteis, e os feriados nacionais e os municipais da localidade regente do processo (UNI-REQ-0111) também não. O calendário de dias úteis registra esses dias e declara a data até a qual está completo. A data é informada por quem tem a permissão de cadastrar e editar o calendário, sem perfil nem periodicidade próprios. ' +
+      'O calendário sem essa data não pode ser usado pelo processo. A divulgação do ato que abre o prazo de recurso copia a data junto com o calendário (UNI-REQ-0080) e é recusada quando o fim do prazo cai depois dela; nesse caso, nada é divulgado e nenhum prazo é aberto, para que uma data que o calendário não cobre nunca seja tratada como dia útil. A correção do calendário depois da divulgação, inclusive para estender a data, não muda o prazo já aberto. ' +
+      'Exemplo: com o calendário completo até 31/12/2026, o preliminar cujo prazo de recurso terminaria em janeiro de 2027 não é divulgado; depois que o calendário é completado até 31/12/2027, a divulgação acontece. ' +
+      'Decisão do líder técnico de 18/12/2026.',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0080',
+    modulo: 'Compartilhado',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'Sábado, domingo, feriado nacional e feriado municipal da localidade regente não contam como dia útil; o calendário sem a data até a qual está completo não é usado pelo processo; com o fim do prazo de recurso até essa data, a divulgação acontece; com o fim depois dela, a divulgação é recusada com recusa nomeada, sem divulgar nem abrir prazo; a correção do calendário depois da divulgação não muda o prazo aberto; a data é informada por quem tem a permissão de cadastrar e editar o calendário.',
+    verificacao:
+      'Testes automatizados da contagem com fim de semana e feriados nacional e municipal, da divulgação dentro e fora da data de cobertura, do calendário sem a data e da correção do calendário com prazo aberto (planejado, uniplus-api#2326).',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
 
 ];
