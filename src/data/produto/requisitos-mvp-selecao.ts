@@ -13014,5 +13014,59 @@ export const requisitosMvpSelecao: Requisito[] = [
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
+  {
+    requisito_id: 'UNI-REQ-0677',
+    titulo: 'A oferta de curso tem turmas de ingresso, com vagas, período e currículo do sistema acadêmico',
+    enunciado:
+      'A oferta de curso tem turmas de ingresso, cadastradas pela configuração. A turma existe só no Uni+ e diz quantas vagas há em cada entrada; o sistema acadêmico não tem turma e guarda o curso, o currículo, o ano e o período de ingresso. ' +
+      'Campos da turma: número (de 1 a 99, único na oferta e no ano, e recomeça a cada ano); nome (único na oferta, no ano e no período, sem diferenciar maiúsculas e acentos); ano de ingresso (de 2000 a 2100); período de ingresso (de 1 a 4, do calendário de 4 períodos do sistema acadêmico, em que o 2 e o 4 são os semestres regulares); total de vagas (no mínimo 1); e identificador do currículo no sistema acadêmico (até 50 caracteres), informado pela gestão, nunca deduzido e não conferido no cadastro. O currículo fica na turma porque pode mudar de uma turma para outra do mesmo curso. ' +
+      'A soma das vagas das turmas de um mesmo ano não passa das vagas anuais autorizadas da oferta. Vagas anuais não informadas significam sem limite declarado; zero significa que nenhuma turma cabe. A regra vale também quando se altera a oferta: baixar as vagas anuais abaixo da maior soma de um ano é recusado. ' +
+      'A oferta ganha o identificador do curso no sistema acadêmico (texto de até 50 caracteres, opcional), que o envio usa para citar o curso; o código no sistema acadêmico continua com o código do curso. O cadastro da turma não exige esse identificador: quem recusa a oferta sem ele é o envio ao sistema acadêmico (UNI-REQ-0351). ' +
+      'A turma é excluída fisicamente, e o número e o nome voltam a ficar livres. A consulta das turmas é pública, como a da oferta; cadastrar, alterar e excluir exigem a permissão de manter as ofertas de curso. ' +
+      'Exemplo, pelo Edital nº 51/2026-CEPS da Medicina: 30 vagas anuais em duas entradas de 15; a turma 1 tem 15 vagas, ingresso em 2027, período 2, e a turma 2 tem 15 vagas, ingresso em 2027, período 4, as duas com o currículo informado pela gestão. ' +
+      'Decisões do líder técnico de 16 e 17/12/2026 (Emenda 2 da ADR-0066 da uniplus-api).',
+    grupo: 'dados',
+    tipo: 'requisito_dados',
+    nivel: 'requisito',
+    parent_id: 'UNI-REQ-0010',
+    modulo: 'Configuração',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A turma só é aceita com número de 1 a 99, nome, ano de ingresso de 2000 a 2100, período de 1 a 4, total de vagas maior que zero e currículo informados, e cada falta aparece com o seu campo, todas na mesma resposta; a soma das vagas das turmas do mesmo ano acima das vagas anuais autorizadas é recusada, na criação e na alteração da turma; a alteração da oferta que baixa as vagas anuais abaixo da soma das turmas de algum ano é recusada, e baixar até a soma exata é aceito; oferta sem vagas anuais declaradas aceita turmas sem limite de soma, e oferta com zero vagas anuais não aceita turma; número repetido na oferta e no ano, e nome repetido na oferta, no ano e no período, são recusados, e o mesmo número ou nome em outro ano é aceito; o currículo pode mudar de uma turma para outra e nunca é deduzido; dois cadastros simultâneos que juntos passariam do limite ou repetiriam o número: um é aceito, o outro é recusado, e nunca há erro interno; a exclusão apaga a turma e libera o número e o nome; a consulta das turmas responde sem login, e o cadastro, a alteração e a exclusão exigem a permissão de manter as ofertas de curso.',
+    verificacao:
+      'Testes automatizados de domínio, de aplicação e de integração dos campos, da soma das vagas, da unicidade, da alteração da oferta, dos cadastros simultâneos, da exclusão e do acesso (uniplus-api#3828).',
+    pagina_developers: '/produto/requisitos/',
+    owner: 'Equipe backend; Equipe frontend',
+  },
+  {
+    requisito_id: 'UNI-REQ-0678',
+    titulo: 'No envio ao sistema acadêmico, as pessoas são distribuídas entre as turmas de ingresso pela ordem de classificação geral',
+    enunciado:
+      'No envio ao sistema acadêmico (UNI-REQ-0351), as pessoas habilitadas que ocupam vaga são distribuídas entre as turmas de ingresso da oferta (UNI-REQ-0677) pela ordem da classificação geral: a pessoa de melhor ordem entra na primeira turma, e as seguintes preenchem as turmas na ordem, sem passar das vagas de cada uma; quem não cabe fica sem turma. ' +
+      'As turmas são preenchidas por ano de ingresso, depois período de ingresso, depois número: a primeira turma é a que começa antes, e o número só desempata turmas do mesmo período. A distribuição não reordena as pessoas, e turma sem vaga livre não recebe ninguém. A mesma turma pode receber pessoas em mais de um envio, por exemplo um por chamada; quem envia calcula as vagas ainda livres de cada turma. ' +
+      'O Uni+ só distribui as turmas no momento do envio. Se os alunos forem levados ao sistema acadêmico antes de o processo terminar, a troca de turma para respeitar o edital é feita à mão no próprio sistema acadêmico. ' +
+      'Exemplo: com as turmas 1 e 2, de 1 vaga cada, e Fernanda, Leandro e Helena na 1ª, 2ª e 3ª ordem de classificação geral, Fernanda fica na turma 1, Leandro na turma 2, e Helena fica sem turma. ' +
+      'Decisões do líder técnico de 16 e 17/12/2026 (Emenda 2 da ADR-0066 da uniplus-api).',
+    grupo: 'negocio',
+    tipo: 'regra_negocio',
+    nivel: 'regra',
+    parent_id: 'UNI-REQ-0049',
+    modulo: 'Configuração; Ingresso',
+    recorte: 'mvp',
+    status: 'aprovado',
+    prioridade: 'must',
+    politica_backlog: 'implementavel',
+    tipo_issue_recomendado: 'Story',
+    criterios_aceite:
+      'A pessoa de melhor ordem de classificação geral vai para a primeira turma; as seguintes preenchem as turmas na ordem de ano de ingresso, período de ingresso e número, sem passar das vagas livres de cada uma; quem passa do total fica sem turma; as pessoas não são reordenadas; turma sem vaga livre não recebe ninguém.',
+    verificacao:
+      'Testes automatizados da regra de distribuição, sem banco e sem chamada (uniplus-api#3828); uso no envio ao sistema acadêmico, com as vagas livres de cada turma: planejado, uniplus-api#2254.',
+    pagina_developers: '/produto/regras-negocio/',
+    owner: 'Equipe backend',
+  },
 
 ];
