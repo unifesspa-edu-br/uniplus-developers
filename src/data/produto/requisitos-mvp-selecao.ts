@@ -8266,7 +8266,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0333',
     titulo: 'A unidade de fase iniciada não muda',
     enunciado:
-      'A retificação que troca a unidade de uma fase iniciada é recusada. A fase está iniciada desde o início do período publicado ou desde o primeiro ato ou registro dela, o que vier primeiro, mesmo quando tem período fixo; a fase sem período fixo, como a chamada, começa no primeiro ato; a fase encerrada conta como iniciada. Exemplo: o período da habilitação do "PSR 2027" já começou, e a retificação que transfere a habilitação da CGA para a PROEG é recusada; a fase de classificação, ainda sem período aberto e sem ato ou registro, aceita a troca. Outro exemplo: a importação externa realizada no período da inscrição inicia a fase de homologação das inscrições, mesmo antes do período publicado para ela (UNI-REQ-0341). A retificação que troca a unidade dessa fase é recusada. Aprovado pelo PO em 11/11/2026, inclusive a definição de início pelo que vier primeiro, confirmada na resposta sobre a remoção de fase iniciada (UNI-REQ-0364).',
+      'A retificação que troca a unidade de uma fase iniciada é recusada. A fase está iniciada desde o início do período publicado ou desde o primeiro ato ou registro dela, o que vier primeiro, mesmo quando tem período fixo, desde que valham as condições de início dela: a fase anterior concluída, salvo nas fases de períodos sobrepostos, e nenhuma suspensão por efeito suspensivo; a data que chega ou o ato feito sem essas condições não inicia a fase (ADR-0159, Emenda 1); a fase sem período fixo, como a chamada, começa no primeiro ato; a fase encerrada conta como iniciada. Exemplo: o período da habilitação do "PSR 2027" já começou, e a retificação que transfere a habilitação da CGA para a PROEG é recusada; a fase de classificação, ainda sem período aberto e sem ato ou registro, aceita a troca. Outro exemplo: a importação externa pertence ao trabalho da fase de homologação das inscrições e só pode ser feita no período da fase de inscrição (UNI-REQ-0341), mas não dá início à homologação; a retificação que troca a unidade da homologação ainda não iniciada é aceita. Aprovado pelo PO em 11/11/2026, inclusive a definição de início pelo que vier primeiro, confirmada na resposta sobre a remoção de fase iniciada (UNI-REQ-0364). Ajustado em 17/12/2026 às condições de início da fase (ADR-0159, Emenda 1, uniplus-api#2320).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -8280,7 +8280,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     criterios_aceite:
       'A retificação que troca a unidade de fase com período já iniciado, de fase com ato ou registro, mesmo com o período ainda por começar, ou de fase encerrada é recusada; a de fase que ainda não começou, sem ato nem registro, é aceita, inclusive a de fase com período futuro.',
     verificacao:
-      'Testes automatizados da troca de unidade com a fase por começar, em andamento, sem período e com ato registrado, com período futuro e com ato registrado, como a importação externa no período da inscrição, que inicia a homologação mesmo antes do período publicado para ela, e encerrada (planejado, api#3333).',
+      'Testes automatizados da troca de unidade com a fase por começar, em andamento, sem período e com ato registrado, com período futuro e com ato registrado, com a importação externa no período da inscrição, que não inicia a homologação, com a data ou o ato sem as condições de início, que não iniciam a fase, e encerrada (planejado, api#3333).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
@@ -8486,7 +8486,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0341',
     titulo: 'A importação externa acontece no período da inscrição',
     enunciado:
-      'Na importação externa, a banca de importação de candidatos importa o arquivo de candidatos, enviado pela presidência dela (UNI-REQ-0339), no período da fase de inscrição, fixado pela unidade responsável pelo processo, qualquer que seja o período da fase de homologação das inscrições, que é a fase a que o trabalho pertence (UNI-REQ-0330). Exemplo: Diogo, presidência da banca de importação de candidatos, envia o arquivo de candidatos do "SISU 2027" dentro do período da fase de inscrição, a importação é aceita, com o registro do ato conforme o UNI-REQ-0338; fora desse período, é recusada. Aprovado pelo PO em 11/11/2026.',
+      'Na importação externa, a banca de importação de candidatos importa o arquivo de candidatos, enviado pela presidência dela (UNI-REQ-0339), no período da fase de inscrição, fixado pela unidade responsável pelo processo, qualquer que seja o período da fase de homologação das inscrições, que é a fase a que o trabalho pertence (UNI-REQ-0330). A importação não dá início à fase de homologação das inscrições, que começa pelas condições de início publicadas (ADR-0159, Emenda 1; UNI-REQ-0333). Exemplo: Diogo, presidência da banca de importação de candidatos, envia o arquivo de candidatos do "SISU 2027" dentro do período da fase de inscrição, a importação é aceita, com o registro do ato conforme o UNI-REQ-0338; fora desse período, é recusada. Aprovado pelo PO em 11/11/2026. Ajustado em 17/12/2026: a importação não inicia a homologação das inscrições (uniplus-api#2320).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -8498,9 +8498,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A importação do arquivo de candidatos, enviado pela presidência da banca de importação de candidatos, é aceita dentro do período da fase de inscrição e recusada fora dele; o registro do ato segue o UNI-REQ-0338.',
+      'A importação do arquivo de candidatos, enviado pela presidência da banca de importação de candidatos, é aceita dentro do período da fase de inscrição e recusada fora dele; a importação aceita não inicia a fase de homologação das inscrições; o registro do ato segue o UNI-REQ-0338.',
     verificacao:
-      'Testes automatizados da importação dentro e fora do período da fase de inscrição (planejado, api#2224).',
+      'Testes automatizados da importação dentro e fora do período da fase de inscrição e de que a importação aceita não inicia a homologação das inscrições (planejado, api#2224).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
