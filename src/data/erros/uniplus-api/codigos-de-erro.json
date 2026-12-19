@@ -17,6 +17,11 @@
       "titulo": "Impedido de atuar no processo seletivo"
     },
     {
+      "codigo": "uniplus.auth.servidor_de_identidade.indisponivel",
+      "status": 503,
+      "titulo": "Não foi possível conferir os assinantes agora"
+    },
+    {
       "codigo": "uniplus.auth.unauthorized",
       "status": 401,
       "titulo": "Não autenticado"
@@ -1012,6 +1017,16 @@
       "titulo": "Abrangência do dia não útil não é um dos códigos aceitos"
     },
     {
+      "codigo": "uniplus.configuracao.calendario_dias_uteis.cobertura_invertida",
+      "status": 422,
+      "titulo": "Fim da cobertura anterior ao início"
+    },
+    {
+      "codigo": "uniplus.configuracao.calendario_dias_uteis.cobertura_nao_declarada",
+      "status": 422,
+      "titulo": "Calendário sem cobertura declarada"
+    },
+    {
       "codigo": "uniplus.configuracao.calendario_dias_uteis.conflito_de_concorrencia",
       "status": 409,
       "titulo": "Outra alteração concorrente modificou o mesmo calendário ou o calendário vigente"
@@ -1035,6 +1050,11 @@
       "codigo": "uniplus.configuracao.calendario_dias_uteis.descricao_tamanho",
       "status": 422,
       "titulo": "Tamanho da descrição do dia não útil inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.calendario_dias_uteis.dia_fora_da_cobertura",
+      "status": 422,
+      "titulo": "Dia não útil fora da cobertura do calendário"
     },
     {
       "codigo": "uniplus.configuracao.calendario_dias_uteis.dia_nao_util_nulo",
@@ -1782,59 +1802,9 @@
       "titulo": "Tipo de local de oferta inválido"
     },
     {
-      "codigo": "uniplus.configuracao.modalidade.acao_afirmativa_com_opcao_pelas_cotas_da_lei",
-      "status": 422,
-      "titulo": "A regra da ação afirmativa é incompatível com a opção pelas cotas da lei"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.acao_indeferimento_invalida",
-      "status": 422,
-      "titulo": "Ação no indeferimento não é um dos códigos aceitos"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.ampla_concorrencia_com_condicao",
-      "status": 422,
-      "titulo": "A ampla concorrência vale para todo candidato e não admite condição"
-    },
-    {
       "codigo": "uniplus.configuracao.modalidade.base_legal_tamanho",
       "status": 422,
       "titulo": "Tamanho da base legal da modalidade inválido"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.codigo_formato_invalido",
-      "status": 422,
-      "titulo": "Código da modalidade em formato inválido"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.codigo_ja_existe",
-      "status": 409,
-      "titulo": "Já existe uma modalidade ativa com este código"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.codigo_obrigatorio",
-      "status": 422,
-      "titulo": "Código da modalidade é obrigatório"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.composicao_origem_circular",
-      "status": 422,
-      "titulo": "A modalidade não pode ser a origem da própria composição"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.composicao_vagas_invalida",
-      "status": 422,
-      "titulo": "Composição de vagas da modalidade não é um dos códigos aceitos"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.cota_sem_opcao_pelas_cotas_da_lei",
-      "status": 422,
-      "titulo": "A cota da lei exige a opção pelas cotas em toda alternativa da regra"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.criacao_bloqueada_codigo_protegido",
-      "status": 409,
-      "titulo": "Código reservado ao catálogo legal fixo de modalidades"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.descricao_tamanho",
@@ -1844,22 +1814,12 @@
     {
       "codigo": "uniplus.configuracao.modalidade.estrutura_protegida_nao_editavel",
       "status": 422,
-      "titulo": "A modalidade legal fixa admite alteração apenas de nome, descrição e base legal"
+      "titulo": "A modalidade admite alteração apenas de nome, descrição e base legal"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.nao_encontrada",
       "status": 404,
       "titulo": "Modalidade não encontrada"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.natureza_invalida",
-      "status": 422,
-      "titulo": "Natureza legal da modalidade não é um dos códigos aceitos"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.natureza_remanejamento_incoerente",
-      "status": 422,
-      "titulo": "Regra de remanejamento incoerente com a natureza legal da modalidade"
     },
     {
       "codigo": "uniplus.configuracao.modalidade.nome_ja_existe",
@@ -1875,96 +1835,6 @@
       "codigo": "uniplus.configuracao.modalidade.nome_tamanho",
       "status": 422,
       "titulo": "Tamanho do nome da modalidade inválido"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.origem_apenas_para_retirada_de_outra_modalidade",
-      "status": 422,
-      "titulo": "Somente a composição 'retira de' admite modalidade de origem"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.origem_obrigatoria_para_retirada_de_outra_modalidade",
-      "status": 422,
-      "titulo": "A modalidade com composição 'retira de' exige a modalidade de origem"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.parametros_remanejamento_obrigatorio",
-      "status": 422,
-      "titulo": "Parâmetros de remanejamento incompatíveis com a regra declarada"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.referencia_inexistente_ou_inativa",
-      "status": 422,
-      "titulo": "Modalidade referenciada (origem/destino/par/fallback) inexistente ou inativa"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_cita_dado_desativado",
-      "status": 422,
-      "titulo": "A regra da modalidade cita dado desativado"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_cita_dado_nao_citavel",
-      "status": 422,
-      "titulo": "A regra da modalidade cita dado que não pode entrar em regra"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_cita_dado_posterior_a_inscricao",
-      "status": 422,
-      "titulo": "A regra da modalidade cita dado que só é conhecido depois da inscrição"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_cita_valor_desativado",
-      "status": 422,
-      "titulo": "A regra da modalidade cita valor desativado"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_de_aplicabilidade_malformada",
-      "status": 422,
-      "titulo": "A regra de aplicabilidade traz condição nula"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_de_aplicabilidade_obrigatoria",
-      "status": 422,
-      "titulo": "A modalidade precisa da regra que diz quem concorre a ela"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_depende_da_modalidade",
-      "status": 422,
-      "titulo": "A regra da modalidade depende da própria modalidade"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.regra_remanejamento_invalida",
-      "status": 422,
-      "titulo": "Regra de remanejamento da modalidade não é um dos códigos aceitos"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remanejamento_destino_circular",
-      "status": 422,
-      "titulo": "A modalidade não pode ser o destino do próprio remanejamento"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remanejamento_fallback_circular",
-      "status": 422,
-      "titulo": "A modalidade não pode ser o fallback do próprio remanejamento"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remanejamento_par_circular",
-      "status": 422,
-      "titulo": "A modalidade não pode ser o par do próprio remanejamento"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_codigo_protegido",
-      "status": 409,
-      "titulo": "A modalidade legal fixa não pode ser removida"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_processo_seletivo",
-      "status": 409,
-      "titulo": "Modalidade citada por processo seletivo"
-    },
-    {
-      "codigo": "uniplus.configuracao.modalidade.remocao_bloqueada_por_referencia",
-      "status": 409,
-      "titulo": "Não é possível remover uma modalidade referenciada por outra modalidade ativa"
     },
     {
       "codigo": "uniplus.configuracao.modelo_documento.arquivo_nao_encontrado",
@@ -2237,6 +2107,11 @@
       "titulo": "Formato pedagógico não é um dos códigos aceitos"
     },
     {
+      "codigo": "uniplus.configuracao.oferta_curso.identificador_do_curso_tamanho",
+      "status": 422,
+      "titulo": "Tamanho do identificador do curso no sistema acadêmico inválido"
+    },
+    {
       "codigo": "uniplus.configuracao.oferta_curso.local_oferta_inexistente_ou_removido",
       "status": 422,
       "titulo": "Local de oferta informado não existe ou foi removido"
@@ -2335,6 +2210,11 @@
       "codigo": "uniplus.configuracao.oferta_curso.unidade_ofertante_tipo_tamanho",
       "status": 422,
       "titulo": "Tamanho do tipo da unidade ofertante inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.oferta_curso.vagas_anuais_abaixo_das_turmas",
+      "status": 422,
+      "titulo": "Vagas anuais autorizadas abaixo da soma das vagas das turmas de ingresso de um ano"
     },
     {
       "codigo": "uniplus.configuracao.oferta_curso.vagas_anuais_negativas",
@@ -3392,6 +3272,56 @@
       "titulo": "Tamanho do nome do tipo de processo seletivo inválido"
     },
     {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.ano_de_ingresso_invalido",
+      "status": 422,
+      "titulo": "Ano de ingresso da turma fora do intervalo de 2000 a 2100"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.curriculo_invalido",
+      "status": 422,
+      "titulo": "Identificador do currículo da turma de ingresso inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.nao_encontrada",
+      "status": 404,
+      "titulo": "Turma de ingresso não encontrada"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.nome_ja_em_uso_no_periodo",
+      "status": 409,
+      "titulo": "Já existe uma turma de ingresso com este nome na oferta, no mesmo ano e período"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.nome_tamanho",
+      "status": 422,
+      "titulo": "Tamanho do nome da turma de ingresso inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.numero_fora_do_intervalo",
+      "status": 422,
+      "titulo": "Número da turma de ingresso fora do intervalo de 1 a 99"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.numero_ja_em_uso_no_ano",
+      "status": 409,
+      "titulo": "Já existe uma turma de ingresso com este número na oferta, no mesmo ano"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.periodo_de_ingresso_fora_do_calendario",
+      "status": 422,
+      "titulo": "Período de ingresso fora do calendário de 4 períodos do sistema acadêmico"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.total_de_vagas_invalido",
+      "status": 422,
+      "titulo": "Total de vagas da turma de ingresso inválido"
+    },
+    {
+      "codigo": "uniplus.configuracao.turma_de_ingresso.vagas_do_ano_acima_das_autorizadas",
+      "status": 422,
+      "titulo": "Soma das vagas das turmas do ano acima das vagas anuais autorizadas da oferta"
+    },
+    {
       "codigo": "uniplus.consulta.busca_muito_longa",
       "status": 422,
       "titulo": "Texto pesquisado excede o comprimento aceito"
@@ -3915,6 +3845,11 @@
       "codigo": "uniplus.nome_social.nome_civil_vazio",
       "status": 422,
       "titulo": "Nome civil obrigatório"
+    },
+    {
+      "codigo": "uniplus.nota_final.casas_alem_da_escala",
+      "status": 422,
+      "titulo": "Nota final inválida"
     },
     {
       "codigo": "uniplus.nota_final.negativa",
@@ -4502,6 +4437,46 @@
       "titulo": "O modelo é de outro tipo de processo"
     },
     {
+      "codigo": "uniplus.selecao.apuracao_da_homologacao.filtro_de_situacao_do_parecer_invalido",
+      "status": 400,
+      "titulo": "Situação do parecer do filtro da apuração inválida"
+    },
+    {
+      "codigo": "uniplus.selecao.apuracao_da_homologacao.filtro_de_sugestao_invalido",
+      "status": 400,
+      "titulo": "Sugestão do filtro da apuração inválida"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.hierarquia_com_ciclo",
+      "status": 422,
+      "titulo": "Hierarquia de unidades com ciclo"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.inativo",
+      "status": 422,
+      "titulo": "Pessoa inativa"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.nao_cadastrado",
+      "status": 422,
+      "titulo": "Pessoa não cadastrada"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.repetido",
+      "status": 422,
+      "titulo": "Pessoa repetida na lista da fase"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.sem_aceite_vigente",
+      "status": 422,
+      "titulo": "Pessoa sem aceite vigente"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.sem_autoridade_pela_unidade_da_fase",
+      "status": 422,
+      "titulo": "Pessoa sem autoridade pela unidade da fase"
+    },
+    {
       "codigo": "uniplus.selecao.atendimento_especializado.condicao_duplicada",
       "status": 422,
       "titulo": "Condição de atendimento duplicada no atendimento especializado"
@@ -4535,6 +4510,16 @@
       "codigo": "uniplus.selecao.atendimento_especializado.tipo_deficiencia_sem_condicao_pcd",
       "status": 422,
       "titulo": "Tipo de deficiência só pode ser ofertado sob a condição PcD"
+    },
+    {
+      "codigo": "uniplus.selecao.ato_da_banca.configuracao_mudou",
+      "status": 409,
+      "titulo": "A configuração do processo mudou durante a operação"
+    },
+    {
+      "codigo": "uniplus.selecao.ato_da_banca.designacao_mudou",
+      "status": 409,
+      "titulo": "Designação da banca mudou"
     },
     {
       "codigo": "uniplus.selecao.ato_do_processo.anexo_nome_invalido",
@@ -4732,6 +4717,16 @@
       "titulo": "A consequência da ausência que muda o resultado exige banca que avalia o mérito"
     },
     {
+      "codigo": "uniplus.selecao.banca.consulta_de_conta_indisponivel",
+      "status": 503,
+      "titulo": "Consulta de conta indisponível"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.conta_nao_encontrada",
+      "status": 404,
+      "titulo": "Conta não encontrada"
+    },
+    {
       "codigo": "uniplus.selecao.banca.criterio_obrigatorio",
       "status": 422,
       "titulo": "A deliberação colegiada declara o critério de votação"
@@ -4880,6 +4875,11 @@
       "codigo": "uniplus.selecao.banca.limite_de_cadastros_invalido",
       "status": 422,
       "titulo": "Limite de cadastros inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.limite_de_consultas_excedido",
+      "status": 429,
+      "titulo": "Limite de consultas atingido"
     },
     {
       "codigo": "uniplus.selecao.banca.modalidade_da_convocacao_desconhecida",
@@ -5117,9 +5117,19 @@
       "titulo": "Quantidade de pessoas da reserva por vaga inválida"
     },
     {
+      "codigo": "uniplus.selecao.calendario_dias_uteis_congelado.cobertura_invertida",
+      "status": 422,
+      "titulo": "Cobertura do calendário invertida"
+    },
+    {
       "codigo": "uniplus.selecao.calendario_dias_uteis_congelado.dia_duplicado",
       "status": 422,
       "titulo": "O calendário congelado traz o mesmo dia não útil mais de uma vez"
+    },
+    {
+      "codigo": "uniplus.selecao.calendario_dias_uteis_congelado.dia_fora_da_cobertura",
+      "status": 422,
+      "titulo": "Dia não útil fora da cobertura do calendário"
     },
     {
       "codigo": "uniplus.selecao.calendario_dias_uteis_congelado.dias_obrigatorios",
@@ -5145,6 +5155,11 @@
       "codigo": "uniplus.selecao.calendario_dias_uteis_congelado.versao_do_calendario_tamanho",
       "status": 422,
       "titulo": "Versão do calendário excede o tamanho permitido"
+    },
+    {
+      "codigo": "uniplus.selecao.calendario_vigente.cobertura_nao_declarada",
+      "status": 422,
+      "titulo": "O calendário vigente não declara a cobertura"
     },
     {
       "codigo": "uniplus.selecao.calendario_vigente.forma_territorial_invalida",
@@ -5285,6 +5300,11 @@
       "codigo": "uniplus.selecao.configuracao_classificacao.ausencia_na_etapa_repetida",
       "status": 422,
       "titulo": "A eliminação por ausência só pode ser declarada uma vez para cada etapa"
+    },
+    {
+      "codigo": "uniplus.selecao.configuracao_classificacao.casas_arredondamento_acima_do_maximo",
+      "status": 422,
+      "titulo": "A precisão do arredondamento da classificação aceita no máximo 4 casas decimais."
     },
     {
       "codigo": "uniplus.selecao.configuracao_classificacao.casas_arredondamento_indevido",
@@ -6257,6 +6277,11 @@
       "titulo": "O efeito na análise do documento não é reconhecido"
     },
     {
+      "codigo": "uniplus.selecao.efeito_suspensivo.ainda_nao_aceito",
+      "status": 422,
+      "titulo": "O efeito suspensivo do recurso ainda não é aceito"
+    },
+    {
       "codigo": "uniplus.selecao.envelope_codec.algoritmo_nao_suportado",
       "status": 422,
       "titulo": "O algoritmo de hash da versão não é o que o codec daquela forma emite"
@@ -6777,9 +6802,9 @@
       "titulo": "A condição de homologação ainda não é apurada pelo sistema"
     },
     {
-      "codigo": "uniplus.selecao.homologacao_das_inscricoes.confirmacao_do_inep_ausente",
+      "codigo": "uniplus.selecao.homologacao_das_inscricoes.confirmacao_do_inep_sem_nota_do_enem",
       "status": 422,
-      "titulo": "A confirmação do INEP não está entre as condições da homologação"
+      "titulo": "A confirmação do INEP só vale em processo com a nota do ENEM"
     },
     {
       "codigo": "uniplus.selecao.homologacao_das_inscricoes.edicao_do_exame_invalida",
@@ -6790,6 +6815,11 @@
       "codigo": "uniplus.selecao.homologacao_das_inscricoes.edicao_do_exame_nao_declarada",
       "status": 422,
       "titulo": "A edição do exame da condição não está entre as edições do ENEM que o processo declara"
+    },
+    {
+      "codigo": "uniplus.selecao.homologacao_das_inscricoes.fase_de_importacao_do_inep_nao_anterior",
+      "status": 422,
+      "titulo": "A fase de importação do INEP precisa terminar antes da homologação"
     },
     {
       "codigo": "uniplus.selecao.homologacao_das_inscricoes.resultado_nao_declarado",
@@ -7479,12 +7509,17 @@
     {
       "codigo": "uniplus.selecao.notas_do_enem.edicao_nao_admitida",
       "status": 422,
-      "titulo": "A edição do ENEM não é uma das aceitas pelo processo"
+      "titulo": "A edição do exame não está entre as edições previstas para a etapa"
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.edicao_sem_inscritos",
       "status": 422,
       "titulo": "Nenhuma inscrição enviada escolheu esta edição"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.envio_ao_inep_nao_encontrado",
+      "status": 404,
+      "titulo": "O envio ao INEP não foi encontrado"
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.etapa_nao_encontrada",
@@ -7495,6 +7530,11 @@
       "codigo": "uniplus.selecao.notas_do_enem.etapa_sem_nota_do_enem",
       "status": 422,
       "titulo": "A etapa não tem a nota vinda do ENEM"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.fora_do_periodo_da_fase",
+      "status": 422,
+      "titulo": "A fase da banca de importação das notas do INEP está fora do período publicado"
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.inscricoes_em_andamento",
@@ -7515,6 +7555,26 @@
       "codigo": "uniplus.selecao.notas_do_enem.oferta_de_inscricao_fora_do_edital",
       "status": 422,
       "titulo": "Há inscrição que concorre a um curso que não está no edital divulgado"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.parte_do_envio_nao_encontrada",
+      "status": 404,
+      "titulo": "A parte do envio não foi encontrada"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.parte_do_envio_nao_informada",
+      "status": 422,
+      "titulo": "Informe o envio e a parte a que o arquivo responde"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.retorno_de_envio_superado",
+      "status": 422,
+      "titulo": "O envio informado foi substituído por um envio mais recente"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.retorno_nao_corresponde_a_parte",
+      "status": 422,
+      "titulo": "O arquivo não corresponde à parte informada"
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.tipo_de_arquivo_nao_aceito",
@@ -7715,6 +7775,81 @@
       "codigo": "uniplus.selecao.opcoes_do_dado.rotulo_invalido",
       "status": 422,
       "titulo": "Informe um rótulo válido para a opção"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.deferimento_sem_sugestao",
+      "status": 422,
+      "titulo": "Deferimento sem sugestão favorável"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.fase_anterior_nao_concluida",
+      "status": 409,
+      "titulo": "Fase anterior não concluída"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.indeferimento_em_lote",
+      "status": 422,
+      "titulo": "Indeferimento de uma inscrição por vez"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.inscricao_nao_disponivel",
+      "status": 422,
+      "titulo": "Inscrição indisponível"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.inscricoes_repetidas",
+      "status": 422,
+      "titulo": "Inscrição repetida no pedido"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.lote_acima_do_limite",
+      "status": 422,
+      "titulo": "Quantidade de inscrições acima do limite"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_com_sentido_incompativel",
+      "status": 422,
+      "titulo": "Motivo incompatível com o resultado"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_nao_aceito",
+      "status": 422,
+      "titulo": "Motivo não aceito nesta fase"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_nao_informado",
+      "status": 422,
+      "titulo": "Motivo não informado"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.parecer_repetido",
+      "status": 422,
+      "titulo": "Parecer já registrado"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.resultado_invalido",
+      "status": 422,
+      "titulo": "Resultado inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.resultado_ja_publicado",
+      "status": 409,
+      "titulo": "Resultado já publicado"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.sem_inscricoes",
+      "status": 422,
+      "titulo": "Nenhuma inscrição informada"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.texto_invalido",
+      "status": 422,
+      "titulo": "Texto complementar inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_inscricao.texto_nao_admitido_no_deferimento",
+      "status": 422,
+      "titulo": "Texto complementar não admitido"
     },
     {
       "codigo": "uniplus.selecao.prazo_de_emissao.detalhes_sem_prazo",
@@ -8152,11 +8287,6 @@
       "titulo": "O identificador legível deve ter entre 3 e 64 caracteres"
     },
     {
-      "codigo": "uniplus.selecao.processo_seletivo.importacao_de_exame_sem_homologacao_das_inscricoes",
-      "status": 422,
-      "titulo": "O processo que usa a nota do ENEM não tem fase que homologa as inscrições"
-    },
-    {
       "codigo": "uniplus.selecao.processo_seletivo.importacao_externa_sem_banca_de_importacao_de_candidatos",
       "status": 422,
       "titulo": "O processo que importa candidatos de fora não prevê a banca de importação de candidatos"
@@ -8175,11 +8305,6 @@
       "codigo": "uniplus.selecao.processo_seletivo.inscricao_propria_sem_fase_de_coleta",
       "status": 422,
       "titulo": "A origem dos candidatos é inscrição própria, e nenhuma fase coleta inscrição"
-    },
-    {
-      "codigo": "uniplus.selecao.processo_seletivo.inscricao_propria_sem_homologacao_das_inscricoes",
-      "status": 422,
-      "titulo": "O processo com inscrição própria não tem fase que homologa as inscrições"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.inscricao_sem_conjunto_basico",
@@ -8260,6 +8385,11 @@
       "codigo": "uniplus.selecao.processo_seletivo.nome_ausente",
       "status": 422,
       "titulo": "Nome do processo não declarado"
+    },
+    {
+      "codigo": "uniplus.selecao.processo_seletivo.nota_do_enem_sem_banca_de_importacao",
+      "status": 422,
+      "titulo": "A etapa da nota do ENEM não tem banca de importação das notas do INEP"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.ocorrencia_simulada_invalida",
@@ -8587,9 +8717,24 @@
       "titulo": "Sem permissão para configurar processos na unidade informada"
     },
     {
+      "codigo": "uniplus.selecao.recurso.calendario_sem_cobertura",
+      "status": 422,
+      "titulo": "O calendário não cobre o prazo de recurso"
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.definitivo_com_bancas_diferentes_do_preliminar",
+      "status": 422,
+      "titulo": "O resultado definitivo indica bancas diferentes das do resultado preliminar"
+    },
+    {
       "codigo": "uniplus.selecao.recurso.forma_de_abertura_desconhecida",
       "status": 422,
       "titulo": "A forma de abertura do recurso não é aceita"
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.preliminar_por_banca_sem_bancas_que_publicam",
+      "status": 422,
+      "titulo": "O resultado preliminar por banca não indica as bancas que o publicam"
     },
     {
       "codigo": "uniplus.selecao.recurso_da_etapa.alvo_do_procedimento_de_recurso_inexistente",
@@ -8944,7 +9089,7 @@
     {
       "codigo": "uniplus.selecao.retificacao.alteracao_ainda_nao_aceita",
       "status": 422,
-      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, pré-análise e público de etapa em fase não iniciada, inclusão e retirada de exigências de documento, inclusão de novas fases e etapas ao fim com seus motivos, inclusão de bancas novas, retirada de banca sem designação de pessoa em fase ou etapa não iniciada, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, modalidades da convocação atendidas por essas bancas, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, inclusão de formulário ao fim, retirada de formulário facultativo e mudança de formulário facultativo para obrigatório, mudança da opção de enviar com o cadastro em análise em formulário de fase não concluída e declaração de manifestação de interesse quando não prevista"
+      "titulo": "A retificação aceita mudanças no início e no fim de fases e etapas, pré-análise e público de etapa em fase não iniciada, inclusão e retirada de exigências de documento, inclusão de novas fases e etapas ao fim com seus motivos, inclusão de bancas novas, retirada de banca sem designação de pessoa em fase ou etapa não iniciada, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, modalidades da convocação atendidas por essas bancas, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, lista de assinantes de fase, enquanto nenhum item atingido tiver sido publicado, inclusão de formulário ao fim, retirada de formulário facultativo e mudança de formulário facultativo para obrigatório, mudança da opção de enviar com o cadastro em análise em formulário de fase não concluída e declaração de manifestação de interesse quando não prevista"
     },
     {
       "codigo": "uniplus.selecao.retificacao.banca_com_designacao_nao_sai",
@@ -9010,6 +9155,11 @@
       "codigo": "uniplus.selecao.retificacao.inicio_de_fase_iniciada_alterado",
       "status": 422,
       "titulo": "O início de uma fase que já começou não muda"
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.item_executado_com_assinatura_alterada",
+      "status": 422,
+      "titulo": "A lista de assinantes não muda depois que um item atingido foi publicado"
     },
     {
       "codigo": "uniplus.selecao.retificacao.periodo_de_isencao_encerrado_reaberto",
