@@ -10791,7 +10791,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0504',
     titulo: 'Corte único da nota final na precisão do edital',
     enunciado:
-      'A nota final de quem tem direito ao acréscimo do Fator de Atenuação das Desigualdades de Acesso é a média ponderada multiplicada pelo fator configurado. O corte é aplicado uma só vez ao final da conta, na precisão e pelo método declarados no edital, sem corte anterior da média. Sem o acréscimo, a média é cortada na mesma precisão e pelo mesmo método. Com fator 1,15 e duas casas por truncamento, 869,56 resulta em 999,99; 869,57 em 1.000,00; 869,60 em 1.000,04; 800 em 920,00; e 800,019 e 800,020 em 920,02. Notas iguais após o corte seguem o desempate do edital. Decisão do líder técnico em 25/11/2026.',
+      'A nota final de quem tem direito ao acréscimo do Fator de Atenuação das Desigualdades de Acesso é a média ponderada multiplicada pelo fator configurado. O corte é aplicado uma só vez ao final da conta, na precisão e pelo método declarados no edital, sem corte anterior da média. A precisão declarada no edital tem no máximo 4 casas decimais: a configuração com mais casas é recusada com a mensagem «A precisão do arredondamento da classificação aceita no máximo 4 casas decimais.» A conta antes do corte pode ter mais casas, como no exemplo abaixo, em que 800,019 × 1,15 dá 920,02185 e o corte deixa 920,02. Como a precisão tem no máximo 4 casas, a nota final cortada sempre cabe nelas. Se, por erro do cálculo, a nota final chegar ao registro com algarismo diferente de zero depois da 4ª casa decimal, ela é recusada com a mensagem «A nota final aceita no máximo 4 casas decimais.», e não é arredondada. Sem o acréscimo, a média é cortada na mesma precisão e pelo mesmo método. Com fator 1,15 e duas casas por truncamento, 869,56 resulta em 999,99; 869,57 em 1.000,00; 869,60 em 1.000,04; 800 em 920,00; e 800,019 e 800,020 em 920,02. Notas iguais após o corte seguem o desempate do edital. Decisão do líder técnico em 25/11/2026; o limite de 4 casas decimais vem de a nota final ser gravada com 4 casas decimais (uniplus-api#3923).',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -10803,8 +10803,8 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'A precisão, o método de corte e o fator são os declarados no edital; o corte ocorre uma única vez na nota final; os exemplos por truncamento têm os resultados indicados e notas iguais seguem o desempate do edital.',
-    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2948).',
+      'A precisão, o método de corte e o fator são os declarados no edital; o corte ocorre uma única vez na nota final; os exemplos por truncamento têm os resultados indicados e notas iguais seguem o desempate do edital; a precisão com mais de 4 casas decimais é recusada com a mensagem «A precisão do arredondamento da classificação aceita no máximo 4 casas decimais.»; a conta antes do corte pode ter mais casas; a nota final que chega ao registro com algarismo diferente de zero depois da 4ª casa decimal é recusada com a mensagem «A nota final aceita no máximo 4 casas decimais.», sem ser arredondada.',
+    verificacao: 'Testes automatizados dos critérios de aceite (planejado, api#2948); da recusa da precisão acima de 4 casas decimais (implementado, api#3923); da recusa da nota final com algarismo diferente de zero depois da 4ª casa (a regra da nota está implementada na api#3923; o registro da nota final entra com o cálculo, planejado, api#2948).',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
