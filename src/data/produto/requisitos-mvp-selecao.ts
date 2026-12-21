@@ -7387,9 +7387,9 @@ export const requisitosMvpSelecao: Requisito[] = [
   },
   {
     requisito_id: 'UNI-REQ-0224',
-    titulo: 'Comprovante não traz número de documento',
+    titulo: 'Números de documento no comprovante: completos para o dono, ausentes para quem não é dono',
     enunciado:
-      'O comprovante não traz número de documento de identificação do candidato.',
+      'No comprovante da própria inscrição, a pessoa candidata dona vê completos os números dos documentos de identificação que informou, como o RG e o número do documento de identificação, por decisão do líder técnico em 21/12/2026, na mesma linha da UNI-REQ-0576 para o CPF. O CPF da própria pessoa segue a UNI-REQ-0576: na tela, abre mascarado no padrão ***.999.999-** com botão local para mostrar e ocultar, e no comprovante impresso sai completo. No comprovante visto pela unidade, por quem não é dono, nenhum número de documento de identificação aparece. Registro anterior, mantido para rastreabilidade: o comprovante não trazia número de documento de identificação do candidato.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7401,9 +7401,9 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Nenhum número de documento consta do comprovante, nem nas seções nem no cartão.',
+      'Dado o comprovante da própria inscrição, quando a pessoa dona o abre, então o número do RG e o número do documento de identificação aparecem completos; dado o mesmo comprovante, quando a pessoa dona o vê na tela, então o CPF dela abre mascarado e o botão local o mostra, e no comprovante impresso o CPF sai completo (UNI-REQ-0576); dado o comprovante visto pela unidade, então nenhum número de documento de identificação aparece, nem nas seções nem no cartão.',
     verificacao:
-      'Teste automatizado (resposta com número de documento ausente do comprovante): Montar_NaoCarregaCpfNemNumeroDeDocumento em tests/Unifesspa.UniPlus.Selecao.Application.UnitTests/Services/ComprovanteDoTitularTests.cs.',
+      'Na API, ComprovanteDoTitularTests: Montar_Titular_ExibeDocumentosECpfMascarado confere o RG e o número do documento completos para o dono; Montar_Unidade_NaoCarregaIdentificadoresCifrados e Montar_Unidade_IdentificadoresNaoAparecemNoJson conferem a ausência na visão da unidade. Na web, os testes de ponta a ponta do comprovante do portal conferem o RG completo do dono (uniplus-web#2543), e a uniplus-web#2286 trata do CPF completo no comprovante impresso.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
   },
