@@ -11814,10 +11814,10 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0589',
     titulo: 'Publicação do Termo de Uso',
     enunciado:
-      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Termo de Uso, mediante a permissão efetiva autorizacao:termos:publicar. Cada versão é aprovada por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais; o ato é informado na publicação. A falta de texto aprovado não impede o funcionamento do sistema.',
+      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Termo de Uso, mediante a permissão efetiva autorizacao:termos:publicar. A versão 1 é o texto literal do Anexo I da Portaria nº 1979/2026, que é o ato de aprovação dela. As versões seguintes são aprovadas por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais (Portaria nº 1979/2026, art. 5º, § 1º). O ato é informado na publicação, e o texto publicado não se altera: mudança exige nova versão (art. 5º, § 2º). A falta de texto aprovado não impede o funcionamento do sistema.',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão; a falta de texto aprovado não impede o funcionamento do sistema.',
+      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão; a versão 1 publicada é o texto literal do Anexo I da Portaria nº 1979/2026 e informa essa portaria como ato de aprovação; a falta de texto aprovado não impede o funcionamento do sistema.',
     verificacao: 'Testes da permissão, da recusa e da publicação com o ato (planejado, uniplus-api#3109); testes da apresentação da publicação (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
@@ -11838,10 +11838,10 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0591',
     titulo: 'Publicação do Aviso de Privacidade',
     enunciado:
-      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Aviso de Privacidade mediante a permissão efetiva autorizacao:termos:publicar. Cada versão é aprovada por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais; o ato é informado na publicação.',
+      'Quem detém a permissão de publicar termos (hoje, o gestor de acessos) publica cada versão do Aviso de Privacidade mediante a permissão efetiva autorizacao:termos:publicar. A versão 1 é o texto literal do Anexo II da Portaria nº 1979/2026, que é o ato de aprovação dela. As versões seguintes são aprovadas por ato do Representante do Controlador, ouvido o Encarregado pelo Tratamento de Dados Pessoais (Portaria nº 1979/2026, art. 5º, § 1º). O ato é informado na publicação, e o texto publicado não se altera: mudança exige nova versão (art. 5º, § 2º).',
     grupo: 'conformidade', tipo: 'regra_negocio', nivel: 'regra', parent_id: 'UNI-REQ-0184', modulo: 'Seleção', recorte: 'mvp', status: 'proposto', prioridade: 'must', politica_backlog: 'implementavel', tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão.',
+      'Quem tem a permissão efetiva pode publicar, independentemente do papel; quem não a tem é recusado antes da publicação e nenhuma versão nova é publicada; cada publicação informa o ato de aprovação da versão; a versão 1 publicada é o texto literal do Anexo II da Portaria nº 1979/2026 e informa essa portaria como ato de aprovação.',
     verificacao: 'Testes da permissão, da recusa e da publicação com o ato (planejado, uniplus-api#3109); testes da apresentação da publicação (planejado, uniplus-web#1762).',
     pagina_developers: '/produto/regras-negocio/', owner: 'Equipe backend; Equipe frontend',
   },
