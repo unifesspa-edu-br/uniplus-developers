@@ -1286,7 +1286,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0032',
     titulo: 'Prioridade do nome social',
     enunciado:
-      'Quando o nome for exibido em lista, documento ou tela pública ou administrativa, o nome social deve ter prioridade sobre o nome civil, conforme a regra aplicável. Nas publicações, o nome aparece conforme a preferência do candidato: as listas de classificação e de resultado trazem o número de inscrição com o nome abreviado, e a convocação nominal e o atendimento trazem o nome social quando o candidato o prefere; o nome civil nunca aparece contra essa preferência. Na consulta administrativa das inscrições, a classificação do nome é a da UNI-REQ-0208.',
+      'Quando o nome for exibido em lista, documento ou tela pública ou administrativa, o nome social deve ter prioridade sobre o nome civil, conforme a regra aplicável. Nas publicações, o nome aparece conforme a preferência do candidato: as listas de classificação e de resultado trazem o número de inscrição e o nome na forma que a divulgação do processo declara (UNI-REQ-0050), abreviado ou completo, e o nome mostrado é o nome social quando o candidato o prefere; a convocação nominal e o atendimento também trazem o nome social quando o candidato o prefere; o nome civil nunca aparece contra essa preferência. Na consulta administrativa das inscrições, a classificação do nome é a da UNI-REQ-0208.',
     grupo: 'negocio',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -1298,7 +1298,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'criterio_verificacao',
     tipo_issue_recomendado: 'Task',
     criterios_aceite:
-      'Campos e listas respeitam o nome social sempre que exibem nome; as listas, a convocação nominal e o atendimento seguem a preferência do candidato.',
+      'Campos e listas respeitam o nome social sempre que exibem nome; as listas de classificação e de resultado usam a forma do nome que a divulgação do processo declara (UNI-REQ-0050) e, abreviado ou completo, mostram o nome social de quem o prefere; as listas, a convocação nominal e o atendimento seguem a preferência do candidato.',
     verificacao: 'Lacuna conhecida: criar teste de regressão para nome social.',
     pagina_developers: '/produto/regras-negocio/',
     owner: 'Equipe backend; Equipe frontend',
