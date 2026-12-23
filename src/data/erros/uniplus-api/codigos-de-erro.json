@@ -6137,6 +6137,11 @@
       "titulo": "A aplicabilidade da exigência documental é obrigatória"
     },
     {
+      "codigo": "uniplus.selecao.documento_exigido.apresentacoes_incompativeis_com_a_exigencia_de_envio",
+      "status": 422,
+      "titulo": "A exigência pede mais do que a indicada recebe"
+    },
+    {
       "codigo": "uniplus.selecao.documento_exigido.condicional_sem_condicao",
       "status": 422,
       "titulo": "A exigência condicional precisa de ao menos uma condição de aplicação"
@@ -6185,6 +6190,41 @@
       "codigo": "uniplus.selecao.documento_exigido.etapa_nao_pertence_ao_processo",
       "status": 422,
       "titulo": "A etapa que coleta o documento não é uma etapa deste processo"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_de_outro_formulario",
+      "status": 422,
+      "titulo": "O arquivo de outro formulário ainda não pode ser reaproveitado"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_de_outro_tipo",
+      "status": 422,
+      "titulo": "As duas exigências pedem tipos de documento diferentes"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_em_cadeia",
+      "status": 422,
+      "titulo": "A exigência indicada também usa o arquivo de outra"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_inexistente",
+      "status": 422,
+      "titulo": "A exigência indicada para receber o arquivo não existe"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_na_inscricao",
+      "status": 422,
+      "titulo": "Na inscrição, cada exigência ainda pede o próprio arquivo"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_nao_alcanca_o_publico",
+      "status": 422,
+      "titulo": "A exigência indicada não é cobrada de todo o público"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_propria",
+      "status": 422,
+      "titulo": "A exigência não pode indicar a si mesma"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.fase_nao_pertence_ao_processo",
@@ -7502,6 +7542,16 @@
       "titulo": "O arquivo traz um código de situação que o leiaute não conhece"
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.conflito_de_importacao_que_nao_vale",
+      "status": 422,
+      "titulo": "O conflito pertence a uma importação que já não vale para esta inscrição; consulte o conflito da importação vigente."
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.conflito_nao_encontrado",
+      "status": 404,
+      "titulo": "O conflito não foi encontrado"
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.edicao_nao_admitida",
       "status": 422,
       "titulo": "A edição do exame não está entre as edições previstas para a etapa"
@@ -7517,6 +7567,11 @@
       "titulo": "O envio ao INEP não foi encontrado"
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.escolha_repetida",
+      "status": 422,
+      "titulo": "Esta mesma linha, com esta mesma justificativa, já é a decisão vigente deste curso."
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.etapa_nao_encontrada",
       "status": 404,
       "titulo": "A etapa não pertence ao processo seletivo"
@@ -7529,7 +7584,7 @@
     {
       "codigo": "uniplus.selecao.notas_do_enem.fora_do_periodo_da_fase",
       "status": 422,
-      "titulo": "A fase da banca de importação das notas do INEP está fora do período publicado"
+      "titulo": "A fase da banca de importação das notas do ENEM está fora do período publicado"
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.inscricoes_em_andamento",
@@ -7537,9 +7592,24 @@
       "titulo": "As inscrições do processo ainda não terminaram"
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.justificativa_da_escolha_invalida",
+      "status": 422,
+      "titulo": "A justificativa da escolha é obrigatória e deve ter no máximo 500 caracteres."
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.leiaute_indisponivel",
       "status": 422,
       "titulo": "O leiaute escolhido não está disponível"
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.linha_eliminada_no_curso",
+      "status": 422,
+      "titulo": "A linha informada está eliminada neste curso e não concorre nele."
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.linha_fora_do_conflito",
+      "status": 422,
+      "titulo": "A linha informada não é uma das linhas deste conflito avaliadas neste curso."
     },
     {
       "codigo": "uniplus.selecao.notas_do_enem.lote_nao_encontrado",
@@ -7980,6 +8050,11 @@
       "codigo": "uniplus.selecao.preenchimento_das_vagas.regra_de_tipo_diferente",
       "status": 422,
       "titulo": "Regra de tipo diferente"
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_das_vagas.regra_do_momento_obrigatoria",
+      "status": 422,
+      "titulo": "Informe a regra do momento do remanejamento"
     },
     {
       "codigo": "uniplus.selecao.preenchimento_das_vagas.regra_do_quadro_obrigatoria",
@@ -8464,7 +8539,7 @@
     {
       "codigo": "uniplus.selecao.processo_seletivo.nota_do_enem_sem_banca_de_importacao",
       "status": 422,
-      "titulo": "A etapa da nota do ENEM não tem banca de importação das notas do INEP"
+      "titulo": "A etapa da nota do ENEM não tem banca de importação das notas do ENEM"
     },
     {
       "codigo": "uniplus.selecao.processo_seletivo.ocorrencia_simulada_invalida",

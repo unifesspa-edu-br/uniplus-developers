@@ -1423,6 +1423,428 @@
         }
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}/cursos/{ofertaCursoId}/decisoes": {
+      "post": {
+        "tags": [
+          "ConflitosDoRetornoDoInep"
+        ],
+        "operationId": "DecidirConflitoDoRetornoDoInep",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edicao",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ocorrenciaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ofertaCursoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecidirConflitoDoRetornoDoInepRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecidirConflitoDoRetornoDoInepRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/DecidirConflitoDoRetornoDoInepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.decisao-do-conflito-do-retorno-do-inep.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisaoVigenteDoConflitoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos": {
+      "get": {
+        "tags": [
+          "ConflitosDoRetornoDoInep"
+        ],
+        "operationId": "ListarConflitosDoRetornoDoInep",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edicao",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.conflito-do-retorno-do-inep.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConflitoDoRetornoDoInepDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Autenticado, mas sem a autoriza\u00E7\u00E3o exigida pela rota (ex.: a role plataforma-admin).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}": {
+      "get": {
+        "tags": [
+          "ConflitosDoRetornoDoInep"
+        ],
+        "operationId": "ObterConflitoDoRetornoDoInep",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edicao",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ocorrenciaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.conflito-do-retorno-do-inep.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflitoDoRetornoDoInepDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Autenticado, mas sem a autoriza\u00E7\u00E3o exigida pela rota (ex.: a role plataforma-admin).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/selecao/processos-seletivos/{processoId}/fases/{faseId}/bancas/{bancaId}/consulta-de-conta": {
       "post": {
         "tags": [
@@ -9882,7 +10304,7 @@
           "ProcessoSeletivo"
         ],
         "summary": "Substitui as etapas e as bancas do processo",
-        "description": "Devolva faixaDeIntegrantes e temVicePresidente na regra de cada banca para preservar essas declara\u00E7\u00F5es; a omiss\u00E3o as retira. Devolva consequenciaDaAusencia em cada banca para preserv\u00E1-la; se omitida, ela \u00E9 apagada. Devolva limiteDeCadastrosPorAvaliador e formaDeAtribuicaoAosAvaliadores em cada banca para preserv\u00E1-los; a omiss\u00E3o os retira. Declare modalidadesDaConvocacao em cada banca com uma lista n\u00E3o vazia; a declara\u00E7\u00E3o \u00E9 obrigat\u00F3ria na publica\u00E7\u00E3o e na retifica\u00E7\u00E3o, e a lista vazia \u00E9 recusada. Devolva itensDeConferencia em cada banca para preservar os itens; omitir a lista retira todos os itens, a chave de cada item \u00E9 \u00FAnica na banca e mant\u00E9m a identidade dele, o texto tem at\u00E9 500 caracteres. Devolva formaDaSessao e declaracaoDeParticipacao em cada banca para preserv\u00E1-las; a omiss\u00E3o as retira. Devolva impedeQuemAvaliouDeJulgarORecurso em cada banca para preserv\u00E1-lo; a omiss\u00E3o o retira. Devolva formaDeAberturaDoRecurso em cada recurso da etapa para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva regraDeDivisaoDeVotos em cada etapa para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva faseProdutoraChave, etapaProdutoraChave e etapaDePreAnaliseChave em cada etapa para preservar os v\u00EDnculos da pr\u00E9-an\u00E1lise; a omiss\u00E3o os retira. Substitui as etapas e as bancas de cada etapa inteiras: o que o corpo n\u00E3o traz deixa de existir no processo. A regra de delibera\u00E7\u00E3o de uma banca \u00E9 opcional neste pedido, e a banca que a omite apaga a regra que j\u00E1 estava gravada. A obrigatoriedade da regra de delibera\u00E7\u00E3o \u00E9 conferida na publica\u00E7\u00E3o. Para preservar as chaves, devolva o id de cada etapa, item e banca que permanece e a chave de cada n\u00EDvel que permanece. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. As chaves novas v\u00EAm na releitura pelo GET.",
+        "description": "Devolva faixaDeIntegrantes e temVicePresidente na regra de cada banca para preservar essas declara\u00E7\u00F5es; a omiss\u00E3o as retira. Devolva consequenciaDaAusencia em cada banca para preserv\u00E1-la; se omitida, ela \u00E9 apagada. Devolva limiteDeCadastrosPorAvaliador e formaDeAtribuicaoAosAvaliadores em cada banca para preserv\u00E1-los; a omiss\u00E3o os retira. Declare modalidadesDaConvocacao em cada banca; a lista \u00E9 obrigat\u00F3ria e, ausente, nula ou vazia, \u00E9 recusada (422). Devolva itensDeConferencia em cada banca para preservar os itens; omitir a lista retira todos os itens, a chave de cada item \u00E9 \u00FAnica na banca e mant\u00E9m a identidade dele, o texto tem at\u00E9 500 caracteres. Devolva formaDaSessao e declaracaoDeParticipacao em cada banca para preserv\u00E1-las; a omiss\u00E3o as retira. Devolva impedeQuemAvaliouDeJulgarORecurso em cada banca para preserv\u00E1-lo; a omiss\u00E3o o retira. Devolva formaDeAberturaDoRecurso em cada recurso da etapa para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva regraDeDivisaoDeVotos em cada etapa para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva faseProdutoraChave, etapaProdutoraChave e etapaDePreAnaliseChave em cada etapa para preservar os v\u00EDnculos da pr\u00E9-an\u00E1lise; a omiss\u00E3o os retira. Substitui as etapas e as bancas de cada etapa inteiras: o que o corpo n\u00E3o traz deixa de existir no processo. A regra de delibera\u00E7\u00E3o de uma banca \u00E9 opcional neste pedido, e a banca que a omite apaga a regra que j\u00E1 estava gravada. A obrigatoriedade da regra de delibera\u00E7\u00E3o \u00E9 conferida na publica\u00E7\u00E3o. Para preservar as chaves, devolva o id de cada etapa, item e banca que permanece e a chave de cada n\u00EDvel que permanece. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. As chaves novas v\u00EAm na releitura pelo GET.",
         "operationId": "DefinirEtapasDoProcesso",
         "parameters": [
           {
@@ -12915,7 +13337,7 @@
         "tags": [
           "ProcessoSeletivo"
         ],
-        "description": "Substitui o cronograma de fases do processo por inteiro: cada fase enviada toma o lugar da que existia, e a fase que n\u00E3o for enviada sai, junto com as etapas dela, os motivos de decis\u00E3o escolhidos na fase e nas etapas e os documentos exigidos nela, com as regras de comprova\u00E7\u00E3o que ficarem sem documento. A grava\u00E7\u00E3o \u00E9 recusada (422) quando a fase que sai \u00E9 usada como refer\u00EAncia por outra exig\u00EAncia, tem etapa usada na classifica\u00E7\u00E3o ou tem formul\u00E1rio configurado para ser respondido nela. Devolva faixaDeIntegrantes e temVicePresidente na regra de cada banca para preservar essas declara\u00E7\u00F5es; a omiss\u00E3o as retira. Devolva consequenciaDaAusencia em cada banca para preserv\u00E1-la; se omitida, ela \u00E9 apagada. Devolva limiteDeCadastrosPorAvaliador e formaDeAtribuicaoAosAvaliadores em cada banca para preserv\u00E1-los; a omiss\u00E3o os retira. Declare modalidadesDaConvocacao em cada banca com uma lista n\u00E3o vazia; a declara\u00E7\u00E3o \u00E9 obrigat\u00F3ria na publica\u00E7\u00E3o e na retifica\u00E7\u00E3o, e a lista vazia \u00E9 recusada. Devolva itensDeConferencia em cada banca para preservar os itens; omitir a lista retira todos os itens, a chave de cada item \u00E9 \u00FAnica na banca e mant\u00E9m a identidade dele, o texto tem at\u00E9 500 caracteres. Devolva formaDaSessao e declaracaoDeParticipacao em cada banca para preserv\u00E1-las; a omiss\u00E3o as retira. Devolva impedeQuemAvaliouDeJulgarORecurso em cada banca para preserv\u00E1-lo; a omiss\u00E3o o retira. Devolva formaDeAberturaDoRecurso na regra de recurso de cada fase para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva a lista integral de assinantes de cada fase, como a consulta a trouxe, para preserv\u00E1-la; a omiss\u00E3o retira os assinantes da fase. Cada assinante \u00E9 o identificador da conta da pessoa; a que n\u00E3o consta do cadastro de assinantes \u00E9 recusada (422) no campo fases[n].assinantes[m]. Para preservar as chaves, devolva o tipo de cada fase e o id de cada banca que permanece. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. As chaves da fase e da banca novas v\u00EAm na releitura pelo GET.",
+        "description": "Substitui o cronograma de fases do processo por inteiro: cada fase enviada toma o lugar da que existia, e a fase que n\u00E3o for enviada sai, junto com as etapas dela, os motivos de decis\u00E3o escolhidos na fase e nas etapas e os documentos exigidos nela, com as regras de comprova\u00E7\u00E3o que ficarem sem documento. A grava\u00E7\u00E3o \u00E9 recusada (422) quando a fase que sai \u00E9 usada como refer\u00EAncia por outra exig\u00EAncia, tem etapa usada na classifica\u00E7\u00E3o ou tem formul\u00E1rio configurado para ser respondido nela. Devolva faixaDeIntegrantes e temVicePresidente na regra de cada banca para preservar essas declara\u00E7\u00F5es; a omiss\u00E3o as retira. Devolva consequenciaDaAusencia em cada banca para preserv\u00E1-la; se omitida, ela \u00E9 apagada. Devolva limiteDeCadastrosPorAvaliador e formaDeAtribuicaoAosAvaliadores em cada banca para preserv\u00E1-los; a omiss\u00E3o os retira. Declare modalidadesDaConvocacao em cada banca; a lista \u00E9 obrigat\u00F3ria e, ausente, nula ou vazia, \u00E9 recusada (422). Devolva itensDeConferencia em cada banca para preservar os itens; omitir a lista retira todos os itens, a chave de cada item \u00E9 \u00FAnica na banca e mant\u00E9m a identidade dele, o texto tem at\u00E9 500 caracteres. Devolva formaDaSessao e declaracaoDeParticipacao em cada banca para preserv\u00E1-las; a omiss\u00E3o as retira. Devolva impedeQuemAvaliouDeJulgarORecurso em cada banca para preserv\u00E1-lo; a omiss\u00E3o o retira. Devolva formaDeAberturaDoRecurso na regra de recurso de cada fase para preserv\u00E1-la; a omiss\u00E3o a retira. Devolva a lista integral de assinantes de cada fase, como a consulta a trouxe, para preserv\u00E1-la; a omiss\u00E3o retira os assinantes da fase. Cada assinante \u00E9 o identificador da conta da pessoa; a que n\u00E3o consta do cadastro de assinantes \u00E9 recusada (422) no campo fases[n].assinantes[m]. Para preservar as chaves, devolva o tipo de cada fase e o id de cada banca que permanece. A banca devolvida com id mant\u00E9m o UUID e a chave; a banca sem id \u00E9 nova, e a banca omitida \u00E9 retirada. As chaves da fase e da banca novas v\u00EAm na releitura pelo GET.",
         "operationId": "DefinirCronogramaDeFases",
         "parameters": [
           {
@@ -17872,6 +18294,39 @@
         }
       }
     },
+    "/api/selecao/vocabularios/motivos-da-indicacao-da-nota": {
+      "get": {
+        "tags": [
+          "Vocabularios"
+        ],
+        "operationId": "ListarMotivosDaIndicacaoDaNota",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.motivo-da-indicacao-da-nota.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MotivoDaIndicacaoDaNota"
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/selecao/vocabularios/formas-comprovacao": {
       "get": {
         "tags": [
@@ -19825,7 +20280,8 @@
       },
       "BancaDaEtapaInput": {
         "required": [
-          "tipoBancaId"
+          "tipoBancaId",
+          "modalidadesDaConvocacao"
         ],
         "type": "object",
         "properties": {
@@ -19898,14 +20354,11 @@
             ]
           },
           "modalidadesDaConvocacao": {
-            "type": [
-              "null",
-              "array"
-            ],
+            "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "C\u00F3digos das modalidades da convoca\u00E7\u00E3o que a banca atende. A declara\u00E7\u00E3o \u00E9 obrigat\u00F3ria na publica\u00E7\u00E3o e na retifica\u00E7\u00E3o; a lista vazia \u00E9 recusada."
+            "description": "C\u00F3digos das modalidades da convoca\u00E7\u00E3o que a banca atende. Obrigat\u00F3ria; ausente, nula ou lista vazia \u00E9 recusada (422)."
           },
           "impedeQuemAvaliouDeJulgarORecurso": {
             "type": [
@@ -20092,7 +20545,8 @@
       "BancaRequeridaInput": {
         "required": [
           "tipoBancaId",
-          "categoriasDocumentoIds"
+          "categoriasDocumentoIds",
+          "modalidadesDaConvocacao"
         ],
         "type": "object",
         "properties": {
@@ -20172,14 +20626,11 @@
             ]
           },
           "modalidadesDaConvocacao": {
-            "type": [
-              "null",
-              "array"
-            ],
+            "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "C\u00F3digos das modalidades da convoca\u00E7\u00E3o que a banca atende. A declara\u00E7\u00E3o \u00E9 obrigat\u00F3ria na publica\u00E7\u00E3o e na retifica\u00E7\u00E3o; a lista vazia \u00E9 recusada."
+            "description": "C\u00F3digos das modalidades da convoca\u00E7\u00E3o que a banca atende. Obrigat\u00F3ria; ausente, nula ou lista vazia \u00E9 recusada (422)."
           },
           "impedeQuemAvaliouDeJulgarORecurso": {
             "type": [
@@ -20571,6 +21022,44 @@
           },
           "cpfMascarado": {
             "type": "string"
+          },
+          "cpfCompleto": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "O CPF com os 11 d\u00EDgitos, sem pontua\u00E7\u00E3o. S\u00F3 o dono da inscri\u00E7\u00E3o o recebe, no pr\u00F3prio comprovante; no comprovante emitido pela unidade o campo n\u00E3o vem."
+          }
+        }
+      },
+      "CandidatoDoConflitoDto": {
+        "required": [
+          "inscricaoId",
+          "numeroDeInscricao"
+        ],
+        "type": "object",
+        "properties": {
+          "inscricaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroDeInscricao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cpfMascarado": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -20580,6 +21069,7 @@
           "importarRetornoDoInep",
           "consultarRetornoDoInep",
           "consultarEnviosDoInep",
+          "resolverConflitoDoInep",
           "decidirHomologacao",
           "bancasDeHomologacao"
         ],
@@ -20595,6 +21085,9 @@
             "type": "boolean"
           },
           "consultarEnviosDoInep": {
+            "type": "boolean"
+          },
+          "resolverConflitoDoInep": {
             "type": "boolean"
           },
           "decidirHomologacao": {
@@ -21895,6 +22388,45 @@
           }
         }
       },
+      "ConflitoDoRetornoDoInepDto": {
+        "required": [
+          "ocorrenciaId",
+          "loteId",
+          "candidato",
+          "situacao",
+          "linhas",
+          "cursos"
+        ],
+        "type": "object",
+        "properties": {
+          "ocorrenciaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "loteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "candidato": {
+            "$ref": "#/components/schemas/CandidatoDoConflitoDto"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDoConflitoDto"
+          },
+          "linhas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinhaDoConflitoDto"
+            }
+          },
+          "cursos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CursoDoConflitoDto"
+            }
+          }
+        }
+      },
       "ConformidadeLegalProcessoSeletivoDto": {
         "required": [
           "processoSeletivoId",
@@ -22424,6 +22956,54 @@
           }
         }
       },
+      "CursoDoConflitoDto": {
+        "required": [
+          "oferta",
+          "valoresDasLinhas",
+          "linhaIndicada",
+          "motivo",
+          "areaQueDecidiu",
+          "decisaoVigente"
+        ],
+        "type": "object",
+        "properties": {
+          "oferta": {
+            "$ref": "#/components/schemas/OfertaEscolhidaDto"
+          },
+          "valoresDasLinhas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValorDaLinhaDoConflitoDto"
+            }
+          },
+          "linhaIndicada": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoDaIndicacaoDaNota"
+          },
+          "areaQueDecidiu": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "decisaoVigente": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DecisaoVigenteDoConflitoDto"
+              }
+            ]
+          }
+        }
+      },
       "DadoColetadoDto": {
         "required": [
           "dadoCodigo",
@@ -22674,6 +23254,25 @@
           }
         }
       },
+      "DecidirConflitoDoRetornoDoInepRequest": {
+        "required": [
+          "numeroDaLinha",
+          "justificativa"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaLinha": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "justificativa": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "DecidirHomologacaoDasInscricoesRequest": {
         "required": [
           "resultado",
@@ -22697,6 +23296,41 @@
             }
           },
           "textoComplementar": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "DecisaoVigenteDoConflitoDto": {
+        "required": [
+          "id",
+          "numeroDaLinha",
+          "decididoPorNome",
+          "decididoEm"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroDaLinha": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "decididoPorNome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "decididoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "justificativa": {
             "type": [
               "null",
               "string"
@@ -26574,6 +27208,11 @@
             "description": "C\u00F3digo do formul\u00E1rio do processo em que o candidato apresenta o documento. Para valer, a exig\u00EAncia o informa: o formul\u00E1rio precisa existir no processo e ser o da fase da exig\u00EAncia. A falta n\u00E3o impede salvar o rascunho: o documento \u00E9 v\u00E1lido na forma, e a regra de neg\u00F3cio vale quando a configura\u00E7\u00E3o \u00E9 conferida.",
             "$ref": "#/components/schemas/DocumentoDaConfiguracaoItemDoFormularioCodigoLocal"
           },
+          "exigenciaDeEnvioChave": {
+            "title": "Exig\u00EAncia em que o arquivo \u00E9 enviado",
+            "description": "Chave da exig\u00EAncia cujo arquivo esta usa: a pessoa envia uma vez, e cada exig\u00EAncia mant\u00E9m a pr\u00F3pria decis\u00E3o. A indicada \u00E9 geral, do mesmo formul\u00E1rio e do mesmo tipo de documento, est\u00E1 fora de grupo de quantidade m\u00EDnima e n\u00E3o se repete. Ausente, a exig\u00EAncia recebe o pr\u00F3prio envio.",
+            "$ref": "#/components/schemas/DocumentoDaConfiguracaoComunsChave"
+          },
           "aplicabilidade": {
             "title": "Aplicabilidade",
             "description": "GERAL vale para todos os candidatos; CONDICIONAL vale s\u00F3 quando a condi\u00E7\u00E3o de gatilho \u00E9 verdadeira.",
@@ -28562,7 +29201,8 @@
           "indeferimento",
           "requisitos",
           "dadosComprovados",
-          "chave"
+          "chave",
+          "exigenciaDeEnvioChave"
         ],
         "type": "object",
         "properties": {
@@ -28593,6 +29233,12 @@
           },
           "chave": {
             "type": "string"
+          },
+          "exigenciaDeEnvioChave": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -28680,7 +29326,8 @@
           "situacao",
           "ultimoEnvio",
           "partesRecebidas",
-          "totalDeOcorrencias"
+          "totalDeOcorrencias",
+          "conflitosPendentes"
         ],
         "type": "object",
         "properties": {
@@ -28716,6 +29363,10 @@
             "format": "int32"
           },
           "totalDeOcorrencias": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "conflitosPendentes": {
             "type": "integer",
             "format": "int32"
           }
@@ -29222,6 +29873,7 @@
           "carater",
           "tipoEtapaOrigemId",
           "ordem",
+          "condicaoDoPublico",
           "produtos",
           "bancas",
           "recursos"
@@ -29244,6 +29896,16 @@
             "type": "integer",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422).",
             "format": "int32"
+          },
+          "condicaoDoPublico": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CondicaoPrecondicaoInput"
+              }
+            },
+            "description": "Obrigat\u00F3ria; ausente, nula ou lista vazia \u00E9 recusada (422)."
           },
           "peso": {
             "type": [
@@ -29400,18 +30062,6 @@
               "string"
             ],
             "description": "Chave local da etapa de confer\u00EAncia que antecede esta etapa de an\u00E1lise documental. Na substitui\u00E7\u00E3o integral, omitir retira a declara\u00E7\u00E3o."
-          },
-          "condicaoDoPublico": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/CondicaoPrecondicaoInput"
-              }
-            }
           }
         }
       },
@@ -32216,6 +32866,13 @@
               "null",
               "string"
             ]
+          },
+          "exigenciaDeEnvioChave": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Chave da exig\u00EAncia cujo arquivo esta usa; a indicada \u00E9 uma exig\u00EAncia j\u00E1 gravada e presente no pedido. Na substitui\u00E7\u00E3o integral, omitir retira a declara\u00E7\u00E3o, e a exig\u00EAncia passa a receber o pr\u00F3prio envio."
           }
         }
       },
@@ -32517,6 +33174,39 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "LinhaDoConflitoDto": {
+        "required": [
+          "numeroDaLinha",
+          "mesmoNumeroDoEnemQue",
+          "notas"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaLinha": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numeroDeInscricaoNoEnemMascarado": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mesmoNumeroDoEnemQue": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "notas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotaDoConflitoDto"
             }
           }
         }
@@ -33157,6 +33847,32 @@
           }
         }
       },
+      "MotivoDaIndicacaoDaNota": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/MotivoDaIndicacaoDaNotaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDaIndicacaoDaNotaCodigo": {
+        "enum": [
+          "SO_UMA_NOTA",
+          "MAIOR_NOTA",
+          "DESEMPATE_POR_AREA",
+          "EMPATE",
+          "NENHUMA_LINHA_CONCORRE"
+        ],
+        "type": "string",
+        "description": "- \u0060SO_UMA_NOTA\u0060: S\u00F3 uma nota\n- \u0060MAIOR_NOTA\u0060: Maior nota\n- \u0060DESEMPATE_POR_AREA\u0060: Desempate por \u00E1rea\n- \u0060EMPATE\u0060: Empate\n- \u0060NENHUMA_LINHA_CONCORRE\u0060: Nenhuma linha concorre neste curso"
+      },
       "MotivoDasInscricoesFechadas": {
         "required": [
           "codigo",
@@ -33500,6 +34216,26 @@
               "number"
             ],
             "format": "double"
+          }
+        }
+      },
+      "NotaDoConflitoDto": {
+        "required": [
+          "areaCodigo",
+          "nota",
+          "situacao"
+        ],
+        "type": "object",
+        "properties": {
+          "areaCodigo": {
+            "type": "string"
+          },
+          "nota": {
+            "type": "number",
+            "format": "double"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDaProvaNoEnem"
           }
         }
       },
@@ -38933,6 +39669,29 @@
         ],
         "type": "string"
       },
+      "SituacaoDaProvaNoEnem": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDaProvaNoEnemCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDaProvaNoEnemCodigo": {
+        "enum": [
+          "PRESENTE",
+          "AUSENTE"
+        ],
+        "type": "string",
+        "description": "- \u0060PRESENTE\u0060: Presente \u2014 O candidato fez a prova da \u00E1rea.\n- \u0060AUSENTE\u0060: Ausente \u2014 O candidato faltou \u00E0 prova da \u00E1rea."
+      },
       "SituacaoDasModalidades": {
         "required": [
           "codigo",
@@ -39009,6 +39768,25 @@
         ],
         "type": "string",
         "description": "- \u0060EM_BREVE\u0060: Em breve \u2014 As inscri\u00E7\u00F5es ainda n\u00E3o come\u00E7aram.\n- \u0060INSCRICOES_ABERTAS\u0060: Inscri\u00E7\u00F5es abertas \u2014 As inscri\u00E7\u00F5es est\u00E3o abertas.\n- \u0060ULTIMOS_DIAS\u0060: \u00DAltimos dias \u2014 As inscri\u00E7\u00F5es est\u00E3o nos \u00FAltimos dias.\n- \u0060ENCERRADAS\u0060: Encerradas \u2014 As inscri\u00E7\u00F5es est\u00E3o encerradas."
+      },
+      "SituacaoDoConflitoDto": {
+        "required": [
+          "vigente",
+          "pendente",
+          "editavel"
+        ],
+        "type": "object",
+        "properties": {
+          "vigente": {
+            "type": "boolean"
+          },
+          "pendente": {
+            "type": "boolean"
+          },
+          "editavel": {
+            "type": "boolean"
+          }
+        }
       },
       "SituacaoDoDocumento": {
         "required": [
@@ -39628,7 +40406,7 @@
           "BANCA_AVALIACAO_CLASSIFICACAO"
         ],
         "type": "string",
-        "description": "O tipo de banca que a sele\u00E7\u00E3o pode prever em uma fase ou em uma etapa. O c\u00F3digo e o r\u00F3tulo do tipo s\u00E3o fixos; o nome do cadastro de tipos de banca pode ser editado.\n\n- \u0060BANCA_ANALISE_DOCUMENTAL\u0060: Banca de an\u00E1lise documental\n- \u0060BANCA_ENTREVISTA\u0060: Banca de entrevista\n- \u0060BANCA_CORRECAO_REDACOES\u0060: Banca de corre\u00E7\u00E3o de reda\u00E7\u00F5es\n- \u0060BANCA_ANALISE_RECURSOS\u0060: Banca de an\u00E1lise de recursos\n- \u0060BANCA_HETEROIDENTIFICACAO\u0060: Banca de heteroidentifica\u00E7\u00E3o\n- \u0060BANCA_BIOPSICOSSOCIAL\u0060: Banca de avalia\u00E7\u00E3o biopsicossocial\n- \u0060BANCA_HOMOLOGACAO_INSCRICOES\u0060: Banca de homologa\u00E7\u00E3o das inscri\u00E7\u00F5es\n- \u0060BANCA_IMPORTACAO_NOTAS_INEP\u0060: Banca de importa\u00E7\u00E3o das notas do INEP\n- \u0060BANCA_IMPORTACAO_CANDIDATOS\u0060: Banca de importa\u00E7\u00E3o de candidatos\n- \u0060BANCA_ANALISE_RECURSOS_SEGUNDA_INSTANCIA\u0060: Banca de an\u00E1lise de recursos de 2\u00AA inst\u00E2ncia\n- \u0060BANCA_PRE_ANALISE_DOCUMENTAL\u0060: Banca de pr\u00E9-an\u00E1lise documental\n- \u0060BANCA_AVALIACAO_CLASSIFICACAO\u0060: Banca avaliadora da classifica\u00E7\u00E3o"
+        "description": "O tipo de banca que a sele\u00E7\u00E3o pode prever em uma fase ou em uma etapa. O c\u00F3digo e o r\u00F3tulo do tipo s\u00E3o fixos; o nome do cadastro de tipos de banca pode ser editado.\n\n- \u0060BANCA_ANALISE_DOCUMENTAL\u0060: Banca de an\u00E1lise documental\n- \u0060BANCA_ENTREVISTA\u0060: Banca de entrevista\n- \u0060BANCA_CORRECAO_REDACOES\u0060: Banca de corre\u00E7\u00E3o de reda\u00E7\u00F5es\n- \u0060BANCA_ANALISE_RECURSOS\u0060: Banca de an\u00E1lise de recursos\n- \u0060BANCA_HETEROIDENTIFICACAO\u0060: Banca de heteroidentifica\u00E7\u00E3o\n- \u0060BANCA_BIOPSICOSSOCIAL\u0060: Banca de avalia\u00E7\u00E3o biopsicossocial\n- \u0060BANCA_HOMOLOGACAO_INSCRICOES\u0060: Banca de homologa\u00E7\u00E3o das inscri\u00E7\u00F5es\n- \u0060BANCA_IMPORTACAO_NOTAS_INEP\u0060: Banca de importa\u00E7\u00E3o das notas do ENEM\n- \u0060BANCA_IMPORTACAO_CANDIDATOS\u0060: Banca de importa\u00E7\u00E3o de candidatos\n- \u0060BANCA_ANALISE_RECURSOS_SEGUNDA_INSTANCIA\u0060: Banca de an\u00E1lise de recursos de 2\u00AA inst\u00E2ncia\n- \u0060BANCA_PRE_ANALISE_DOCUMENTAL\u0060: Banca de pr\u00E9-an\u00E1lise documental\n- \u0060BANCA_AVALIACAO_CLASSIFICACAO\u0060: Banca avaliadora da classifica\u00E7\u00E3o"
       },
       "TipoDeCampo": {
         "required": [
@@ -40454,6 +41232,27 @@
           }
         }
       },
+      "ValorDaLinhaDoConflitoDto": {
+        "required": [
+          "numeroDaLinha",
+          "valorNaPrecisao",
+          "eliminada"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaLinha": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "valorNaPrecisao": {
+            "type": "number",
+            "format": "double"
+          },
+          "eliminada": {
+            "type": "boolean"
+          }
+        }
+      },
       "ValorSelecionavel": {
         "required": [
           "codigo",
@@ -40580,6 +41379,9 @@
     },
     {
       "name": "CertamePublicado"
+    },
+    {
+      "name": "ConflitosDoRetornoDoInep"
     },
     {
       "name": "ConsultaDeContaDaBanca"

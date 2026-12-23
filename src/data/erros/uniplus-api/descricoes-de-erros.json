@@ -2725,7 +2725,8 @@
         "Autorização, concessões - `POST /api/autorizacao/concessoes/{id}/revogacao`",
         "Autorização, providências - `POST /api/autorizacao/providencias`, `POST /api/autorizacao/providencias/{id}/resposta` e `POST /api/autorizacao/providencias/{id}/atendimento`",
         "Autorização, revisões de acessos - `POST /api/autorizacao/revisoes/{id}/itens/{item}/confirmacao` e `POST /api/autorizacao/revisoes/{id}/itens/{item}/revogacao`",
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Seleção, escolha da linha do retorno do INEP por curso - `POST /api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}/cursos/{ofertaCursoId}/decisoes`"
       ]
     },
     {
@@ -8464,7 +8465,7 @@
       ],
       "oQueAconteceu": [
         "O código informado não é o de nenhum tipo de banca do vocabulário, que é fechado:\no cadastro aceita só os códigos dos tipos que o vocabulário traz. O código é lido\nexatamente como foi enviado, sem tirar espaços: um código com espaço no começo ou no\nfim também cai aqui.",
-        "A mensagem da resposta diz: \"O tipo de banca informado não é um dos aceitos. Tipos de\nbanca aceitos: Banca de análise documental; Banca de entrevista; Banca de correção de\nredações; Banca de análise de recursos; Banca de análise de recursos de 2ª instância; Banca de heteroidentificação; Banca de avaliação\nbiopsicossocial; Banca de homologação das inscrições; Banca de importação das notas do\nINEP; Banca de importação de candidatos.\" Ela lista os tipos pelo nome, sem repetir o\nvalor enviado.",
+        "A mensagem da resposta diz: \"O tipo de banca informado não é um dos aceitos. Tipos de\nbanca aceitos: Banca de análise documental; Banca de entrevista; Banca de correção de\nredações; Banca de análise de recursos; Banca de análise de recursos de 2ª instância; Banca de heteroidentificação; Banca de avaliação\nbiopsicossocial; Banca de homologação das inscrições; Banca de importação das notas do\nENEM; Banca de importação de candidatos.\" Ela lista os tipos pelo nome, sem repetir o\nvalor enviado.",
         "Este cadastro entrega o **tipo** da banca. A composição da banca (membros,\natas, deliberações) não é modelada aqui."
       ],
       "comoResolver": [
@@ -19524,7 +19525,7 @@
         "O cronograma admite recurso em uma fase ou em uma etapa, e nenhuma banca prevista o\njulga em 1ª instância. Todo recurso previsto no edital precisa de quem o julgue\n(UNI-REQ-0274 e UNI-REQ-0473), porque quem integra a banca é quem tem acesso aos dados\ndos candidatos. Sem essa banca, o recurso ficaria sem quem o analise, e o edital não\né publicado.",
         "A banca que julga o recurso em 1ª instância é escolhida nesta ordem, e só uma vale\npara cada recurso:",
         "1. a banca **dedicada** de recursos da etapa (papel \"Julga o recurso em 1ª instância\"),\n   quando a etapa do item recorrido tem uma;\n2. a banca **dedicada** de recursos da fase, quando a etapa não tem;\n3. sem banca dedicada, a banca que **avaliou** o item recorrido, na etapa ou na fase em\n   que a avaliação foi feita.",
-        "A banca de importação (de notas do INEP ou de candidatos) e a banca de 2ª instância\nnunca julgam o recurso em 1ª instância.",
+        "A banca de importação (das notas do ENEM ou de candidatos) e a banca de 2ª instância\nnunca julgam o recurso em 1ª instância.",
         "A recusa tem três formas, conforme o caso. A mensagem da resposta diz:",
         "- **fase com tipo de decisão:** \"A fase '*nome da fase*' admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: a fase não tem banca com\n  o papel 'Julga o recurso em 1ª instância', e nem a fase nem as etapas dela têm banca\n  que tenha avaliado esse item. Acrescente uma dessas bancas.\";\n- **etapa com tipo de decisão:** \"A etapa na posição *n* admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: nem a etapa nem a fase\n  '*nome da fase*', em que ela acontece, têm banca com o papel 'Julga o recurso em 1ª\n  instância', e a etapa não tem banca que tenha avaliado esse item. Acrescente uma dessas\n  bancas.\";\n- **recurso sem procedimento declarado:** \"A fase '*nome da fase*' (ou a etapa na\n  posição *n*) admite recurso sem procedimento declarado, e só uma banca com o papel\n  'Julga o recurso em 1ª instância' pode julgá-lo. Acrescente essa banca.\"",
         "Na forma da etapa com tipo de decisão, quando a etapa não declara fase, ou a fase não é achada no cronograma, a mensagem diz só \"a fase, em que ela acontece\", sem o nome. A fase da forma da fase vem sempre com o nome.",
@@ -20387,6 +20388,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.documento_exigido.apresentacoes_incompativeis_com_a_exigencia_de_envio",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A exigência pede apresentações que o envio da exigência indicada não garante: ela se repete por grupo do formulário, pede mais apresentações ou pede meses, anos ou ocorrências que a indicada não pede."
+      ],
+      "comoResolver": [
+        "Ajuste a repetição, a quantidade ou a identificação das apresentações, ou retire a indicação para que a exigência receba o próprio envio."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.documento_exigido.condicional_sem_condicao",
       "requisitos": [
         "UNI-REQ-0674"
@@ -20573,6 +20590,118 @@
         "Consulta administrativa da inscrição e dos documentos dela",
         "Publicação de produto do edital e listagem de produtos previstos do processo",
         "Notas do ENEM (importação de lote, geração do envio ao INEP e consulta de lotes e de envios)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_de_outro_formulario",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "As duas exigências são de formulários diferentes. Por enquanto, o arquivo enviado em um formulário não é reaproveitado em outro."
+      ],
+      "comoResolver": [
+        "Indique uma exigência do mesmo formulário, ou retire a indicação para que a exigência receba o próprio envio."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_de_outro_tipo",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "As duas exigências pedem tipos de documento diferentes, e o arquivo de uma não serve à outra."
+      ],
+      "comoResolver": [
+        "Indique uma exigência do mesmo tipo de documento, ou retire a indicação."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_em_cadeia",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A exigência indicada para receber o arquivo também usa o arquivo de outra, e não recebe envio próprio."
+      ],
+      "comoResolver": [
+        "Indique diretamente a exigência em que o arquivo é enviado."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_inexistente",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "Um documento exigido pode usar o arquivo que a pessoa envia em outra exigência, indicada pela chave dela. A chave indicada não é de nenhuma exigência desta configuração."
+      ],
+      "comoResolver": [
+        "Indique a chave de uma exigência que exista na configuração, ou retire a indicação para que a exigência receba o próprio envio."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_na_inscricao",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A exigência é cobrada na fase de inscrição e indicou o arquivo de outra. Por enquanto, na inscrição cada exigência pede o próprio arquivo."
+      ],
+      "comoResolver": [
+        "Retire a indicação."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_nao_alcanca_o_publico",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A exigência indicada precisa ser cobrada de todas as pessoas, porque é nela que o arquivo é enviado. Ela é cobrada só de parte do público: não é geral, está em grupo de quantidade mínima ou se repete por grupo do formulário."
+      ],
+      "comoResolver": [
+        "Indique uma exigência geral, fora de grupo de quantidade mínima e que não se repete, ou retire a indicação."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_exigido.exigencia_de_envio_propria",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A exigência indicou a própria chave como a exigência em que o arquivo é enviado."
+      ],
+      "comoResolver": [
+        "Retire a indicação, para que a exigência receba o próprio envio, ou indique outra exigência."
+      ],
+      "ondeAparece": [
+        "Definição de documentos exigidos do processo seletivo",
+        "Importação, publicação e retificação do processo seletivo"
       ]
     },
     {
@@ -25103,6 +25232,39 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.conflito_de_importacao_que_nao_vale",
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
+      "oQueAconteceu": [
+        "O conflito pertence a uma importação que já não vale para esta inscrição."
+      ],
+      "comoResolver": [
+        "Consulte o conflito da importação vigente."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.conflito_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
+      "oQueAconteceu": [
+        "O conflito informado não pertence à edição do processo e da etapa informados.",
+        "Na escolha da linha, o curso informado não é um dos cursos atuais da inscrição ou não foi avaliado neste conflito."
+      ],
+      "comoResolver": [
+        "Liste os conflitos da edição e use um dos identificadores devolvidos.",
+        "Na escolha da linha, use um dos cursos devolvidos na consulta do conflito."
+      ],
+      "ondeAparece": [
+        "Consulta de um conflito do retorno do INEP",
+        "Escolha da linha do conflito do retorno do INEP"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.edicao_nao_admitida",
       "requisitos": [
         "UNI-REQ-0174"
@@ -25152,6 +25314,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.escolha_repetida",
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
+      "oQueAconteceu": [
+        "A mesma linha e justificativa já são a decisão vigente deste curso."
+      ],
+      "comoResolver": [
+        "Altere a linha ou a justificativa se for necessário registrar outra decisão."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.etapa_nao_encontrada",
       "requisitos": [
         "UNI-REQ-0174"
@@ -25187,19 +25364,20 @@
     {
       "codigo": "uniplus.selecao.notas_do_enem.fora_do_periodo_da_fase",
       "requisitos": [
-        "UNI-REQ-0341",
+        "UNI-REQ-0339",
         "UNI-REQ-0649"
       ],
       "oQueAconteceu": [
-        "A geração do envio, o download do arquivo e a importação do retorno só são permitidos dentro do período publicado da fase da banca de importação das notas do INEP. Uma fase sem início ou sem fim não admite esses atos. A consulta não depende desse período."
+        "A geração do envio, o download do arquivo, a importação do retorno e a escolha da linha por curso só são permitidos dentro do período publicado da fase da banca de importação das notas do ENEM. Uma fase sem início ou sem fim não admite esses atos. A consulta não depende desse período."
       ],
       "comoResolver": [
-        "Confira as datas publicadas da fase e realize o ato dentro do período definido."
+        "Confira as datas publicadas da fase. Gere, baixe, importe ou resolva as divergências dentro do período da fase."
       ],
       "ondeAparece": [
         "Geração do envio ao INEP",
         "Download do arquivo de envio",
-        "Importação do retorno do INEP"
+        "Importação do retorno do INEP",
+        "Escolha da linha do retorno do INEP de um curso"
       ]
     },
     {
@@ -25218,6 +25396,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.justificativa_da_escolha_invalida",
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
+      "oQueAconteceu": [
+        "A justificativa é obrigatória e deve ter no máximo 500 caracteres."
+      ],
+      "comoResolver": [
+        "Informe uma justificativa com até 500 caracteres."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.leiaute_indisponivel",
       "requisitos": [
         "UNI-REQ-0174"
@@ -25231,6 +25424,36 @@
       "ondeAparece": [
         "Geração do arquivo de envio ao INEP",
         "Importação do arquivo de retorno do INEP"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.linha_eliminada_no_curso",
+      "requisitos": [
+        "UNI-REQ-0234"
+      ],
+      "oQueAconteceu": [
+        "A linha informada foi eliminada neste curso pelas regras de eliminação do processo, por exemplo nota mínima ou área com nota zero, e por isso não concorre nele. Uma linha eliminada não pode ser escolhida, nem quando é a única que traz notas. A eliminação vale por curso: a mesma linha pode concorrer em outro curso da pessoa."
+      ],
+      "comoResolver": [
+        "Escolha outra linha do conflito que concorra neste curso. Se nenhuma linha concorre no curso, não há o que escolher: o curso fica sem nota válida e não conta como pendente."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.linha_fora_do_conflito",
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
+      "oQueAconteceu": [
+        "A linha informada não foi avaliada neste conflito e curso."
+      ],
+      "comoResolver": [
+        "Escolha uma das linhas avaliadas neste curso."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
       ]
     },
     {
@@ -26608,6 +26831,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.preenchimento_das_vagas.regra_do_momento_obrigatoria",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Escolha no catálogo a regra que indica quando as vagas sem candidato serão remanejadas."
+      ],
+      "comoResolver": [
+        "Revise o preenchimento das vagas e corrija os dados indicados."
+      ],
+      "ondeAparece": [
+        "Configuração do preenchimento das vagas do processo seletivo."
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.preenchimento_das_vagas.regra_do_quadro_obrigatoria",
       "requisitos": [],
       "oQueAconteceu": [
@@ -26751,10 +26987,10 @@
         "UNI-REQ-0340"
       ],
       "oQueAconteceu": [
-        "Mais de uma banca de importação das notas do INEP atende à mesma etapa da nota do ENEM. A banca é identificada na etapa ou na fase que a contém, sem depender da homologação das inscrições."
+        "Mais de uma banca de importação das notas do ENEM atende à mesma etapa da nota do ENEM. A banca é identificada na etapa ou na fase que a contém, sem depender da homologação das inscrições."
       ],
       "comoResolver": [
-        "Deixe somente uma banca de importação das notas do INEP para a etapa e envie novamente a operação."
+        "Deixe somente uma banca de importação das notas do ENEM para a etapa e envie novamente a operação."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
@@ -27766,7 +28002,7 @@
       "oQueAconteceu": [
         "O processo, qualquer que seja a origem das inscrições (inscrição pelo sistema,\nnota do ENEM por inscrição própria ou importação de fora, como no SISU), tem a\nfase que homologa as inscrições, e ela, com as etapas dela, não prevê nenhuma banca cujo tipo julgue a homologação das inscrições\n(UNI-REQ-0340). Quem julga a homologação das inscrições é essa banca, por ato\nindividual (UNI-REQ-0338).",
         "A mensagem cita a fase pelo nome, entre aspas simples. Mais de uma banca desse tipo é aceita. A banca é reconhecida pelo que o tipo\ndela julga, registrado na banca quando ela é criada, e não pelo nome do tipo.",
-        "Quando a homologação das inscrições depende do retorno do INEP, ela consulta a evidência importada pela banca de importação das notas do INEP, identificada pela etapa da nota ou pela fase que a contém.",
+        "Quando a homologação das inscrições depende do retorno do INEP, ela consulta a evidência importada pela banca de importação das notas do ENEM, identificada pela etapa da nota ou pela fase que a contém.",
         "Esta página trata da **banca**. Na inscrição própria, a homologação das inscrições é opcional. Para importação externa, a falta da fase tem [recusa própria](/erros/uniplus.selecao.processo_seletivo.importacao_externa_sem_homologacao_das_inscricoes).",
         "A conferência é de completude e roda na publicação e na retificação em ato\núnico. A recusa vem como o código desta página no corpo da resposta, e não na\nlista `errors[]`, e aponta o lugar `fases[i].bancasRequeridas`."
       ],
@@ -28262,10 +28498,10 @@
         "UNI-REQ-0340"
       ],
       "oQueAconteceu": [
-        "A etapa da nota do ENEM não tem banca de importação das notas do INEP. Essa banca é identificada pela etapa ou pela fase que a contém, sem depender da homologação das inscrições."
+        "A etapa da nota do ENEM não tem banca de importação das notas do ENEM. Essa banca é identificada pela etapa ou pela fase que a contém, sem depender da homologação das inscrições."
       ],
       "comoResolver": [
-        "Acrescente a banca de importação das notas do INEP à etapa ou à fase que contém a etapa e envie novamente a operação."
+        "Acrescente a banca de importação das notas do ENEM à etapa ou à fase que contém a etapa e envie novamente a operação."
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
