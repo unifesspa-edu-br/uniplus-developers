@@ -11883,6 +11883,187 @@
       ]
     },
     {
+      "codigo": "uniplus.ingresso.chamada.fase_sem_chamadas",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A fase informada não publica chamadas."
+      ],
+      "comoResolver": [
+        "Escolha uma fase do edital organizada em chamadas."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.formulario_sem_prazo",
+      "requisitos": [
+        "UNI-REQ-0344",
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "O edital fixa para um formulário obrigatório da fase um prazo que não cabe nesta chamada: quem fosse convocado não teria como enviá-lo."
+      ],
+      "comoResolver": [
+        "Ajuste o período da chamada ou retifique o prazo do formulário no edital. A mensagem diz qual formulário e qual limite impede."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.lista_vazia",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A chamada foi enviada sem nenhuma pessoa convocada."
+      ],
+      "comoResolver": [
+        "Informe ao menos uma inscrição convocada."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.numero_invalido",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O número informado para a chamada é menor que 1."
+      ],
+      "comoResolver": [
+        "Numere as chamadas da fase a partir de 1."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.numero_ja_usado",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A fase deste processo já tem uma chamada com o número informado."
+      ],
+      "comoResolver": [
+        "Confira o número da próxima chamada desta fase."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.periodo_invalido",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O fim do período de envio não é posterior ao início ou já passou."
+      ],
+      "comoResolver": [
+        "Informe um fim posterior ao início e ao momento da publicação."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.inscricao_nao_encontrada",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "Um número da lista não corresponde a inscrição enviada e ativa neste processo."
+      ],
+      "comoResolver": [
+        "Confira o número apontado na lista."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.inscricao_repetida",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A mesma inscrição aparece mais de uma vez na lista."
+      ],
+      "comoResolver": [
+        "Deixe cada inscrição uma só vez na chamada."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.modalidade_fora_da_oferta",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O curso não oferta a modalidade indicada no edital vigente."
+      ],
+      "comoResolver": [
+        "Informe uma modalidade declarada para o curso."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.oferta_fora_da_inscricao",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A pessoa foi convocada para um curso que não escolheu na inscrição."
+      ],
+      "comoResolver": [
+        "Convoque para a 1ª ou a 2ª opção ou para o curso da lista de espera."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.oferta_fora_do_edital",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O curso indicado não está mais no edital vigente."
+      ],
+      "comoResolver": [
+        "Convoque para um curso ofertado no edital vigente que a pessoa tenha escolhido."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.convocacao.posicao_invalida",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "A posição informada para a pessoa convocada é menor que 1."
+      ],
+      "comoResolver": [
+        "Numere as posições da lista a partir de 1."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada com a lista de convocados"
+      ]
+    },
+    {
       "codigo": "uniplus.internal.unexpected",
       "requisitos": [],
       "oQueAconteceu": [
@@ -14442,10 +14623,10 @@
         "UNI-REQ-0238"
       ],
       "oQueAconteceu": [
-        "A pessoa indicada na posição informada não foi encontrada no cadastro de assinantes. A primeira posição da lista é 1."
+        "A pessoa indicada na posição informada ainda não confirmou que aceita ser assinante ou não está no cadastro de assinantes. O sistema não distingue os dois casos, porque só reconhece a conta da pessoa depois da primeira confirmação. A primeira posição da lista é 1."
       ],
       "comoResolver": [
-        "Confira a pessoa escolhida para essa posição ou peça à equipe responsável que verifique o cadastro de assinantes."
+        "Na tela Assinantes, confira a coluna Aceite do papel. Se estiver pendente, use Reenviar convite e espere a pessoa confirmar. Se ela não estiver no cadastro, cadastre-a ou escolha outra pessoa para essa posição."
       ],
       "ondeAparece": [
         "Conferência, publicação e rascunho do processo seletivo, na fase"
@@ -19524,10 +19705,11 @@
       "oQueAconteceu": [
         "O cronograma admite recurso em uma fase ou em uma etapa, e nenhuma banca prevista o\njulga em 1ª instância. Todo recurso previsto no edital precisa de quem o julgue\n(UNI-REQ-0274 e UNI-REQ-0473), porque quem integra a banca é quem tem acesso aos dados\ndos candidatos. Sem essa banca, o recurso ficaria sem quem o analise, e o edital não\né publicado.",
         "A banca que julga o recurso em 1ª instância é escolhida nesta ordem, e só uma vale\npara cada recurso:",
-        "1. a banca **dedicada** de recursos da etapa (papel \"Julga o recurso em 1ª instância\"),\n   quando a etapa do item recorrido tem uma;\n2. a banca **dedicada** de recursos da fase, quando a etapa não tem;\n3. sem banca dedicada, a banca que **avaliou** o item recorrido, na etapa ou na fase em\n   que a avaliação foi feita.",
+        "1. a banca **dedicada** de recursos da etapa (papel \"Julga o recurso em 1ª instância\"),\n   quando a etapa do item recorrido tem uma, mesmo que o recurso seja aberto na fase;\n2. a banca **dedicada** de recursos da fase, quando a etapa não tem;\n3. sem banca dedicada, a banca que **avaliou** o item recorrido, na etapa ou na fase em\n   que a avaliação foi feita.",
         "A banca de importação (das notas do ENEM ou de candidatos) e a banca de 2ª instância\nnunca julgam o recurso em 1ª instância.",
-        "A recusa tem três formas, conforme o caso. A mensagem da resposta diz:",
-        "- **fase com tipo de decisão:** \"A fase '*nome da fase*' admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: a fase não tem banca com\n  o papel 'Julga o recurso em 1ª instância', e nem a fase nem as etapas dela têm banca\n  que tenha avaliado esse item. Acrescente uma dessas bancas.\";\n- **etapa com tipo de decisão:** \"A etapa na posição *n* admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: nem a etapa nem a fase\n  '*nome da fase*', em que ela acontece, têm banca com o papel 'Julga o recurso em 1ª\n  instância', e a etapa não tem banca que tenha avaliado esse item. Acrescente uma dessas\n  bancas.\";\n- **recurso sem procedimento declarado:** \"A fase '*nome da fase*' (ou a etapa na\n  posição *n*) admite recurso sem procedimento declarado, e só uma banca com o papel\n  'Julga o recurso em 1ª instância' pode julgá-lo. Acrescente essa banca.\"",
+        "Quando a fase abre o recurso contra decisões tomadas em mais de uma etapa, cada etapa\nprecisa de quem julgue a decisão dela.",
+        "A recusa tem quatro formas, conforme o caso. A mensagem da resposta diz:",
+        "- **decisão da própria fase:** \"A fase '*nome da fase*' admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: a fase não tem banca com\n  o papel 'Julga o recurso em 1ª instância', e nem a fase nem as etapas dela têm banca\n  que tenha avaliado esse item. Acrescente uma dessas bancas.\";\n- **decisão de uma etapa, com o recurso aberto na fase:** \"A fase '*nome da fase*' admite\n  recurso de *tipo de decisão* contra a decisão da etapa na posição *n*, e nenhuma banca\n  prevista o julga em 1ª instância: nem a etapa nem a fase têm banca com o papel 'Julga o\n  recurso em 1ª instância', nem banca que tenha avaliado esse item. Acrescente uma dessas\n  bancas.\";\n- **etapa com tipo de decisão:** \"A etapa na posição *n* admite recurso de *tipo de\n  decisão*, e nenhuma banca prevista o julga em 1ª instância: nem a etapa nem a fase\n  '*nome da fase*', em que ela acontece, têm banca com o papel 'Julga o recurso em 1ª\n  instância', e a etapa não tem banca que tenha avaliado esse item. Acrescente uma dessas\n  bancas.\";\n- **recurso sem procedimento declarado:** \"A fase '*nome da fase*' (ou a etapa na\n  posição *n*) admite recurso sem procedimento declarado, e só uma banca com o papel\n  'Julga o recurso em 1ª instância' pode julgá-lo. Acrescente essa banca.\"",
         "Na forma da etapa com tipo de decisão, quando a etapa não declara fase, ou a fase não é achada no cronograma, a mensagem diz só \"a fase, em que ela acontece\", sem o nome. A fase da forma da fase vem sempre com o nome.",
         "O campo da recusa é `fases[i].bancasRequeridas` ou `etapas[i].bancas`. A conferência roda\nno congelamento do processo: na publicação e na retificação em ato único. A gravação do\ncronograma não a faz. A recusa vem como o código desta página no corpo da resposta, e não\nna lista `errors[]`; ela aponta uma pendência por vez, a primeira que encontra."
       ],
@@ -25180,7 +25362,7 @@
         "A estrutura do arquivo não corresponde ao leiaute escolhido: número de campos diferente, CPF, número de inscrição ou nota fora do formato, codificação que não é UTF-8, linha em branco no meio do arquivo, arquivo sem linhas, ou prova marcada como ausente com nota diferente de zero numa área. O arquivo é recusado inteiro, sem gravar nenhuma nota, para que a nota de uma área nunca seja gravada como se fosse de outra (UNI-REQ-0174). Quando a causa está numa linha, `errors[].posicaoNoArquivo` informa a linha e, para uma célula, a coluna. A mensagem também indica a posição; nenhum dos dois traz o conteúdo, porque o arquivo contém dados pessoais."
       ],
       "comoResolver": [
-        "Confira se o leiaute escolhido é o do arquivo: o retorno de 20 campos vale para as edições a partir de 2024. Não edite o arquivo para fazê-lo passar. Se o INEP mudou o formato e o leiaute certo não está no catálogo, acione a equipe técnica. Quando a recusa é de prova ausente com nota, o arquivo está incoerente: o caminho é gerar de novo o arquivo com os CPFs, enviá-lo à plataforma do INEP e importar o retorno. Se o novo retorno continuar incoerente, acione a equipe técnica."
+        "Confira se o leiaute escolhido é o do arquivo: há um retorno de 20 campos e um de 16, ambos para as edições a partir de 2024, e a mensagem diz quantos campos o arquivo tem. Não edite o arquivo para fazê-lo passar. Se o INEP mudou o formato e o leiaute certo não está no catálogo, acione a equipe técnica. Quando a recusa é de prova ausente com nota, o arquivo está incoerente: o caminho é gerar de novo o arquivo com os CPFs, enviá-lo à plataforma do INEP e importar o retorno. Se o novo retorno continuar incoerente, acione a equipe técnica."
       ],
       "ondeAparece": [
         "Importação do arquivo de retorno do INEP"
@@ -29572,16 +29754,19 @@
     {
       "codigo": "uniplus.selecao.recurso.calendario_sem_cobertura",
       "requisitos": [
-        "UNI-REQ-0679"
+        "UNI-REQ-0679",
+        "UNI-REQ-0080"
       ],
       "oQueAconteceu": [
-        "O calendário da versão que rege o resultado não cobre todo o prazo de recurso."
+        "O calendário de dias úteis copiado para a versão vigente do edital não cobre todo o prazo de recurso, da publicação do resultado ao último dia para recorrer. O resultado preliminar não foi publicado, e nenhum prazo foi aberto.",
+        "Isso também acontece com o edital publicado antes de o calendário declarar o período que cobre."
       ],
       "comoResolver": [
-        "Atualize o calendário e retifique o edital antes de divulgar o resultado."
+        "Confira se o calendário de dias úteis vigente declara um período que cobre todo o prazo. Se não, cadastre um calendário novo com esse período e marque-o como vigente.",
+        "Retifique o edital, para que ele copie esse calendário, e publique o resultado de novo. Trocar o calendário sem retificar o edital não basta."
       ],
       "ondeAparece": [
-        "Divulgação de resultado com prazo de recurso"
+        "Publicação de item do edital"
       ]
     },
     {
