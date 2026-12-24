@@ -2733,13 +2733,15 @@
       "codigo": "uniplus.concorrencia.espera_esgotada",
       "requisitos": [],
       "oQueAconteceu": [
-        "Cada processo seletivo aceita uma operação de alteração por vez. A requisição chegou enquanto outra operação sobre o mesmo processo ainda não havia terminado, esperou pelo tempo máximo previsto e não conseguiu a vez. Por isso o Uni+ a recusou, **sem gravar nada**.",
+        "Algumas operações sobre o mesmo processo seletivo não podem acontecer ao mesmo tempo. A requisição chegou enquanto outra operação que a impede ainda não havia terminado, esperou pelo tempo máximo previsto e a outra não terminou. Por isso o Uni+ a recusou, **sem gravar nada**.",
+        "Enquanto a classificação do processo é calculada, o Uni+ recusa, com este erro, a retificação e a publicação do processo, a importação das notas do ENEM, outro cálculo da classificação e o envio, a correção e o cancelamento de inscrição.",
         "A recusa vale apenas para operações que alteram o processo. Consultas não esperam a outra operação e não recebem este erro.",
         "Esta resposta **não traz prazo de nova tentativa** e **não deve ser repetida automaticamente**. Enquanto esperava, a outra operação pode ter mudado o processo, e reenviar a mesma requisição sem olhar o novo estado poderia produzir um efeito diferente do que a pessoa pretendia. Por isso a orientação é sempre reler o estado antes de enviar de novo.",
         "A mensagem da resposta não informa qual operação ocupava o processo nem quem a executava."
       ],
       "comoResolver": [
         "**Quem usa a tela:** atualize a página e confira o estado atual do processo. Se a alteração que você pretendia ainda não aparece, faça-a de novo em instantes. Nada do que você tinha enviado foi gravado.",
+        "**Se a classificação do processo está sendo calculada:** espere o cálculo terminar e então repita a operação.",
         "**Quem integra:**",
         "1. Não tente de novo automaticamente nem com intervalo fixo.\n2. Releia o estado do processo (consulta) e verifique se a alteração ainda é necessária.\n3. Se for, reenvie a operação:\n   - nas rotas que exigem `Idempotency-Key`, use uma **nova** chave. A recusa fica guardada na chave original: reenviar com a mesma chave devolve o mesmo 503, e a resposta traz o cabeçalho `Idempotency-Replayed`;\n   - nas rotas que não usam `Idempotency-Key` (importação de notas do ENEM, envio ao INEP e remoção de formulário), basta reler o estado e reenviar.",
         "A mensagem da resposta já traz a orientação que vale para a rota chamada: com nova chave de idempotência, nas rotas que a exigem, ou sem menção à chave, nas demais.",
@@ -2752,7 +2754,9 @@
         "Publicação de ato do processo e publicação de produto previsto",
         "Inclusão e retirada de motivo de decisão do processo",
         "Definição, remoção e aplicação de modelo dos formulários do processo",
-        "Importação de notas do ENEM e geração do envio ao INEP"
+        "Importação de notas do ENEM e geração do envio ao INEP",
+        "Cálculo da classificação",
+        "Envio, correção e cancelamento da inscrição"
       ]
     },
     {
@@ -11883,6 +11887,53 @@
       ]
     },
     {
+      "codigo": "uniplus.ingresso.chamada.classificacao_nao_publicada",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O processo ainda não tem resultado definitivo publicado, e a lista de convocados sai dele."
+      ],
+      "comoResolver": [
+        "Publique o resultado definitivo e consulte a proposta outra vez."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.classificacao_sem_calculo",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O resultado definitivo está publicado sem o cálculo da classificação ligado a ele, e sem o cálculo o sistema não tem como saber quem ocupa as vagas."
+      ],
+      "comoResolver": [
+        "O sistema não aceita lista digitada nem importada no lugar do cálculo. Procure o suporte do sistema antes do prazo da chamada."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.curso_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0344"
+      ],
+      "oQueAconteceu": [
+        "O curso informado não está entre os cursos da versão do edital que a chamada seguiria."
+      ],
+      "comoResolver": [
+        "Escolha um dos cursos que a consulta da proposta de chamada traz."
+      ],
+      "ondeAparece": [
+        "Na lista dos convocados da proposta de chamada"
+      ]
+    },
+    {
       "codigo": "uniplus.ingresso.chamada.envio_encerrado",
       "requisitos": [
         "UNI-REQ-0344"
@@ -11909,7 +11960,8 @@
         "Escolha uma fase do edital organizada em chamadas."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
       ]
     },
     {
@@ -11925,7 +11977,24 @@
         "Ajuste o período da chamada ou retifique o prazo do formulário no edital. A mensagem diz qual formulário e qual limite impede."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.ingresso.chamada.lista_de_espera_indisponivel",
+      "requisitos": [
+        "UNI-REQ-0344",
+        "UNI-REQ-0354"
+      ],
+      "oQueAconteceu": [
+        "A chamada depende da lista de espera, porque é posterior à primeira ou porque o edital prevê cadastro de reserva para ela, e o sistema ainda não monta chamadas com lista de espera."
+      ],
+      "comoResolver": [
+        "Hoje o sistema monta só a primeira chamada sem cadastro de reserva. Confira o número informado."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
       ]
     },
     {
@@ -11934,13 +12003,14 @@
         "UNI-REQ-0344"
       ],
       "oQueAconteceu": [
-        "A chamada foi enviada sem nenhuma pessoa convocada."
+        "O resultado definitivo publicado não classificou ninguém nas vagas, e a chamada não teria convocados."
       ],
       "comoResolver": [
-        "Informe ao menos uma inscrição convocada."
+        "Confira o resultado definitivo publicado."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
       ]
     },
     {
@@ -12000,7 +12070,8 @@
         "Numere as chamadas da fase a partir de 1."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
       ]
     },
     {
@@ -12015,7 +12086,8 @@
         "Confira o número da próxima chamada desta fase."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada",
+        "Na consulta da proposta de chamada"
       ]
     },
     {
@@ -12030,97 +12102,22 @@
         "Informe um fim posterior ao início e ao momento da publicação."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada"
       ]
     },
     {
-      "codigo": "uniplus.ingresso.convocacao.inscricao_nao_encontrada",
+      "codigo": "uniplus.ingresso.chamada.proposta_mudou",
       "requisitos": [
         "UNI-REQ-0344"
       ],
       "oQueAconteceu": [
-        "Um número da lista não corresponde a inscrição enviada e ativa neste processo."
+        "A lista que seria publicada não é a que foi consultada: o resultado definitivo ou o edital mudou depois da consulta, ou o pedido não trouxe o resumo da proposta."
       ],
       "comoResolver": [
-        "Confira o número apontado na lista."
+        "Consulte a proposta outra vez, confira os totais e publique com o resumo que ela devolver."
       ],
       "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
-      ]
-    },
-    {
-      "codigo": "uniplus.ingresso.convocacao.inscricao_repetida",
-      "requisitos": [
-        "UNI-REQ-0344"
-      ],
-      "oQueAconteceu": [
-        "A mesma inscrição aparece mais de uma vez na lista."
-      ],
-      "comoResolver": [
-        "Deixe cada inscrição uma só vez na chamada."
-      ],
-      "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
-      ]
-    },
-    {
-      "codigo": "uniplus.ingresso.convocacao.modalidade_fora_da_oferta",
-      "requisitos": [
-        "UNI-REQ-0344"
-      ],
-      "oQueAconteceu": [
-        "O curso não oferta a modalidade indicada no edital vigente."
-      ],
-      "comoResolver": [
-        "Informe uma modalidade declarada para o curso."
-      ],
-      "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
-      ]
-    },
-    {
-      "codigo": "uniplus.ingresso.convocacao.oferta_fora_da_inscricao",
-      "requisitos": [
-        "UNI-REQ-0344"
-      ],
-      "oQueAconteceu": [
-        "A pessoa foi convocada para um curso que não escolheu na inscrição."
-      ],
-      "comoResolver": [
-        "Convoque para a 1ª ou a 2ª opção ou para o curso da lista de espera."
-      ],
-      "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
-      ]
-    },
-    {
-      "codigo": "uniplus.ingresso.convocacao.oferta_fora_do_edital",
-      "requisitos": [
-        "UNI-REQ-0344"
-      ],
-      "oQueAconteceu": [
-        "O curso indicado não está mais no edital vigente."
-      ],
-      "comoResolver": [
-        "Convoque para um curso ofertado no edital vigente que a pessoa tenha escolhido."
-      ],
-      "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
-      ]
-    },
-    {
-      "codigo": "uniplus.ingresso.convocacao.posicao_invalida",
-      "requisitos": [
-        "UNI-REQ-0344"
-      ],
-      "oQueAconteceu": [
-        "A posição informada para a pessoa convocada é menor que 1."
-      ],
-      "comoResolver": [
-        "Numere as posições da lista a partir de 1."
-      ],
-      "ondeAparece": [
-        "Na publicação de uma chamada com a lista de convocados"
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -14861,20 +14858,26 @@
       "ondeAparece": [
         "Geração do arquivo de envio ao INEP",
         "Importação do arquivo de retorno do INEP",
-        "Consulta dos envios, dos lotes de notas e das inscrições ainda sem linha"
+        "Consulta dos envios, dos lotes de notas e das inscrições ainda sem linha",
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
     {
       "codigo": "uniplus.selecao.ato_da_banca.designacao_mudou",
       "requisitos": [],
       "oQueAconteceu": [
-        "A designação na banca mudou durante a operação. Nenhum parecer do pedido foi registrado."
+        "A designação na banca mudou durante a operação. Nada do que foi pedido foi registrado."
       ],
       "comoResolver": [
         "Repita a operação. Se o problema persistir, confira a designação na banca."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
     {
@@ -15195,14 +15198,15 @@
       "codigo": "uniplus.selecao.ato_do_processo.nao_encontrado",
       "requisitos": [],
       "oQueAconteceu": [
-        "A consulta de um ato (`GET /api/selecao/processos-seletivos/{processoSeletivoId}/atos/{atoId}`)\nnão encontrou o ato no processo da rota. O ato pode não existir, ou existir em outro\nprocesso seletivo: os dois casos respondem igual, para que a consulta não revele que o\nidentificador existe fora do processo. A mensagem não repete o identificador informado.",
-        "Quando é o processo que não existe, a resposta é a do processo não encontrado\n(`uniplus.selecao.processo_seletivo.nao_encontrado`), não esta."
+        "A consulta de um ato (`GET /api/selecao/processos-seletivos/{processoSeletivoId}/atos/{atoId}`),\nou a da publicação de um item previsto, não encontrou no processo da rota algo que você alcance. O ato pode não existir, ou existir em outro\nprocesso seletivo: os dois casos respondem igual, para que a consulta não revele que o\nidentificador existe fora do processo. A mensagem não repete o identificador informado.",
+        "A resposta é a mesma quando o processo não existe e quando a pessoa não acompanha o processo\nnem publica os documentos da fase na unidade responsável por ela, para que a consulta não revele\no que o processo tem."
       ],
       "comoResolver": [
-        "Confira o identificador do ato e o do processo. A lista de atos do processo\n(`GET /api/selecao/processos-seletivos/{processoSeletivoId}/atos`) traz os atos que ele tem,\ncada um com o seu identificador; o `atoId` devolvido por uma publicação, com 201, aponta o ato\ncriado no `Location`."
+        "Confira o identificador do ato e o do processo. A lista de atos do processo\n(`GET /api/selecao/processos-seletivos/{processoSeletivoId}/atos`) traz os atos que ele tem,\ncada um com o seu identificador; o `atoId` devolvido por uma publicação, com 201, aponta o ato\ncriado no `Location`. Se o ato existe e você deveria consultá-lo, peça a permissão de acompanhar\no processo ou a de publicar os documentos da fase na unidade responsável por ela."
       ],
       "ondeAparece": [
-        "Consulta de um ato do processo"
+        "Consulta de um ato do processo",
+        "Consulta da publicação de um item previsto"
       ]
     },
     {
@@ -15310,13 +15314,17 @@
     {
       "codigo": "uniplus.selecao.ato_do_processo.produto_nao_declarado",
       "requisitos": [
-        "UNI-REQ-0157"
+        "UNI-REQ-0157",
+        "UNI-REQ-0335",
+        "UNI-REQ-0381"
       ],
       "oQueAconteceu": [
-        "A publicação indicou um item que a versão atual do processo não declara. O edital\ndiz, em cada fase e em cada etapa, quais atos serão publicados; o sistema publica somente\nesses itens, cada um com o tipo de ato que o edital lhe deu. O identificador informado pode\nser de um item que nunca existiu, de outro processo seletivo ou de um item que a versão atual do processo\njá não declara, por exemplo porque uma retificação o retirou."
+        "O sistema não encontrou, para quem fez o pedido, a publicação prevista que se quis publicar. O edital\ndiz, em cada fase e em cada etapa, quais atos serão publicados, e cada publicação cabe à unidade\nresponsável pela fase.",
+        "A resposta é a mesma em várias situações, para não revelar a quem não pode publicar o que o processo\ndeclara: o processo não existe; a versão atual do edital não declara a publicação, por exemplo porque\numa retificação a retirou; a publicação não pertence a uma fase com unidade responsável; ou a pessoa\nnão tem a permissão de publicar os documentos da fase na unidade responsável por ela. A permissão de\npublicar o edital, na unidade responsável pelo processo, não vale para as publicações da fase."
       ],
       "comoResolver": [
-        "Consulte os itens previstos do processo e escolha, na lista, o item que se quer publicar.\nSe o ato que se quer publicar não está na lista, o edital precisa declará-lo: retifique o\nedital para incluir o item na fase ou na etapa certa e, com a retificação publicada, publique\no item. Para um aviso, um comunicado ou uma errata que o edital não prevê, use a publicação de\ndocumento avulso, que não depende de item declarado."
+        "Consulte as publicações previstas do processo e escolha, na lista, a que se quer publicar.\nSe o ato não está na lista, o edital precisa declará-lo: retifique o edital para incluí-lo na fase ou\nna etapa certa e, com a retificação publicada, publique-o.",
+        "Se a publicação está na lista, peça à gestão de acessos a permissão de publicar os documentos da fase\nna unidade responsável por ela, ou peça a publicação a quem já tem essa permissão."
       ],
       "ondeAparece": [
         "Publicação de item do edital"
@@ -15397,6 +15405,283 @@
       ],
       "ondeAparece": [
         "Publicação de item do edital"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.atribuicao_mudou",
+      "requisitos": [
+        "UNI-REQ-0646",
+        "UNI-REQ-0647"
+      ],
+      "oQueAconteceu": [
+        "Enquanto o pedido era processado, outra pessoa assumiu ou redistribuiu um dos cadastros. Nenhum cadastro do pedido foi atribuído."
+      ],
+      "comoResolver": [
+        "Atualize a lista, confira com quem o cadastro está agora e repita a atribuição, se ela ainda for necessária."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.destino_indisponivel",
+      "requisitos": [
+        "UNI-REQ-0646",
+        "UNI-REQ-0647"
+      ],
+      "oQueAconteceu": [
+        "A pessoa escolhida para receber os cadastros não está em exercício nesta banca: a designação não é da banca, ainda não começou, terminou, foi revogada ou está substituída por outra pessoa."
+      ],
+      "comoResolver": [
+        "Escolha uma pessoa que esteja em exercício na banca."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.envio_em_andamento",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O período de envio dos documentos e formulários desta convocação ainda não terminou, e a pessoa convocada ainda pode mudar o que enviou. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Registre o parecer a partir da data informada na mensagem."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.filtro_de_situacao_invalido",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "A situação escolhida para filtrar a lista de cadastros da banca não é uma das situações que o sistema conhece."
+      ],
+      "comoResolver": [
+        "Use um dos códigos publicados para a situação do cadastro, como DISPONIVEL ou EM_ANALISE, ou retire o filtro."
+      ],
+      "ondeAparece": [
+        "Lista dos cadastros da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.ja_atribuida",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "O cadastro já está com uma pessoa avaliadora da banca. Isso também acontece quando duas pessoas tentam assumir o mesmo cadastro ao mesmo tempo: só a primeira fica com ele.",
+        "Na atribuição por quem conduz a banca, o cadastro já está com a pessoa escolhida para recebê-lo."
+      ],
+      "comoResolver": [
+        "Atualize a lista e escolha um cadastro que ainda não tenha pessoa avaliadora.",
+        "Na atribuição, retire esse cadastro do pedido ou escolha outra pessoa."
+      ],
+      "ondeAparece": [
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.ja_concluida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cadastro já tem parecer registrado e, por isso, não pode ser atribuído a outra pessoa. Nenhum cadastro do pedido foi atribuído."
+      ],
+      "comoResolver": [
+        "Se o cadastro precisa ser analisado de novo, devolva-o para nova análise antes de atribuí-lo."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.justificativa_invalida",
+      "requisitos": [
+        "UNI-REQ-0646",
+        "UNI-REQ-0647"
+      ],
+      "oQueAconteceu": [
+        "A justificativa da atribuição não foi informada ou passa de 500 caracteres."
+      ],
+      "comoResolver": [
+        "Escreva o motivo da atribuição, com no máximo 500 caracteres."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.limite_atingido",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "A pessoa já está com a quantidade máxima de cadastros em análise que o edital permite para cada pessoa avaliadora da banca. O limite vem na mensagem da resposta.",
+        "Na atribuição por quem conduz a banca, os cadastros do pedido, somados aos que a pessoa escolhida já tem, passam desse limite."
+      ],
+      "comoResolver": [
+        "Conclua a análise de um dos cadastros que estão com você antes de assumir outro, ou fale com a presidência da banca.",
+        "Na atribuição, envie menos cadastros ou escolha outra pessoa."
+      ],
+      "ondeAparece": [
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.nao_atribuida_a_voce",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cadastro está com outra pessoa ou voltou para a lista da banca. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Atualize a lista de cadastros. Para registrar o parecer, o cadastro precisa estar com você."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.nao_concluida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cadastro ainda não tem parecer registrado, e só um cadastro com parecer pode ser devolvido para nova análise. Nada foi alterado."
+      ],
+      "comoResolver": [
+        "Atualize a lista e confira a situação do cadastro."
+      ],
+      "ondeAparece": [
+        "Devolução de um cadastro para nova análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.nao_encontrada",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "O cadastro informado não existe ou não foi encaminhado a esta banca.",
+        "Na consulta de um cadastro e na abertura de um arquivo dele, ele também pode não estar com você: quem avalia só abre os cadastros que assumiu ou recebeu."
+      ],
+      "comoResolver": [
+        "Atualize a lista de cadastros da banca e escolha um deles.",
+        "Para abrir um cadastro disponível, assuma-o antes."
+      ],
+      "ondeAparece": [
+        "Consulta de um cadastro da banca",
+        "Abertura de um arquivo do cadastro pela banca",
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.nenhuma_informada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido de atribuição não traz nenhum cadastro."
+      ],
+      "comoResolver": [
+        "Escolha ao menos um cadastro e envie o pedido de novo."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.precondicao_falhou",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cadastro mudou depois que foi aberto: a pessoa convocada reenviou um documento, ou o cadastro foi alterado por outra operação. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Abra o cadastro de novo, confira os documentos e registre o parecer."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.precondicao_requerida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido não informou a versão do cadastro que foi aberta. Sem ela, o sistema não sabe se a decisão foi tomada sobre o que está no cadastro agora. Nada foi feito."
+      ],
+      "comoResolver": [
+        "Abra o cadastro de novo e repita a operação.",
+        "Para quem integra: envie no cabeçalho `If-Match` o `ETag` recebido na consulta do cadastro. O curinga `*` não é aceito."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.quantidade_acima_do_limite",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido de atribuição traz mais de 100 cadastros."
+      ],
+      "comoResolver": [
+        "Divida a atribuição em pedidos de no máximo 100 cadastros."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.repetida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O mesmo cadastro aparece mais de uma vez no pedido de atribuição. O campo da recusa indica a posição repetida."
+      ],
+      "comoResolver": [
+        "Deixe cada cadastro uma só vez no pedido."
+      ],
+      "ondeAparece": [
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.resultado_publicado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O resultado desta chamada já foi publicado. Depois da publicação, o parecer não pode ser registrado nem alterado."
+      ],
+      "comoResolver": [
+        "Um resultado publicado só se contesta pelo recurso previsto no edital. Em caso de dúvida, procure quem conduz a banca."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.sem_envio",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A pessoa convocada não enviou os documentos, e não há o que analisar neste cadastro. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Não há parecer a registrar. Escolha outro cadastro."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.sem_item_a_decidir",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Nenhum documento deste cadastro cabe a esta banca. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Avise a presidência da banca."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
     {
@@ -15960,15 +16245,16 @@
       "codigo": "uniplus.selecao.banca.impedida_por_inscricao_no_processo",
       "requisitos": [],
       "oQueAconteceu": [
-        "A pessoa tem uma inscrição enviada no processo seletivo e não pode ser incluída na banca desse processo."
+        "A pessoa tem uma inscrição enviada no processo seletivo e não pode ser incluída na banca desse processo nem receber cadastros dela."
       ],
       "comoResolver": [
-        "Escolha outra pessoa para compor a banca."
+        "Escolha outra pessoa."
       ],
       "ondeAparece": [
         "Ao incluir uma pessoa na composição da banca",
         "Ao confirmar a composição da banca",
-        "Ao registrar a substituição na banca"
+        "Ao registrar a substituição na banca",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
       ]
     },
     {
@@ -16228,6 +16514,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.nao_permite_assumir",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "Pela configuração do processo, quem avalia nesta banca não escolhe os cadastros, ou o edital não diz como eles são distribuídos."
+      ],
+      "comoResolver": [
+        "Peça à presidência da banca que atribua os cadastros."
+      ],
+      "ondeAparece": [
+        "Assunção de um cadastro da banca por quem avalia"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.papel_incompativel_com_etapa_de_conferencia",
       "requisitos": [
         "UNI-REQ-0139"
@@ -16317,10 +16618,10 @@
         "UNI-REQ-0276"
       ],
       "oQueAconteceu": [
-        "A composição não confere com a presidência que a banca declara. Quando a função da banca exige presidência, a composição precisa ter exatamente uma pessoa titular na presidência; quando a função dispensa, pode ter no máximo uma. A presidência é sempre titular."
+        "A composição não confere com a presidência que a banca declara. Há no máximo uma presidência por vez. Quando a função da banca exige presidência, ela precisa estar na banca ao mesmo tempo que o mínimo de titulares. A presidência é sempre titular."
       ],
       "comoResolver": [
-        "Inclua ou retire a presidência até que reste uma só, titular, e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
+        "Ajuste as designações de presidência para que não haja duas ao mesmo tempo e, se a banca a exige, para que ela coincida com o mínimo de titulares, e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
       ],
       "ondeAparece": [
         "Ao confirmar a composição da banca",
@@ -16507,10 +16808,10 @@
         "UNI-REQ-0477"
       ],
       "oQueAconteceu": [
-        "A composição tem mais suplentes do que o máximo que a banca declara. O máximo vale mesmo quando os suplentes ficam só na portaria geral: a banca pode ter menos suplentes designados, inclusive nenhum, mas não mais do que o declarado."
+        "Em algum momento, a composição tem ao mesmo tempo mais suplentes do que o máximo que a banca declara. O máximo vale mesmo quando os suplentes ficam só na portaria geral: a banca pode ter menos suplentes designados, inclusive nenhum, mas não mais do que o declarado."
       ],
       "comoResolver": [
-        "Retire os suplentes que passam do máximo e confirme de novo, ou peça a retificação do processo seletivo para ampliar o máximo de suplentes da banca."
+        "Retire os suplentes que passam do máximo ou ajuste os períodos para que não coincidam, e confirme de novo; ou peça a retificação do processo seletivo para ampliar o máximo de suplentes da banca."
       ],
       "ondeAparece": [
         "Ao confirmar a composição da banca",
@@ -16589,15 +16890,31 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.titular_fora_da_banca_completa",
+      "requisitos": [
+        "UNI-REQ-0276",
+        "UNI-REQ-0477"
+      ],
+      "oQueAconteceu": [
+        "Uma pessoa incluída como titular só estaria na banca em períodos em que ela não está completa, isto é, sem o mínimo de titulares ou sem a presidência que a banca exige. A recusa diz qual é a designação."
+      ],
+      "comoResolver": [
+        "Ajuste o período da designação indicada, ou o das demais, para que essa pessoa participe de ao menos um momento em que a banca está completa, ou retire a designação, e confirme de novo."
+      ],
+      "ondeAparece": [
+        "Ao confirmar a composição da banca"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.titulares_fora_do_declarado",
       "requisitos": [
         "UNI-REQ-0276"
       ],
       "oQueAconteceu": [
-        "O número de titulares da composição, contando a presidência e a vice-presidência, não confere com o que a banca declara: o número exato ou o intervalo que o processo seletivo publicou. O mínimo de integrantes que o quórum e os corretores pedem já foi conferido na publicação sobre o limite inferior declarado."
+        "O maior número de titulares na banca ao mesmo tempo, do momento da confirmação em diante, contando a presidência e a vice-presidência, não confere com o que a banca declara: o número exato ou o intervalo que o processo seletivo publicou. O mínimo de integrantes que o quórum e os corretores pedem já foi conferido na publicação sobre o limite inferior declarado."
       ],
       "comoResolver": [
-        "Inclua ou retire titulares até o número declarado, e confirme de novo."
+        "Ajuste os titulares ou os períodos deles para que, em ao menos um momento, a banca tenha o número declarado e, em nenhum momento, tenha mais, e confirme de novo."
       ],
       "ondeAparece": [
         "Ao confirmar a composição da banca"
@@ -16622,10 +16939,10 @@
         "UNI-REQ-0276"
       ],
       "oQueAconteceu": [
-        "A composição não confere com a vice-presidência que a banca declara. Só pode haver vice-presidência quando a banca a declara, no máximo uma, e sempre titular."
+        "A composição não confere com a vice-presidência que a banca declara. Só pode haver vice-presidência quando a banca a declara, no máximo uma ao mesmo tempo, e sempre titular."
       ],
       "comoResolver": [
-        "Retire a vice-presidência que a banca não declara ou que passa de uma e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
+        "Retire a vice-presidência que a banca não declara ou ajuste os períodos para que não haja duas ao mesmo tempo, e confirme de novo. Se a recusa vier de uma confirmação simultânea, consulte a composição e tente novamente."
       ],
       "ondeAparece": [
         "Ao confirmar a composição da banca",
@@ -17069,6 +17386,200 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.classificacao.calculo_local_nao_previsto",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A versão publicada do edital não declara as regras da classificação ou declara que ela vem pronta de fora do sistema."
+      ],
+      "comoResolver": [
+        "Confira a classificação declarada na versão publicada. Se ela vem de fora, não há o que calcular."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.calculo_nao_encontrado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cálculo da classificação pedido não existe ou foi registrado para outro item do edital."
+      ],
+      "comoResolver": [
+        "Abra de novo a lista de cálculos do item do edital e escolha um deles."
+      ],
+      "ondeAparece": [
+        "Detalhe de um cálculo da classificação",
+        "Pessoas de um curso num cálculo da classificação",
+        "Uma pessoa de um curso num cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.causa_da_pendencia_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A consulta de pendências traz as inscrições de uma causa por vez, e a causa não foi informada ou não é uma das publicadas."
+      ],
+      "comoResolver": [
+        "Informe no parâmetro causa um dos códigos publicados na especificação da API."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.curso_da_lista_de_espera_ausente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Uma pessoa escolheu dois cursos, ficou sem vaga nos dois, e a inscrição dela não indica em qual lista de espera ela fica. Sem essa indicação, as listas de espera não podem ser montadas."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências. O sistema não escolhe o curso pela pessoa. A pendência só aparece depois de resolvidas as outras, porque depende de saber quem ficou sem vaga."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.curso_fora_do_calculo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cálculo da classificação existe, mas o curso pedido não faz parte dele: não estava no edital que o cálculo leu."
+      ],
+      "comoResolver": [
+        "Abra o detalhe do cálculo e escolha um dos cursos que ele traz."
+      ],
+      "ondeAparece": [
+        "Pessoas de um curso num cálculo da classificação",
+        "Uma pessoa de um curso num cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.dado_de_desempate_ausente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Há pessoas empatadas em um curso, e falta a alguma delas o dado que o critério de desempate do edital compara. Sem ele, não é possível dizer quem vem primeiro."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências e complete o dado que falta. A pendência só aparece nos cursos em que não há outra a resolver."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.homologacao_das_inscricoes_sem_calculo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O processo tem homologação das inscrições, e quem participa da classificação sai do resultado dela. O sistema ainda não faz esse cálculo."
+      ],
+      "comoResolver": [
+        "Procure a equipe responsável pelo sistema. Repetir o pedido não resolve."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.inscricao_sem_modalidade",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O último comprovante da inscrição não traz modalidade de concorrência em um curso que a pessoa escolheu. Sem modalidade ela não disputaria nenhuma vaga, nem a de ampla concorrência."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências e procure a equipe responsável pelo sistema. Repetir o pedido não resolve."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.item_sem_decisao_de_classificacao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A classificação é calculada para um item do edital que divulga o resultado, preliminar ou definitivo, da fase ou etapa que decide a classificação. O item escolhido não é um deles."
+      ],
+      "comoResolver": [
+        "Escolha, entre os itens do edital, o resultado da fase ou etapa que decide a classificação."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.nota_da_etapa_ausente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A pessoa não tem nota em um curso que escolheu, e nenhuma regra do edital a elimina por isso. Acontece quando o INEP devolveu resultado e a nota do curso não foi calculada, quando a pessoa não indicou edição do ENEM ou quando o edital não diz o que fazer com quem não tem resultado."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências. Importar de novo o mesmo arquivo do INEP não corrige: procure a equipe responsável pelo sistema."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.nota_diverge_dos_pesos_vigentes",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A nota gravada não corresponde aos pesos que a versão vigente do edital dá às áreas do ENEM no curso. Acontece quando os pesos mudam depois da importação das notas."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências. Importar de novo o mesmo arquivo do INEP não corrige: procure a equipe responsável pelo sistema."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.pessoa_nao_encontrada_no_curso",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O curso faz parte do cálculo da classificação, mas a pessoa pedida não foi encontrada nele."
+      ],
+      "comoResolver": [
+        "Abra a lista das pessoas do curso nesse cálculo e escolha uma delas."
+      ],
+      "ondeAparece": [
+        "Uma pessoa de um curso num cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.regra_sem_calculo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A versão publicada do edital declara uma regra que o sistema ainda não sabe calcular. A mensagem diz onde a regra é usada e o motivo. Quando há mais de uma, todas aparecem na mesma resposta."
+      ],
+      "comoResolver": [
+        "Procure a equipe responsável pelo sistema com a mensagem recebida. Repetir o pedido não resolve."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.situacao_no_curso_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A consulta pediu só as pessoas de uma situação, e o código informado não é um dos publicados."
+      ],
+      "comoResolver": [
+        "Informe no parâmetro situacao um dos códigos publicados na especificação da API, ou não o informe para ver todas as pessoas do curso."
+      ],
+      "ondeAparece": [
+        "Pessoas de um curso num cálculo da classificação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.condicao_gatilho.clausula_invalida",
       "requisitos": [
         "UNI-REQ-0017"
@@ -17090,6 +17601,84 @@
       ],
       "comoResolver": [
         "Corrija a posição da cláusula para zero ou um número maior na configuração da derivação."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.alterada_em_outra_aba",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "As respostas salvas da lista de conferência mudaram depois que o cadastro foi aberto, por exemplo em outra aba do navegador. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Abra o cadastro de novo, confira as respostas salvas e registre o parecer."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.item_sem_marcacao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Falta a resposta a algum item da lista de conferência. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Responda a todos os itens e registre o parecer de novo."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.lista_acima_do_limite",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A lista de conferência desta banca tem mais itens do que um parecer pode registrar. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Avise a presidência da banca, para que a lista de conferência do edital seja revista."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.marcacao_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido responde a um item de conferência que não vale para este cadastro. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Abra o cadastro de novo e responda somente aos itens que ele apresenta."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.marcacao_repetida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O mesmo item de conferência veio com mais de uma resposta. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Informe uma só resposta para cada item."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.resposta_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A resposta informada a um item de conferência não é uma das aceitas pelo sistema. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Informe `ATENDIDO`, `NAO_ATENDIDO` ou `NAO_SE_APLICA`."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
     {
@@ -20498,16 +21087,17 @@
       ],
       "oQueAconteceu": [
         "O arquivo citado não foi encontrado para quem o pediu. A resposta é propositalmente a mesma\nquando o arquivo não existe e quando ele existe, mas pertence a outra inscrição ou a outro\nprocesso, ou o solicitante não pode acessá-lo: assim o sistema não revela a existência de\narquivo de terceiros. A resposta não diz qual desses casos ocorreu, e esta página também não.",
-        "O erro aparece na confirmação e na remoção do arquivo, no acesso do candidato ao próprio\narquivo e na consulta administrativa a documento da inscrição. O acesso ao documento é\nrestrito: o candidato vê os arquivos que enviou. A consulta administrativa só alcança arquivo\nde inscrição já enviada (o de inscrição em rascunho é recusado) e exige duas permissões\ncumulativas: a de consultar inscrições na unidade dona do processo e a que a classificação de\nproteção do arquivo, congelada com a exigência, pede."
+        "O erro aparece na confirmação e na remoção do arquivo, no acesso do candidato ao próprio\narquivo, na consulta administrativa a documento da inscrição e na abertura, pela banca, de um\narquivo do cadastro. O acesso ao documento é\nrestrito: o candidato vê os arquivos que enviou. A consulta administrativa só alcança arquivo\nde inscrição já enviada (o de inscrição em rascunho é recusado) e exige duas permissões\ncumulativas: a de consultar inscrições na unidade dona do processo e a que a classificação de\nproteção do arquivo, congelada com a exigência, pede. A banca só abre os arquivos que a consulta\ndo cadastro mostra."
       ],
       "comoResolver": [
-        "Confira o identificador do arquivo e a inscrição em que ele foi enviado. O candidato deve\nconsultar os arquivos da própria inscrição. Quem consulta pela área administrativa deve\nconferir o identificador, se a inscrição já foi enviada, se tem a permissão de consultar\ninscrições na unidade dona do processo e se tem a permissão que a classificação de proteção do\narquivo pede; a gestão de acessos concede as permissões que faltarem."
+        "Confira o identificador do arquivo e a inscrição em que ele foi enviado. O candidato deve\nconsultar os arquivos da própria inscrição. Quem consulta pela área administrativa deve\nconferir o identificador, se a inscrição já foi enviada, se tem a permissão de consultar\ninscrições na unidade dona do processo e se tem a permissão que a classificação de proteção do\narquivo pede; a gestão de acessos concede as permissões que faltarem. Quem avalia ou\nconduz a banca deve consultar o cadastro de novo e abrir um dos arquivos que ele mostra."
       ],
       "ondeAparece": [
         "Confirmação do envio de documento da inscrição",
         "Remoção de arquivo do rascunho da inscrição",
         "Acesso do candidato ao próprio arquivo da inscrição",
-        "Acesso administrativo a documento da inscrição"
+        "Acesso administrativo a documento da inscrição",
+        "Abertura de um arquivo do cadastro pela banca"
       ]
     },
     {
@@ -20571,6 +21161,23 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.documento_da_inscricao.exigencia_usa_arquivo_de_outra",
+      "requisitos": [
+        "UNI-REQ-0665"
+      ],
+      "oQueAconteceu": [
+        "O edital pode dizer que um documento usa o arquivo enviado em outro item do mesmo formulário: um arquivo só atende às duas\nfinalidades.",
+        "O candidato tentou iniciar o envio de um arquivo pelo item que usa o arquivo do outro. O arquivo se envia e se remove só no item\nque o recebe."
+      ],
+      "comoResolver": [
+        "Envie o arquivo no item que o formulário indica como origem deste documento.",
+        "Para quem integra: o documento com `exigenciaDeEnvioId` preenchido vem com `acoes.podeEnviarArquivo` falso; inicie o envio pela\nexigência desse identificador."
+      ],
+      "ondeAparece": [
+        "Início do envio de documento no formulário de uma convocação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.documento_da_inscricao.formato_nao_aceito_pela_exigencia",
       "requisitos": [
         "UNI-REQ-0027"
@@ -20599,7 +21206,8 @@
       "ondeAparece": [
         "Início do envio de documento da inscrição",
         "Confirmação do envio de documento da inscrição",
-        "Remoção de arquivo do rascunho da inscrição"
+        "Remoção de arquivo do rascunho da inscrição",
+        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação"
       ]
     },
     {
@@ -22464,7 +23072,9 @@
         "Consulte a versão divulgada para verificar o prazo de envio do formulário."
       ],
       "ondeAparece": [
-        "Início do envio de documento da inscrição"
+        "Início do envio de documento da inscrição",
+        "Gravação do rascunho do formulário de uma convocação",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -23519,13 +24129,16 @@
         "UNI-REQ-0216"
       ],
       "oQueAconteceu": [
-        "O pedido trouxe um número de comprovante que a inscrição não tem. Os comprovantes\nsão numerados na ordem em que foram emitidos, a partir de 1: o primeiro envio é o\ncomprovante 1 e cada correção emite o seguinte. Zero, número negativo e número\nmaior que a quantidade emitida não correspondem a nenhum comprovante."
+        "O pedido trouxe um número de comprovante que a inscrição não tem. Os comprovantes\nsão numerados na ordem em que foram emitidos, a partir de 1: o primeiro envio é o\ncomprovante 1 e cada correção emite o seguinte. Zero, número negativo e número\nmaior que a quantidade emitida não correspondem a nenhum comprovante.",
+        "No formulário de uma convocação, a numeração é própria de cada formulário em cada convocação: o primeiro envio é o comprovante 1 e cada novo envio emite o seguinte."
       ],
       "comoResolver": [
-        "Abra o comprovante pela lista de comprovantes da inscrição em \"Minhas\ninscrições\", que traz o número de cada um. O comprovante que vale é o de maior\nnúmero; ele indica o anterior, e os anteriores indicam o seguinte, para navegar\nentre eles."
+        "Abra o comprovante pela lista de comprovantes da inscrição em \"Minhas\ninscrições\", que traz o número de cada um. O comprovante que vale é o de maior\nnúmero; ele indica o anterior, e os anteriores indicam o seguinte, para navegar\nentre eles.",
+        "No formulário de uma convocação, o número do último comprovante vem na lista das convocações e na abertura do formulário."
       ],
       "ondeAparece": [
-        "Consulta de um comprovante da inscrição por um número que a inscrição não emitiu"
+        "Consulta de um comprovante da inscrição por um número que a inscrição não emitiu",
+        "Consulta de um comprovante do formulário de uma convocação por um número que ela não emitiu"
       ]
     },
     {
@@ -23536,11 +24149,14 @@
         "O erro descreve uma corrida que já passou, e não um estado que permanece: a\nresposta traz `retryable: true`, e repetir o pedido depois de reler a\ninscrição pode dar certo."
       ],
       "comoResolver": [
-        "Leia a inscrição de novo, confira como ela ficou depois da outra operação e\nrepita o envio ou o cancelamento com o `ETag` atual no `If-Match`. Repetir o\npedido com o `ETag` antigo é recusado por outra causa, porque a inscrição já\nmudou (`uniplus.selecao.inscricao.precondicao_falhou`). Se a outra operação já\nfez o que se pretendia, como enviar a mesma inscrição, não há mais nada a\nfazer."
+        "Leia a inscrição de novo, confira como ela ficou depois da outra operação e\nrepita o envio ou o cancelamento com o `ETag` atual no `If-Match`. Repetir o\npedido com o `ETag` antigo é recusado por outra causa, porque a inscrição já\nmudou (`uniplus.selecao.inscricao.precondicao_falhou`). Se a outra operação já\nfez o que se pretendia, como enviar a mesma inscrição, não há mais nada a\nfazer.",
+        "No envio do formulário de uma convocação, abra o formulário de novo e use o `ETag` dele."
       ],
       "ondeAparece": [
         "Envio da inscrição do candidato",
-        "Cancelamento da inscrição do candidato"
+        "Cancelamento da inscrição do candidato",
+        "Gravação do rascunho do formulário de uma convocação",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -23563,13 +24179,16 @@
       "codigo": "uniplus.selecao.inscricao.correcao_pendente_nao_encontrada",
       "requisitos": [],
       "oQueAconteceu": [
-        "Você não tem correção pendente nesta inscrição. Só é possível descartar uma correção que foi começada e ainda não foi enviada."
+        "Você não tem correção pendente nesta inscrição. Só é possível descartar uma correção que foi começada e ainda não foi enviada.",
+        "No formulário de uma convocação, a recusa vale quando não há arquivo acrescentado nem retirado depois do envio daquele formulário por aquela convocação. O que outra convocação enviou não se descarta por esta."
       ],
       "comoResolver": [
-        "Consulte a inscrição antes de tentar descartar a correção."
+        "Consulte a inscrição antes de tentar descartar a correção.",
+        "No formulário de uma convocação, abra o formulário e confira se há alteração por enviar antes de descartar."
       ],
       "ondeAparece": [
-        "Desistência da correção da inscrição"
+        "Desistência da correção da inscrição",
+        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação"
       ]
     },
     {
@@ -23718,13 +24337,15 @@
         "UNI-REQ-0028"
       ],
       "oQueAconteceu": [
-        "O processo exige documentos na fase de inscrição, e a exigência vale para esta\ninscrição, conforme as respostas dadas. Falta o arquivo de um desses\ndocumentos (UNI-REQ-0028). Quando a exigência admite alternativas, como \"um ou\noutro\", só falta documento se nenhuma das alternativas foi apresentada. Cada\ndocumento que falta é uma recusa, indicada no campo da exigência e, no grupo\nrepetível, na ocorrência que falta, e todas vêm juntas com as demais recusas\ndo envio. O rascunho pode ser salvo sem documentos; a recusa vem no envio."
+        "O processo exige documentos na fase de inscrição, e a exigência vale para esta\ninscrição, conforme as respostas dadas. Falta o arquivo de um desses\ndocumentos (UNI-REQ-0028). Quando a exigência admite alternativas, como \"um ou\noutro\", só falta documento se nenhuma das alternativas foi apresentada. Cada\ndocumento que falta é uma recusa, indicada no campo da exigência e, no grupo\nrepetível, na ocorrência que falta, e todas vêm juntas com as demais recusas\ndo envio. O rascunho pode ser salvo sem documentos; a recusa vem no envio.",
+        "O mesmo vale no envio do formulário de uma convocação, para o que esse formulário e a fase da chamada pedem, dentro do prazo de envio da convocação."
       ],
       "comoResolver": [
         "Envie o arquivo de cada documento indicado pela mensagem, que traz o nome do\ndocumento, e envie a inscrição de novo. O documento não obrigatório que falta\nnão impede o envio."
       ],
       "ondeAparece": [
-        "Envio da inscrição do candidato"
+        "Envio da inscrição do candidato",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -23734,13 +24355,15 @@
       ],
       "oQueAconteceu": [
         "O arquivo de um documento obrigatório já foi enviado, mas a verificação dele\nainda não terminou, e o documento em verificação não conta como entregue\n(UNI-REQ-0028). O envio da inscrição espera o resultado. A mensagem pede para\naguardar a verificação completa dos documentos obrigatórios.",
-        "O prazo vale para o envio da inscrição: se as inscrições se encerrarem com o\ndocumento ainda em verificação, a inscrição não é enviada."
+        "O prazo vale para o envio da inscrição: se as inscrições se encerrarem com o\ndocumento ainda em verificação, a inscrição não é enviada.",
+        "O mesmo vale no envio do formulário de uma convocação, para o que esse formulário e a fase da chamada pedem, dentro do prazo de envio da convocação."
       ],
       "comoResolver": [
         "Aguarde alguns instantes e envie a inscrição de novo. Faça isso com folga\nantes do encerramento das inscrições, porque a verificação pode demorar. Se a\nverificação não terminar, ou o arquivo for recusado nela, envie o documento de\nnovo."
       ],
       "ondeAparece": [
-        "Envio da inscrição do candidato"
+        "Envio da inscrição do candidato",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -23984,7 +24607,8 @@
       "ondeAparece": [
         "Gravação do rascunho da inscrição",
         "Envio da inscrição do candidato",
-        "Avaliação prévia das respostas da inscrição, sem gravar"
+        "Avaliação prévia das respostas da inscrição, sem gravar",
+        "Prévia dos documentos do formulário de uma convocação, sem gravar"
       ]
     },
     {
@@ -24029,7 +24653,8 @@
         "Inicie uma nova inscrição no processo seletivo, enquanto as inscrições estiverem\nabertas. Ela nasce do zero, com o formulário vigente, e o primeiro envio gera\noutro número: o número da inscrição cancelada não é reaproveitado."
       ],
       "ondeAparece": [
-        "Operação do candidato sobre a inscrição já cancelada"
+        "Operação do candidato sobre a inscrição já cancelada",
+        "Registro do parecer da banca sobre os documentos de um cadastro."
       ]
     },
     {
@@ -24039,13 +24664,15 @@
         "UNI-REQ-0145"
       ],
       "oQueAconteceu": [
-        "Para enviar a inscrição, todo campo que aparece para o candidato e é\nobrigatório precisa ter resposta, e todo grupo obrigatório precisa ter ao\nmenos uma ocorrência (UNI-REQ-0023, UNI-REQ-0145). Se o campo é obrigatório\ndepende das respostas anteriores. A recusa indica cada campo sem resposta, e\ntodas vêm juntas com as demais recusas do envio. O rascunho pode ser salvo com\ncampos em branco; a recusa vem no envio."
+        "Para enviar a inscrição, todo campo que aparece para o candidato e é\nobrigatório precisa ter resposta, e todo grupo obrigatório precisa ter ao\nmenos uma ocorrência (UNI-REQ-0023, UNI-REQ-0145). Se o campo é obrigatório\ndepende das respostas anteriores. A recusa indica cada campo sem resposta, e\ntodas vêm juntas com as demais recusas do envio. O rascunho pode ser salvo com\ncampos em branco; a recusa vem no envio.",
+        "O mesmo vale no envio do formulário de uma convocação, para o que esse formulário e a fase da chamada pedem, dentro do prazo de envio da convocação."
       ],
       "comoResolver": [
         "Responda os campos indicados e envie a inscrição de novo. Campos que deixaram\nde ser visíveis por uma resposta anterior não são cobrados."
       ],
       "ondeAparece": [
-        "Envio da inscrição do candidato"
+        "Envio da inscrição do candidato",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -24321,13 +24948,16 @@
       ],
       "comoResolver": [
         "Recarregue a inscrição para ver a versão atual e refaça a alteração.",
-        "Para quem integra: leia a inscrição de novo (`GET /api/selecao/processos-seletivos/{id}/inscricao`), que devolve o `ETag` atual na\nresposta, confira como ela ficou e repita a operação com `If-Match: <ETag>`.\nQuem integra não deve reaproveitar o `ETag` de uma leitura anterior."
+        "Para quem integra: leia a inscrição de novo (`GET /api/selecao/processos-seletivos/{id}/inscricao`), que devolve o `ETag` atual na\nresposta, confira como ela ficou e repita a operação com `If-Match: <ETag>`.\nQuem integra não deve reaproveitar o `ETag` de uma leitura anterior.",
+        "No envio do formulário de uma convocação, o `ETag` é o da abertura do formulário daquela convocação (`GET /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}`), e não o da inscrição."
       ],
       "ondeAparece": [
         "Gravação do rascunho da inscrição (`PUT /api/selecao/processos-seletivos/{id}/inscricao`)",
         "Envio da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/envio`)",
         "Descarte do rascunho da inscrição do candidato (`DELETE /api/selecao/processos-seletivos/{id}/inscricao`)",
-        "Cancelamento da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)"
+        "Cancelamento da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)",
+        "Gravação do rascunho do formulário de uma convocação (`PUT /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}`)",
+        "Envio do formulário de uma convocação (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/envio`)"
       ]
     },
     {
@@ -24340,13 +24970,16 @@
       ],
       "comoResolver": [
         "Recarregue a inscrição e tente de novo.",
-        "Para quem integra: leia a inscrição (`GET /api/selecao/processos-seletivos/{id}/inscricao`), guarde o `ETag` da resposta e repita o\npedido com `If-Match: <ETag>`. Cada alteração aceita da inscrição muda o\n`ETag`: use o novo no pedido seguinte."
+        "Para quem integra: leia a inscrição (`GET /api/selecao/processos-seletivos/{id}/inscricao`), guarde o `ETag` da resposta e repita o\npedido com `If-Match: <ETag>`. Cada alteração aceita da inscrição muda o\n`ETag`: use o novo no pedido seguinte.",
+        "No envio do formulário de uma convocação, o `ETag` é o da abertura do formulário daquela convocação (`GET /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}`), e não o da inscrição."
       ],
       "ondeAparece": [
         "Gravação do rascunho da inscrição (`PUT /api/selecao/processos-seletivos/{id}/inscricao`)",
         "Envio da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/envio`)",
         "Descarte do rascunho da inscrição do candidato (`DELETE /api/selecao/processos-seletivos/{id}/inscricao`)",
-        "Cancelamento da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)"
+        "Cancelamento da inscrição do candidato (`POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)",
+        "Gravação do rascunho do formulário de uma convocação (`PUT /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}`)",
+        "Envio do formulário de uma convocação (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/envio`)"
       ]
     },
     {
@@ -24493,13 +25126,15 @@
         "UNI-REQ-0091"
       ],
       "oQueAconteceu": [
-        "O formulário da inscrição pode exigir o aceite de termos de consentimento ou\nde declaração (UNI-REQ-0086). Para enviar, todo termo obrigatório e visível\nprecisa ter aceite. Falta o aceite de um termo. O aceite de outra versão tem\nrecusa própria (aceite_de_outra_versao) e não repete esta. A recusa indica o\ntermo. O rascunho pode ficar com a lista de aceites incompleta; a recusa vem\nno envio (UNI-REQ-0091)."
+        "O formulário da inscrição pode exigir o aceite de termos de consentimento ou\nde declaração (UNI-REQ-0086). Para enviar, todo termo obrigatório e visível\nprecisa ter aceite. Falta o aceite de um termo. O aceite de outra versão tem\nrecusa própria (aceite_de_outra_versao) e não repete esta. A recusa indica o\ntermo. O rascunho pode ficar com a lista de aceites incompleta; a recusa vem\nno envio (UNI-REQ-0091).",
+        "O mesmo vale no envio do formulário de uma convocação, para o que esse formulário e a fase da chamada pedem, dentro do prazo de envio da convocação."
       ],
       "comoResolver": [
         "Leia o termo indicado, aceite-o no formulário e envie a inscrição de novo.\nQuem integra deve enviar o aceite com o código, a versão e o hash do termo que\no formulário apresenta."
       ],
       "ondeAparece": [
-        "Envio da inscrição do candidato"
+        "Envio da inscrição do candidato",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -24893,14 +25528,14 @@
         "UNI-REQ-0285"
       ],
       "oQueAconteceu": [
-        "A fase ou etapa com banca que avalia a análise documental precisa escolher nela ao menos um motivo desfavorável de análise documental para justificar o indeferimento.",
+        "A fase ou etapa com banca que avalia a análise documental precisa escolher nela ao menos um motivo desfavorável de análise documental para justificar o indeferimento. O motivo de falta de envio dos documentos (`SEM_ENVIO`) não conta para isso.",
         "Na isenção da taxa, cada fase ou etapa que declara essa decisão precisa ter, para cada fundamento habilitado quando há cobrança, pelo menos um motivo favorável e um desfavorável escolhidos nela. A falta aparece no ponteiro `/motivosDeDecisao`, com uma entrada para cada combinação de fase ou etapa, fundamento e sentido que falta (UNI-REQ-0123).",
         "Na homologação das inscrições, o deferimento exige ao menos um motivo favorável desse tipo escolhido na própria fase; a falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao`. Cada condição da regra de uma fase que declara essa decisão precisa informar o código de um motivo desfavorável desse tipo escolhido na própria fase. A falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao/alternativas/a/condicoes/c/motivoDesfavoravelCodigo`, com uma entrada para cada condição descoberta, mesmo que várias apontem para o mesmo código.",
         "A cobertura é conferida antes de congelar a configuração, na publicação e na retificação em ato único. As faltas são reunidas com as demais pendências da conferência; a recusa sai com **422**. O painel de conformidade também indica cobertura pendente.",
         "Na retificação, a cobertura não é cobrada na fase ou etapa em que a avaliação já começou na versão publicada vigente, pelo mesmo critério da recusa `avaliacao_iniciada`; ali a ausência fica como está. Nas demais fases e etapas, e em toda fase ou etapa que a retificação inclui, a cobertura é conferida por inteiro (UNI-REQ-0285)."
       ],
       "comoResolver": [
-        "Declare o tipo `ANALISE_DOCUMENTAL` na fase ou etapa indicada e escolha nela um motivo desfavorável desse tipo.",
+        "Declare o tipo `ANALISE_DOCUMENTAL` na fase ou etapa indicada e escolha nela um motivo desfavorável desse tipo, sem a subclassificação `SEM_ENVIO`.",
         "Para a isenção, escolha na fase ou etapa indicada um motivo do tipo `ISENCAO_DA_TAXA` para cada fundamento e sentido que faltam. Para a homologação, escolha ao menos um motivo favorável na fase e informe em cada condição o código de um motivo desfavorável do tipo de homologação escolhido na mesma fase. Se necessário, peça a quem mantém o cadastro que crie o motivo e escolha-o no rascunho.",
         "Para escolher o motivo, use `PUT /api/selecao/processos-seletivos/{id}/fases/{tipoFaseOrigemId}/motivos-de-decisao/{motivoId}` ou, para a isenção ou a análise documental em uma etapa, `PUT /api/selecao/processos-seletivos/{id}/etapas/{etapaId}/motivos-de-decisao/{motivoId}`. Corrija as demais pendências e tente publicar ou retificar novamente."
       ],
@@ -25023,10 +25658,10 @@
       "codigo": "uniplus.selecao.motivo_de_decisao.filtro_de_subclassificacao_invalida",
       "requisitos": [],
       "oQueAconteceu": [
-        "O filtro da consulta recebeu um valor que não é um dos códigos publicados para fundamento de isenção. A consulta não foi realizada."
+        "O filtro da consulta recebeu um valor que não é código de fundamento de isenção nem de subclassificação da análise documental. A consulta não foi realizada."
       ],
       "comoResolver": [
-        "Informe um dos códigos publicados para fundamento de isenção ou retire o filtro para consultar sem esse recorte."
+        "Informe um dos códigos publicados para fundamento de isenção ou para a análise documental, ou retire o filtro para consultar sem esse recorte."
       ],
       "ondeAparece": [
         "Listagem de motivos de decisão"
@@ -25267,13 +25902,14 @@
     {
       "codigo": "uniplus.selecao.motivo_de_decisao.subclassificacao_invalida",
       "requisitos": [
-        "UNI-REQ-0120"
+        "UNI-REQ-0120",
+        "UNI-REQ-0283"
       ],
       "oQueAconteceu": [
-        "O pedido de `POST /api/selecao/admin/motivos-de-decisao` com tipo `ISENCAO_DA_TAXA` trouxe em `subclassificacao` um valor que não é código de fundamento de isenção. A recusa sai com **422**, e o `detail` lista os códigos aceitos."
+        "O pedido de `POST /api/selecao/admin/motivos-de-decisao` trouxe em `subclassificacao` um valor que o tipo do motivo não conhece: fundamento de isenção, no tipo `ISENCAO_DA_TAXA`, ou `SEM_ENVIO`, no tipo `ANALISE_DOCUMENTAL`. A recusa sai com **422**, e o `detail` lista os códigos aceitos."
       ],
       "comoResolver": [
-        "Use um dos códigos de fundamento listados no `detail`, com a grafia exata."
+        "Use um dos códigos listados no `detail`, com a grafia exata. Na análise documental, também se pode não informar a subclassificação."
       ],
       "ondeAparece": [
         "Cadastro de motivo de decisão"
@@ -25285,10 +25921,10 @@
         "UNI-REQ-0283"
       ],
       "oQueAconteceu": [
-        "Só o motivo da isenção da taxa tem subclassificação, que é o fundamento de isenção. O pedido de `POST /api/selecao/admin/motivos-de-decisao` de outro tipo, como heteroidentificação, trouxe o campo `subclassificacao` preenchido. A recusa sai com **422**."
+        "O pedido de `POST /api/selecao/admin/motivos-de-decisao` trouxe `subclassificacao` onde ela não cabe: em tipo que não a tem, como heteroidentificação, ou `SEM_ENVIO` em motivo favorável. Só a isenção da taxa e a análise documental têm subclassificação. A recusa sai com **422**."
       ],
       "comoResolver": [
-        "Envie o motivo sem `subclassificacao`. Se a intenção era um motivo de isenção, troque o tipo para `ISENCAO_DA_TAXA`."
+        "Envie o motivo sem `subclassificacao`. Na análise documental, `SEM_ENVIO` só vale para motivo desfavorável: troque o sentido ou retire a subclassificação. Se a intenção era um motivo de isenção, troque o tipo para `ISENCAO_DA_TAXA`."
       ],
       "ondeAparece": [
         "Cadastro de motivo de decisão"
@@ -25463,6 +26099,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.arquivo_depois_da_publicacao",
+      "requisitos": [
+        "UNI-REQ-0281"
+      ],
+      "oQueAconteceu": [
+        "O resultado preliminar da classificação já foi publicado, e o arquivo enviado é diferente dos já importados. As notas que produziram o resultado não são substituídas. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Confira se o arquivo é o mesmo já importado: ele continua aceito, sem efeito, dentro do período da fase. O erro na nota de uma pessoa é corrigido por recurso, quando o edital o prevê contra o resultado preliminar. A mudança de regra ou dos dados de entrada é feita por retificação do edital, que leva a novo resultado preliminar."
+      ],
+      "ondeAparece": [
+        "Importação do arquivo de retorno do INEP"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.arquivo_fora_do_leiaute",
       "requisitos": [
         "UNI-REQ-0174"
@@ -25538,6 +26189,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.conflito_do_inep_pendente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O INEP devolveu linhas diferentes para a mesma pessoa, na mesma edição do ENEM, e a banca ainda não decidiu qual delas vale. A mensagem traz o curso, a edição e a quantidade de inscrições."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências e registre a decisão da banca sobre cada uma. Depois, peça o cálculo de novo."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.conflito_nao_encontrado",
       "requisitos": [
         "UNI-REQ-0174"
@@ -25553,6 +26218,20 @@
       "ondeAparece": [
         "Consulta de um conflito do retorno do INEP",
         "Escolha da linha do conflito do retorno do INEP"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.consulta_do_inep_incompleta",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Há inscrições cuja consulta ao INEP ainda não foi gerada ou não foi respondida por inteiro. Sem a resposta, não se sabe se a pessoa tem nota na edição do ENEM que indicou."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências. Gere o arquivo de envio que falta ou importe a parte do retorno que ainda não chegou."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
       ]
     },
     {
@@ -25602,6 +26281,21 @@
         "Consulta de um envio ao INEP",
         "Baixa do arquivo de uma parte do envio",
         "Importação do arquivo de retorno do INEP"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.escolha_da_linha_depois_da_publicacao",
+      "requisitos": [
+        "UNI-REQ-0281"
+      ],
+      "oQueAconteceu": [
+        "O resultado preliminar da classificação já foi publicado, e o pedido escolhe uma linha diferente da que valia para o curso. A escolha anterior continua valendo."
+      ],
+      "comoResolver": [
+        "A correção de um caso individual é feita por recurso, quando o edital o prevê contra o resultado preliminar. A mudança de regra ou dos dados de entrada é feita por retificação do edital, que leva a novo resultado preliminar."
+      ],
+      "ondeAparece": [
+        "Escolha da linha do retorno do INEP de um curso"
       ]
     },
     {
@@ -25676,14 +26370,17 @@
       "requisitos": [],
       "oQueAconteceu": [
         "O arquivo enviado ao INEP e a importação do retorno só fazem sentido com o\nconjunto de inscritos fechado: antes do encerramento, o envio sairia incompleto,\ne a importação casaria notas com inscrições que ainda podem mudar. Por isso a\ngeração do envio e a importação do lote de notas são recusadas enquanto o\nperíodo de inscrição do processo não terminou.",
-        "O período é o da versão divulgada do edital, a mesma que o candidato vê. Se uma\nretificação divulgada prorrogou o fim das inscrições, vale o novo fim. O último\ninstante do período ainda conta como inscrição aberta; só depois dele as duas\noperações são aceitas. A mensagem informa a data e a hora do fim, no horário de\nBelém (PA)."
+        "O período é o da versão divulgada do edital, a mesma que o candidato vê. Se uma\nretificação divulgada prorrogou o fim das inscrições, vale o novo fim. O último\ninstante do período ainda conta como inscrição aberta; só depois dele as duas\noperações são aceitas. A mensagem informa a data e a hora do fim, no horário de\nBelém (PA).",
+        "A classificação também só é calculada depois do encerramento, porque até lá a lista de quem concorre pode mudar."
       ],
       "comoResolver": [
         "Aguarde o encerramento do período de inscrição e repita a operação depois dele.\nNada foi gerado nem importado na tentativa recusada."
       ],
       "ondeAparece": [
         "Geração do arquivo de envio ao INEP",
-        "Importação do arquivo de retorno do INEP"
+        "Importação do arquivo de retorno do INEP",
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
       ]
     },
     {
@@ -25745,6 +26442,20 @@
       ],
       "ondeAparece": [
         "Escolha da linha do retorno do INEP de um curso"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.notas_do_enem.linhas_do_inep_eliminadas",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O INEP devolveu linhas diferentes para a mesma pessoa, e as regras do edital eliminam todas elas em um curso escolhido. O sistema ainda não calcula este caso. A mensagem traz o curso, a edição e a quantidade de inscrições."
+      ],
+      "comoResolver": [
+        "Veja quais são as inscrições na consulta de pendências e procure a equipe responsável pelo sistema. A banca não tem o que decidir, e repetir o pedido não resolve."
+      ],
+      "ondeAparece": [
+        "Pendências do cálculo da classificação",
+        "Cálculo da classificação"
       ]
     },
     {
@@ -26543,6 +27254,168 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.parecer_da_banca.aceite_com_exigencia_nao_atendida",
+      "requisitos": [
+        "UNI-REQ-0070"
+      ],
+      "oQueAconteceu": [
+        "Com as decisões informadas, falta atender uma exigência que muda o resultado do cadastro, e mesmo assim veio o motivo ou a justificativa do aceite. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Retire o motivo e o texto do aceite, ou reveja a decisão sobre o documento da exigência não atendida."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.aceite_sem_documento",
+      "requisitos": [
+        "UNI-REQ-0070"
+      ],
+      "oQueAconteceu": [
+        "Um documento obrigatório que não foi enviado foi marcado como aceito, e o parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Mude o resultado para não aceito e informe o motivo e o texto."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.data_nao_exigida",
+      "requisitos": [
+        "UNI-REQ-0353"
+      ],
+      "oQueAconteceu": [
+        "A decisão sobre um documento traz a data de emissão ou a de vencimento, e o edital não pede essa data para o documento. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Retire a data que o edital não pede e registre o parecer de novo."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_aceito_com_fundamentacao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Um documento marcado como aceito veio com motivo, texto ou item do edital, que só cabem ao documento não aceito. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Retire o motivo, o texto e os itens do edital desse documento, ou mude o resultado dele."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_desconhecido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido traz a decisão sobre um documento que não está entre os que cabe à banca analisar neste cadastro. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Abra o cadastro de novo e decida somente os documentos que ele apresenta."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_do_edital_repetido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O mesmo item do edital foi citado mais de uma vez na decisão de um documento. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Cite cada item do edital uma só vez."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_repetido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O mesmo documento veio com mais de uma decisão. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Informe uma só decisão para cada documento."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_sem_acesso",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido traz a decisão sobre um documento que a pessoa avaliadora não pode abrir. Ninguém decide sobre um documento que não pode ver. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Procure quem conduz a banca, para que o cadastro passe a uma pessoa que possa abrir todos os documentos dele."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.item_sem_decisao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Falta a decisão sobre algum documento do cadastro. O parecer precisa decidir todos. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Marque o resultado de cada documento e registre o parecer de novo."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.motivo_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O motivo escolhido não é um dos que o edital dá a esta banca para a decisão informada. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Escolha um dos motivos que o cadastro apresenta para a decisão."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.repetido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O parecer enviado é igual ao que já está registrado: os mesmos documentos, decisões, textos e respostas. Nada de novo foi registrado."
+      ],
+      "comoResolver": [
+        "Se a decisão não mudou, não é preciso fazer nada. Para registrar um novo parecer, mude alguma decisão ou algum texto."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.resultado_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O resultado informado para um documento não é um dos aceitos pelo sistema. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Informe `ACEITO` ou `NAO_ACEITO` em cada documento."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.parecer_da_inscricao.deferimento_sem_sugestao",
       "requisitos": [],
       "oQueAconteceu": [
@@ -26847,7 +27720,8 @@
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
         "Retificação do processo publicado (`POST /api/selecao/processos-seletivos/{id}/retificacoes`)",
-        "Operações da inscrição (`PUT /api/selecao/processos-seletivos/{id}/inscricao`, `DELETE /api/selecao/processos-seletivos/{id}/inscricao`, `POST /api/selecao/processos-seletivos/{id}/inscricao/envio` e `POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)"
+        "Operações da inscrição (`PUT /api/selecao/processos-seletivos/{id}/inscricao`, `DELETE /api/selecao/processos-seletivos/{id}/inscricao`, `POST /api/selecao/processos-seletivos/{id}/inscricao/envio` e `POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)",
+        "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
     {
@@ -26872,6 +27746,109 @@
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
         "Retificação do processo publicado (`POST /api/selecao/processos-seletivos/{id}/retificacoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.convocacao_nao_encontrada",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "A convocação informada não é uma convocação da sua inscrição neste processo. A\nmesma resposta vale para a convocação que não existe e para a de outra pessoa."
+      ],
+      "comoResolver": [
+        "Consulte a lista das convocações da sua inscrição e use o identificador que ela\ndevolve."
+      ],
+      "ondeAparece": [
+        "Abertura do formulário de uma convocação",
+        "Gravação do rascunho do formulário de uma convocação",
+        "Prévia dos documentos do formulário de uma convocação, sem gravar",
+        "Envio do formulário de uma convocação",
+        "Consulta do comprovante do formulário de uma convocação",
+        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.enviado_em_outra_convocacao",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "O formulário foi enviado em outra convocação da mesma inscrição. Nesta\nconvocação, não é possível enviá-lo de novo nem acrescentar ou remover os arquivos\ndele."
+      ],
+      "comoResolver": [
+        "Consulte o que já consta do formulário enviado. Para enviá-lo de novo ou alterar os\narquivos, use a convocação em que ele foi enviado, enquanto o prazo dela estiver\naberto."
+      ],
+      "ondeAparece": [
+        "Início do envio de um documento do formulário de uma convocação",
+        "Confirmação do envio de um documento do formulário de uma convocação",
+        "Remoção de um arquivo do formulário de uma convocação",
+        "Envio do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.exigencia_sem_decisao",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "Falta um dado para saber se um documento é exigido de você, e por isso o\nformulário não foi enviado. Quando o documento faz parte de um grupo em que se\nexige uma quantidade mínima, a recusa também vem se ainda falta documento\nobrigatório do grupo."
+      ],
+      "comoResolver": [
+        "Confira as respostas e as pessoas informadas no formulário, preencha o que\nestiver faltando e envie de novo. Quando a mensagem pedir um documento do\ngrupo, você também pode anexá-lo, aguardar a verificação e enviar de novo."
+      ],
+      "ondeAparece": [
+        "Envio do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.formulario_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "A chamada em que você foi convocado não pede o formulário informado: ele não\nexiste nesta versão do edital, é de outra fase ou não é obrigatório para a\nchamada."
+      ],
+      "comoResolver": [
+        "Consulte a lista das convocações da sua inscrição e use um dos formulários que\nela traz para a convocação."
+      ],
+      "ondeAparece": [
+        "Abertura do formulário de uma convocação",
+        "Gravação do rascunho do formulário de uma convocação",
+        "Prévia dos documentos do formulário de uma convocação, sem gravar",
+        "Envio do formulário de uma convocação",
+        "Consulta do comprovante do formulário de uma convocação",
+        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.rascunho_so_antes_do_envio",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "O formulário já foi enviado, nesta convocação ou em outra convocação da mesma\ninscrição. Depois do primeiro envio, não se guardam mais respostas sem enviar."
+      ],
+      "comoResolver": [
+        "Para alterar as respostas, envie o formulário de novo dentro do prazo."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_das_vagas.alocacao_nao_combina_com_o_momento",
+      "requisitos": [
+        "UNI-REQ-0045"
+      ],
+      "oQueAconteceu": [
+        "A regra de ordem de alocação da classificação e a regra do momento do remanejamento não valem juntas: as duas dizem quando a vaga que sobra vai à 2ª opção e quando vai a outra modalidade, e a combinação escolhida se contradiz."
+      ],
+      "comoResolver": [
+        "Escolha no catálogo uma versão da regra de ordem de alocação e uma regra do momento do remanejamento que combinem."
+      ],
+      "ondeAparece": [
+        "Configuração do preenchimento das vagas do processo seletivo, na publicação e na retificação."
       ]
     },
     {
@@ -31142,11 +32119,11 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, mudança de fase de etapa que ainda não começou, retirada de fase e de etapa que ainda não começaram, pré-análise e público de etapa em fase não iniciada, inclusão e retirada de exigências de documento, inclusão de nova fase e de nova etapa com seus motivos, inclusão de bancas novas, retirada de banca sem designação de pessoa em fase ou etapa não iniciada, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, modalidades da convocação atendidas por essas bancas, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, lista de assinantes de fase, enquanto nenhum item atingido tiver sido publicado, inclusão de formulário ao fim, retirada de formulário facultativo e mudança de formulário facultativo para obrigatório, mudança da opção de enviar com o cadastro em análise em formulário de fase não concluída e declaração de manifestação de interesse quando não prevista e troca da ordem de remanejamento pela declaração do preenchimento das vagas e mudança do preenchimento das vagas já publicado enquanto nenhum resultado da classificação tiver sido publicado.",
+        "O documento enviado contém uma alteração que a retificação ainda não aceita. São aceitas mudanças no início e no fim de fases e etapas, mudança de fase de etapa que ainda não começou, retirada de fase e de etapa que ainda não começaram, pré-análise e público de etapa em fase não iniciada, inclusão e retirada de exigências de documento, inclusão de nova fase e de nova etapa com seus motivos, inclusão de bancas novas, retirada de banca sem designação de pessoa em fase ou etapa não iniciada, composição, modo de decisão, itens de conferência e declaração de impedimento de quem avaliou de bancas mantidas em fase não iniciada, modalidades da convocação atendidas por essas bancas, banca responsável de item de publicação prevista em fase não iniciada e sem publicação do item, lista de assinantes de fase, enquanto nenhum item atingido tiver sido publicado, inclusão de formulário ao fim, retirada de formulário facultativo e mudança de formulário facultativo para obrigatório, mudança da opção de enviar com o cadastro em análise em formulário de fase não concluída e declaração de manifestação de interesse quando não prevista e troca da ordem de remanejamento pela declaração do preenchimento das vagas e mudança do preenchimento das vagas já publicado e da versão da regra de ordem de alocação enquanto nenhum resultado da classificação tiver sido publicado.",
         "A recusa é **422** e aponta, no campo, o lugar do documento que foi alterado. Se houver mais de uma alteração recusada, as causas são devolvidas juntas."
       ],
       "comoResolver": [
-        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas, e as regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências. A reserva por número da chamada ainda não pode ser alterada."
+        "Devolva ao documento os valores da versão publicada nos lugares apontados. Exigências mantidas devem permanecer idênticas: para mudar um valor de exigência de documento já publicada, retire a exigência e inclua outra, com chave nova. As regras de comprovação só podem mudar conforme a inclusão ou retirada de exigências. A reserva por número da chamada ainda não pode ser alterada."
       ]
     },
     {
@@ -31376,6 +32353,20 @@
       ],
       "comoResolver": [
         "Devolva ao documento a lista de assinantes da versão publicada. A lista só muda enquanto nenhum item atingido por ela tiver sido publicado nem tiver emissão registrada do documento, em qualquer situação da fase. Hoje só a publicação é conferida; a emissão registrada passa a valer quando for entregue."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.retificacao.ordem_de_alocacao_com_resultado_da_classificacao_nao_muda",
+      "requisitos": [
+        "UNI-REQ-0045",
+        "UNI-REQ-0106",
+        "UNI-REQ-0211"
+      ],
+      "oQueAconteceu": [
+        "A retificação troca a versão da regra de ordem de alocação, mas o resultado da classificação, preliminar ou definitivo, já foi publicado. A recusa é 422 e aponta a versão da regra no documento. As demais causas da retificação vêm juntas."
+      ],
+      "comoResolver": [
+        "Devolva ao documento a versão da regra que está na versão publicada. Enquanto nenhum resultado da classificação estiver publicado, a troca é aceita."
       ]
     },
     {
@@ -32080,7 +33071,8 @@
         "PUT /api/selecao/admin/processos-seletivos/`{id}`/formularios/`{codigo}`/termos",
         "PUT /api/selecao/processos-seletivos/`{id}`/etapas",
         "PUT /api/selecao/processos-seletivos/`{id}`/cronograma-fases",
-        "Outras operações com validação da mesma categoria"
+        "Outras operações com validação da mesma categoria",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
       ]
     },
     {
