@@ -2726,7 +2726,9 @@
         "Autorização, providências - `POST /api/autorizacao/providencias`, `POST /api/autorizacao/providencias/{id}/resposta` e `POST /api/autorizacao/providencias/{id}/atendimento`",
         "Autorização, revisões de acessos - `POST /api/autorizacao/revisoes/{id}/itens/{item}/confirmacao` e `POST /api/autorizacao/revisoes/{id}/itens/{item}/revogacao`",
         "Registro do parecer da banca sobre as inscrições na homologação",
-        "Seleção, escolha da linha do retorno do INEP por curso - `POST /api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}/cursos/{ofertaCursoId}/decisoes`"
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Seleção, escolha da linha do retorno do INEP por curso - `POST /api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}/cursos/{ofertaCursoId}/decisoes`",
+        "Apontamento de erro da banca sobre a classificação"
       ]
     },
     {
@@ -14620,6 +14622,59 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.apontamento_da_classificacao.alvo_incompleto",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido informou a inscrição sem o curso, ou o curso sem a inscrição. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Para apontar um erro de uma pessoa, informe a inscrição e o curso. Para apontar um erro do cálculo inteiro, não informe nenhum dos dois."
+      ],
+      "ondeAparece": [
+        "Apontamento de erro da banca sobre a classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.apontamento_da_classificacao.repetido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Há um apontamento sem encerramento no mesmo cálculo, sobre o mesmo alvo e com o mesmo texto. Um segundo registro igual não acrescenta informação e não foi gravado."
+      ],
+      "comoResolver": [
+        "Consulte os erros já apontados. Se o que você viu é outro erro, descreva a diferença no texto."
+      ],
+      "ondeAparece": [
+        "Apontamento de erro da banca sobre a classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.apontamento_da_classificacao.resultado_ja_publicado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O resultado do item a que o cálculo pertence já foi publicado. O apontamento não foi registrado."
+      ],
+      "comoResolver": [
+        "Não há o que reenviar: depois de publicado o resultado, o cálculo dele não recebe apontamento."
+      ],
+      "ondeAparece": [
+        "Apontamento de erro da banca sobre a classificação",
+        "Consulta da situação dos pareceres da banca sobre a classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.apontamento_da_classificacao.texto_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O texto do erro está vazio ou passa de 500 caracteres. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Escreva o erro visto em até 500 caracteres e envie o pedido novamente."
+      ],
+      "ondeAparece": [
+        "Apontamento de erro da banca sobre a classificação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.apuracao_da_homologacao.filtro_de_situacao_do_parecer_invalido",
       "requisitos": [],
       "oQueAconteceu": [
@@ -14860,6 +14915,9 @@
         "Geração do arquivo de envio ao INEP",
         "Importação do arquivo de retorno do INEP",
         "Consulta dos envios, dos lotes de notas e das inscrições ainda sem linha",
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Apontamento de erro da banca sobre a classificação",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
@@ -14870,13 +14928,15 @@
       "codigo": "uniplus.selecao.ato_da_banca.designacao_mudou",
       "requisitos": [],
       "oQueAconteceu": [
-        "A designação na banca mudou durante a operação. Nada do que foi pedido foi registrado."
+        "A designação na banca mudou durante a operação. A operação não foi concluída: nada do pedido foi registrado nem mostrado."
       ],
       "comoResolver": [
         "Repita a operação. Se o problema persistir, confira a designação na banca."
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Apontamento de erro da banca sobre a classificação",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
@@ -17462,6 +17522,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.classificacao.calculo_informado_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido não informou o cálculo, ou o cálculo informado não existe ou não é de um resultado da fase da banca. Nada do pedido foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte a classificação da fase, use o cálculo que ela mostra e envie o pedido novamente."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Apontamento de erro da banca sobre a classificação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.classificacao.calculo_local_nao_previsto",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17479,13 +17553,14 @@
       "codigo": "uniplus.selecao.classificacao.calculo_nao_chegou_ao_fim",
       "requisitos": [],
       "oQueAconteceu": [
-        "O último cálculo da classificação parou num empate sem decisão na última vaga de um curso."
+        "O último cálculo da classificação parou num empate sem decisão na última vaga de um curso. Só um cálculo que chegou ao fim é publicado ou recebe parecer. Nada do pedido foi registrado."
       ],
       "comoResolver": [
         "Confira o empate na consulta do cálculo, resolva a causa, calcule a classificação de novo e repita o pedido."
       ],
       "ondeAparece": [
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -17504,6 +17579,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.classificacao.calculo_substituido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O cálculo informado não é mais o que vale: a classificação foi calculada de novo, ou o edital ou a forma de calcular mudou depois dele. Nada do pedido foi registrado."
+      ],
+      "comoResolver": [
+        "Atualize a consulta da classificação, confira o resultado do cálculo mais recente e envie o pedido com ele. Se o edital ou a forma de calcular mudou, calcule a classificação de novo antes."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Apontamento de erro da banca sobre a classificação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.classificacao.causa_da_pendencia_invalida",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17514,6 +17603,19 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.causas_diferentes",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido reúne pessoas eliminadas por causas diferentes. Um mesmo parecer só serve a pessoas eliminadas pelas mesmas causas. Nenhum parecer do pedido foi registrado."
+      ],
+      "comoResolver": [
+        "Separe as inscrições pela causa da eliminação e faça um pedido para cada grupo."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -17559,6 +17661,32 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.classificacao.filtro_de_sentido_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O filtro `sentido` recebeu um valor que não é um dos códigos publicados. Nenhuma inscrição foi listada."
+      ],
+      "comoResolver": [
+        "Use `FAVORAVEL` ou `DESFAVORAVEL`, ou retire o filtro para ver todas as inscrições."
+      ],
+      "ondeAparece": [
+        "Consulta das inscrições que recebem o parecer da banca sobre a classificação e leitura dos identificadores"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.filtro_de_situacao_do_parecer_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O filtro `situacaoDoParecer` recebeu um valor que não é um dos códigos publicados. Nenhuma inscrição foi listada."
+      ],
+      "comoResolver": [
+        "Use `PENDENTE`, `SEM_PARECER`, `DEIXOU_DE_VALER` ou `VALE`, ou retire o filtro para ver todas as inscrições."
+      ],
+      "ondeAparece": [
+        "Consulta das inscrições que recebem o parecer da banca sobre a classificação e leitura dos identificadores"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.classificacao.homologacao_das_inscricoes_sem_calculo",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17598,6 +17726,32 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_invalidos",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Um dos itens do edital informados está vazio, tem mais de 20 caracteres ou aparece mais de uma vez. Nenhum parecer do pedido foi registrado."
+      ],
+      "comoResolver": [
+        "Corrija ou retire o item na posição apontada e envie o pedido novamente. Informar itens do edital não é obrigatório."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre a classificação das inscrições"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_nao_admitidos",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido traz itens do edital descumpridos com um motivo favorável. Os itens só são permitidos no parecer desfavorável. Nenhum parecer do pedido foi registrado."
+      ],
+      "comoResolver": [
+        "Retire os itens do edital do pedido, ou escolha um motivo desfavorável se as pessoas foram eliminadas, e envie novamente."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -24176,6 +24330,220 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.indicacao_de_banca.analise_automatica",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O sistema distribui as pessoas desta análise entre as bancas, e por isso a unidade não indica a banca. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Aguarde a distribuição.",
+        "Se a unidade quiser indicar a banca, mude antes o modo de distribuição da análise para manual."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.analise_inexistente",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A análise informada não existe na versão do edital que a chamada segue. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Volte às análises da chamada e escolha uma delas."
+      ],
+      "ondeAparece": [
+        "Ao consultar as pessoas de uma análise",
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.banca_de_outra_analise",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A banca informada não é desta análise. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Escolha uma das bancas da análise."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.banca_nao_pronta",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A banca informada não está confirmada ou não tem agora a composição que o edital exige. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Complete ou confirme a composição da banca, ou escolha outra banca da análise."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.convocacao_de_outra_chamada",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A pessoa informada não foi convocada nesta chamada. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Retire a pessoa do pedido e indique a banca dela na chamada em que foi convocada."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.dado_ausente_na_inscricao",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "Falta na inscrição da pessoa um dado necessário para saber se a análise se aplica a ela. Enquanto o dado faltar, a banca não pode ser indicada. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Retire a pessoa do pedido e indique a banca das demais."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.envio_nao_concluido",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A pessoa ainda não concluiu o envio dos documentos e formulários desta convocação. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Retire a pessoa do pedido. Ela passa a esperar a banca quando concluir o envio."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.filtro_de_deficiencia_nao_se_aplica",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O filtro de tipo de deficiência foi pedido numa análise que não é a avaliação biopsicossocial. Nenhuma pessoa foi consultada."
+      ],
+      "comoResolver": [
+        "Retire o filtro de tipo de deficiência."
+      ],
+      "ondeAparece": [
+        "Ao consultar as pessoas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.filtro_de_situacao_invalido",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A situação escolhida no filtro das pessoas de uma análise não é uma das situações que o sistema conhece. Nenhuma pessoa foi consultada."
+      ],
+      "comoResolver": [
+        "Escolha uma das situações que a tela oferece, ou retire o filtro."
+      ],
+      "ondeAparece": [
+        "Ao consultar as pessoas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.ja_tem_banca",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A pessoa já tem banca nesta análise, e a indicação não troca a banca. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Atualize a lista e retire do pedido quem já tem banca."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.nao_passa_pela_analise",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A análise não se aplica à pessoa informada. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Retire a pessoa do pedido e indique a banca das demais."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.nenhuma_informada",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O pedido não informou nenhuma pessoa. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Escolha ao menos uma pessoa e indique a banca de novo."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.quantidade_acima_do_limite",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O pedido tem mais pessoas do que uma indicação aceita de uma vez. Nada foi gravado.",
+        "A mensagem da resposta traz o limite."
+      ],
+      "comoResolver": [
+        "Divida as pessoas em mais de uma indicação."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.indicacao_de_banca.repetida",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A mesma pessoa aparece mais de uma vez no pedido. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Deixe cada pessoa uma só vez e indique a banca de novo.",
+        "Para quem integra: o campo do erro diz a posição da repetida na lista."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.inscricao.aceite_de_outra_versao",
       "requisitos": [
         "UNI-REQ-0086",
@@ -27630,13 +27998,15 @@
       "codigo": "uniplus.selecao.parecer_da_inscricao.inscricao_nao_disponivel",
       "requisitos": [],
       "oQueAconteceu": [
-        "Não foi possível usar a inscrição neste pedido. Nenhum parecer do pedido foi registrado."
+        "Não foi possível usar a inscrição neste pedido. Nada do pedido foi registrado. No apontamento de erro, o motivo é o mesmo para a inscrição que a banca não alcança e para a que não participa do cálculo no curso informado."
       ],
       "comoResolver": [
         "Confira a lista de inscrições da banca e refaça o pedido com as inscrições disponíveis."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Apontamento de erro da banca sobre a classificação"
       ]
     },
     {
@@ -27649,7 +28019,8 @@
         "Retire as repetições da lista e envie o pedido novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -27662,33 +28033,36 @@
         "Divida as inscrições em pedidos de até 1.000 inscrições e envie novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_com_sentido_incompativel",
       "requisitos": [],
       "oQueAconteceu": [
-        "O motivo não corresponde ao resultado: deve ser favorável para deferimento e desfavorável para indeferimento. Nenhum parecer do pedido foi registrado."
+        "O motivo não corresponde ao resultado. O motivo favorável serve para o deferimento e para quem não foi eliminado na classificação; o desfavorável, para o indeferimento e para quem foi eliminado em todas as opções de curso. Nenhum parecer do pedido foi registrado."
       ],
       "comoResolver": [
-        "Escolha um motivo compatível com o resultado e envie o pedido novamente."
+        "Escolha um motivo compatível com o resultado e envie o pedido novamente. Na classificação, faça um pedido para as inscrições eliminadas e outro para as demais."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_nao_aceito",
       "requisitos": [],
       "oQueAconteceu": [
-        "O motivo informado não pode ser usado nesta fase. Nenhum parecer do pedido foi registrado."
+        "O motivo informado não está entre os que o edital escolheu para esta decisão na fase ou na etapa. Nenhum parecer do pedido foi registrado."
       ],
       "comoResolver": [
-        "Escolha um motivo aceito para esta fase e envie o pedido novamente."
+        "Escolha um motivo aceito na fase ou na etapa e envie o pedido novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -27701,20 +28075,22 @@
         "Informe o motivo do parecer e envie o pedido novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.parecer_repetido",
       "requisitos": [],
       "oQueAconteceu": [
-        "A inscrição já tem este parecer, com o mesmo resultado, motivo e texto. Nenhum parecer do pedido foi registrado."
+        "A inscrição já tem este parecer, com o mesmo conteúdo: o resultado, o motivo, o texto complementar e, na classificação, os itens do edital. Nenhum parecer do pedido foi registrado."
       ],
       "comoResolver": [
-        "Para mudar o parecer, informe outro resultado, motivo ou texto e envie o pedido novamente."
+        "Para mudar o parecer, informe um conteúdo diferente. Se ele já está como deve, retire a inscrição do pedido e envie novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -27740,7 +28116,9 @@
         "Consulte o resultado publicado e as orientações do edital para os próximos passos."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Consulta da situação dos pareceres da banca sobre a classificação"
       ]
     },
     {
@@ -27753,7 +28131,8 @@
         "Selecione ao menos uma inscrição e envie o pedido novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -27766,20 +28145,22 @@
         "Retire o texto complementar ou informe um texto não vazio com até 500 caracteres e envie o pedido novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.texto_nao_admitido_no_deferimento",
       "requisitos": [],
       "oQueAconteceu": [
-        "O pedido de deferimento contém texto complementar, que só é permitido no indeferimento. Nenhum parecer do pedido foi registrado."
+        "O pedido tem texto complementar, que só é permitido no parecer desfavorável. Nenhum parecer do pedido foi registrado."
       ],
       "comoResolver": [
-        "Retire o texto complementar do pedido de deferimento e envie novamente."
+        "Retire o texto complementar do pedido e envie novamente."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre as inscrições na homologação"
+        "Registro do parecer da banca sobre as inscrições na homologação",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {

@@ -62,6 +62,82 @@
         ]
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/analises-com-bancas": {
+      "get": {
+        "tags": [
+          "AnalisesComBancasDoProcesso"
+        ],
+        "operationId": "ListarAnalisesComBancasDoProcesso",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.analises-com-bancas-do-processo.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalisesComBancasDoProcessoDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/edital/anexos": {
       "get": {
         "tags": [
@@ -282,6 +358,173 @@
             "bearerAuth": []
           }
         ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/apontamentos-da-classificacao": {
+      "post": {
+        "tags": [
+          "ApontamentosDaClassificacao"
+        ],
+        "operationId": "ApontarErroNaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApontarErroNaClassificacaoRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApontarErroNaClassificacaoRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/ApontarErroNaClassificacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.apontamento-da-classificacao.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReciboDoApontamentoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo passa de 16 KiB (uniplus.requisicao.corpo_acima_do_limite).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
       }
     },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/apuracao-da-homologacao": {
@@ -4267,6 +4510,901 @@
                 }
               }
             },
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/pareceres-da-classificacao/situacao": {
+      "get": {
+        "tags": [
+          "ConsultaDosPareceresDaClassificacao"
+        ],
+        "operationId": "ObterSituacaoDosPareceresDaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.situacao-dos-pareceres-da-classificacao.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SituacaoDosPareceresDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/pareceres-da-classificacao": {
+      "get": {
+        "tags": [
+          "ConsultaDosPareceresDaClassificacao"
+        ],
+        "operationId": "ListarPareceresDaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "calculoId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sentido",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SentidoDoMotivoCodigo"
+            }
+          },
+          {
+            "name": "situacaoDoParecer",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FiltroPelaSituacaoDoParecerCodigo"
+            }
+          },
+          {
+            "name": "grupoDeCausas",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor opaco AES-GCM emitido pelo servidor no header Link da p\u00E1gina anterior. Ausente na primeira p\u00E1gina. Cliente trata como string opaca \u2014 n\u00E3o decodificar (ADR-0026, ADR-0031).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Tamanho m\u00E1ximo da p\u00E1gina de resultados. Limites configurados em CursorPaginationOptions; valores fora do intervalo retornam 422 com code uniplus.pagination.limit_invalido (ADR-0026).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "description": "Dire\u00E7\u00E3o de navega\u00E7\u00E3o keyset (ADR-0089): \u0027next\u0027 (default) avan\u00E7a, \u0027prev\u0027 retrocede. Normalmente o cliente apenas segue o cursor opaco do rel=\u0022prev\u0022/rel=\u0022next\u0022 do header Link \u2014 que j\u00E1 inclui o direction correto.",
+            "schema": {
+              "enum": [
+                "next",
+                "prev"
+              ],
+              "type": "string",
+              "default": "next"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Link": {
+                "description": "Links de navega\u00E7\u00E3o da pagina\u00E7\u00E3o (RFC 5988/8288). rel=\u0022self\u0022 sempre presente; rel=\u0022prev\u0022/rel=\u0022next\u0022 quando h\u00E1 p\u00E1gina anterior/pr\u00F3xima (ADR-0089). Cada link carrega o cursor opaco no par\u00E2metro \u0060cursor\u0060 e o \u0060direction\u0060 correspondente (ADR-0026).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Page-Size": {
+                "description": "Quantidade de itens retornados na p\u00E1gina atual (sempre menor ou igual ao limit efetivo).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "X-Total-Count": {
+                "description": "Total de registros que atendem \u00E0 consulta \u2014 filtros e busca inclusive, nunca a tabela inteira. Presente apenas na resposta de quem pediu \u0060include_total=true\u0060; ausente nas demais (ADR-0026).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.inscricao-com-parecer-da-classificacao.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InscricaoComParecerDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-paginated": true
+      },
+      "post": {
+        "tags": [
+          "PareceresDaClassificacao"
+        ],
+        "operationId": "EmitirPareceresDaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmitirPareceresDaClassificacaoRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmitirPareceresDaClassificacaoRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/EmitirPareceresDaClassificacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.parecer-da-classificacao.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReciboDosPareceresDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/pareceres-da-classificacao/identificadores": {
+      "get": {
+        "tags": [
+          "ConsultaDosPareceresDaClassificacao"
+        ],
+        "operationId": "ListarIdentificadoresDosPareceresDaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "calculoId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sentido",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SentidoDoMotivoCodigo"
+            }
+          },
+          {
+            "name": "situacaoDoParecer",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FiltroPelaSituacaoDoParecerCodigo"
+            }
+          },
+          {
+            "name": "grupoDeCausas",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor opaco AES-GCM emitido pelo servidor no header Link da p\u00E1gina anterior. Ausente na primeira p\u00E1gina. Cliente trata como string opaca \u2014 n\u00E3o decodificar (ADR-0026, ADR-0031).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Tamanho m\u00E1ximo da p\u00E1gina de resultados. Limites configurados em CursorPaginationOptions; valores fora do intervalo retornam 422 com code uniplus.pagination.limit_invalido (ADR-0026).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "description": "Dire\u00E7\u00E3o de navega\u00E7\u00E3o keyset (ADR-0089): \u0027next\u0027 (default) avan\u00E7a, \u0027prev\u0027 retrocede. Normalmente o cliente apenas segue o cursor opaco do rel=\u0022prev\u0022/rel=\u0022next\u0022 do header Link \u2014 que j\u00E1 inclui o direction correto.",
+            "schema": {
+              "enum": [
+                "next",
+                "prev"
+              ],
+              "type": "string",
+              "default": "next"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Link": {
+                "description": "Links de navega\u00E7\u00E3o da pagina\u00E7\u00E3o (RFC 5988/8288). rel=\u0022self\u0022 sempre presente; rel=\u0022prev\u0022/rel=\u0022next\u0022 quando h\u00E1 p\u00E1gina anterior/pr\u00F3xima (ADR-0089). Cada link carrega o cursor opaco no par\u00E2metro \u0060cursor\u0060 e o \u0060direction\u0060 correspondente (ADR-0026).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Page-Size": {
+                "description": "Quantidade de itens retornados na p\u00E1gina atual (sempre menor ou igual ao limit efetivo).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "X-Total-Count": {
+                "description": "Total de registros que atendem \u00E0 consulta \u2014 filtros e busca inclusive, nunca a tabela inteira. Presente apenas na resposta de quem pediu \u0060include_total=true\u0060; ausente nas demais (ADR-0026).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.identificador-da-inscricao-com-parecer.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IdentificadorDaInscricaoAvaliadaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-paginated": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/pareceres-da-classificacao/{inscricaoId}": {
+      "get": {
+        "tags": [
+          "ConsultaDosPareceresDaClassificacao"
+        ],
+        "operationId": "RelerParecerDaClassificacao",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "inscricaoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "calculoId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.parecer-da-classificacao.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParecerRelidoDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -11277,6 +12415,536 @@
           },
           "503": {
             "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/convocacoes-da-analise/consulta": {
+      "post": {
+        "tags": [
+          "IndicacaoDaBanca"
+        ],
+        "operationId": "ListarConvocacoesDaAnalise",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor opaco AES-GCM emitido pelo servidor no header Link da p\u00E1gina anterior. Ausente na primeira p\u00E1gina. Cliente trata como string opaca \u2014 n\u00E3o decodificar (ADR-0026, ADR-0031).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Tamanho m\u00E1ximo da p\u00E1gina de resultados. Limites configurados em CursorPaginationOptions; valores fora do intervalo retornam 422 com code uniplus.pagination.limit_invalido (ADR-0026).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "description": "Dire\u00E7\u00E3o de navega\u00E7\u00E3o keyset (ADR-0089): \u0027next\u0027 (default) avan\u00E7a, \u0027prev\u0027 retrocede. Normalmente o cliente apenas segue o cursor opaco do rel=\u0022prev\u0022/rel=\u0022next\u0022 do header Link \u2014 que j\u00E1 inclui o direction correto.",
+            "schema": {
+              "enum": [
+                "next",
+                "prev"
+              ],
+              "type": "string",
+              "default": "next"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultarConvocacoesDaAnaliseRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultarConvocacoesDaAnaliseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Link": {
+                "description": "Links de navega\u00E7\u00E3o da pagina\u00E7\u00E3o (RFC 5988/8288). rel=\u0022self\u0022 sempre presente; rel=\u0022prev\u0022/rel=\u0022next\u0022 quando h\u00E1 p\u00E1gina anterior/pr\u00F3xima (ADR-0089). Cada link carrega o cursor opaco no par\u00E2metro \u0060cursor\u0060 e o \u0060direction\u0060 correspondente (ADR-0026).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Page-Size": {
+                "description": "Quantidade de itens retornados na p\u00E1gina atual (sempre menor ou igual ao limit efetivo).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "X-Total-Count": {
+                "description": "Total de registros que atendem \u00E0 consulta \u2014 filtros e busca inclusive, nunca a tabela inteira. Presente apenas na resposta de quem pediu \u0060include_total=true\u0060; ausente nas demais (ADR-0026).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.convocacao-da-analise.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConvocacaoDaAnaliseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-paginated": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/convocacoes-da-analise/resumo": {
+      "get": {
+        "tags": [
+          "IndicacaoDaBanca"
+        ],
+        "operationId": "ObterResumoDasConvocacoesDaAnalise",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "analiseId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "chamadaId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "modalidade",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "curso",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cidadeDoLocalDeOferta",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.resumo-das-convocacoes-da-analise.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumoDasConvocacoesDaAnaliseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/chamadas/{chamadaId}/indicacoes-de-banca": {
+      "post": {
+        "tags": [
+          "IndicacaoDaBanca"
+        ],
+        "operationId": "IndicarBanca",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "chamadaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndicarBancaRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndicarBancaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/IndicarBancaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.indicacao-de-banca.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/BancaIndicadaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -24705,6 +26373,62 @@
           }
         }
       },
+      "AnaliseComBancasDoProcessoDto": {
+        "required": [
+          "fase",
+          "etapa",
+          "unidade",
+          "bancaDeclaradaId",
+          "rotulo",
+          "categorias",
+          "modalidades",
+          "bancas"
+        ],
+        "type": "object",
+        "properties": {
+          "fase": {
+            "$ref": "#/components/schemas/FaseDasBancasDto"
+          },
+          "etapa": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EtapaDasBancasDto"
+              }
+            ]
+          },
+          "unidade": {
+            "$ref": "#/components/schemas/UnidadeQueCuidaDasBancasDto"
+          },
+          "bancaDeclaradaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rotulo": {
+            "type": "string"
+          },
+          "categorias": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modalidades": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bancas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BancaDaAnaliseNoProcessoDto"
+            }
+          }
+        }
+      },
       "AnaliseComBancasDto": {
         "required": [
           "podeAlterar",
@@ -24778,6 +26502,20 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ItemConformidadeDto"
+            }
+          }
+        }
+      },
+      "AnalisesComBancasDoProcessoDto": {
+        "required": [
+          "analises"
+        ],
+        "type": "object",
+        "properties": {
+          "analises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnaliseComBancasDoProcessoDto"
             }
           }
         }
@@ -25050,6 +26788,36 @@
           "formularioCodigo": {
             "type": "string",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
+          }
+        }
+      },
+      "ApontarErroNaClassificacaoRequest": {
+        "required": [
+          "calculoId",
+          "textoDoErro"
+        ],
+        "type": "object",
+        "properties": {
+          "calculoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "textoDoErro": {
+            "type": "string"
+          },
+          "inscricaoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "ofertaCursoOrigemId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -26017,11 +27785,56 @@
       "BancaDaAnaliseDto": {
         "required": [
           "bancaId",
+          "numero",
+          "prontaParaReceber",
+          "integrantes"
+        ],
+        "type": "object",
+        "properties": {
+          "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numero": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "prontaParaReceber": {
+            "type": "boolean"
+          },
+          "integrantes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegranteDaBancaDto"
+            }
+          }
+        }
+      },
+      "BancaDaAnaliseNoProcessoDto": {
+        "required": [
+          "bancaId",
           "numero"
         ],
         "type": "object",
         "properties": {
           "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numero": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "BancaDaConvocacaoDto": {
+        "required": [
+          "id",
+          "numero"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string",
             "format": "uuid"
           },
@@ -26305,7 +28118,24 @@
           }
         }
       },
-      "BancaDeHomologacaoDto": {
+      "BancaIndicadaDto": {
+        "required": [
+          "quantidade",
+          "indicadasEm"
+        ],
+        "type": "object",
+        "properties": {
+          "quantidade": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indicadasEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "BancaParaEmitirParecerDto": {
         "required": [
           "faseId",
           "bancaId",
@@ -27053,6 +28883,28 @@
           }
         }
       },
+      "CalculoAvaliadoDto": {
+        "required": [
+          "id",
+          "numeroDoCalculo",
+          "calculadoEm"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroDoCalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "calculadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "CalculoDaClassificacaoDoItemDto": {
         "required": [
           "id",
@@ -27368,7 +29220,9 @@
           "resolverConflitoDoInep",
           "decidirHomologacao",
           "bancasDeHomologacao",
-          "bancasDeAvaliacao"
+          "bancasDeAvaliacao",
+          "emitirParecerDaClassificacao",
+          "bancasDaClassificacao"
         ],
         "type": "object",
         "properties": {
@@ -27393,13 +29247,22 @@
           "bancasDeHomologacao": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/BancaDeHomologacaoDto"
+              "$ref": "#/components/schemas/BancaParaEmitirParecerDto"
             }
           },
           "bancasDeAvaliacao": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BancaDeAvaliacaoDto"
+            }
+          },
+          "emitirParecerDaClassificacao": {
+            "type": "boolean"
+          },
+          "bancasDaClassificacao": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BancaParaEmitirParecerDto"
             }
           }
         }
@@ -27823,6 +29686,23 @@
             "items": {
               "$ref": "#/components/schemas/EditalPublicadoCertameDto"
             }
+          }
+        }
+      },
+      "ChamadaDaConvocacaoDto": {
+        "required": [
+          "id",
+          "numero"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numero": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -28995,6 +30875,72 @@
           }
         }
       },
+      "ConsultarConvocacoesDaAnaliseRequest": {
+        "required": [
+          "analiseId"
+        ],
+        "type": "object",
+        "properties": {
+          "analiseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "chamadaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "situacao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoNaAnaliseCodigo"
+              }
+            ]
+          },
+          "bancaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "modalidade": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "curso": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cidadeDoLocalDeOferta": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tipoDeDeficiencia": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "busca": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "ContaParaDesignacaoDto": {
         "required": [
           "contaId",
@@ -29059,6 +31005,67 @@
           },
           "hashVersao": {
             "type": "string"
+          }
+        }
+      },
+      "ConvocacaoDaAnaliseDto": {
+        "required": [
+          "convocacaoId",
+          "numeroInscricao",
+          "modalidade",
+          "curso",
+          "cidadeDoLocalDeOferta",
+          "chamada",
+          "situacao"
+        ],
+        "type": "object",
+        "properties": {
+          "convocacaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroInscricao": {
+            "type": "string"
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "modalidade": {
+            "$ref": "#/components/schemas/ModalidadeNaAnaliseDto"
+          },
+          "curso": {
+            "type": "string"
+          },
+          "cidadeDoLocalDeOferta": {
+            "type": "string"
+          },
+          "chamada": {
+            "$ref": "#/components/schemas/ChamadaDaConvocacaoDto"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoNaAnalise"
+          },
+          "banca": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BancaDaConvocacaoDto"
+              }
+            ]
+          },
+          "deficiencias": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TipoDeDeficienciaNaAnaliseDto"
+            }
           }
         }
       },
@@ -29477,6 +31484,134 @@
                 "$ref": "#/components/schemas/UnidadeResponsavelDto"
               }
             ]
+          }
+        }
+      },
+      "CursoDaInscricaoAvaliadaDto": {
+        "required": [
+          "ofertaCursoOrigemId",
+          "opcao",
+          "nome",
+          "eliminada",
+          "posicao",
+          "notaFinal",
+          "notaSemAcrescimo",
+          "acrescimoAplicado",
+          "empateSemCriterio",
+          "causas"
+        ],
+        "type": "object",
+        "properties": {
+          "ofertaCursoOrigemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opcao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "eliminada": {
+            "type": "boolean"
+          },
+          "posicao": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "notaFinal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "notaSemAcrescimo": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "acrescimoAplicado": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "situacao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoNoCurso"
+              }
+            ]
+          },
+          "modalidades": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ModalidadeDaPessoaNoCalculoDto"
+            }
+          },
+          "vaga": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/VagaDaPessoaNoCalculoDto"
+              }
+            ]
+          },
+          "colocacoesNaListaDeEspera": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ColocacaoNaListaDeEsperaDto"
+            }
+          },
+          "desempate": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DesempateDaPessoaDto"
+              }
+            ]
+          },
+          "empateSemCriterio": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "causas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EliminacaoNaEdicaoDto"
+            }
+          },
+          "edicoes": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EdicaoDaPessoaNoCalculoDto"
+            }
           }
         }
       },
@@ -36628,6 +38763,46 @@
           }
         }
       },
+      "EmitirPareceresDaClassificacaoRequest": {
+        "required": [
+          "calculoId",
+          "motivoId",
+          "inscricaoIds"
+        ],
+        "type": "object",
+        "properties": {
+          "calculoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "motivoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inscricaoIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "itensDescumpridos": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "textoComplementar": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "EncerramentoDaVotacao": {
         "required": [
           "codigo",
@@ -36951,6 +39126,22 @@
             "items": {
               "$ref": "#/components/schemas/ProdutoPrevistoDto"
             }
+          }
+        }
+      },
+      "EtapaDasBancasDto": {
+        "required": [
+          "id",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
           }
         }
       },
@@ -37702,6 +39893,30 @@
           }
         }
       },
+      "FaseDasBancasDto": {
+        "required": [
+          "id",
+          "codigo",
+          "nome",
+          "organizadaEmChamadas"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "organizadaEmChamadas": {
+            "type": "boolean"
+          }
+        }
+      },
       "FaseDosDocumentosDto": {
         "required": [
           "faseId",
@@ -37736,6 +39951,16 @@
             }
           }
         }
+      },
+      "FiltroPelaSituacaoDoParecerCodigo": {
+        "enum": [
+          "PENDENTE",
+          "SEM_PARECER",
+          "DEIXOU_DE_VALER",
+          "VALE"
+        ],
+        "type": "string",
+        "description": "- \u0060PENDENTE\u0060: Precisa de parecer\n- \u0060SEM_PARECER\u0060: Sem parecer\n- \u0060DEIXOU_DE_VALER\u0060: Com parecer que deixou de valer\n- \u0060VALE\u0060: Com parecer que vale"
       },
       "FinalidadeDoDocumento": {
         "required": [
@@ -38948,6 +41173,34 @@
           }
         }
       },
+      "GrupoDeCausasDto": {
+        "required": [
+          "grupo",
+          "causas",
+          "inscricoes",
+          "pendentes"
+        ],
+        "type": "object",
+        "properties": {
+          "grupo": {
+            "type": "string"
+          },
+          "causas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CausaDaEliminacaoDto"
+            }
+          },
+          "inscricoes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pendentes": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "GrupoDeclaradoDto": {
         "required": [
           "codigo",
@@ -39199,6 +41452,24 @@
             ]
           },
           "etapaDePreAnaliseChave": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "IdentificadorDaInscricaoAvaliadaDto": {
+        "required": [
+          "inscricaoId"
+        ],
+        "type": "object",
+        "properties": {
+          "inscricaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroInscricao": {
             "type": [
               "null",
               "string"
@@ -39577,6 +41848,31 @@
           }
         }
       },
+      "IndicarBancaRequest": {
+        "required": [
+          "analiseId",
+          "bancaId",
+          "convocacaoIds"
+        ],
+        "type": "object",
+        "properties": {
+          "analiseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "convocacaoIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
       "IniciarEnvioDeDocumentoDaInscricaoDto": {
         "required": [
           "arquivoId",
@@ -39810,6 +42106,66 @@
             "items": {
               "$ref": "#/components/schemas/EnvioDeFormulario"
             }
+          }
+        }
+      },
+      "InscricaoComParecerDto": {
+        "required": [
+          "inscricaoId",
+          "sentido",
+          "grupoDeCausas",
+          "causas",
+          "cursos",
+          "parecer"
+        ],
+        "type": "object",
+        "properties": {
+          "inscricaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroInscricao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sentido": {
+            "$ref": "#/components/schemas/SentidoDoMotivo"
+          },
+          "grupoDeCausas": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "causas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CausaDaEliminacaoDto"
+            }
+          },
+          "cursos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CursoDaInscricaoAvaliadaDto"
+            }
+          },
+          "parecer": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ParecerDaInscricaoAvaliadaDto"
+              }
+            ]
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -40110,6 +42466,24 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "IntegranteDaBancaDto": {
+        "required": [
+          "nome",
+          "funcao"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "funcao": {
+            "$ref": "#/components/schemas/FuncaoNaBanca"
           }
         }
       },
@@ -41358,6 +43732,21 @@
           }
         }
       },
+      "ModalidadeNaAnaliseDto": {
+        "required": [
+          "codigo",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
       "ModalidadeNoCalculoDto": {
         "required": [
           "codigo",
@@ -41861,6 +44250,82 @@
             "additionalProperties": {
               "type": "string"
             }
+          }
+        }
+      },
+      "MotivoDeNaoAceitarApontamentoDto": {
+        "required": [
+          "codigo",
+          "mensagem"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "mensagem": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDeNaoAceitarParecerDto": {
+        "required": [
+          "codigo",
+          "mensagem"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "mensagem": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDeOParecerNaoValer": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/MotivoDeOParecerNaoValerCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDeOParecerNaoValerCodigo": {
+        "enum": [
+          "CALCULO_REFEITO"
+        ],
+        "type": "string",
+        "description": "- \u0060CALCULO_REFEITO\u0060: A classifica\u00E7\u00E3o foi calculada de novo depois do parecer"
+      },
+      "MotivoDoParecerDto": {
+        "required": [
+          "motivoId",
+          "codigo",
+          "descricao",
+          "sentido"
+        ],
+        "type": "object",
+        "properties": {
+          "motivoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "sentido": {
+            "$ref": "#/components/schemas/SentidoDoMotivo"
           }
         }
       },
@@ -43511,6 +45976,60 @@
           }
         }
       },
+      "ParecerDaInscricaoAvaliadaDto": {
+        "required": [
+          "id",
+          "situacao",
+          "motivoDeNaoValer",
+          "motivo",
+          "itensDescumpridos",
+          "temTextoComplementar",
+          "decididoEm",
+          "decididoPorNome"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDoParecerNoCalculo"
+          },
+          "motivoDeNaoValer": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MotivoDeOParecerNaoValer"
+              }
+            ]
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoDoParecerDto"
+          },
+          "itensDescumpridos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "temTextoComplementar": {
+            "type": "boolean"
+          },
+          "decididoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decididoPorNome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "ParecerRegistradoDto": {
         "required": [
           "avaliacaoId",
@@ -43539,6 +46058,72 @@
           },
           "situacao": {
             "$ref": "#/components/schemas/SituacaoDoCadastroNaBancaCodigo"
+          }
+        }
+      },
+      "ParecerRelidoDto": {
+        "required": [
+          "inscricaoId",
+          "sentido",
+          "grupoDeCausas",
+          "causas",
+          "cursos",
+          "parecer"
+        ],
+        "type": "object",
+        "properties": {
+          "inscricaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numeroInscricao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sentido": {
+            "$ref": "#/components/schemas/SentidoDoMotivo"
+          },
+          "grupoDeCausas": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "causas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CausaDaEliminacaoDto"
+            }
+          },
+          "cursos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CursoDaInscricaoAvaliadaDto"
+            }
+          },
+          "parecer": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ParecerDaInscricaoAvaliadaDto"
+              }
+            ]
+          },
+          "textoComplementar": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -45897,6 +48482,22 @@
           }
         }
       },
+      "QuantidadeNaSituacaoDto": {
+        "required": [
+          "situacao",
+          "quantidade"
+        ],
+        "type": "object",
+        "properties": {
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoNaAnalise"
+          },
+          "quantidade": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "QuantidadeVagaInput": {
         "required": [
           "modalidadeId",
@@ -46204,6 +48805,40 @@
         "type": "object",
         "properties": {
           "quantidadeDeDecisoes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "decididoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ReciboDoApontamentoDto": {
+        "required": [
+          "apontamentoId",
+          "apontadoEm"
+        ],
+        "type": "object",
+        "properties": {
+          "apontamentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "apontadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ReciboDosPareceresDto": {
+        "required": [
+          "quantidadeDePareceres",
+          "decididoEm"
+        ],
+        "type": "object",
+        "properties": {
+          "quantidadeDePareceres": {
             "type": "integer",
             "format": "int32"
           },
@@ -47923,6 +50558,69 @@
         "type": "string",
         "description": "- \u0060FAVORAVEL\u0060: Favor\u00E1vel\n- \u0060DESFAVORAVEL\u0060: Desfavor\u00E1vel\n- \u0060NOVA_VOTACAO\u0060: Nova vota\u00E7\u00E3o"
       },
+      "ResumoDasConvocacoesDaAnaliseDto": {
+        "required": [
+          "total",
+          "situacoes",
+          "chamadas",
+          "bancas",
+          "modalidades",
+          "cursos",
+          "cidadesDoLocalDeOferta"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "situacoes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuantidadeNaSituacaoDto"
+            }
+          },
+          "chamadas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChamadaDaConvocacaoDto"
+            }
+          },
+          "bancas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BancaDaConvocacaoDto"
+            }
+          },
+          "modalidades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModalidadeNaAnaliseDto"
+            }
+          },
+          "cursos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cidadesDoLocalDeOferta": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tiposDeDeficiencia": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TipoDeDeficienciaNaAnaliseDto"
+            }
+          }
+        }
+      },
       "ResumoDosCadastrosDto": {
         "required": [
           "minhasEmAnalise",
@@ -48605,6 +51303,29 @@
         "type": "string",
         "description": "- \u0060SEM_PARECER\u0060: Sem parecer\n- \u0060COM_PARECER\u0060: Com parecer"
       },
+      "SituacaoDoParecerNoCalculo": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDoParecerNoCalculoCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDoParecerNoCalculoCodigo": {
+        "enum": [
+          "VALE",
+          "DEIXOU_DE_VALER"
+        ],
+        "type": "string",
+        "description": "- \u0060VALE\u0060: Vale para este c\u00E1lculo\n- \u0060DEIXOU_DE_VALER\u0060: Deixou de valer"
+      },
       "SituacaoDoPrazoDeEnvio": {
         "required": [
           "codigo",
@@ -48700,6 +51421,96 @@
         "type": "string",
         "description": "- \u0060ABERTO\u0060: Aberta \u2014 A publica\u00E7\u00E3o prevista ainda n\u00E3o foi realizada no ciclo vigente.\n- \u0060PUBLICADO\u0060: Publicada \u2014 A publica\u00E7\u00E3o prevista foi realizada no ciclo vigente."
       },
+      "SituacaoDosPareceresDto": {
+        "required": [
+          "produtoId",
+          "nome",
+          "situacao",
+          "calculo",
+          "resultadoPublicado",
+          "aceitaParecer",
+          "motivoDeNaoAceitar",
+          "aceitaApontamento",
+          "motivoDeNaoAceitarApontamento",
+          "totais",
+          "gruposDeCausas",
+          "motivos"
+        ],
+        "type": "object",
+        "properties": {
+          "produtoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDaClassificacaoDoItem"
+          },
+          "calculo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CalculoAvaliadoDto"
+              }
+            ]
+          },
+          "resultadoPublicado": {
+            "type": "boolean"
+          },
+          "aceitaParecer": {
+            "type": "boolean"
+          },
+          "motivoDeNaoAceitar": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MotivoDeNaoAceitarParecerDto"
+              }
+            ]
+          },
+          "aceitaApontamento": {
+            "type": "boolean"
+          },
+          "motivoDeNaoAceitarApontamento": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MotivoDeNaoAceitarApontamentoDto"
+              }
+            ]
+          },
+          "totais": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TotaisDosPareceresDto"
+              }
+            ]
+          },
+          "gruposDeCausas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GrupoDeCausasDto"
+            }
+          },
+          "motivos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MotivoDoParecerDto"
+            }
+          }
+        }
+      },
       "SituacaoInscricao": {
         "required": [
           "codigo",
@@ -48723,6 +51534,32 @@
         ],
         "type": "string",
         "description": "- \u0060RASCUNHO\u0060: Rascunho \u2014 A inscri\u00E7\u00E3o est\u00E1 em preenchimento.\n- \u0060ENVIADA\u0060: Enviada \u2014 A inscri\u00E7\u00E3o foi enviada.\n- \u0060CANCELADA\u0060: Cancelada \u2014 A inscri\u00E7\u00E3o enviada foi cancelada."
+      },
+      "SituacaoNaAnalise": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoNaAnaliseCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoNaAnaliseCodigo": {
+        "enum": [
+          "ENVIO_NAO_CONCLUIDO",
+          "DADO_AUSENTE_NA_INSCRICAO",
+          "ESPERA_INDICACAO",
+          "ESPERA_DISTRIBUICAO",
+          "COM_BANCA"
+        ],
+        "type": "string",
+        "description": "- \u0060ENVIO_NAO_CONCLUIDO\u0060: Ainda n\u00E3o concluiu o envio\n- \u0060DADO_AUSENTE_NA_INSCRICAO\u0060: Falta um dado na inscri\u00E7\u00E3o\n- \u0060ESPERA_INDICACAO\u0060: Espera a indica\u00E7\u00E3o da unidade\n- \u0060ESPERA_DISTRIBUICAO\u0060: Espera a distribui\u00E7\u00E3o pelo sistema\n- \u0060COM_BANCA\u0060: Com banca"
       },
       "SituacaoNoCurso": {
         "required": [
@@ -49309,6 +52146,21 @@
         "type": "string",
         "description": "- \u0060RESULTADO_NO_RETORNO_DO_INEP\u0060: Resultado no retorno do INEP \u2014 A inscri\u00E7\u00E3o tem resultado no retorno do INEP."
       },
+      "TipoDeDeficienciaNaAnaliseDto": {
+        "required": [
+          "codigo",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
       "TipoDeEscopo": {
         "required": [
           "codigo",
@@ -49733,6 +52585,33 @@
           }
         }
       },
+      "TotaisDosPareceresDto": {
+        "required": [
+          "inscricoes",
+          "comParecerQueVale",
+          "semParecer",
+          "parecerDeixouDeValer"
+        ],
+        "type": "object",
+        "properties": {
+          "inscricoes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "comParecerQueVale": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "semParecer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "parecerDeixouDeValer": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "TurnoDaOfertaDto": {
         "required": [
           "codigo",
@@ -49949,6 +52828,21 @@
         ],
         "type": "string",
         "description": "- \u0060HORAS\u0060: Horas\n- \u0060DIAS\u0060: Dias corridos\n- \u0060DIAS_UTEIS\u0060: Dias \u00FAteis"
+      },
+      "UnidadeQueCuidaDasBancasDto": {
+        "required": [
+          "sigla",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "sigla": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
       },
       "UnidadeResponsavelDto": {
         "required": [
@@ -50321,7 +53215,13 @@
       "name": "Profile"
     },
     {
+      "name": "AnalisesComBancasDoProcesso"
+    },
+    {
       "name": "AnexosDoEdital"
+    },
+    {
+      "name": "ApontamentosDaClassificacao"
     },
     {
       "name": "ApuracaoDaHomologacao"
@@ -50352,6 +53252,12 @@
     },
     {
       "name": "ConsultaDeContaDaBanca"
+    },
+    {
+      "name": "ConsultaDosPareceresDaClassificacao"
+    },
+    {
+      "name": "PareceresDaClassificacao"
     },
     {
       "name": "ConvocacoesDaInscricao"
@@ -50391,6 +53297,9 @@
     },
     {
       "name": "Formularios"
+    },
+    {
+      "name": "IndicacaoDaBanca"
     },
     {
       "name": "IndicadoresDoProcesso"
