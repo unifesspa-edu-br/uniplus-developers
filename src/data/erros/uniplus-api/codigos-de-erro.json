@@ -4852,6 +4852,16 @@
       "titulo": "O cadastro não tem documento a decidir"
     },
     {
+      "codigo": "uniplus.selecao.avaliacao.situacao_da_busca_invalida",
+      "status": 422,
+      "titulo": "Situação da busca inválida"
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.termo_da_busca_invalido",
+      "status": 422,
+      "titulo": "Texto da busca inválido"
+    },
+    {
       "codigo": "uniplus.selecao.avaliacao_da_comprovacao.documento_referenciado_mais_de_uma_vez",
       "status": 422,
       "titulo": "A exigência documental aparece em mais de uma regra de comprovação"
@@ -5377,9 +5387,24 @@
       "titulo": "A chave local é inválida"
     },
     {
+      "codigo": "uniplus.selecao.classificacao.calculo_ausente",
+      "status": 422,
+      "titulo": "Classificação não calculada"
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.calculo_defasado",
+      "status": 422,
+      "titulo": "Cálculo da classificação desatualizado"
+    },
+    {
       "codigo": "uniplus.selecao.classificacao.calculo_local_nao_previsto",
       "status": 422,
       "titulo": "O edital não prevê o cálculo da classificação pelo sistema"
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.calculo_nao_chegou_ao_fim",
+      "status": 422,
+      "titulo": "O cálculo da classificação não chegou ao fim"
     },
     {
       "codigo": "uniplus.selecao.classificacao.calculo_nao_encontrado",
@@ -6807,6 +6832,11 @@
       "titulo": "O tipo de banca não existe ou está desativado"
     },
     {
+      "codigo": "uniplus.selecao.etapa_processo.unidade_das_bancas_nao_encontrada",
+      "status": 422,
+      "titulo": "Unidade que cuida das bancas da etapa não encontrada no cadastro ou removida"
+    },
+    {
       "codigo": "uniplus.selecao.fase_cronograma.ato_duplicado_na_fase",
       "status": 422,
       "titulo": "A fase declara o mesmo tipo de ato com o mesmo papel mais de uma vez"
@@ -6870,6 +6900,26 @@
       "codigo": "uniplus.selecao.fase_cronograma.unidade_responsavel_nao_encontrada",
       "status": 422,
       "titulo": "Unidade responsável da fase não encontrada no cadastro ou removida"
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.desatualizada",
+      "status": 412,
+      "titulo": "O modo de distribuição das pessoas foi alterado depois que você o abriu"
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.invalida",
+      "status": 422,
+      "titulo": "Modo de distribuição das pessoas inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.nao_se_aplica",
+      "status": 422,
+      "titulo": "Esta análise não aceita modo de distribuição das pessoas"
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.revisao_nao_informada",
+      "status": 428,
+      "titulo": "Não foi possível conferir se o modo de distribuição das pessoas está atualizado"
     },
     {
       "codigo": "uniplus.selecao.formatos_permitidos.forma_invalida",

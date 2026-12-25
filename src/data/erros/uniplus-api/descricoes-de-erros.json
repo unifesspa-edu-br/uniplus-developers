@@ -2756,7 +2756,8 @@
         "Definição, remoção e aplicação de modelo dos formulários do processo",
         "Importação de notas do ENEM e geração do envio ao INEP",
         "Cálculo da classificação",
-        "Envio, correção e cancelamento da inscrição"
+        "Envio, correção e cancelamento da inscrição",
+        "Definição do modo de distribuição das pessoas entre as bancas"
       ]
     },
     {
@@ -14861,7 +14862,8 @@
         "Consulta dos envios, dos lotes de notas e das inscrições ainda sem linha",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -14877,7 +14879,8 @@
         "Registro do parecer da banca sobre as inscrições na homologação",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15119,14 +15122,17 @@
         "UNI-REQ-0155"
       ],
       "oQueAconteceu": [
-        "O documento principal ou um dos anexos do ato indica um documento que não existe ou que pertence a outro processo seletivo. A recusa aponta o campo do pedido (`documentoPrincipalId` ou `anexos[n].documentoId`); a mensagem não repete o identificador do documento.",
+        "O documento principal ou um dos anexos do ato indica um documento que não existe, que pertence a outro processo seletivo ou que não pode ser usado neste ato. A recusa aponta o campo do pedido (`documentoPrincipalId` ou `anexos[n].documentoId`); a mensagem não repete o identificador do documento.",
+        "O arquivo enviado para uma fase só serve aos atos dessa fase. No ato de uma fase, o arquivo enviado pela unidade dona do processo só serve a quem também tem a permissão de publicar o processo nessa unidade. A resposta é a mesma do documento que não existe.",
         "A conferência acontece antes de qualquer gravação: o ato é registrado e divulgado na mesma operação, e a recusa não deixa nada gravado."
       ],
       "comoResolver": [
-        "Liste os documentos do processo e use o identificador de um documento enviado com a\nfinalidade `DOCUMENTO_DE_ATO` neste processo. Se o arquivo ainda não foi enviado, faça o envio\ne a confirmação antes e repita a publicação."
+        "Liste os documentos do processo e use o identificador de um documento enviado com a\nfinalidade `DOCUMENTO_DE_ATO` neste processo. Se o arquivo ainda não foi enviado, faça o envio\ne a confirmação antes e repita a publicação.",
+        "No ato de uma fase, envie o arquivo pela própria fase (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/documentos-a-publicar`), confirme e use o novo identificador."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Publicação de um item previsto no edital"
       ]
     },
     {
@@ -15443,12 +15449,16 @@
       "codigo": "uniplus.selecao.avaliacao.envio_em_andamento",
       "requisitos": [],
       "oQueAconteceu": [
-        "O período de envio dos documentos e formulários desta convocação ainda não terminou, e a pessoa convocada ainda pode mudar o que enviou. O parecer não foi registrado."
+        "O período de envio dos documentos e formulários desta convocação ainda não terminou, e a pessoa convocada ainda pode mudar o que enviou. Até o fim do período, a banca não assume, não recebe, não abre nem avalia o cadastro. Nada foi alterado."
       ],
       "comoResolver": [
-        "Registre o parecer a partir da data informada na mensagem."
+        "Repita a operação a partir da data informada na mensagem."
       ],
       "ondeAparece": [
+        "Consulta de um cadastro da banca",
+        "Abertura de um arquivo do cadastro pela banca",
+        "Assunção de um cadastro da banca por quem avalia",
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro"
       ]
     },
@@ -15505,13 +15515,14 @@
         "UNI-REQ-0647"
       ],
       "oQueAconteceu": [
-        "A justificativa da atribuição não foi informada ou passa de 500 caracteres."
+        "A justificativa da atribuição ou da devolução não foi informada ou passa de 500 caracteres."
       ],
       "comoResolver": [
-        "Escreva o motivo da atribuição, com no máximo 500 caracteres."
+        "Escreva o motivo da atribuição ou da devolução, com no máximo 500 caracteres."
       ],
       "ondeAparece": [
-        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15547,7 +15558,9 @@
     },
     {
       "codigo": "uniplus.selecao.avaliacao.nao_concluida",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0647"
+      ],
       "oQueAconteceu": [
         "O cadastro ainda não tem parecer registrado, e só um cadastro com parecer pode ser devolvido para nova análise. Nada foi alterado."
       ],
@@ -15576,7 +15589,8 @@
         "Abertura de um arquivo do cadastro pela banca",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15596,13 +15610,14 @@
       "codigo": "uniplus.selecao.avaliacao.precondicao_falhou",
       "requisitos": [],
       "oQueAconteceu": [
-        "O cadastro mudou depois que foi aberto: a pessoa convocada reenviou um documento, ou o cadastro foi alterado por outra operação. O parecer não foi registrado."
+        "O cadastro mudou depois que foi aberto: a pessoa convocada reenviou um documento, ou o cadastro foi alterado por outra operação. Nada do que foi pedido foi registrado."
       ],
       "comoResolver": [
-        "Abra o cadastro de novo, confira os documentos e registre o parecer."
+        "Abra o cadastro de novo, confira os documentos e a situação dele e repita a operação."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15616,7 +15631,8 @@
         "Para quem integra: envie no cabeçalho `If-Match` o `ETag` recebido na consulta do cadastro. O curinga `*` não é aceito."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15649,13 +15665,14 @@
       "codigo": "uniplus.selecao.avaliacao.resultado_publicado",
       "requisitos": [],
       "oQueAconteceu": [
-        "O resultado desta chamada já foi publicado. Depois da publicação, o parecer não pode ser registrado nem alterado."
+        "O resultado desta chamada já foi publicado. Depois da publicação, o parecer não pode ser registrado nem alterado, e o cadastro não pode ser devolvido para nova análise."
       ],
       "comoResolver": [
         "Um resultado publicado só se contesta pelo recurso previsto no edital. Em caso de dúvida, procure quem conduz a banca."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -15682,6 +15699,36 @@
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.situacao_da_busca_invalida",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "A situação escolhida na busca dos cadastros da banca não é uma das situações que o sistema conhece. Nenhum cadastro foi procurado."
+      ],
+      "comoResolver": [
+        "Use um dos códigos publicados para a situação do cadastro, como DISPONIVEL ou EM_ANALISE, ou retire o filtro."
+      ],
+      "ondeAparece": [
+        "Busca nos cadastros da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.avaliacao.termo_da_busca_invalido",
+      "requisitos": [
+        "UNI-REQ-0646"
+      ],
+      "oQueAconteceu": [
+        "O texto da busca não foi informado, tem menos de 3 caracteres ou passa de 100, sem contar os espaços das pontas. Nenhum cadastro foi procurado."
+      ],
+      "comoResolver": [
+        "Digite de 3 a 100 caracteres do nome da pessoa ou do número da inscrição."
+      ],
+      "ondeAparece": [
+        "Busca nos cadastros da banca"
       ]
     },
     {
@@ -16504,13 +16551,16 @@
         "A banca informada não existe neste processo, fase ou etapa, ou você não tem acesso a ela."
       ],
       "comoResolver": [
-        "Confira os identificadores do processo, da fase, da etapa e da banca."
+        "Confira os identificadores do processo, da fase, da etapa e da banca.",
+        "Para o modo de distribuição das pessoas, use a banca que a lista de análises da fase indica."
       ],
       "ondeAparece": [
         "Ao consultar a composição da banca",
         "Ao incluir uma pessoa na composição da banca",
         "Ao registrar a substituição na banca",
-        "Ao confirmar a composição da banca"
+        "Ao confirmar a composição da banca",
+        "Ao consultar o modo de distribuição das pessoas de uma análise",
+        "Ao definir o modo de distribuição das pessoas de uma análise"
       ]
     },
     {
@@ -17386,6 +17436,32 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.classificacao.calculo_ausente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O resultado publicado é o do cálculo da classificação, e o item do edital ainda não tem cálculo no ciclo atual."
+      ],
+      "comoResolver": [
+        "Calcule a classificação do item e repita o pedido."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.calculo_defasado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Os dados usados no cálculo da classificação mudaram depois dele, o edital foi retificado ou a forma de calcular mudou. A mensagem informa a causa."
+      ],
+      "comoResolver": [
+        "Resolva as pendências informadas, calcule a classificação de novo e repita o pedido."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.classificacao.calculo_local_nao_previsto",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17397,6 +17473,19 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.calculo_nao_chegou_ao_fim",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O último cálculo da classificação parou num empate sem decisão na última vaga de um curso."
+      ],
+      "comoResolver": [
+        "Confira o empate na consulta do cálculo, resolva a causa, calcule a classificação de novo e repita o pedido."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
       ]
     },
     {
@@ -20824,14 +20913,17 @@
         "UNI-REQ-0154"
       ],
       "oQueAconteceu": [
-        "O identificador do documento não corresponde a nenhum documento deste processo seletivo. A\nAPI dá a mesma resposta para o documento que não existe e para o documento de outro\nprocesso: a rota de um processo não confirma a existência de documento alheio."
+        "O identificador do documento não corresponde a nenhum documento deste processo seletivo. A\nAPI dá a mesma resposta para o documento que não existe e para o documento de outro\nprocesso: a rota de um processo não confirma a existência de documento alheio.",
+        "Na rota de uma fase, a resposta também é esta para o arquivo enviado pela unidade dona do processo e para o arquivo de outra fase.",
+        "Na rota do processo, a resposta também é esta para o arquivo de uma fase que outra unidade conduz, de uma fase sem unidade responsável ou de uma fase que a versão atual do edital não declara."
       ],
       "comoResolver": [
         "Liste os documentos do processo e use o identificador de um deles. Se o documento ainda não\nfoi enviado, inicie o envio: a resposta traz o identificador que as demais operações usam."
       ],
       "ondeAparece": [
         "Confirmação do envio de documento a publicar",
-        "Acesso ao documento a publicar"
+        "Acesso ao documento a publicar",
+        "Remoção de documento a publicar"
       ]
     },
     {
@@ -22554,6 +22646,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.etapa_processo.unidade_das_bancas_nao_encontrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A etapa pode declarar a unidade que cuida das bancas dela. A unidade indicada para uma das etapas não existe no cadastro de unidades ou foi removida. A confirmação é feita no cadastro atual, a cada definição das etapas e de novo ao publicar o edital ou divulgar uma retificação, porque a unidade pode ter deixado de existir depois que foi escolhida. A mensagem diz em qual etapa a unidade não foi encontrada. Nada foi gravado ou publicado."
+      ],
+      "comoResolver": [
+        "Escolha, na etapa indicada, outra unidade que exista no cadastro, ou retire a declaração, que é opcional, e repita a operação. Se a unidade certa foi removida por engano, peça a quem mantém o cadastro de unidades que a restabeleça."
+      ],
+      "ondeAparece": [
+        "Definição das etapas do processo seletivo",
+        "Publicação do edital",
+        "Divulgação de retificação do edital"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.fase_cronograma.ato_duplicado_na_fase",
       "requisitos": [
         "UNI-REQ-0157"
@@ -22745,6 +22852,70 @@
         "Definição do cronograma de fases do processo seletivo",
         "Publicação do edital",
         "Divulgação de retificação do edital"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.desatualizada",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "Outra definição do modo de distribuição das pessoas foi registrada depois que você abriu a página. Nada foi gravado.",
+        "A mensagem da resposta traz o modo que vale agora."
+      ],
+      "comoResolver": [
+        "Recarregue a página, confira o modo em vigor e, se ainda quiser mudar, faça a mudança de novo.",
+        "Para quem integra: leia de novo o modo da análise e envie, em `If-Match`, o `ETag` que acabou de receber."
+      ],
+      "ondeAparece": [
+        "Ao definir o modo de distribuição das pessoas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.invalida",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O modo de distribuição das pessoas não foi informado ou não existe. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Escolha o modo automático ou o manual.",
+        "Para quem integra: envie `AUTOMATICA` ou `MANUAL` em `formaDeEncaminhamento`."
+      ],
+      "ondeAparece": [
+        "Ao definir o modo de distribuição das pessoas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.nao_se_aplica",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A análise escolhida não recebe pessoas convocadas em chamada, e por isso não tem modo de distribuição das pessoas entre as bancas."
+      ],
+      "comoResolver": [
+        "Escolha uma das análises que a lista da fase mostra. As bancas que julgam recursos, as que importam notas ou candidatos e as de fase sem chamadas não têm esse modo."
+      ],
+      "ondeAparece": [
+        "Ao definir o modo de distribuição das pessoas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.forma_de_encaminhamento.revisao_nao_informada",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O pedido não informou qual modo de distribuição das pessoas estava em vigor quando a página foi aberta. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Recarregue a página e tente de novo.",
+        "Para quem integra: leia o modo da análise e envie, em `If-Match`, o `ETag` da resposta. Se a unidade ainda não definiu o modo, o valor é `\"0\"`. O valor `*` não é aceito."
+      ],
+      "ondeAparece": [
+        "Ao definir o modo de distribuição das pessoas de uma análise"
       ]
     },
     {
@@ -24654,7 +24825,8 @@
       ],
       "ondeAparece": [
         "Operação do candidato sobre a inscrição já cancelada",
-        "Registro do parecer da banca sobre os documentos de um cadastro."
+        "Registro do parecer da banca sobre os documentos de um cadastro.",
+        "Devolução de um cadastro para nova análise"
       ]
     },
     {
@@ -27721,7 +27893,9 @@
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
         "Retificação do processo publicado (`POST /api/selecao/processos-seletivos/{id}/retificacoes`)",
         "Operações da inscrição (`PUT /api/selecao/processos-seletivos/{id}/inscricao`, `DELETE /api/selecao/processos-seletivos/{id}/inscricao`, `POST /api/selecao/processos-seletivos/{id}/inscricao/envio` e `POST /api/selecao/processos-seletivos/{id}/inscricao/cancelamento`)",
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Devolução de um cadastro para nova análise",
+        "Definição do modo de distribuição das pessoas entre as bancas"
       ]
     },
     {
