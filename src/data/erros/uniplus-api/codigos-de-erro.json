@@ -4677,6 +4677,16 @@
       "titulo": "O resultado precisa indicar a chamada a que se refere"
     },
     {
+      "codigo": "uniplus.selecao.ato_do_processo.convocacao_declarada_mais_de_uma_vez",
+      "status": 422,
+      "titulo": "O edital prevê mais de um ato de convocação na fase"
+    },
+    {
+      "codigo": "uniplus.selecao.ato_do_processo.convocacao_nao_declarada",
+      "status": 422,
+      "titulo": "O edital não prevê o ato de convocação na fase"
+    },
+    {
       "codigo": "uniplus.selecao.ato_do_processo.documento_ja_usado_em_outro_ato",
       "status": 422,
       "titulo": "O documento já foi usado em outro ato do processo"
@@ -4750,6 +4760,11 @@
       "codigo": "uniplus.selecao.ato_do_processo.produto_nao_declarado",
       "status": 404,
       "titulo": "Publicação prevista não encontrada"
+    },
+    {
+      "codigo": "uniplus.selecao.ato_do_processo.publicado_com_a_chamada",
+      "status": 422,
+      "titulo": "O ato de convocação é publicado junto com a chamada"
     },
     {
       "codigo": "uniplus.selecao.ato_do_processo.quantidade_de_anexos_excedida",
@@ -4960,6 +4975,11 @@
       "codigo": "uniplus.selecao.banca.designacao_em_montagem",
       "status": 422,
       "titulo": "A designação ainda está em montagem"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_incompleta",
+      "status": 422,
+      "titulo": "Faltam titulares na banca"
     },
     {
       "codigo": "uniplus.selecao.banca.designacao_ja_registrada",
@@ -5177,6 +5197,11 @@
       "titulo": "A presidência não confere com o declarado pela banca"
     },
     {
+      "codigo": "uniplus.selecao.banca.presidente_sem_voto",
+      "status": 422,
+      "titulo": "A votação ainda não pode ser encerrada"
+    },
+    {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
       "status": 422,
       "titulo": "O quórum deve ficar entre um e o número de integrantes da banca"
@@ -5189,7 +5214,7 @@
     {
       "codigo": "uniplus.selecao.banca.regra_de_deliberacao_obrigatoria",
       "status": 422,
-      "titulo": "A banca não declara a regra de deliberação, ou a votação do recurso que julga por ato individual"
+      "titulo": "A banca não declara a regra de deliberação"
     },
     {
       "codigo": "uniplus.selecao.banca.sem_designacao_em_montagem",
@@ -10070,6 +10095,41 @@
       "codigo": "uniplus.selecao.versao_configuracao.vigencia_regressiva",
       "status": 422,
       "titulo": "A vigência de uma versão não pode preceder a da versão anterior"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.em_curso",
+      "status": 409,
+      "titulo": "A votação ainda está aberta"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.faltam_votos",
+      "status": 422,
+      "titulo": "Faltam votos para encerrar"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.lugar_ja_votou",
+      "status": 409,
+      "titulo": "O voto deste lugar já foi registrado"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.numero_encerrado",
+      "status": 409,
+      "titulo": "A votação informada não está valendo"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.sem_lugar",
+      "status": 422,
+      "titulo": "Você não vota nesta avaliação"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.sentido_invalido",
+      "status": 422,
+      "titulo": "Sentido do voto inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.voto_repetido",
+      "status": 409,
+      "titulo": "O voto é igual ao já registrado"
     },
     {
       "codigo": "uniplus.termo_formulario.codigo_duplicado",
