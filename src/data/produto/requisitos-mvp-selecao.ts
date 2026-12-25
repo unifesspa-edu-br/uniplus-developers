@@ -7720,7 +7720,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0277',
     titulo: 'Integrante vota com a própria conta e o voto vencido não chega ao candidato',
     enunciado:
-      'Na banca colegiada, cada integrante vota no Uni+ com a própria conta institucional, e cada voto fica registrado. Na decisão individual de recurso, a pessoa atribuída registra a decisão com a própria conta, sem criar voto. O voto vencido e o voto de cada integrante ficam visíveis apenas aos servidores autorizados, nunca ao candidato. Confirmado pelo PO em 10/11/2026. A pessoa candidata vê a fundamentação do parecer, e nunca quem o emitiu nem os votos individuais (UNI-REQ-0657). A consulta interna do voto, da decisão e da autoria exige autorização. Dado pessoal: o voto, a autoria e a justificativa da decisão são dado pessoal de quem julga e informação protegida sobre a pessoa candidata, com a justificativa cifrada individualmente. Base legal: execução de política pública (Lei nº 13.709/2018, art. 7º, III). Permissão efetiva: a de julgar na banca, com designação vigente e alcance sobre o recurso, conferidos antes de qualquer leitura; quem não a tem é recusado, com resposta igual, sem revelar autoria nem votos. Decisão do líder técnico de 15/12/2026.',
+      'Na banca colegiada, cada integrante vota no Uni+ com a própria conta institucional, e cada voto fica registrado. Na decisão individual de recurso, a pessoa atribuída registra a decisão com a própria conta, sem criar voto. O voto vencido e o voto de cada integrante nunca são mostrados à pessoa candidata. Na heteroidentificação e na avaliação biopsicossocial, o voto é sigiloso também entre os integrantes, inclusive depois do encerramento: cada um vê só o próprio, e a banca vê o resultado e o placar. Confirmado pelo PO em 10/11/2026. A pessoa candidata vê a fundamentação do parecer, e nunca quem o emitiu nem os votos individuais (UNI-REQ-0657). A consulta interna do voto, da decisão e da autoria exige autorização. Dado pessoal: o voto, a autoria e a justificativa da decisão são dado pessoal de quem julga e informação protegida sobre a pessoa candidata, com a justificativa cifrada individualmente. Base legal: execução de política pública (Lei nº 13.709/2018, art. 7º, III). Permissão efetiva: a de julgar na banca, com designação vigente e alcance sobre o recurso, conferidos antes de qualquer leitura; quem não a tem é recusado, com resposta igual, sem revelar autoria nem votos. Na heteroidentificação e na avaliação biopsicossocial, essa permissão não dá acesso ao voto dos colegas nem a quem votou. Decisões do líder técnico de 15/12/2026 e, quanto ao voto sigiloso, de 24/12/2026.',
     grupo: 'seguranca',
     tipo: 'regra_negocio',
     nivel: 'regra',
@@ -7732,7 +7732,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'O voto é registrado pela conta de quem vota; um integrante não vota por outro; a consulta do candidato não traz votos. A decisão individual é registrada pela conta da pessoa atribuída, sem criar voto; quem não tem a atribuição vigente é recusado; a consulta interna exige autorização, e a pessoa sem alcance sobre a banca é recusada antes da leitura, sem ver autoria nem votos; a fundamentação que a pessoa candidata vê não traz autoria nem votos, e nenhuma mensagem ou erro repete nome ou outro dado pessoal.',
+      'O voto é registrado pela conta de quem vota; um integrante não vota por outro; a consulta do candidato não traz votos; na heteroidentificação e na avaliação biopsicossocial, cada integrante vê só o próprio voto, antes e depois do encerramento, e a banca vê o resultado e o placar. A decisão individual é registrada pela conta da pessoa atribuída, sem criar voto; quem não tem a atribuição vigente é recusado; a consulta interna exige autorização, e a pessoa sem alcance sobre a banca é recusada antes da leitura, sem ver autoria nem votos; a fundamentação que a pessoa candidata vê não traz autoria nem votos, e nenhuma mensagem ou erro repete nome ou outro dado pessoal.',
     verificacao:
       'Teste automatizado do registro do voto e da visibilidade por perfil (planejado, api#2329). Decisão individual pela conta da pessoa atribuída, recusa antes da leitura e fundamentação sem autoria (planejado, uniplus-api#3801).',
     pagina_developers: '/produto/regras-negocio/',
@@ -8029,7 +8029,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0291',
     titulo: 'Servidor vê o motivo conforme a sua permissão',
     enunciado:
-      'Os servidores veem o motivo, a justificativa e os votos de um resultado individual de acordo com a permissão de acesso de cada um. Confirmado pelo PO em 10/11/2026.',
+      'Os servidores veem o motivo, a justificativa e os votos de um resultado individual de acordo com a permissão de acesso de cada um. Quem integra a banca não vê o voto dos colegas, mesmo com essa permissão (UNI-REQ-0277). Confirmado pelo PO em 10/11/2026.',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'regra',
@@ -8041,7 +8041,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'implementavel',
     tipo_issue_recomendado: 'Story',
     criterios_aceite:
-      'Sem a permissão, a consulta do servidor é recusada; com ela, traz motivo, justificativa e votos.',
+      'Sem a permissão, a consulta do servidor é recusada; com ela, traz motivo, justificativa e votos, e quem integra a banca não vê o voto dos colegas.',
     verificacao:
       'Teste automatizado da consulta com e sem permissão (planejado, api#2328).',
     pagina_developers: '/produto/regras-negocio/',
@@ -8423,7 +8423,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     requisito_id: 'UNI-REQ-0337',
     titulo: 'O que a unidade responsável pelo processo vê do trabalho da fase',
     enunciado:
-      'A unidade responsável pelo processo vê os atos publicados e a situação das decisões da fase conduzida por outra unidade. Os votos, o voto vencido e as evidências individuais de banca ficam com a unidade da fase e com a auditoria. A unidade responsável pela fase tem os relatórios da fase, como os de convocados e de habilitados (UNI-REQ-0177). Exemplo: a PROEG vê que a CGA publicou o resultado preliminar da habilitação do "PSR 2027" e quantas decisões estão pendentes, mas não vê como cada integrante da banca votou. Aprovado pelo PO em 11/11/2026.',
+      'A unidade responsável pelo processo vê os atos publicados e a situação das decisões da fase conduzida por outra unidade. Os votos, o voto vencido e as evidências individuais de banca ficam com a unidade da fase e com a auditoria. Quem integra a banca não vê o voto dos colegas, mesmo com essa permissão (UNI-REQ-0277). A unidade responsável pela fase tem os relatórios da fase, como os de convocados e de habilitados (UNI-REQ-0177). Exemplo: a PROEG vê que a CGA publicou o resultado preliminar da habilitação do "PSR 2027" e quantas decisões estão pendentes, mas não vê como cada integrante da banca votou. Aprovado pelo PO em 11/11/2026.',
     grupo: 'seguranca',
     tipo: 'requisito_seguranca',
     nivel: 'regra',
