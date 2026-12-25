@@ -14950,13 +14950,15 @@
       ],
       "oQueAconteceu": [
         "O nome dado a um anexo é o que a pessoa recebe ao baixá-lo. Ele é recusado quando está em\nbranco, tem mais de 120 caracteres contando a extensão, ou tem separador de caminho,\ncaractere de controle ou um dos caracteres `/ \\ < > : \" | ? * ;`.",
-        "A recusa aponta o campo `anexos[n].nome` do anexo, com uma causa por anexo; no nome\nrepetido, a causa é a do segundo anexo e dos seguintes."
+        "A recusa aponta o campo `anexos[n].nome` do anexo, com uma causa por anexo; no nome\nrepetido, a causa é a do segundo anexo e dos seguintes.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.anexos`."
       ],
       "comoResolver": [
         "Informe um nome de até 120 caracteres, sem os caracteres proibidos. A extensão do formato é\nacrescentada quando falta. Repita a publicação."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -14969,7 +14971,8 @@
         "O nome dado a um anexo é o nome do arquivo que a pessoa recebe ao baixá-lo, e cada anexo do\nmesmo ato ou do mesmo edital precisa de um nome próprio. Dois anexos ficaram com o mesmo nome.",
         "A extensão do formato é acrescentada ao nome quando falta. Por isso `quadro` e `quadro.pdf`,\nnum anexo em PDF, contam como o mesmo nome. Espaços no começo e no fim também não distinguem\num nome do outro.",
         "A recusa aponta o campo `anexos[n].nome` do anexo, com uma causa por anexo; no nome\nrepetido, a causa é a do segundo anexo e dos seguintes.",
-        "Na retificação sem lista de anexos, em que a versão em vigor já tem nomes repetidos, a recusa\naponta o campo `anexos`."
+        "Na retificação sem lista de anexos, em que a versão em vigor já tem nomes repetidos, a recusa\naponta o campo `anexos`.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.anexos`."
       ],
       "comoResolver": [
         "Dê a cada anexo um nome que o distinga dos demais, por exemplo `quadro de vagas` e\n`quadro de vagas retificado`, e repita a operação.",
@@ -14979,7 +14982,8 @@
         "Publicação de documento avulso do processo",
         "Gravação da lista de anexos do edital",
         "Publicação do processo seletivo",
-        "Retificação do processo seletivo"
+        "Retificação do processo seletivo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15126,7 +15130,8 @@
         "Publique o processo seletivo, com o edital de abertura, e depois publique o documento\navulso."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15146,18 +15151,52 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.ato_do_processo.convocacao_declarada_mais_de_uma_vez",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "A chamada é publicada junto com o seu ato de convocação, que é a publicação prevista na fase sem papel preliminar nem definitivo. O edital prevê mais de uma nessa condição, e o sistema não tem como saber qual delas é a convocação.",
+        "Nada foi gravado: nem a chamada, nem o ato."
+      ],
+      "comoResolver": [
+        "Retifique o edital e deixe, na fase, uma só publicação prevista sem papel preliminar nem definitivo. Depois, consulte a proposta outra vez e publique a chamada."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.ato_do_processo.convocacao_nao_declarada",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "A chamada é publicada junto com o seu ato de convocação, e o tipo desse ato vem do edital. A versão vigente não prevê, na fase da chamada, nenhuma publicação sem papel preliminar nem definitivo, que é a da convocação.",
+        "Nada foi gravado: nem a chamada, nem o ato."
+      ],
+      "comoResolver": [
+        "Retifique o edital e inclua, na fase da chamada, a publicação prevista do ato de convocação, sem papel preliminar nem definitivo. Depois, consulte a proposta outra vez e publique a chamada."
+      ],
+      "ondeAparece": [
+        "Na publicação de uma chamada"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.ato_do_processo.documento_ja_usado_em_outro_ato",
       "requisitos": [
         "UNI-REQ-0155"
       ],
       "oQueAconteceu": [
-        "O documento indicado já está em outro ato do processo, como principal ou como anexo. O\narquivo publicado tem um único ato por trás, para que a pessoa que o baixa saiba a que ato\nele pertence. A recusa aponta o campo do documento no pedido, `documentoPrincipalId` ou\n`anexos[n].documentoId`, com uma causa por documento, e a mensagem não repete o identificador."
+        "O documento indicado já está em outro ato do processo, como principal ou como anexo. O\narquivo publicado tem um único ato por trás, para que a pessoa que o baixa saiba a que ato\nele pertence. A recusa aponta o campo do documento no pedido, `documentoPrincipalId` ou\n`anexos[n].documentoId`, com uma causa por documento, e a mensagem não repete o identificador.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "Para publicá-lo neste ato, envie o arquivo de novo: inicie um novo envio com a finalidade\n`DOCUMENTO_DE_ATO`, confirme e use o novo identificador."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15167,13 +15206,15 @@
       ],
       "oQueAconteceu": [
         "O documento principal ou um dos anexos ainda não foi aprovado pelo serviço de verificação. Só um arquivo aprovado pode ser usado no ato.",
-        "A resposta aponta o campo do documento no pedido, `documentoPrincipalId` ou `anexos[n].documentoId`, com uma causa por documento."
+        "A resposta aponta o campo do documento no pedido, `documentoPrincipalId` ou `anexos[n].documentoId`, com uma causa por documento.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "O arquivo só fica disponível depois que o serviço de verificação o aprova. Enquanto estiver em verificação, aguarde; a reconferência é automática, a cada 10 minutos. Se foi recusado, consulte o motivo no estado do arquivo e envie outro arquivo. Depois da aprovação, repita a publicação com o documento aprovado."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15184,7 +15225,8 @@
       "oQueAconteceu": [
         "O documento principal ou um dos anexos do ato indica um documento que não existe, que pertence a outro processo seletivo ou que não pode ser usado neste ato. A recusa aponta o campo do pedido (`documentoPrincipalId` ou `anexos[n].documentoId`); a mensagem não repete o identificador do documento.",
         "O arquivo enviado para uma fase só serve aos atos dessa fase. No ato de uma fase, o arquivo enviado pela unidade dona do processo só serve a quem também tem a permissão de publicar o processo nessa unidade. A resposta é a mesma do documento que não existe.",
-        "A conferência acontece antes de qualquer gravação: o ato é registrado e divulgado na mesma operação, e a recusa não deixa nada gravado."
+        "A conferência acontece antes de qualquer gravação: o ato é registrado e divulgado na mesma operação, e a recusa não deixa nada gravado.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "Liste os documentos do processo e use o identificador de um documento enviado com a\nfinalidade `DOCUMENTO_DE_ATO` neste processo. Se o arquivo ainda não foi enviado, faça o envio\ne a confirmação antes e repita a publicação.",
@@ -15192,7 +15234,8 @@
       ],
       "ondeAparece": [
         "Publicação de documento avulso do processo",
-        "Publicação de um item previsto no edital"
+        "Publicação de um item previsto no edital",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15202,13 +15245,15 @@
       ],
       "oQueAconteceu": [
         "O documento principal ou um dos anexos foi enviado com outra finalidade: como documento do\nedital ou como anexo do edital. A finalidade é declarada no início do envio e não muda. Só o\ndocumento enviado como `DOCUMENTO_DE_ATO` serve ao ato avulso, o que mantém o arquivo do\nedital separado do arquivo do ato.",
-        "A recusa aponta o campo do documento no pedido, `documentoPrincipalId` ou\n`anexos[n].documentoId`, com uma causa por documento."
+        "A recusa aponta o campo do documento no pedido, `documentoPrincipalId` ou\n`anexos[n].documentoId`, com uma causa por documento.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "Use documentos enviados com a finalidade `DOCUMENTO_DE_ATO`. Se o arquivo certo foi enviado\ncom outra finalidade, inicie um novo envio dele como documento de ato, confirme e use o novo\nidentificador."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15218,13 +15263,15 @@
       ],
       "oQueAconteceu": [
         "O documento principal do ato é o que aparece na linha do tempo do certame e é sempre um PDF.\nO documento indicado como principal está em DOCX ou ODT. Esses formatos são aceitos apenas\ncomo anexo.",
-        "A recusa aponta o campo `documentoPrincipalId`."
+        "A recusa aponta o campo `documentoPrincipalId`.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "Exporte o documento principal para PDF, inicie um novo envio com a finalidade\n`DOCUMENTO_DE_ATO`, confirme e use o novo identificador como principal. O DOCX ou o ODT\noriginal pode seguir como anexo."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15234,13 +15281,15 @@
       ],
       "oQueAconteceu": [
         "O mesmo documento consta mais de uma vez no ato: em dois anexos, ou como principal e como\nanexo. Cada arquivo publicado do ato tem um lugar só.",
-        "O documento principal é sempre o primeiro examinado. A recusa aponta o campo `anexos[n].documentoId`\nde cada ocorrência repetida, com uma causa por ocorrência."
+        "O documento principal é sempre o primeiro examinado. A recusa aponta o campo `anexos[n].documentoId`\nde cada ocorrência repetida, com uma causa por ocorrência.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.documentoPrincipalId`."
       ],
       "comoResolver": [
         "Mantenha cada documento uma única vez. Se são arquivos diferentes, envie cada um e use o\nidentificador próprio."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15397,19 +15446,36 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.ato_do_processo.publicado_com_a_chamada",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "O item indicado é o ato de convocação de uma fase organizada em chamadas. Ele é publicado junto com a chamada, uma vez para cada uma, e não sozinho: assim nenhuma chamada fica sem ato, e nenhum ato de convocação fica sem chamada."
+      ],
+      "comoResolver": [
+        "Publique a chamada da fase e informe nela os dados do ato de convocação: número, data, quem assina, o PDF e os anexos."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.ato_do_processo.quantidade_de_anexos_excedida",
       "requisitos": [
         "UNI-REQ-0155"
       ],
       "oQueAconteceu": [
         "O pedido traz mais de 20 anexos, sem contar o documento principal.",
-        "A recusa aponta o campo `anexos`. Com anexos demais, os documentos do pedido não são lidos,\ne as causas que dependem dessa leitura não aparecem na resposta."
+        "A recusa aponta o campo `anexos`. Com anexos demais, os documentos do pedido não são lidos,\ne as causas que dependem dessa leitura não aparecem na resposta.",
+        "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.anexos`."
       ],
       "comoResolver": [
         "Reduza a lista para até 20 anexos. Se há mais documentos a publicar, reúna-os em um só\narquivo ou publique-os em outro ato."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15424,7 +15490,8 @@
         "Escolha um tipo de ato que não congele configuração, como aviso, comunicado ou errata. Se a\nintenção é alterar o edital, faça a retificação do processo seletivo, que cria a nova\nversão."
       ],
       "ondeAparece": [
-        "Publicação de documento avulso do processo"
+        "Publicação de documento avulso do processo",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -15519,7 +15586,10 @@
         "Abertura de um arquivo do cadastro pela banca",
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Encerramento da votação de um cadastro",
+        "Registro do parecer da votação de um cadastro"
       ]
     },
     {
@@ -15622,7 +15692,7 @@
         "UNI-REQ-0647"
       ],
       "oQueAconteceu": [
-        "O cadastro ainda não tem parecer registrado, e só um cadastro com parecer pode ser devolvido para nova análise. Nada foi alterado."
+        "O cadastro não tem o que devolver: não há parecer registrado e, na banca que decide por votação, a votação não está encerrada. Nada foi alterado."
       ],
       "comoResolver": [
         "Atualize a lista e confira a situação do cadastro."
@@ -15725,14 +15795,17 @@
       "codigo": "uniplus.selecao.avaliacao.resultado_publicado",
       "requisitos": [],
       "oQueAconteceu": [
-        "O resultado desta chamada já foi publicado. Depois da publicação, o parecer não pode ser registrado nem alterado, e o cadastro não pode ser devolvido para nova análise."
+        "O resultado desta chamada já foi publicado. Depois da publicação, não é possível votar, contar os votos, registrar ou alterar o parecer, nem devolver o cadastro para nova análise."
       ],
       "comoResolver": [
         "Um resultado publicado só se contesta pelo recurso previsto no edital. Em caso de dúvida, procure quem conduz a banca."
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro",
-        "Devolução de um cadastro para nova análise"
+        "Devolução de um cadastro para nova análise",
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Encerramento da votação de um cadastro",
+        "Registro do parecer da votação de um cadastro"
       ]
     },
     {
@@ -15745,7 +15818,10 @@
         "Não há parecer a registrar. Escolha outro cadastro."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Encerramento da votação de um cadastro",
+        "Registro do parecer da votação de um cadastro"
       ]
     },
     {
@@ -16043,6 +16119,20 @@
       ],
       "ondeAparece": [
         "Ao revogar uma designação da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.designacao_incompleta",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca ainda não tem todos os titulares designados, e por isso não decide. A votação continua aberta."
+      ],
+      "comoResolver": [
+        "Designe os titulares que faltam e encerre a votação."
+      ],
+      "ondeAparece": [
+        "Encerramento da votação de um cadastro",
+        "Consulta da votação de um cadastro"
       ]
     },
     {
@@ -16739,6 +16829,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.presidente_sem_voto",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Com a quantidade de votos registrada, a votação ainda não pode ser encerrada. Ela continua aberta."
+      ],
+      "comoResolver": [
+        "Aguarde os votos que faltam e encerre a votação depois."
+      ],
+      "ondeAparece": [
+        "Encerramento da votação de um cadastro"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
       "requisitos": [
         "UNI-REQ-0399"
@@ -16782,13 +16885,12 @@
         "UNI-REQ-0275"
       ],
       "oQueAconteceu": [
-        "Há duas formas desta recusa. Na primeira, a banca foi declarada na fase ou na etapa sem\na regra de deliberação, e o edital não pode ser publicado assim. No rascunho a regra é opcional, para que a banca\npossa ser declarada aos poucos; a publicação a exige, porque o sistema não impõe\nnenhuma regra de decisão à banca: quem a define é o edital (UNI-REQ-0275). Sem\nela, no julgamento não haveria como saber quantos votos decidem, como se\ndesempata nem quando a votação termina.",
-        "Na segunda forma, a banca decide por ato individual e julga recurso por ter avaliado o\nitem recorrido, sem banca dedicada de recursos no lugar, mas não declara a votação do\nrecurso. A mensagem da resposta diz: \"A banca '*tipo e posição da banca*' da *fase ou\netapa* decide por ato individual e julga recurso por ter avaliado o item recorrido, sem\nbanca dedicada no lugar, mas não declara a votação do recurso. Declare o quórum, o\ncritério e o encerramento usados no julgamento do recurso.\" Quando a banca julga o recurso pelo papel que tem, a mensagem diz: \"A banca '*tipo e posição da banca*' da *fase ou etapa* decide por ato individual e julga recurso com o papel 'Julga o recurso em 1ª instância', mas não declara a votação do recurso. Declare o quórum, o critério e o encerramento usados no julgamento do recurso.\"",
+        "A banca foi declarada na fase ou na etapa sem\na regra de deliberação, e o edital não pode ser publicado assim. No rascunho a regra é opcional, para que a banca\npossa ser declarada aos poucos; a publicação a exige, porque o sistema não impõe\nnenhuma regra de decisão à banca: quem a define é o edital (UNI-REQ-0275). Sem\nela, no julgamento não haveria como saber quantos votos decidem, como se\ndesempata nem quando a votação termina.",
         "A mesma conferência roda na publicação e na retificação em ato único. A recusa\nvem como o código desta página no corpo da resposta, e não na lista `errors[]`: a publicação aponta uma pendência por vez, a primeira que\nencontra."
       ],
       "comoResolver": [
         "Informe a regra de deliberação da banca, do modo que o edital declara:",
-        "- **`COLEGIADA_COM_VOTACAO`:** número de integrantes e de suplentes, quórum,\n  critério de decisão e forma de encerramento, além do desempate e do valor para\n  a unanimidade não alcançada, nos casos em que se aplicam.\n- **`ATO_INDIVIDUAL`:** sem votação para o ato, como na banca de homologação das\n  inscrições (UNI-REQ-0338). Se a banca julga recurso, declare também a votação do\n  recurso: quórum, critério e encerramento (ver\n  [votação do recurso incompleta](/erros/uniplus.selecao.banca.votacao_do_recurso_incompleta)).",
+        "- **`COLEGIADA_COM_VOTACAO`:** número de integrantes e de suplentes, quórum,\n  critério de decisão e forma de encerramento, além do desempate e do valor para\n  a unanimidade não alcançada, nos casos em que se aplicam.\n- **`ATO_INDIVIDUAL`:** sem votação para o ato, como na banca de homologação das\n  inscrições (UNI-REQ-0338). Se a banca julga recurso, declare a votação completa\n  (quórum, critério e encerramento) ou nenhum campo dela; sem votação, uma só pessoa\n  decide o recurso (ver\n  [votação do recurso incompleta](/erros/uniplus.selecao.banca.votacao_do_recurso_incompleta)).",
         "Os campos da regra são conferidos já na gravação do cronograma e das etapas,\ncada um com a sua recusa, antes da publicação. O painel de conformidade aponta a\nbanca sem regra, no item `cronograma_banca_com_regra_de_deliberacao`."
       ],
       "ondeAparece": [
@@ -17081,10 +17183,9 @@
       ],
       "oQueAconteceu": [
         "A banca declarada por ato individual (`ATO_INDIVIDUAL`) traz alguns, mas não\ntodos, os campos da votação usada no julgamento do recurso: quórum, critério de\ndecisão e forma de encerramento.",
-        "No ato individual, qualquer pessoa titular designada pratica o ato sem quórum nem\nvotação (UNI-REQ-0338). Ao julgar recurso, porém, a banca delibera com voto e\nquórum (UNI-REQ-0384), e por isso a configuração pode trazer, ao lado do ato\nindividual, a votação do recurso (UNI-REQ-0275). Essa votação vale só para o\njulgamento do recurso. As opções aceitas são:",
-        "- **nenhum campo de votação:** a banca só pratica o ato individual;\n- **quórum, critério e encerramento juntos:** a votação do recurso está completa.",
-        "Declarar só parte deles é recusado, porque o recurso ficaria sem regra para\ndecidir. A recusa traz uma entrada por campo que falta, na lista `errors[]`, no\ncaminho do campo, por exemplo `fases[0].bancasRequeridas[0].regraDeDeliberacao.quorum`\nna banca da fase e `etapas[0].bancas[0].regraDeDeliberacao.quorum` na banca da etapa.\nAs conferências finas de cada campo (quórum no intervalo, desempate, resultado\nsem unanimidade) continuam com recusa própria.",
-        "A publicação exige a votação completa da banca por ato individual que julga\nrecurso: a banca de análise de recursos e a banca avaliadora que julga o recurso\npor não haver dedicada no lugar. A falta, nesse caso, é a recusa de\n[regra de deliberação obrigatória](/erros/uniplus.selecao.banca.regra_de_deliberacao_obrigatoria)."
+        "No ato individual, qualquer pessoa titular designada pratica o ato sem quórum nem\nvotação (UNI-REQ-0338). Para o julgamento do recurso, o edital escolhe: uma só\npessoa decide, ou a banca vota, e então a configuração traz, ao lado do ato\nindividual, a votação do recurso (UNI-REQ-0275 e UNI-REQ-0384). Essa votação vale\nsó para o julgamento do recurso. As opções aceitas são:",
+        "- **nenhum campo de votação:** a banca pratica o ato individual e, se julgar recurso,\n  uma só pessoa o decide;\n- **quórum, critério e encerramento juntos:** a votação do recurso está completa.",
+        "Declarar só parte deles é recusado, porque o recurso ficaria sem regra para\ndecidir. A recusa traz uma entrada por campo que falta, na lista `errors[]`, no\ncaminho do campo, por exemplo `fases[0].bancasRequeridas[0].regraDeDeliberacao.quorum`\nna banca da fase e `etapas[0].bancas[0].regraDeDeliberacao.quorum` na banca da etapa.\nAs conferências finas de cada campo (quórum no intervalo, desempate, resultado\nsem unanimidade) continuam com recusa própria."
       ],
       "comoResolver": [
         "Declare os três campos da votação do recurso, ou retire todos. Para os campos,\nver [critério](/erros/uniplus.selecao.banca.criterio_obrigatorio),\n[encerramento](/erros/uniplus.selecao.banca.encerramento_obrigatorio) e\n[quórum](/erros/uniplus.selecao.banca.quorum_fora_do_intervalo). Se o edital manda\na banca votar em todas as decisões, mude o modo para `COLEGIADA_COM_VOTACAO`; ver\n[modo de deliberação inválido](/erros/uniplus.selecao.banca.modo_de_deliberacao_invalido)."
@@ -30839,7 +30940,8 @@
         "Publicação do processo seletivo",
         "Retificação do processo seletivo",
         "Fechamento de retificação",
-        "Publicação de documento avulso e de item do edital"
+        "Publicação de documento avulso e de item do edital",
+        "Na publicação de uma chamada"
       ]
     },
     {
@@ -33399,6 +33501,104 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.votacao.em_curso",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A votação que decide este cadastro ainda está aberta. O parecer não foi registrado."
+      ],
+      "comoResolver": [
+        "Registre o parecer depois que os votos forem contados."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da votação de um cadastro",
+        "Consulta da votação de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.faltam_votos",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A votação ainda não tem o número de votos que a banca exige, e não foi encerrada."
+      ],
+      "comoResolver": [
+        "Aguarde os votos que faltam e encerre de novo."
+      ],
+      "ondeAparece": [
+        "Encerramento da votação de um cadastro",
+        "Consulta da votação de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.lugar_ja_votou",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Outra pessoa já registrou o voto deste lugar da banca, por exemplo o integrante que você está substituindo. O seu voto não foi registrado."
+      ],
+      "comoResolver": [
+        "Não é preciso fazer nada: o voto do lugar conta uma só vez."
+      ],
+      "ondeAparece": [
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Consulta da votação de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.numero_encerrado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A votação informada no pedido não é a que está valendo: ela já terminou ou outra foi aberta."
+      ],
+      "comoResolver": [
+        "Atualize a página para ver a situação atual e repita a operação, se ainda couber."
+      ],
+      "ondeAparece": [
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Encerramento da votação de um cadastro",
+        "Registro do parecer da votação de um cadastro",
+        "Consulta da votação de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.sem_lugar",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Você não ocupa, neste momento, um lugar com voto nesta banca. O suplente só vota quando substitui um integrante."
+      ],
+      "comoResolver": [
+        "Se deveria votar, confira com quem conduz a banca a sua designação e a substituição registrada."
+      ],
+      "ondeAparece": [
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Consulta da votação de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.sentido_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O voto não informa se é favorável ou desfavorável à pessoa avaliada, ou informa um valor que não existe."
+      ],
+      "comoResolver": [
+        "Envie o sentido do voto: `FAVORAVEL` ou `DESFAVORAVEL`."
+      ],
+      "ondeAparece": [
+        "Registro do voto em um cadastro da banca que decide por votação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.votacao.voto_repetido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O voto enviado é igual ao que você já registrou: o sentido, as marcações, a observação e os documentos lidos. Nada de novo foi registrado."
+      ],
+      "comoResolver": [
+        "Se não mudou de opinião, não é preciso fazer nada. Para mudar o voto, altere o que for preciso."
+      ],
+      "ondeAparece": [
+        "Registro do voto em um cadastro da banca que decide por votação"
+      ]
+    },
+    {
       "codigo": "uniplus.termo_formulario.codigo_duplicado",
       "requisitos": [
         "UNI-REQ-0086"
@@ -33627,7 +33827,8 @@
         "PUT /api/selecao/processos-seletivos/`{id}`/etapas",
         "PUT /api/selecao/processos-seletivos/`{id}`/cronograma-fases",
         "Outras operações com validação da mesma categoria",
-        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Registro do voto em um cadastro da banca que decide por votação"
       ]
     },
     {
