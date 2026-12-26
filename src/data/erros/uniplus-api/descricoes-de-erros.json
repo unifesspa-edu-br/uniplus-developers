@@ -15918,10 +15918,12 @@
       "codigo": "uniplus.selecao.banca.atua_em_banca_paralela_no_periodo",
       "requisitos": [],
       "oQueAconteceu": [
-        "A pessoa que entraria como substituta é titular, ou já substitui, em outra banca paralela no período informado. Bancas paralelas são as do mesmo tipo e da mesma competência, na mesma fase ou na mesma etapa."
+        "A pessoa que entraria como substituta é titular, ou já substitui, em outra banca que faz a mesma análise, no período informado. Bancas que fazem a mesma análise são do mesmo tipo, estão na mesma fase ou na mesma etapa e atendem os mesmos candidatos.",
+        "Ela pode atuar nas duas quando os períodos de trabalho das bancas não coincidem no período da substituição. Se uma das bancas não tem períodos de trabalho cadastrados, a substituição é recusada."
       ],
       "comoResolver": [
-        "Escolha outra pessoa para substituir, ou outro período em que ela não atue em banca paralela."
+        "Escolha outra pessoa para substituir, ou outro período em que ela não atue na outra banca.",
+        "Se as bancas trabalham em horários diferentes, cadastre os períodos de trabalho das duas e registre a substituição de novo."
       ],
       "ondeAparece": [
         "Ao registrar a substituição na banca"
@@ -16704,7 +16706,7 @@
       ],
       "comoResolver": [
         "Confira os identificadores do processo, da fase, da etapa e da banca.",
-        "Para o modo de distribuição das pessoas, use a banca que a lista de análises da fase indica."
+        "Para o modo de distribuição das pessoas, use a banca que identifica a análise na lista de análises da fase. Só as análises que recebem pessoas convocadas em chamada têm o modo."
       ],
       "ondeAparece": [
         "Ao consultar a composição da banca",
@@ -17050,25 +17052,6 @@
       ]
     },
     {
-      "codigo": "uniplus.selecao.banca.tipo_exige_mais_de_uma_banca",
-      "requisitos": [
-        "UNI-REQ-0470",
-        "UNI-REQ-0476"
-      ],
-      "oQueAconteceu": [
-        "O tipo da banca exige duas ou mais bancas na mesma fase ou etapa para cada competência. Na fase, a competência também depende das categorias de documento atendidas; na fase e na etapa, depende do conjunto de modalidades da convocação.",
-        "A exigência é a registrada na cópia do tipo de cada banca. Outra banca da mesma competência conta mesmo que sua cópia não traga a exigência. Uma lista de modalidades omitida atende todas; uma lista vazia não atende nenhuma.",
-        "O rascunho pode permanecer incompleto. Na publicação ou na retificação, a resposta informa a banca e seu campo em `errors[]`, inclusive quando essa é a única causa com campo."
-      ],
-      "comoResolver": [
-        "Acrescente outra banca do mesmo tipo que atenda as mesmas modalidades e, na fase, as mesmas categorias de documento.",
-        "Consulte o item `cronograma_tipo_de_banca_com_o_minimo_de_bancas` no painel de conformidade."
-      ],
-      "ondeAparece": [
-        "- Publicação inicial do processo seletivo\n- Retificação em ato único"
-      ]
-    },
-    {
       "codigo": "uniplus.selecao.banca.tipo_nao_admite_instancia_superior",
       "requisitos": [
         "UNI-REQ-0454",
@@ -17094,10 +17077,12 @@
         "UNI-REQ-0477"
       ],
       "oQueAconteceu": [
-        "A pessoa já é titular, inclusive na presidência ou na vice-presidência, de outra banca do mesmo tipo e da mesma competência, na mesma fase ou na mesma etapa. A mesma pessoa não pode ser titular de duas bancas paralelas. A pessoa pode ser suplente em várias, e pode ser titular em bancas de tipo ou competência diferentes."
+        "A pessoa já atua, como titular ou como substituta, em outra banca que faz a mesma análise. Bancas que fazem a mesma análise são do mesmo tipo, estão na mesma fase ou na mesma etapa e atendem os mesmos candidatos.",
+        "Ela pode ser titular das duas, inclusive na presidência ou na vice-presidência, quando os períodos de trabalho das bancas não coincidem enquanto ela atua em ambas. Se uma das bancas não tem períodos de trabalho cadastrados, a confirmação é recusada. A pessoa pode ser suplente em várias bancas."
       ],
       "comoResolver": [
-        "Escolha outra pessoa como titular, ou retire a designação da pessoa na outra banca antes de confirmar."
+        "Se as bancas trabalham em horários diferentes, cadastre os períodos de trabalho das duas e confirme de novo.",
+        "Se os horários coincidem, escolha outra pessoa como titular, ou revogue a designação dela na outra banca antes de confirmar."
       ],
       "ondeAparece": [
         "Ao confirmar a composição da banca"
@@ -17281,6 +17266,271 @@
       ],
       "ondeAparece": [
         "Definição de documentos exigidos do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.analise_nao_aceita_outra_banca",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A análise escolhida é a importação das notas do INEP, feita só pela banca que o edital declara. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Use a banca que o edital declara para importar as notas. As outras análises aceitam mais de uma banca."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.analise_sem_entrevista",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O edital não declara entrevista para as bancas da análise escolhida, nem presencial nem por videoconferência, e por isso não há parâmetros de entrevista a informar. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Confira se a análise escolhida é a que tem entrevista."
+      ],
+      "ondeAparece": [
+        "Ao definir os parâmetros das entrevistas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.antecedencia_minima_de_aviso_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A antecedência mínima do aviso da entrevista é menor que zero. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Informe com quantas horas de antecedência, no mínimo, a pessoa é avisada da entrevista, em horas inteiras a partir de zero, ou deixe o campo em branco.",
+        "Para quem integra: envie o número em `antecedenciaMinimaDeAvisoEmHoras`."
+      ],
+      "ondeAparece": [
+        "Ao definir os parâmetros das entrevistas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.banca_com_pendencias",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca recebeu pessoas que ainda não têm o resultado dela, e por isso não pode ser encerrada. Nada mudou.",
+        "A mensagem da resposta diz quantas são."
+      ],
+      "comoResolver": [
+        "Conclua a análise dessas pessoas na banca e tente encerrá-la de novo."
+      ],
+      "ondeAparece": [
+        "Ao encerrar uma banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.banca_encerrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, e ela não devolve cadastros para nova análise. O registro da banca permanece."
+      ],
+      "comoResolver": [
+        "Se a análise precisa de mais uma banca, cadastre outra."
+      ],
+      "ondeAparece": [
+        "Ao mudar o cadastro de uma banca",
+        "Ao encerrar uma banca",
+        "Ao incluir ou retirar um integrante da composição da banca",
+        "Ao confirmar a composição da banca",
+        "Ao revogar uma designação da banca",
+        "Ao registrar uma substituição na banca ou antecipar o fim dela",
+        "Ao devolver um cadastro para nova análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.desatualizado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Outra pessoa mudou o cadastro da banca ou os parâmetros da entrevista depois que você abriu a página. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Recarregue a página, confira os dados e, se ainda quiser mudar, faça a mudança de novo.",
+        "Para quem integra: leia de novo a lista das análises com bancas e envie, em `If-Match`, o valor de `etag` da banca ou de `etagDosParametrosDaEntrevista` da análise."
+      ],
+      "ondeAparece": [
+        "Ao mudar o cadastro de uma banca",
+        "Ao definir os parâmetros das entrevistas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.duracao_da_entrevista_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A duração da entrevista não foi informada ou é menor que um minuto. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Informe quantos minutos dura cada entrevista da análise, em número inteiro a partir de 1.",
+        "Para quem integra: envie o número em `duracaoEmMinutos`."
+      ],
+      "ondeAparece": [
+        "Ao definir os parâmetros das entrevistas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.integrante_com_horario_coincidente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Alguém atua nesta banca e em outra da mesma análise, como titular ou como substituta, inclusive em substituição com data futura. Com os períodos de trabalho informados, as duas bancas trabalhariam no mesmo horário enquanto a pessoa atua em ambas, ou uma delas ficaria sem períodos. Nada foi gravado.",
+        "A recusa não diz quem é a pessoa nem qual é a outra banca."
+      ],
+      "comoResolver": [
+        "Informe períodos que não coincidam com os das outras bancas da análise em que haja pessoa em comum. Um período pode começar no instante em que o da outra banca termina.",
+        "Se os horários precisam coincidir, troque antes a pessoa em uma das bancas."
+      ],
+      "ondeAparece": [
+        "Ao mudar o cadastro de uma banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.lista_de_conferencia_com_condicao",
+      "requisitos": [
+        "UNI-REQ-0652",
+        "UNI-REQ-0668"
+      ],
+      "oQueAconteceu": [
+        "A lista escolhida tem item que só vale para parte das pessoas. A lista que a unidade escolhe para uma análise vale por inteiro para todas as pessoas dela. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Escolha uma lista sem condição nos itens."
+      ],
+      "ondeAparece": [
+        "Ao escolher a lista de conferência de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.lista_de_conferencia_indisponivel",
+      "requisitos": [
+        "UNI-REQ-0652",
+        "UNI-REQ-0668"
+      ],
+      "oQueAconteceu": [
+        "A lista de conferência não foi informada, não existe ou está desativada no cadastro. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Escolha uma lista de conferência ativa.",
+        "Para quem integra: envie em `listaDeConferenciaId` o identificador de uma lista ativa do cadastro."
+      ],
+      "ondeAparece": [
+        "Ao escolher a lista de conferência de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.local_acima_do_limite",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O local de trabalho da banca tem mais de 300 caracteres. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Resuma o local em até 300 caracteres. Ele também pode ficar em branco."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.nome_acima_do_limite",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O nome da banca tem mais de 100 caracteres. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Resuma o nome da banca em até 100 caracteres."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.nome_obrigatorio",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O nome da banca não foi informado. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Informe um nome que diferencie a banca das outras da mesma análise."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.periodo_de_trabalho_fora_do_cronograma",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Um período de trabalho novo ou alterado começa antes ou termina depois do período que o cronograma dá à análise: o da etapa ou, nas datas que ela não declara, o da fase. Nada foi gravado.",
+        "A mensagem da resposta diz os limites."
+      ],
+      "comoResolver": [
+        "Informe o período dentro dos limites da mensagem. Ele pode começar no instante em que o cronograma começa e terminar no instante em que ele termina.",
+        "O período que a banca já tinha e ficou fora depois de uma retificação continua gravado enquanto não for alterado.",
+        "Para quem integra: o campo apontado na resposta traz a posição do período em `periodosDeTrabalho`, a partir de zero, e os limites estão em `inicioDoPeriodo` e `fimDoPeriodo` da lista das análises com bancas."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.periodo_de_trabalho_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Um dos períodos de trabalho da banca não tem início ou término, termina antes de começar ou não diz a chamada como a fase pede. Nada foi gravado.",
+        "A mensagem da resposta diz qual é o problema."
+      ],
+      "comoResolver": [
+        "Informe o início e o término do período, com o término depois do início.",
+        "Em fase organizada em chamadas, informe o número da chamada de cada período. Nas outras fases, deixe o número em branco.",
+        "Para quem integra: o campo apontado na resposta traz a posição do período em `periodosDeTrabalho`, a partir de zero, e `numeroDaChamada` começa em 1."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.periodos_de_trabalho_sobrepostos",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Dois períodos de trabalho da mesma banca coincidem em parte, e a banca não trabalha em dois lugares ao mesmo tempo. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Ajuste o início ou o término de um dos períodos. Um período pode começar no instante em que o anterior termina."
+      ],
+      "ondeAparece": [
+        "Ao cadastrar uma banca ou mudar o cadastro dela"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.revisao_nao_informada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido não informou qual versão dos dados estava em vigor quando a página foi aberta. Nada foi gravado.",
+        "Sem essa informação, uma mudança poderia desfazer a de outra pessoa sem que ninguém percebesse."
+      ],
+      "comoResolver": [
+        "Recarregue a página e tente de novo.",
+        "Para quem integra: leia a lista das análises com bancas e envie, em `If-Match`, o valor de `etag` da banca ou de `etagDosParametrosDaEntrevista` da análise. Se a unidade ainda não gravou nada, o valor é `\"0\"`. O valor `*` não é aceito."
+      ],
+      "ondeAparece": [
+        "Ao mudar o cadastro de uma banca",
+        "Ao definir os parâmetros das entrevistas de uma análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.cadastro_de_bancas.tolerancia_de_atraso_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A tolerância de atraso da pessoa candidata ou a da banca, para a entrevista, é menor que zero. Nada foi gravado.",
+        "A mensagem da resposta diz de quem é a tolerância recusada."
+      ],
+      "comoResolver": [
+        "Informe quantos minutos de atraso se toleram, em número inteiro a partir de zero, ou deixe o campo em branco.",
+        "Para quem integra: envie o número em `toleranciaDeAtrasoDaPessoaCandidataEmMinutos` ou em `toleranciaDeAtrasoDaBancaEmMinutos`; o campo apontado na resposta diz qual foi recusado."
+      ],
+      "ondeAparece": [
+        "Ao definir os parâmetros das entrevistas de uma análise"
       ]
     },
     {
@@ -24460,6 +24710,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.indicacao_de_banca.banca_encerrada",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "A unidade encerrou a banca escolhida, e ela não recebe mais pessoas. Ninguém foi encaminhado."
+      ],
+      "comoResolver": [
+        "Escolha outra banca da mesma análise.",
+        "Se nenhuma outra banca pode receber, cadastre mais uma banca na análise e confirme a composição dela."
+      ],
+      "ondeAparece": [
+        "Ao indicar a banca das pessoas convocadas"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.indicacao_de_banca.banca_nao_pronta",
       "requisitos": [
         "UNI-REQ-0651"
@@ -28060,7 +28326,8 @@
       "codigo": "uniplus.selecao.parecer_da_banca.motivo_invalido",
       "requisitos": [],
       "oQueAconteceu": [
-        "O motivo escolhido não é um dos que o edital dá a esta banca para a decisão informada. O parecer não foi registrado."
+        "O motivo escolhido não é um dos que o edital dá a esta banca para a decisão informada. O parecer não foi registrado.",
+        "Na análise documental, o motivo de falta de envio dos documentos é aplicado pelo sistema, e a banca não o escolhe."
       ],
       "comoResolver": [
         "Escolha um dos motivos que o cadastro apresenta para a decisão."
@@ -32806,6 +33073,74 @@
       ],
       "comoResolver": [
         "Verifique o cadastro que fornece o nome para a publicação e peça a correção pelo fluxo de atendimento antes de gerar o documento."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.avaliacao_pendente",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "Há avaliações desta chamada, nas bancas que decidem o resultado, sem parecer que valha: ainda não avaliadas, devolvidas à banca ou à espera da votação.",
+        "A mensagem diz quantas faltam."
+      ],
+      "comoResolver": [
+        "Conclua os pareceres nas bancas e confira o resultado de novo."
+      ],
+      "ondeAparece": [
+        "Conferência do resultado preliminar de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.encaminhamento_pendente",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "Há convocados que enviaram os documentos e não têm banca neste resultado, ou ainda não foram a todas as bancas que devem avaliá-los.",
+        "A mensagem diz quantos são."
+      ],
+      "comoResolver": [
+        "Na conferência do resultado, veja quantos esperam ir à banca e encaminhe-os.",
+        "Se o sistema não determinou a banca de alguém, confira no edital as modalidades que cada banca atende."
+      ],
+      "ondeAparece": [
+        "Conferência do resultado preliminar de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.envio_em_aberto",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "O prazo para enviar os documentos desta chamada, ou de um formulário dela com prazo maior, ainda não terminou.",
+        "A mensagem traz a data e a hora do fim."
+      ],
+      "comoResolver": [
+        "Espere o fim do prazo de envio e confira o resultado de novo."
+      ],
+      "ondeAparece": [
+        "Conferência do resultado preliminar de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "Não há resultado preliminar para esta chamada, ou você não tem acesso a ele.",
+        "A resposta é a mesma quando o processo, a fase, a chamada ou o resultado não existe e quando falta a permissão de publicar os documentos da fase na unidade que a conduz."
+      ],
+      "comoResolver": [
+        "Abra o resultado pela lista de resultados preliminares do processo.",
+        "Se a fase é da sua unidade e a lista não a mostra, peça à administração de acessos a permissão de publicar os documentos da fase."
+      ],
+      "ondeAparece": [
+        "Lista dos resultados preliminares por chamada do processo",
+        "Conferência do resultado preliminar de uma chamada",
+        "Lista das pessoas do resultado preliminar de uma chamada"
       ]
     },
     {
