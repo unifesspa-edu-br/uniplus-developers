@@ -5517,16 +5517,6 @@
       "titulo": "O item do edital não divulga o resultado da classificação"
     },
     {
-      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_invalidos",
-      "status": 422,
-      "titulo": "Item do edital inválido"
-    },
-    {
-      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_nao_admitidos",
-      "status": 422,
-      "titulo": "Itens do edital não admitidos"
-    },
-    {
       "codigo": "uniplus.selecao.classificacao.nota_da_etapa_ausente",
       "status": 422,
       "titulo": "Há inscrição sem nota em um curso escolhido"
@@ -8112,6 +8102,11 @@
       "titulo": "A fase da banca de importação das notas do ENEM está fora do período publicado"
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.importacao_das_notas_nao_confirmada",
+      "status": 422,
+      "titulo": "Importação das notas não confirmada"
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.inscricoes_em_andamento",
       "status": 422,
       "titulo": "As inscrições do processo ainda não terminaram"
@@ -8415,6 +8410,11 @@
       "codigo": "uniplus.selecao.parecer_da_banca.item_sem_decisao",
       "status": 422,
       "titulo": "Falta decidir um documento"
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.itens_do_edital_nao_admitidos",
+      "status": 422,
+      "titulo": "Itens do edital não admitidos"
     },
     {
       "codigo": "uniplus.selecao.parecer_da_banca.motivo_invalido",
