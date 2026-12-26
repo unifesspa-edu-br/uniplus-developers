@@ -14921,7 +14921,8 @@
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
-        "Devolução de um cadastro para nova análise"
+        "Devolução de um cadastro para nova análise",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -14940,7 +14941,8 @@
         "Assunção de um cadastro da banca por quem avalia",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
-        "Devolução de um cadastro para nova análise"
+        "Devolução de um cadastro para nova análise",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -17647,7 +17649,8 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -17798,7 +17801,8 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -17819,40 +17823,17 @@
       "codigo": "uniplus.selecao.classificacao.item_sem_decisao_de_classificacao",
       "requisitos": [],
       "oQueAconteceu": [
-        "A classificação é calculada para um item do edital que divulga o resultado, preliminar ou definitivo, da fase ou etapa que decide a classificação. O item escolhido não é um deles."
+        "A classificação é calculada para um item do edital que divulga o resultado, preliminar ou definitivo, da fase ou etapa que decide a classificação. O item escolhido não é um deles.",
+        "Na confirmação do fim da importação das notas, a recusa indica que o edital não prevê a publicação do resultado da classificação."
       ],
       "comoResolver": [
-        "Escolha, entre os itens do edital, o resultado da fase ou etapa que decide a classificação."
+        "Escolha, entre os itens do edital, o resultado da fase ou etapa que decide a classificação.",
+        "Se o edital não prevê a publicação do resultado, a configuração precisa ser revista numa retificação."
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_invalidos",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "Um dos itens do edital informados está vazio, tem mais de 20 caracteres ou aparece mais de uma vez. Nenhum parecer do pedido foi registrado."
-      ],
-      "comoResolver": [
-        "Corrija ou retire o item na posição apontada e envie o pedido novamente. Informar itens do edital não é obrigatório."
-      ],
-      "ondeAparece": [
-        "Registro do parecer da banca sobre a classificação das inscrições"
-      ]
-    },
-    {
-      "codigo": "uniplus.selecao.classificacao.itens_descumpridos_nao_admitidos",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "O pedido traz itens do edital descumpridos com um motivo favorável. Os itens só são permitidos no parecer desfavorável. Nenhum parecer do pedido foi registrado."
-      ],
-      "comoResolver": [
-        "Retire os itens do edital do pedido, ou escolha um motivo desfavorável se as pessoas foram eliminadas, e envie novamente."
-      ],
-      "ondeAparece": [
-        "Registro do parecer da banca sobre a classificação das inscrições"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -17907,7 +17888,8 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -25131,7 +25113,9 @@
       ],
       "ondeAparece": [
         "Gravação do rascunho da inscrição",
-        "Envio da inscrição do candidato"
+        "Envio da inscrição do candidato",
+        "Gravação do rascunho do formulário de uma convocação",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -26852,11 +26836,13 @@
         "O INEP devolveu linhas diferentes para a mesma pessoa, na mesma edição do ENEM, e a banca ainda não decidiu qual delas vale. A mensagem traz o curso, a edição e a quantidade de inscrições."
       ],
       "comoResolver": [
-        "Veja quais são as inscrições na consulta de pendências e registre a decisão da banca sobre cada uma. Depois, peça o cálculo de novo."
+        "Quem calcula a classificação vê quais são as inscrições na consulta de pendências; quem confirma o fim da importação das notas vê os conflitos na tela de notas do ENEM.",
+        "Registre a decisão da banca sobre cada conflito e peça de novo o cálculo ou a confirmação."
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -26884,11 +26870,13 @@
         "Há inscrições cuja consulta ao INEP ainda não foi gerada ou não foi respondida por inteiro. Sem a resposta, não se sabe se a pessoa tem nota na edição do ENEM que indicou."
       ],
       "comoResolver": [
-        "Veja quais são as inscrições na consulta de pendências. Gere o arquivo de envio que falta ou importe a parte do retorno que ainda não chegou."
+        "Quem calcula a classificação vê quais são as inscrições na consulta de pendências; quem confirma o fim da importação das notas vê, na tela de notas do ENEM, as edições com a consulta incompleta.",
+        "Gere o arquivo de envio que falta ou importe a parte do retorno que ainda não chegou."
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -27023,6 +27011,24 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.notas_do_enem.importacao_das_notas_nao_confirmada",
+      "requisitos": [
+        "UNI-REQ-0174",
+        "UNI-REQ-0339"
+      ],
+      "oQueAconteceu": [
+        "A classificação de processo que usa a nota do ENEM só é calculada depois que a presidência da banca de importação das notas confirma que a importação terminou.",
+        "A confirmação deixa de valer quando, depois dela, chega um arquivo do INEP, um conflito entre linhas é decidido, um envio ao INEP é gerado ou uma retificação reabre as inscrições."
+      ],
+      "comoResolver": [
+        "Peça à presidência da banca de importação das notas que confirme o fim da importação. Depois, peça o cálculo de novo."
+      ],
+      "ondeAparece": [
+        "Cálculo da classificação",
+        "Consulta da situação do cálculo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.notas_do_enem.inscricoes_em_andamento",
       "requisitos": [],
       "oQueAconteceu": [
@@ -27037,7 +27043,8 @@
         "Geração do arquivo de envio ao INEP",
         "Importação do arquivo de retorno do INEP",
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Confirmação da importação das notas"
       ]
     },
     {
@@ -27985,13 +27992,15 @@
       "codigo": "uniplus.selecao.parecer_da_banca.item_do_edital_repetido",
       "requisitos": [],
       "oQueAconteceu": [
-        "O mesmo item do edital foi citado mais de uma vez na decisão de um documento. O parecer não foi registrado."
+        "O mesmo item do edital foi citado mais de uma vez na mesma lista, sem diferenciar acentos nem letras maiúsculas e minúsculas. O parecer não foi registrado."
       ],
       "comoResolver": [
         "Cite cada item do edital uma só vez."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Registro do parecer da votação de um cadastro",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
@@ -28031,6 +28040,20 @@
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.parecer_da_banca.itens_do_edital_nao_admitidos",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido traz itens do edital descumpridos com resultado favorável. Os itens só são permitidos no resultado desfavorável. Nenhum parecer foi registrado."
+      ],
+      "comoResolver": [
+        "Retire os itens do edital do pedido e envie novamente. No parecer sobre a classificação, o motivo escolhido define o resultado: se as pessoas foram eliminadas, escolha um motivo desfavorável."
+      ],
+      "ondeAparece": [
+        "Registro do parecer da votação de um cadastro",
+        "Registro do parecer da banca sobre a classificação das inscrições"
       ]
     },
     {
