@@ -1661,6 +1661,1420 @@
         "x-uniplus-idempotent": true
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaDeclaradaId}/bancas-cadastradas": {
+      "post": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "CadastrarBancaDaFase",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastrarBancaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastrarBancaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.banca-cadastrada.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/BancaCadastradaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaDeclaradaId}/bancas-cadastradas": {
+      "post": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "CadastrarBancaDaEtapa",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastrarBancaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastrarBancaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.banca-cadastrada.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/BancaCadastradaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/cadastro": {
+      "put": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "AlterarCadastroDaBancaDaFase",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarCadastroDaBancaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarCadastroDaBancaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o do cadastro da banca depois da mudan\u00E7a, a enviar no If-Match da mudan\u00E7a seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.cadastro-da-banca.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/cadastro": {
+      "put": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "AlterarCadastroDaBancaDaEtapa",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarCadastroDaBancaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarCadastroDaBancaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o do cadastro da banca depois da mudan\u00E7a, a enviar no If-Match da mudan\u00E7a seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.cadastro-da-banca.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaDeclaradaId}/parametros-da-entrevista": {
+      "put": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "DefinirParametrosDaEntrevistaDaFase",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DefinirParametrosDaEntrevistaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/DefinirParametrosDaEntrevistaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o dos par\u00E2metros da entrevista depois da mudan\u00E7a, a enviar no If-Match da mudan\u00E7a seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.parametros-da-entrevista.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaDeclaradaId}/parametros-da-entrevista": {
+      "put": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "DefinirParametrosDaEntrevistaDaEtapa",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DefinirParametrosDaEntrevistaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/DefinirParametrosDaEntrevistaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o dos par\u00E2metros da entrevista depois da mudan\u00E7a, a enviar no If-Match da mudan\u00E7a seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.parametros-da-entrevista.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/encerramento": {
+      "post": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "EncerrarBancaDaFase",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/vnd.uniplus.encerramento-da-banca.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/encerramento": {
+      "post": {
+        "tags": [
+          "CadastroDasBancas"
+        ],
+        "operationId": "EncerrarBancaDaEtapa",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/vnd.uniplus.encerramento-da-banca.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/avaliacoes": {
       "get": {
         "tags": [
@@ -7560,6 +8974,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -7582,16 +9006,6 @@
           },
           "400": {
             "description": "Idempotency-Key ausente ou malformada (uniplus.idempotency.key_ausente, uniplus.idempotency.key_malformada), ou corpo JSON inv\u00E1lido."
-          },
-          "409": {
-            "description": "Requisi\u00E7\u00E3o concorrente com a mesma Idempotency-Key ainda em processamento (uniplus.idempotency.processing_conflict). Repetir depois, com a MESMA chave. Conclu\u00EDda a opera\u00E7\u00E3o anterior, a repeti\u00E7\u00E3o recebe em replay o resultado dela quando ele \u00E9 guard\u00E1vel; n\u00E3o sendo (5xx, cancelamento, ou conflito que a pr\u00F3pria resposta declara retent\u00E1vel), a reserva \u00E9 liberada e a repeti\u00E7\u00E3o executa de novo.",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           },
           "401": {
             "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
@@ -7732,6 +9146,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -7754,16 +9178,6 @@
           },
           "400": {
             "description": "Idempotency-Key ausente ou malformada (uniplus.idempotency.key_ausente, uniplus.idempotency.key_malformada), ou corpo JSON inv\u00E1lido."
-          },
-          "409": {
-            "description": "Requisi\u00E7\u00E3o concorrente com a mesma Idempotency-Key ainda em processamento (uniplus.idempotency.processing_conflict). Repetir depois, com a MESMA chave. Conclu\u00EDda a opera\u00E7\u00E3o anterior, a repeti\u00E7\u00E3o recebe em replay o resultado dela quando ele \u00E9 guard\u00E1vel; n\u00E3o sendo (5xx, cancelamento, ou conflito que a pr\u00F3pria resposta declara retent\u00E1vel), a reserva \u00E9 liberada e a repeti\u00E7\u00E3o executa de novo.",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           },
           "401": {
             "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
@@ -7844,6 +9258,16 @@
           },
           "404": {
             "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -7949,6 +9373,16 @@
           },
           "404": {
             "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -15568,6 +17002,379 @@
           },
           "401": {
             "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaDeclaradaId}/lista-de-conferencia": {
+      "put": {
+        "tags": [
+          "ListaDeConferenciaDaAnalise"
+        ],
+        "operationId": "EscolherListaDeConferenciaDaFase",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EscolherListaDeConferenciaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/EscolherListaDeConferenciaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o da escolha depois da mudan\u00E7a, a enviar no If-Match da troca seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.lista-de-conferencia-da-analise.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaDeclaradaId}/lista-de-conferencia": {
+      "put": {
+        "tags": [
+          "ListaDeConferenciaDaAnalise"
+        ],
+        "operationId": "EscolherListaDeConferenciaDaEtapa",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaDeclaradaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EscolherListaDeConferenciaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/EscolherListaDeConferenciaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o da escolha depois da mudan\u00E7a, a enviar no If-Match da troca seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.lista-de-conferencia-da-analise.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -25311,6 +27118,400 @@
         ]
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/resultados-preliminares": {
+      "get": {
+        "tags": [
+          "Resultados preliminares"
+        ],
+        "operationId": "ListarResultadosPreliminares",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.resultados-preliminares-do-processo.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResultadoPreliminarDaChamadaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/chamadas/{chamadaId}/produtos/{produtoId}/resultado-preliminar": {
+      "get": {
+        "tags": [
+          "Resultados preliminares"
+        ],
+        "operationId": "ObterResultadoPreliminarDaChamada",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "chamadaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "produtoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.resultado-preliminar-da-chamada.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConferenciaDoResultadoPreliminarDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/chamadas/{chamadaId}/produtos/{produtoId}/resultado-preliminar/pessoas": {
+      "get": {
+        "tags": [
+          "Resultados preliminares"
+        ],
+        "operationId": "ListarPessoasDoResultadoPreliminar",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "chamadaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "produtoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor opaco AES-GCM emitido pelo servidor no header Link da p\u00E1gina anterior. Ausente na primeira p\u00E1gina. Cliente trata como string opaca \u2014 n\u00E3o decodificar (ADR-0026, ADR-0031).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Tamanho m\u00E1ximo da p\u00E1gina de resultados. Limites configurados em CursorPaginationOptions; valores fora do intervalo retornam 422 com code uniplus.pagination.limit_invalido (ADR-0026).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "description": "Dire\u00E7\u00E3o de navega\u00E7\u00E3o keyset (ADR-0089): \u0027next\u0027 (default) avan\u00E7a, \u0027prev\u0027 retrocede. Normalmente o cliente apenas segue o cursor opaco do rel=\u0022prev\u0022/rel=\u0022next\u0022 do header Link \u2014 que j\u00E1 inclui o direction correto.",
+            "schema": {
+              "enum": [
+                "next",
+                "prev"
+              ],
+              "type": "string",
+              "default": "next"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Link": {
+                "description": "Links de navega\u00E7\u00E3o da pagina\u00E7\u00E3o (RFC 5988/8288). rel=\u0022self\u0022 sempre presente; rel=\u0022prev\u0022/rel=\u0022next\u0022 quando h\u00E1 p\u00E1gina anterior/pr\u00F3xima (ADR-0089). Cada link carrega o cursor opaco no par\u00E2metro \u0060cursor\u0060 e o \u0060direction\u0060 correspondente (ADR-0026).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Page-Size": {
+                "description": "Quantidade de itens retornados na p\u00E1gina atual (sempre menor ou igual ao limit efetivo).",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.pessoas-do-resultado-preliminar.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PessoaDoResultadoPreliminarDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-paginated": true
+      }
+    },
     "/api/selecao/processos-seletivos/{processoId}/fases/{faseId}/bancas/{bancaId}/substituicoes": {
       "post": {
         "tags": [
@@ -27695,6 +29896,25 @@
           }
         }
       },
+      "AguardamEncaminhamentoDto": {
+        "required": [
+          "esperandoBanca",
+          "naoDeterminado"
+        ],
+        "type": "object",
+        "properties": {
+          "esperandoBanca": {
+            "type": "integer",
+            "description": "Pessoas que ainda v\u00E3o a alguma banca prevista no edital: o sistema as encaminha quando a banca estiver pronta, ou algu\u00E9m indica a banca.",
+            "format": "int32"
+          },
+          "naoDeterminado": {
+            "type": "integer",
+            "description": "Pessoas para as quais n\u00E3o se sabe a que banca enviar, porque os dados da inscri\u00E7\u00E3o n\u00E3o bastam ou porque o edital n\u00E3o tem banca para a modalidade delas. Esperar n\u00E3o resolve: a unidade precisa corrigir a causa.",
+            "format": "int32"
+          }
+        }
+      },
       "AjusteDoQuadroFixadoDto": {
         "required": [
           "vagasRetiradas",
@@ -27724,6 +29944,37 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "AlterarCadastroDaBancaRequest": {
+        "required": [
+          "nome",
+          "local",
+          "periodosDeTrabalho"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "local": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "periodosDeTrabalho": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PeriodoDeTrabalhoRequest"
             }
           }
         }
@@ -27941,7 +30192,30 @@
           "tipo",
           "modalidades",
           "bancas",
-          "formaDeEncaminhamento"
+          "formaDeEncaminhamento",
+          "unidade",
+          "modalidadesAtendidas",
+          "atendeTodasAsModalidades",
+          "faseOrganizadaEmChamadas",
+          "categorias",
+          "regraDeRecursoDaFase",
+          "regrasDeRecursoDaEtapa",
+          "nomeDaFase",
+          "nomeDaEtapa",
+          "inicioDoPeriodo",
+          "fimDoPeriodo",
+          "julgaRecurso",
+          "aceitaOutraBanca",
+          "faltaSegundaBanca",
+          "temEntrevista",
+          "duracaoDaEntrevistaEmMinutos",
+          "toleranciaDeAtrasoDaPessoaCandidataEmMinutos",
+          "toleranciaDeAtrasoDaBancaEmMinutos",
+          "antecedenciaMinimaDeAvisoEmHoras",
+          "etagDosParametrosDaEntrevista",
+          "listaDeConferencia",
+          "etagDaListaDeConferencia",
+          "avisoDaListaDeConferencia"
         ],
         "type": "object",
         "properties": {
@@ -27978,7 +30252,160 @@
             }
           },
           "formaDeEncaminhamento": {
-            "$ref": "#/components/schemas/FormaDeEncaminhamentoDaAnaliseDto"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FormaDeEncaminhamentoDaAnaliseDto"
+              }
+            ]
+          },
+          "unidade": {
+            "$ref": "#/components/schemas/UnidadeQueCuidaDasBancasDto"
+          },
+          "modalidadesAtendidas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModalidadeNaAnaliseDto"
+            }
+          },
+          "atendeTodasAsModalidades": {
+            "type": "boolean"
+          },
+          "faseOrganizadaEmChamadas": {
+            "type": "boolean"
+          },
+          "categorias": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "regraDeRecursoDaFase": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ParametrosRegraPrazoRecursoDto"
+              }
+            ]
+          },
+          "regrasDeRecursoDaEtapa": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegraDeRecursoDaEtapaDto"
+            }
+          },
+          "nomeDaFase": {
+            "type": "string"
+          },
+          "nomeDaEtapa": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "inicioDoPeriodo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "fimDoPeriodo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "julgaRecurso": {
+            "type": "boolean"
+          },
+          "aceitaOutraBanca": {
+            "type": "boolean"
+          },
+          "faltaSegundaBanca": {
+            "type": "boolean"
+          },
+          "temEntrevista": {
+            "type": "boolean"
+          },
+          "duracaoDaEntrevistaEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "toleranciaDeAtrasoDaPessoaCandidataEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "toleranciaDeAtrasoDaBancaEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "antecedenciaMinimaDeAvisoEmHoras": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "etagDosParametrosDaEntrevista": {
+            "type": "string"
+          },
+          "listaDeConferencia": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ListaDeConferenciaDaAnaliseDto"
+              }
+            ]
+          },
+          "etagDaListaDeConferencia": {
+            "type": "string"
+          },
+          "avisoDaListaDeConferencia": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AnaliseDaPessoaDto": {
+        "required": [
+          "assunto",
+          "situacao",
+          "motivos"
+        ],
+        "type": "object",
+        "properties": {
+          "assunto": {
+            "description": "O tipo da banca que faz a an\u00E1lise.",
+            "$ref": "#/components/schemas/TipoDeBanca"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDaAnaliseDaPessoa"
+          },
+          "motivos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MotivoDaAnaliseDto"
+            },
+            "description": "Os motivos dos documentos n\u00E3o aceitos ou, sem nenhum, o do parecer. Vazia na an\u00E1lise pendente."
           }
         }
       },
@@ -29326,12 +31753,35 @@
           }
         }
       },
+      "BancaCadastradaDto": {
+        "required": [
+          "bancaId"
+        ],
+        "type": "object",
+        "properties": {
+          "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "BancaDaAnaliseDto": {
         "required": [
           "bancaId",
           "numero",
           "prontaParaReceber",
-          "integrantes"
+          "integrantes",
+          "regraDeDeliberacao",
+          "consequenciaDaAusencia",
+          "encerraRecursoNaPrimeiraInstancia",
+          "impedeQuemAvaliouDeJulgarORecurso",
+          "nome",
+          "local",
+          "localDoEdital",
+          "periodosDeTrabalho",
+          "situacao",
+          "bancaDeOrigemId",
+          "etag"
         ],
         "type": "object",
         "properties": {
@@ -29351,6 +31801,72 @@
             "items": {
               "$ref": "#/components/schemas/IntegranteDaBancaDto"
             }
+          },
+          "regraDeDeliberacao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RegraDeDeliberacaoDto"
+              }
+            ]
+          },
+          "consequenciaDaAusencia": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsequenciaDoDescumprimento"
+              }
+            ]
+          },
+          "encerraRecursoNaPrimeiraInstancia": {
+            "type": "boolean"
+          },
+          "impedeQuemAvaliouDeJulgarORecurso": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "local": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "localDoEdital": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "periodosDeTrabalho": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PeriodoDeTrabalhoDaBancaDto"
+            }
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDoFuncionamentoDaBanca"
+          },
+          "bancaDeOrigemId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "etag": {
+            "type": "string"
           }
         }
       },
@@ -29659,6 +32175,39 @@
           },
           "modoDeDeliberacao": {
             "$ref": "#/components/schemas/ModoDeDeliberacaoCodigo"
+          }
+        }
+      },
+      "BancaDoResultadoPreliminarDto": {
+        "required": [
+          "bancaId",
+          "nome",
+          "total",
+          "concluidas",
+          "faltam"
+        ],
+        "type": "object",
+        "properties": {
+          "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Avalia\u00E7\u00F5es que a banca recebeu desta chamada.",
+            "format": "int32"
+          },
+          "concluidas": {
+            "type": "integer",
+            "description": "Avalia\u00E7\u00F5es com parecer que vale. A devolvida para nova an\u00E1lise n\u00E3o conta.",
+            "format": "int32"
+          },
+          "faltam": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -30076,6 +32625,45 @@
         ],
         "type": "string",
         "description": "Os blocos que o sistema monta no formul\u00E1rio a partir da configura\u00E7\u00E3o do processo seletivo.\n\n- \u0060COMPROVACAO_DOCUMENTAL\u0060: Comprova\u00E7\u00E3o documental \u2014 Os documentos que o candidato envia, conforme a exig\u00EAncia de cada situa\u00E7\u00E3o dele.\n- \u0060MODALIDADES_CALCULADAS\u0060: Modalidades calculadas \u2014 As modalidades de concorr\u00EAncia em que o candidato se enquadra, calculadas pelas respostas dele.\n- \u0060REVISAO_E_ACEITE\u0060: Revis\u00E3o e aceite \u2014 A confer\u00EAncia das respostas e o aceite dos termos, sempre a \u00FAltima p\u00E1gina do formul\u00E1rio."
+      },
+      "CadastrarBancaRequest": {
+        "required": [
+          "nome",
+          "local",
+          "periodosDeTrabalho",
+          "copiarComposicaoDe"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "local": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "periodosDeTrabalho": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PeriodoDeTrabalhoRequest"
+            }
+          },
+          "copiarComposicaoDe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
       },
       "CadastroAbertoDto": {
         "required": [
@@ -31882,6 +34470,104 @@
           "vagasCortadasPorEscassez": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ConferenciaDoResultadoPreliminarDto": {
+        "required": [
+          "chamadaId",
+          "chamadaNumero",
+          "faseNome",
+          "ciclo",
+          "fimDoEnvio",
+          "produto",
+          "politicaDeDivulgacao",
+          "bancas",
+          "totalDePessoas",
+          "contaPodeVerPessoas",
+          "impedimentos"
+        ],
+        "type": "object",
+        "properties": {
+          "chamadaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "chamadaNumero": {
+            "type": "integer",
+            "description": "N\u00FAmero da chamada na fase.",
+            "format": "int32"
+          },
+          "faseNome": {
+            "type": "string"
+          },
+          "ciclo": {
+            "type": "integer",
+            "description": "Ciclo do resultado: 1 at\u00E9 uma retifica\u00E7\u00E3o exigir novo resultado, depois o ciclo seguinte.",
+            "format": "int32"
+          },
+          "fimDoEnvio": {
+            "type": "string",
+            "description": "\u00DAltimo instante em que algu\u00E9m envia algo: o fim da chamada ou o de um formul\u00E1rio dela que termine depois.",
+            "format": "date-time"
+          },
+          "produto": {
+            "$ref": "#/components/schemas/ProdutoDoResultadoPreliminarDto"
+          },
+          "politicaDeDivulgacao": {
+            "$ref": "#/components/schemas/PoliticaDeDivulgacaoDoResultadoDto"
+          },
+          "bancas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BancaDoResultadoPreliminarDto"
+            }
+          },
+          "totalDePessoas": {
+            "type": "integer",
+            "description": "Quantas pessoas a chamada convocou. N\u00E3o \u00E9 a soma das bancas: uma pessoa pode passar por mais de uma.",
+            "format": "int32"
+          },
+          "contaPodeVerPessoas": {
+            "type": "boolean",
+            "description": "Se a conta pode ver as an\u00E1lises de cada pessoa na unidade que conduz a fase."
+          },
+          "semEnvio": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Quantas pessoas n\u00E3o enviaram todos os formul\u00E1rios obrigat\u00F3rios da chamada. Quem os enviou em outra convoca\u00E7\u00E3o n\u00E3o conta. S\u00F3 vem depois do fim do envio.",
+            "format": "int32"
+          },
+          "aguardamEncaminhamento": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Quantas pessoas enviaram todos os formul\u00E1rios obrigat\u00F3rios e ainda n\u00E3o foram a todas as bancas que devem avali\u00E1-las. S\u00F3 vem depois do fim do envio.",
+                "$ref": "#/components/schemas/AguardamEncaminhamentoDto"
+              }
+            ]
+          },
+          "prazoPrevisto": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "O prazo de recurso que a publica\u00E7\u00E3o abriria se fosse feita agora; nulo quando n\u00E3o cabe recurso ou quando o calend\u00E1rio da vers\u00E3o n\u00E3o cobre o prazo.",
+                "$ref": "#/components/schemas/PrazoPrevistoDoRecursoDto"
+              }
+            ]
+          },
+          "impedimentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImpedimentoDoResultadoDto"
+            },
+            "description": "O que impede publicar o resultado agora, na ordem em que se resolve; vazia quando nada impede."
           }
         }
       },
@@ -34407,6 +37093,45 @@
               "integer"
             ],
             "description": "Opcional; quantidade m\u00E1xima de op\u00E7\u00F5es que o candidato escolhe. Omitida, fica sem configura\u00E7\u00E3o.",
+            "format": "int32"
+          }
+        }
+      },
+      "DefinirParametrosDaEntrevistaRequest": {
+        "required": [
+          "duracaoEmMinutos",
+          "toleranciaDeAtrasoDaPessoaCandidataEmMinutos",
+          "toleranciaDeAtrasoDaBancaEmMinutos",
+          "antecedenciaMinimaDeAvisoEmHoras"
+        ],
+        "type": "object",
+        "properties": {
+          "duracaoEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "toleranciaDeAtrasoDaPessoaCandidataEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "toleranciaDeAtrasoDaBancaEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "antecedenciaMinimaDeAvisoEmHoras": {
+            "type": [
+              "null",
+              "integer"
+            ],
             "format": "int32"
           }
         }
@@ -40811,6 +43536,21 @@
           }
         }
       },
+      "EscolherListaDeConferenciaRequest": {
+        "required": [
+          "listaDeConferenciaId"
+        ],
+        "type": "object",
+        "properties": {
+          "listaDeConferenciaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
       "EstadoDaDesignacaoNaBanca": {
         "required": [
           "codigo",
@@ -43412,6 +46152,22 @@
           }
         }
       },
+      "ImpedimentoDoResultadoDto": {
+        "required": [
+          "codigo",
+          "mensagem"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "description": "C\u00F3digo da recusa, o mesmo que a publica\u00E7\u00E3o devolveria."
+          },
+          "mensagem": {
+            "type": "string"
+          }
+        }
+      },
       "ImpedimentoDto": {
         "required": [
           "quando",
@@ -44362,6 +47118,21 @@
           }
         }
       },
+      "ItemDaListaDaAnaliseDto": {
+        "required": [
+          "chave",
+          "texto"
+        ],
+        "type": "object",
+        "properties": {
+          "chave": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          }
+        }
+      },
       "ItemDeAvaliacaoDto": {
         "required": [
           "id",
@@ -45163,6 +47934,61 @@
           }
         }
       },
+      "ListaDeConferenciaDaAnaliseDto": {
+        "required": [
+          "origem",
+          "itens",
+          "listaId",
+          "codigo",
+          "nome",
+          "escolhidaEm",
+          "escolhidaPorNome"
+        ],
+        "type": "object",
+        "properties": {
+          "origem": {
+            "$ref": "#/components/schemas/OrigemDaListaDeConferencia"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemDaListaDaAnaliseDto"
+            }
+          },
+          "listaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "codigo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "escolhidaEm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "escolhidaPorNome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "LocalidadeCertameDto": {
         "required": [
           "codigoIbge",
@@ -45417,11 +48243,15 @@
       "MarcacaoDoParecerDto": {
         "required": [
           "chave",
+          "texto",
           "resposta"
         ],
         "type": "object",
         "properties": {
           "chave": {
+            "type": "string"
+          },
+          "texto": {
             "type": "string"
           },
           "resposta": {
@@ -45987,6 +48817,29 @@
           },
           "formularioCodigo": {
             "type": "string"
+          }
+        }
+      },
+      "MotivoDaAnaliseDto": {
+        "required": [
+          "codigo",
+          "descricao",
+          "itensDoEdital"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "itensDoEdital": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Os itens do edital que os documentos descumprem; pode vir vazia."
           }
         }
       },
@@ -47463,6 +50316,29 @@
         "type": "string",
         "description": "- \u0060INSCRICAO_PROPRIA\u0060: Inscri\u00E7\u00E3o pr\u00F3pria \u2014 O processo coleta a pr\u00F3pria inscri\u00E7\u00E3o: exige ao menos uma fase de coleta de inscri\u00E7\u00E3o.\n- \u0060IMPORTACAO_EXTERNA\u0060: Importa\u00E7\u00E3o externa \u2014 Os candidatos v\u00EAm de importa\u00E7\u00E3o externa, como a do SiSU: nenhuma fase de coleta \u00E9 exigida."
       },
+      "OrigemDaListaDeConferencia": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/OrigemDaListaDeConferenciaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "OrigemDaListaDeConferenciaCodigo": {
+        "enum": [
+          "ESCOLHIDA_PELA_UNIDADE",
+          "DECLARADA_NO_EDITAL"
+        ],
+        "type": "string",
+        "description": "- \u0060ESCOLHIDA_PELA_UNIDADE\u0060: Escolhida pela unidade \u2014 A unidade escolheu a lista no cadastro; os itens s\u00E3o a c\u00F3pia feita na escolha.\n- \u0060DECLARADA_NO_EDITAL\u0060: Declarada no edital \u2014 A unidade n\u00E3o escolheu lista, e valem os itens que o edital declara para a banca."
+      },
       "OrigemDataFase": {
         "required": [
           "codigo",
@@ -48336,6 +51212,30 @@
           }
         }
       },
+      "ParticipacaoNoResultadoPreliminar": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/ParticipacaoNoResultadoPreliminarCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "ParticipacaoNoResultadoPreliminarCodigo": {
+        "enum": [
+          "AVALIADA",
+          "PENDENTE",
+          "SEM_ENVIO"
+        ],
+        "type": "string",
+        "description": "- \u0060AVALIADA\u0060: Avaliada \u2014 Todas as an\u00E1lises por que a pessoa passa foram conclu\u00EDdas.\n- \u0060PENDENTE\u0060: Pendente \u2014 Falta concluir alguma an\u00E1lise, a pessoa ainda n\u00E3o foi \u00E0 banca dela, ou nenhuma banca deste resultado a avalia.\n- \u0060SEM_ENVIO\u0060: Sem envio \u2014 O prazo terminou, e a pessoa n\u00E3o enviou todos os formul\u00E1rios obrigat\u00F3rios da chamada."
+      },
       "PedidoDeBuscaNosCadastros": {
         "required": [
           "termo"
@@ -48659,6 +51559,62 @@
           }
         }
       },
+      "PeriodoDeTrabalhoDaBancaDto": {
+        "required": [
+          "numeroDaChamada",
+          "iniciaEm",
+          "terminaEm"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaChamada": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "iniciaEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "terminaEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PeriodoDeTrabalhoRequest": {
+        "required": [
+          "numeroDaChamada",
+          "iniciaEm",
+          "terminaEm"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaChamada": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "iniciaEm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "terminaEm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "PeriodoInscricaoCertameDto": {
         "required": [
           "numero",
@@ -48841,6 +51797,64 @@
               "string"
             ],
             "description": "CPF (apenas d\u00EDgitos, sem formata\u00E7\u00E3o). PII \u2014 sempre mascarar em logs (\u0027***.999.999-**\u0027, ADR-0011)."
+          }
+        }
+      },
+      "PessoaDoResultadoPreliminarDto": {
+        "type": "object",
+        "properties": {
+          "numeroInscricao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "participacao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ParticipacaoNoResultadoPreliminar"
+              }
+            ]
+          },
+          "analises": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AnaliseDaPessoaDto"
+            },
+            "description": "Uma por an\u00E1lise por que a pessoa passa; vazia para quem n\u00E3o concluiu o envio."
+          }
+        }
+      },
+      "PoliticaDeDivulgacaoDoResultadoDto": {
+        "required": [
+          "numeroDaVersao",
+          "camposPublicos",
+          "justificativa"
+        ],
+        "type": "object",
+        "properties": {
+          "numeroDaVersao": {
+            "type": "integer",
+            "description": "N\u00FAmero da vers\u00E3o do edital que a chamada segue.",
+            "format": "int32"
+          },
+          "camposPublicos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "justificativa": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -49054,6 +52068,25 @@
             "format": "date-time"
           },
           "encerraEm": {
+            "type": "string",
+            "description": "Primeiro instante em que o recurso n\u00E3o \u00E9 mais aceito.",
+            "format": "date-time"
+          }
+        }
+      },
+      "PrazoPrevistoDoRecursoDto": {
+        "required": [
+          "inicio",
+          "fim"
+        ],
+        "type": "object",
+        "properties": {
+          "inicio": {
+            "type": "string",
+            "description": "Primeiro instante em que o recurso \u00E9 aceito: o da publica\u00E7\u00E3o.",
+            "format": "date-time"
+          },
+          "fim": {
             "type": "string",
             "description": "Primeiro instante em que o recurso n\u00E3o \u00E9 mais aceito.",
             "format": "date-time"
@@ -50054,6 +53087,22 @@
               "type": "string"
             },
             "description": "Chaves locais das bancas que publicam, na ordem em que a lista \u00E9 mostrada; cada banca s\u00F3 uma vez. Omitir a lista e enviar lista vazia valem o mesmo; na substitui\u00E7\u00E3o integral, omitir retira a lista j\u00E1 declarada."
+          }
+        }
+      },
+      "ProdutoDoResultadoPreliminarDto": {
+        "required": [
+          "produtoId",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "produtoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
           }
         }
       },
@@ -51891,6 +54940,21 @@
           }
         }
       },
+      "RegraDeRecursoDaEtapaDto": {
+        "required": [
+          "atoCodigo",
+          "parametros"
+        ],
+        "type": "object",
+        "properties": {
+          "atoCodigo": {
+            "type": "string"
+          },
+          "parametros": {
+            "$ref": "#/components/schemas/ParametrosRegraPrazoRecursoDto"
+          }
+        }
+      },
       "RegraDerivacaoDto": {
         "required": [
           "ordem",
@@ -52666,6 +55730,48 @@
         "type": "string",
         "description": "- \u0060DEFERIDA\u0060: Deferida\n- \u0060INDEFERIDA\u0060: Indeferida"
       },
+      "ResultadoPreliminarDaChamadaDto": {
+        "required": [
+          "faseId",
+          "faseNome",
+          "chamadaId",
+          "chamadaNumero",
+          "ciclo",
+          "produto",
+          "situacao"
+        ],
+        "type": "object",
+        "properties": {
+          "faseId": {
+            "type": "string",
+            "description": "Identificador da fase na vers\u00E3o vigente do edital, o mesmo das rotas da fase.",
+            "format": "uuid"
+          },
+          "faseNome": {
+            "type": "string"
+          },
+          "chamadaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "chamadaNumero": {
+            "type": "integer",
+            "description": "N\u00FAmero da chamada na fase.",
+            "format": "int32"
+          },
+          "ciclo": {
+            "type": "integer",
+            "description": "Ciclo do resultado: 1 at\u00E9 uma retifica\u00E7\u00E3o exigir novo resultado, depois o ciclo seguinte.",
+            "format": "int32"
+          },
+          "produto": {
+            "$ref": "#/components/schemas/ProdutoDoResultadoPreliminarDto"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDoResultadoPreliminar"
+          }
+        }
+      },
       "ResultadoSemUnanimidade": {
         "required": [
           "codigo",
@@ -53116,6 +56222,30 @@
           }
         }
       },
+      "SituacaoDaAnaliseDaPessoa": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDaAnaliseDaPessoaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDaAnaliseDaPessoaCodigo": {
+        "enum": [
+          "DEFERIDA",
+          "INDEFERIDA",
+          "PENDENTE"
+        ],
+        "type": "string",
+        "description": "- \u0060DEFERIDA\u0060: Deferida \u2014 O parecer que vale defere.\n- \u0060INDEFERIDA\u0060: Indeferida \u2014 O parecer que vale indefere.\n- \u0060PENDENTE\u0060: Pendente \u2014 Ainda n\u00E3o h\u00E1 parecer que vale."
+      },
       "SituacaoDaClassificacaoDoItem": {
         "required": [
           "codigo",
@@ -53553,6 +56683,29 @@
         "type": "string",
         "description": "- \u0060NAO_EXIGIDO\u0060: N\u00E3o exigido \u2014 A exig\u00EAncia n\u00E3o se aplica.\n- \u0060PENDENTE\u0060: Pendente \u2014 A exig\u00EAncia ainda n\u00E3o foi atendida.\n- \u0060PODE_SER_EXIGIDO\u0060: Pode ser exigido \u2014 Uma resposta pendente decide a exig\u00EAncia.\n- \u0060DEPENDE_DE_FASE_POSTERIOR\u0060: Depende de fase posterior \u2014 A exig\u00EAncia depende de uma fase posterior.\n- \u0060SATISFEITA\u0060: Satisfeita \u2014 A exig\u00EAncia foi atendida."
       },
+      "SituacaoDoFuncionamentoDaBanca": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDoFuncionamentoDaBancaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDoFuncionamentoDaBancaCodigo": {
+        "enum": [
+          "EM_FUNCIONAMENTO",
+          "ENCERRADA"
+        ],
+        "type": "string",
+        "description": "- \u0060EM_FUNCIONAMENTO\u0060: Em funcionamento \u2014 A unidade n\u00E3o encerrou a banca.\n- \u0060ENCERRADA\u0060: Encerrada \u2014 A unidade encerrou a banca, que n\u00E3o recebe mais ningu\u00E9m."
+      },
       "SituacaoDoParecerNaApuracao": {
         "required": [
           "codigo",
@@ -53693,6 +56846,30 @@
         ],
         "type": "string",
         "description": "- \u0060ABERTO\u0060: Aberta \u2014 A publica\u00E7\u00E3o prevista ainda n\u00E3o foi realizada no ciclo vigente.\n- \u0060PUBLICADO\u0060: Publicada \u2014 A publica\u00E7\u00E3o prevista foi realizada no ciclo vigente."
+      },
+      "SituacaoDoResultadoPreliminar": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDoResultadoPreliminarCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDoResultadoPreliminarCodigo": {
+        "enum": [
+          "EM_ENVIO",
+          "EM_AVALIACAO",
+          "PUBLICADO"
+        ],
+        "type": "string",
+        "description": "- \u0060EM_ENVIO\u0060: Em envio \u2014 O per\u00EDodo de envio da chamada, ou o de um formul\u00E1rio dela, ainda n\u00E3o terminou.\n- \u0060EM_AVALIACAO\u0060: Em avalia\u00E7\u00E3o \u2014 O per\u00EDodo de envio terminou, e o resultado do ciclo ainda n\u00E3o foi publicado.\n- \u0060PUBLICADO\u0060: Publicado \u2014 O resultado preliminar da chamada foi publicado no ciclo vigente."
       },
       "SituacaoDosPareceresDto": {
         "required": [
@@ -55662,6 +58839,9 @@
       "name": "AvaliacoesDaBanca"
     },
     {
+      "name": "CadastroDasBancas"
+    },
+    {
       "name": "CadastrosDaBanca"
     },
     {
@@ -55743,6 +58923,9 @@
       "name": "InscricoesDoProcesso"
     },
     {
+      "name": "ListaDeConferenciaDaAnalise"
+    },
+    {
       "name": "MotivosDeDecisao"
     },
     {
@@ -55765,6 +58948,9 @@
     },
     {
       "name": "RegrasCatalogo"
+    },
+    {
+      "name": "Resultados preliminares"
     },
     {
       "name": "SubstituicoesDaBanca"
