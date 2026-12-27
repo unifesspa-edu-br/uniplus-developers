@@ -15029,7 +15029,8 @@
         "Gravação da lista de anexos do edital",
         "Publicação do processo seletivo",
         "Retificação do processo seletivo",
-        "Na publicação de uma chamada"
+        "Na publicação de uma chamada",
+        "Publicação de item do edital"
       ]
     },
     {
@@ -15514,15 +15515,18 @@
       ],
       "oQueAconteceu": [
         "O pedido traz mais de 22 anexos, sem contar o documento principal.",
-        "A recusa aponta o campo `anexos`. Com anexos demais, os documentos do pedido não são lidos,\ne as causas que dependem dessa leitura não aparecem na resposta.",
+        "Na publicação de item do edital com `documentoDoResultadoId`, as planilhas do documento contam entre os anexos.",
+        "A recusa aponta o campo `anexos`. Quando os anexos enviados no pedido passam de 22, os documentos do pedido não são lidos,\ne as causas que dependem dessa leitura não aparecem na resposta.",
         "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.anexos`."
       ],
       "comoResolver": [
-        "Reduza a lista para até 22 anexos. Se há mais documentos a publicar, reúna-os em um só\narquivo ou publique-os em outro ato."
+        "Reduza a lista para até 22 anexos. Se há mais documentos a publicar, reúna-os em um só\narquivo ou publique-os em outro ato.",
+        "Na publicação de item do edital com `documentoDoResultadoId`, as planilhas do documento contam nos 22: envie menos anexos."
       ],
       "ondeAparece": [
         "Publicação de documento avulso do processo",
-        "Na publicação de uma chamada"
+        "Na publicação de uma chamada",
+        "Publicação de item do edital"
       ]
     },
     {
@@ -15839,6 +15843,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.avaliacao.reservada",
+      "requisitos": [
+        "UNI-REQ-0644"
+      ],
+      "oQueAconteceu": [
+        "O cadastro está reservado a quem concluiu a pré-análise dele e continua integrando a banca de análise. Outra pessoa não o assume."
+      ],
+      "comoResolver": [
+        "Escolha outro cadastro, ou peça a quem conduz a banca que atribua este a você, com justificativa."
+      ],
+      "ondeAparece": [
+        "Assunção de um cadastro da banca de análise por quem avalia"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.avaliacao.resultado_publicado",
       "requisitos": [],
       "oQueAconteceu": [
@@ -15859,16 +15878,17 @@
       "codigo": "uniplus.selecao.avaliacao.sem_envio",
       "requisitos": [],
       "oQueAconteceu": [
-        "A pessoa convocada não enviou os documentos, e não há o que analisar neste cadastro. O parecer não foi registrado."
+        "A pessoa convocada não enviou os documentos que a banca confere, e não há o que analisar neste cadastro."
       ],
       "comoResolver": [
-        "Não há parecer a registrar. Escolha outro cadastro."
+        "Escolha outro cadastro. Na pré-análise, este poderá ser assumido depois que a pessoa enviar os documentos, enquanto o prazo do formulário estiver aberto."
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro",
         "Registro do voto em um cadastro da banca que decide por votação",
         "Encerramento da votação de um cadastro",
-        "Registro do parecer da votação de um cadastro"
+        "Registro do parecer da votação de um cadastro",
+        "Assunção de um cadastro da banca por quem avalia"
       ]
     },
     {
@@ -18523,6 +18543,21 @@
       ],
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.conferencia_da_banca.somente_na_pre_analise",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "A banca de análise tentou registrar pedido de reenvio ou parecer preliminar, que só a pré-análise registra."
+      ],
+      "comoResolver": [
+        "Na banca de análise, envie só as marcações da conferência."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência"
       ]
     },
     {
@@ -22132,6 +22167,20 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.documento_do_resultado.assinante_definido_na_geracao",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido de publicação informa o documento do resultado e também quem assina o ato. Os nomes de quem assina são os gravados no documento.",
+        "A recusa aponta o campo `assinante`."
+      ],
+      "comoResolver": [
+        "Envie o pedido sem `assinante`."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.documento_do_resultado.documento_com_anexos_demais",
       "requisitos": [],
       "oQueAconteceu": [
@@ -22155,7 +22204,8 @@
         "Peça o documento do resultado de novo e use o documento devolvido."
       ],
       "ondeAparece": [
-        "Consulta do que impede publicar o resultado"
+        "Consulta do que impede publicar o resultado",
+        "Publicação de item do edital"
       ]
     },
     {
@@ -22169,7 +22219,22 @@
       ],
       "ondeAparece": [
         "Abertura de um arquivo do documento do resultado",
-        "Consulta do que impede publicar o resultado"
+        "Consulta do que impede publicar o resultado",
+        "Publicação de item do edital"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.lista_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O pedido de publicação informa o documento do resultado, mas esta publicação não o recebe: ela corrige um ato já publicado, ou o sistema não calcula o resultado deste item.",
+        "A recusa aponta o campo `documentoDoResultadoId`."
+      ],
+      "comoResolver": [
+        "Envie o pedido sem `documentoDoResultadoId` e informe `assinante`."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
       ]
     },
     {
@@ -29082,6 +29147,81 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.pedido_de_reenvio.item_desconhecido",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "O pedido de reenvio aponta um documento ou um dado que não faz parte deste cadastro."
+      ],
+      "comoResolver": [
+        "Recarregue o cadastro e peça o reenvio só dos itens que ele mostra."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pedido_de_reenvio.item_repetido",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "O mesmo documento ou dado veio em mais de um pedido de reenvio."
+      ],
+      "comoResolver": [
+        "Deixe um só pedido para cada item, com o motivo e o texto que o explicam."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pedido_de_reenvio.ja_registrado",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "O reenvio deste item já foi pedido numa conclusão anterior, e a pessoa ainda não o corrigiu."
+      ],
+      "comoResolver": [
+        "Retire o pedido deste item. O anterior continua valendo até o novo envio da pessoa."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pedido_de_reenvio.quantidade_acima_do_limite",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "A conclusão traz mais pedidos de reenvio do que o sistema aceita de uma vez."
+      ],
+      "comoResolver": [
+        "Reduza a quantidade de pedidos ao limite informado na recusa."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pedido_de_reenvio.texto_invalido",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "A explicação do pedido tem mais de 500 caracteres ou caracteres de controle."
+      ],
+      "comoResolver": [
+        "Escreva a explicação em texto simples, com até 500 caracteres."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.prazo_de_emissao.detalhes_sem_prazo",
       "requisitos": [],
       "oQueAconteceu": [
@@ -29145,6 +29285,97 @@
       ],
       "ondeAparece": [
         "Definição dos documentos exigidos do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.ja_concluida",
+      "requisitos": [
+        "UNI-REQ-0645"
+      ],
+      "oQueAconteceu": [
+        "A pré-análise deste cadastro já foi concluída, e os pedidos já chegaram à pessoa."
+      ],
+      "comoResolver": [
+        "Para rever um novo envio, reabra a pré-análise."
+      ],
+      "ondeAparece": [
+        "Conclusão da pré-análise e gravação do rascunho da conferência"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.motivo_nao_informado",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "O pedido de reenvio ou o parecer preliminar veio sem motivo."
+      ],
+      "comoResolver": [
+        "Escolha o motivo na lista que o cadastro oferece."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.motivo_nao_se_aplica",
+      "requisitos": [
+        "UNI-REQ-0642"
+      ],
+      "oQueAconteceu": [
+        "O motivo escolhido não está entre os que a pré-análise deste edital oferece."
+      ],
+      "comoResolver": [
+        "Recarregue o cadastro e escolha um motivo da lista."
+      ],
+      "ondeAparece": [
+        "Gravação do rascunho da conferência e conclusão da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.nao_concluida",
+      "requisitos": [
+        "UNI-REQ-0645"
+      ],
+      "oQueAconteceu": [
+        "Só se reabre uma pré-análise concluída. Esta ainda está em análise."
+      ],
+      "comoResolver": [
+        "Continue a conferência e conclua o cadastro."
+      ],
+      "ondeAparece": [
+        "Reabertura da pré-análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.prazo_encerrado",
+      "requisitos": [
+        "UNI-REQ-0643"
+      ],
+      "oQueAconteceu": [
+        "O prazo de envio do formulário em que os documentos foram pedidos terminou. A banca que confere e pede reenvio só trabalha enquanto a pessoa convocada ainda pode reenviar."
+      ],
+      "comoResolver": [
+        "Não é mais possível assumir este cadastro para conferência. A análise segue com o que a pessoa enviou.",
+        "Se o prazo do formulário foi prorrogado antes de terminar, atualize a lista e repita."
+      ],
+      "ondeAparece": [
+        "Assunção de um cadastro da banca por quem avalia"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.sem_reenvio_para_rever",
+      "requisitos": [
+        "UNI-REQ-0645"
+      ],
+      "oQueAconteceu": [
+        "A pessoa não enviou nenhum dos formulários conferidos depois da conclusão."
+      ],
+      "comoResolver": [
+        "Reabra depois de um novo envio da pessoa, enquanto o prazo do formulário estiver aberto."
+      ],
+      "ondeAparece": [
+        "Reabertura da pré-análise"
       ]
     },
     {
