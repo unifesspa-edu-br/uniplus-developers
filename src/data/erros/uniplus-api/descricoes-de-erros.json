@@ -16160,13 +16160,14 @@
       "codigo": "uniplus.selecao.banca.criterio_de_atribuicao_do_recurso_nao_se_aplica",
       "requisitos": [],
       "oQueAconteceu": [
-        "A banca não julga recurso, mas declara um critério de atribuição ligado a quem avaliou."
+        "A banca declara um critério de atribuição ligado a quem avaliou, mas não julga recurso de primeira instância por uma só pessoa. Ela não julga recurso, julga por votação ou julga somente em segunda instância."
       ],
       "comoResolver": [
-        "Retire o critério ou declare sem preferência."
+        "Retire o critério ou declare `SEM_PREFERENCIA`. Os critérios `QUEM_AVALIOU` e `SOMENTE_OUTRO_AVALIADOR` só se aplicam à banca que julga recurso de primeira instância por uma só pessoa."
       ],
       "ondeAparece": [
-        "Publicação e retificação do processo seletivo"
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
       ]
     },
     {
@@ -16509,6 +16510,20 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.forma_de_atribuicao_obrigatoria",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca julga recurso sem votação, mas não informa como cada recurso é atribuído a quem o julga."
+      ],
+      "comoResolver": [
+        "Informe a forma de atribuição na banca: AUTOMATICA, MANUAL ou ESCOLHA_DO_AVALIADOR."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
       ]
     },
     {
@@ -17051,13 +17066,14 @@
       "codigo": "uniplus.selecao.banca.redesignacao_de_recurso_nao_se_aplica",
       "requisitos": [],
       "oQueAconteceu": [
-        "A banca não julga recurso, mas permite à presidência redesigná-lo."
+        "A banca permite à presidência redesignar recurso, mas não o julga em primeira instância por uma só pessoa. Ela não julga recurso, julga por votação ou julga somente em segunda instância."
       ],
       "comoResolver": [
-        "Retire a permissão de redesignar recurso nessa banca."
+        "Retire a permissão de redesignar recurso ou informe que a presidência não pode redesigná-lo. A permissão só se aplica à banca que julga recurso de primeira instância por uma só pessoa."
       ],
       "ondeAparece": [
-        "Publicação e retificação do processo seletivo"
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
       ]
     },
     {
@@ -17356,6 +17372,20 @@
       ],
       "ondeAparece": [
         "- Definição do cronograma de fases do processo seletivo\n- Definição de etapas do processo seletivo\n- Leitura do documento de configuração do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.votacao_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca julga em primeira instância por ato individual, em que uma só pessoa decide, mas a regra de deliberação informa campos próprios de votação."
+      ],
+      "comoResolver": [
+        "Retire da regra de deliberação os campos de votação: quórum, critério, desempate, encerramento e falta de unanimidade. Se o edital prevê votação, informe o modo de deliberação colegiada."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
       ]
     },
     {
@@ -21914,7 +21944,10 @@
         "Remoção de arquivo do rascunho da inscrição",
         "Acesso do candidato ao próprio arquivo da inscrição",
         "Acesso administrativo a documento da inscrição",
-        "Abertura de um arquivo do cadastro pela banca"
+        "Abertura de um arquivo do cadastro pela banca",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)",
+        "Retirada de arquivo do recurso (`DELETE /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}`)",
+        "Acesso da pessoa ao próprio arquivo do recurso (`GET /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}/acesso`)"
       ]
     },
     {
@@ -21926,11 +21959,13 @@
         "O arquivo só fica disponível para abrir ou baixar depois de verificado. O acesso foi pedido\npara um arquivo que não está verificado (ainda pendente, em verificação, recusado ou com\nreenvio necessário) ou que ainda não tem a chave definitiva de guarda. Isso vale para o\ncandidato, que acessa o próprio arquivo, e para a consulta administrativa."
       ],
       "comoResolver": [
-        "Aguarde a verificação, que em condição normal leva poucos segundos, e peça o acesso de novo.\nSe o arquivo foi recusado ou precisa de reenvio, a tela informa o motivo, e o candidato deve\nenviar outro arquivo."
+        "Aguarde a verificação, que em condição normal leva poucos segundos, e peça o acesso de novo.\nSe o arquivo foi recusado ou precisa de reenvio, a tela informa o motivo, e o candidato deve\nenviar outro arquivo.",
+        "O arquivo do recurso só pode ser trocado enquanto o prazo do recurso está aberto. Depois dele,\no arquivo recusado ou não recebido continua na versão enviada, com o motivo, e o recurso\ncontinua valendo."
       ],
       "ondeAparece": [
         "Acesso do candidato ao próprio arquivo da inscrição",
-        "Acesso administrativo a documento da inscrição"
+        "Acesso administrativo a documento da inscrição",
+        "Acesso da pessoa ao próprio arquivo do recurso (`GET /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}/acesso`)"
       ]
     },
     {
@@ -21944,7 +21979,8 @@
         "Confira se o arquivo escolhido tem conteúdo, informe o tamanho real dele e inicie o envio de\nnovo."
       ],
       "ondeAparece": [
-        "Início do envio de documento da inscrição"
+        "Início do envio de documento da inscrição",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
       ]
     },
     {
@@ -21960,7 +21996,8 @@
         "Para quem integra: informe na confirmação o ETag que a resposta do armazenamento devolveu ao envio do arquivo. Se\no ETag não foi guardado, envie o arquivo de novo, a partir de um novo início de envio (`POST /api/selecao/processos-seletivos/{id}/inscricao/documentos/envios`), seguido da confirmação (`POST /api/selecao/processos-seletivos/{id}/inscricao/documentos/envios/{arquivoId}/confirmacao`)."
       ],
       "ondeAparece": [
-        "Confirmação do envio de documento da inscrição (`POST /api/selecao/processos-seletivos/{id}/inscricao/documentos/envios/{arquivoId}/confirmacao`)"
+        "Confirmação do envio de documento da inscrição (`POST /api/selecao/processos-seletivos/{id}/inscricao/documentos/envios/{arquivoId}/confirmacao`)",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)"
       ]
     },
     {
@@ -21968,13 +22005,16 @@
       "requisitos": [],
       "oQueAconteceu": [
         "O candidato inicia o envio de um arquivo para atender uma exigência documental, e a exigência\ncitada não vale para esta inscrição. Há duas causas, que a mensagem de detalhe distingue:",
-        "- a exigência não existe na versão do edital em que a inscrição está; o rascunho acompanha a\n  versão divulgada, e a exigência que o candidato vê é a dela;\n- a exigência existe na versão, mas não é da fase que coleta a inscrição: só a exigência dessa\n  fase recebe arquivo do candidato nesse passo."
+        "- a exigência não existe na versão do edital em que a inscrição está; o rascunho acompanha a\n  versão divulgada, e a exigência que o candidato vê é a dela;\n- a exigência existe na versão, mas não é da fase que coleta a inscrição: só a exigência dessa\n  fase recebe arquivo do candidato nesse passo.",
+        "No recurso, a exigência citada não está entre os documentos que o formulário do recurso aceita, na versão do edital que rege o prazo."
       ],
       "comoResolver": [
-        "Volte ao passo \"Documentos\" da inscrição, que mostra as exigências da versão em que a inscrição\nestá, e envie o arquivo para uma exigência dessa lista."
+        "Volte ao passo \"Documentos\" da inscrição, que mostra as exigências da versão em que a inscrição\nestá, e envie o arquivo para uma exigência dessa lista.",
+        "No recurso, escolha um dos documentos que o formulário do recurso mostra."
       ],
       "ondeAparece": [
-        "Início do envio de documento da inscrição"
+        "Início do envio de documento da inscrição",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
       ]
     },
     {
@@ -22007,7 +22047,8 @@
         "Converta ou gere de novo o arquivo em um dos formatos que a exigência aceita (PDF, JPEG ou PNG)\ne inicie o envio de novo."
       ],
       "ondeAparece": [
-        "Início do envio de documento da inscrição"
+        "Início do envio de documento da inscrição",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
       ]
     },
     {
@@ -22039,7 +22080,8 @@
         "Inicie um novo envio do arquivo, envie-o ao novo endereço dentro do prazo e só então confirme."
       ],
       "ondeAparece": [
-        "Confirmação do envio de documento da inscrição"
+        "Confirmação do envio de documento da inscrição",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)"
       ]
     },
     {
@@ -22068,7 +22110,8 @@
         "Não repita a confirmação. Consulte a situação do arquivo na inscrição: se está em verificação\nou verificado, a confirmação já valeu. Para enviar outro arquivo, inicie um novo envio."
       ],
       "ondeAparece": [
-        "Confirmação do envio de documento da inscrição"
+        "Confirmação do envio de documento da inscrição",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)"
       ]
     },
     {
@@ -22084,7 +22127,8 @@
         "Envie um arquivo menor, dentro do limite informado, e inicie o envio de novo."
       ],
       "ondeAparece": [
-        "Início do envio de documento da inscrição"
+        "Início do envio de documento da inscrição",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
       ]
     },
     {
@@ -32324,6 +32368,72 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.conflito_de_concorrencia",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "Dois envios do seu recurso chegaram ao mesmo tempo, e só um foi gravado."
+      ],
+      "comoResolver": [
+        "Recarregue a página para ver o que ficou gravado. Se ainda precisar mudar algo, altere o recurso."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)",
+        "Retirada de arquivo do recurso (`DELETE /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.decisao_nao_contestavel",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "Uma das decisões indicadas não está entre as que você pode contestar neste resultado."
+      ],
+      "comoResolver": [
+        "Recarregue a lista de recursos e escolha apenas entre as decisões mostradas. O campo do erro mostra a posição da decisão recusada."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.decisao_repetida",
+      "requisitos": [
+        "UNI-REQ-0269"
+      ],
+      "oQueAconteceu": [
+        "A mesma decisão foi indicada mais de uma vez no recurso."
+      ],
+      "comoResolver": [
+        "Deixe cada decisão uma só vez e envie de novo. O campo do erro mostra a posição da decisão repetida."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.decisao_retirada",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "A alteração deixou de fora uma decisão que você já tinha contestado. O recurso não admite desistência depois do envio."
+      ],
+      "comoResolver": [
+        "Mantenha todas as decisões já contestadas e envie de novo. Você pode mudar o texto e acrescentar decisões enquanto o prazo estiver aberto."
+      ],
+      "ondeAparece": [
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.definitivo_com_bancas_diferentes_do_preliminar",
       "requisitos": [
         "UNI-REQ-0660",
@@ -32339,6 +32449,58 @@
       "ondeAparece": [
         "Publicação do processo seletivo",
         "Retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.documento_em_verificacao",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "O arquivo que você pediu para retirar já consta do recurso apresentado e ainda está em verificação. Retirá-lo agora faria o sistema perder o resultado da verificação."
+      ],
+      "comoResolver": [
+        "Aguarde a verificação, que em condição normal leva poucos segundos, e retire o arquivo depois, enquanto o prazo do recurso estiver aberto."
+      ],
+      "ondeAparece": [
+        "Retirada de arquivo do recurso (`DELETE /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.documento_indeferido_nao_anexado",
+      "requisitos": [
+        "UNI-REQ-0133"
+      ],
+      "oQueAconteceu": [
+        "Você recorreu da análise documental sem anexar de novo um documento que não foi aceito."
+      ],
+      "comoResolver": [
+        "Anexe no recurso cada documento que não foi aceito e envie de novo. Pode ser o mesmo arquivo, se você entende que ele atende."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.fora_do_prazo",
+      "requisitos": [
+        "UNI-REQ-0272",
+        "UNI-REQ-0080"
+      ],
+      "oQueAconteceu": [
+        "O recurso foi enviado fora do prazo. Ele é aceito desde a publicação do resultado até o fim do prazo mostrado na lista de recursos."
+      ],
+      "comoResolver": [
+        "Depois do fim do prazo não é possível apresentar nem alterar o recurso. Se você já tinha apresentado, vale a última versão enviada dentro do prazo."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Lista de recursos da inscrição, como motivo de não ser possível apresentar",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)",
+        "Retirada de arquivo do recurso (`DELETE /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}`)"
       ]
     },
     {
@@ -32358,6 +32520,106 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.ja_apresentado",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "Você já apresentou recurso contra este resultado, com outro conteúdo. O recurso já enviado não mudou."
+      ],
+      "comoResolver": [
+        "Para mudar o que enviou, abra o recurso e altere-o enquanto o prazo estiver aberto. Cada alteração cria uma nova versão, e vale a última."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.nao_apresentado",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "Você ainda não apresentou recurso contra este resultado, e por isso não há recurso para consultar nem alterar."
+      ],
+      "comoResolver": [
+        "Se o prazo estiver aberto, apresente o recurso pela lista de recursos da sua inscrição."
+      ],
+      "ondeAparece": [
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Consulta do recurso, das versões e do comprovante"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.nao_participou_do_resultado",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "Você não participou do resultado, e só quem participou pode recorrer dele."
+      ],
+      "comoResolver": [
+        "Confira se escolheu o processo seletivo e o resultado certos. Se você participou, procure a unidade responsável pelo processo seletivo."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Consulta do formulário do recurso",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.prazo_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0269"
+      ],
+      "oQueAconteceu": [
+        "O processo seletivo não tem o prazo de recurso indicado, ou o resultado que o abriu não é deste processo."
+      ],
+      "comoResolver": [
+        "Volte à lista de recursos da sua inscrição e escolha um dos resultados mostrados."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Consulta do recurso, das versões, do comprovante e do formulário do recurso",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)",
+        "Confirmação do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios/{arquivoId}/confirmacao`)",
+        "Retirada de arquivo do recurso (`DELETE /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}`)",
+        "Acesso da pessoa ao próprio arquivo do recurso (`GET /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/arquivos/{arquivoId}/acesso`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.precondicao_falhou",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "O recurso foi alterado depois que você abriu a página, por exemplo em outra aba. A alteração não foi gravada, para não apagar a mais recente."
+      ],
+      "comoResolver": [
+        "Recarregue a página, confira a última versão e refaça a alteração se ainda for necessária."
+      ],
+      "ondeAparece": [
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.precondicao_requerida",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "O pedido de alteração não informou, no cabeçalho `If-Match`, a versão do recurso que você estava vendo."
+      ],
+      "comoResolver": [
+        "Recarregue a página e tente de novo. Quem usa a API deve enviar em `If-Match` o `ETag` recebido na consulta do recurso."
+      ],
+      "ondeAparece": [
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.preliminar_por_banca_sem_bancas_que_publicam",
       "requisitos": [
         "UNI-REQ-0660",
@@ -32373,6 +32635,90 @@
       "ondeAparece": [
         "Publicação do processo seletivo",
         "Retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.resultado_ainda_nao_disponivel",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "O sistema ainda não consegue conferir a sua participação neste resultado e, por isso, não recebe o recurso."
+      ],
+      "comoResolver": [
+        "Procure a unidade responsável pelo processo seletivo antes do fim do prazo e informe este código de erro."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Consulta do formulário do recurso",
+        "Lista de recursos da inscrição, como motivo de não ser possível apresentar",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.resultado_nao_desfavoravel",
+      "requisitos": [
+        "UNI-REQ-0270"
+      ],
+      "oQueAconteceu": [
+        "O edital só permite recurso de quem teve resultado desfavorável, e o seu não foi."
+      ],
+      "comoResolver": [
+        "Confira o seu resultado e o que o edital diz sobre quem pode recorrer. Não é preciso recorrer de um resultado favorável."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Consulta do formulário do recurso",
+        "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.sem_decisao_contestada",
+      "requisitos": [
+        "UNI-REQ-0269"
+      ],
+      "oQueAconteceu": [
+        "O recurso não indicou nenhuma decisão a contestar."
+      ],
+      "comoResolver": [
+        "Escolha ao menos uma das decisões mostradas para este resultado e envie de novo."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.sem_justificativa",
+      "requisitos": [
+        "UNI-REQ-0271"
+      ],
+      "oQueAconteceu": [
+        "O recurso não diz por que você discorda da decisão."
+      ],
+      "comoResolver": [
+        "Escreva a justificativa em um dos campos de texto do formulário e envie de novo."
+      ],
+      "ondeAparece": [
+        "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
+        "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.versao_nao_encontrada",
+      "requisitos": [
+        "UNI-REQ-0272"
+      ],
+      "oQueAconteceu": [
+        "O recurso não tem a versão pedida."
+      ],
+      "comoResolver": [
+        "Consulte a lista de versões do recurso e escolha uma delas."
+      ],
+      "ondeAparece": [
+        "Consulta do comprovante de uma versão do recurso"
       ]
     },
     {
