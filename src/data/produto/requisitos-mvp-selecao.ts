@@ -3209,7 +3209,7 @@ export const requisitosMvpSelecao: Requisito[] = [
     politica_backlog: 'incremento_futuro',
     tipo_issue_recomendado: 'None',
     criterios_aceite:
-      'O recurso é incremento transversal; a divulgação que abre o prazo, a interposição e o julgamento têm entregas planejadas (uniplus-api#2326, uniplus-api#58 e uniplus-api#2313).',
+      'O recurso é incremento transversal; a interposição está implementada na API (uniplus-api#4084), e a divulgação que abre o prazo e o julgamento têm entregas planejadas (uniplus-api#2326 e uniplus-api#2313).',
     verificacao:
       'Revisão documental; direito da pessoa eliminada de recorrer da classificação: RecursoRestrito_ComCalculoPublicado_UsaOSentido em tests/Unifesspa.UniPlus.Selecao.IntegrationTests/Resultados/ResultadoDaPessoaCandidataEndpointTests.cs; divulgação e julgamento (planejado, uniplus-api#2326 e uniplus-api#2313).',
     pagina_developers: '/produto/mvp-selecao/',
