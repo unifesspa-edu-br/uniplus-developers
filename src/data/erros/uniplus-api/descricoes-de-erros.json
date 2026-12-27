@@ -56,7 +56,7 @@
       ],
       "oQueAconteceu": [
         "O servidor de identidade institucional não respondeu, e por isso as contas dos assinantes não puderam ser conferidas. Este aviso é temporário e não aponta erro no documento enviado nem no cadastro de assinantes: a conferência não chegou a um resultado.",
-        "A resposta não traz o endereço do servidor de identidade. Nenhuma alteração foi gravada: o rascunho não foi criado nem substituído, e a análise, a publicação e o painel de conformidade não foram concluídos."
+        "A resposta não traz o endereço do servidor de identidade. Nenhuma alteração foi gravada: o rascunho não foi criado nem substituído, e a análise, a publicação, o painel de conformidade e o pedido do documento do resultado não foram concluídos."
       ],
       "comoResolver": [
         "Aguarde alguns instantes e repita a operação com o mesmo documento. Quando o servidor de identidade voltar a responder, os assinantes das fases são conferidos como de costume. Se o aviso durar mais que alguns minutos, avise a equipe de suporte do Uni+, informando o horário da tentativa."
@@ -66,7 +66,8 @@
         "Substituição do documento do rascunho (`PUT /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Análise da retificação (`POST /api/selecao/processos-seletivos/{id}/retificacoes/analise`)",
         "Publicação do processo seletivo e painel de conformidade",
-        "Lista de assinantes elegíveis de uma fase do rascunho"
+        "Lista de assinantes elegíveis de uma fase do rascunho",
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -2004,7 +2005,8 @@
       "ondeAparece": [
         "Revelação do CPF da inscrição",
         "Abertura de documento da inscrição",
-        "Consultas do Gestor de proteção de dados (pedidos, concessões, revisões, versões dos perfis, período de migração, proteção do catálogo e anexos)"
+        "Consultas do Gestor de proteção de dados (pedidos, concessões, revisões, versões dos perfis, período de migração, proteção do catálogo e anexos)",
+        "Abertura de um arquivo do documento do resultado"
       ]
     },
     {
@@ -2728,7 +2730,8 @@
         "Registro do parecer da banca sobre as inscrições na homologação",
         "Registro do parecer da banca sobre a classificação das inscrições",
         "Seleção, escolha da linha do retorno do INEP por curso - `POST /api/selecao/processos-seletivos/{processoSeletivoId}/etapas/{etapaId}/edicoes-do-enem/{edicao}/conflitos/{ocorrenciaId}/cursos/{ofertaCursoId}/decisoes`",
-        "Apontamento de erro da banca sobre a classificação"
+        "Apontamento de erro da banca sobre a classificação",
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -2736,7 +2739,7 @@
       "requisitos": [],
       "oQueAconteceu": [
         "Algumas operações sobre o mesmo processo seletivo não podem acontecer ao mesmo tempo. A requisição chegou enquanto outra operação que a impede ainda não havia terminado, esperou pelo tempo máximo previsto e a outra não terminou. Por isso o Uni+ a recusou, **sem gravar nada**.",
-        "Enquanto a classificação do processo é calculada, o Uni+ recusa, com este erro, a retificação e a publicação do processo, a importação das notas do ENEM, outro cálculo da classificação e o envio, a correção e o cancelamento de inscrição.",
+        "Enquanto a classificação do processo é calculada, o Uni+ recusa, com este erro, a retificação e a publicação do processo, a importação das notas do ENEM, outro cálculo da classificação, o pedido do documento do resultado e o envio, a correção e o cancelamento de inscrição.",
         "A recusa vale apenas para operações que alteram o processo. Consultas não esperam a outra operação e não recebem este erro.",
         "Esta resposta **não traz prazo de nova tentativa** e **não deve ser repetida automaticamente**. Enquanto esperava, a outra operação pode ter mudado o processo, e reenviar a mesma requisição sem olhar o novo estado poderia produzir um efeito diferente do que a pessoa pretendia. Por isso a orientação é sempre reler o estado antes de enviar de novo.",
         "A mensagem da resposta não informa qual operação ocupava o processo nem quem a executava."
@@ -2759,7 +2762,8 @@
         "Importação de notas do ENEM e geração do envio ao INEP",
         "Cálculo da classificação",
         "Envio, correção e cancelamento da inscrição",
-        "Definição do modo de distribuição das pessoas entre as bancas"
+        "Definição do modo de distribuição das pessoas entre as bancas",
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -14701,6 +14705,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.assinantes.emissao_sem_assinantes",
+      "requisitos": [
+        "UNI-REQ-0238"
+      ],
+      "oQueAconteceu": [
+        "A fase não tem lista de assinantes ou ninguém da lista pode assinar agora."
+      ],
+      "comoResolver": [
+        "Confira, no cadastro de assinantes, se ao menos uma pessoa da lista está ativa, tem o aceite em vigor e está vinculada à unidade responsável pela fase ou a uma unidade acima dela. Se a fase não tem lista, ou se é preciso trocar as pessoas, altere os assinantes da fase por retificação."
+      ],
+      "ondeAparece": [
+        "Geração do documento do resultado"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.assinantes.hierarquia_com_ciclo",
       "requisitos": [
         "UNI-REQ-0238"
@@ -14712,7 +14731,8 @@
         "Peça à equipe responsável pelas unidades que corrija a relação entre elas e confira a fase novamente."
       ],
       "ondeAparece": [
-        "Conferência, publicação e rascunho do processo seletivo, na fase"
+        "Conferência, publicação e rascunho do processo seletivo, na fase",
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -14743,6 +14763,21 @@
       ],
       "ondeAparece": [
         "Conferência, publicação e rascunho do processo seletivo, na fase"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.nomes_acima_do_limite_do_ato",
+      "requisitos": [
+        "UNI-REQ-0238"
+      ],
+      "oQueAconteceu": [
+        "Os nomes de quem assina, somados, não cabem no campo «assinante» do ato que publica o documento, e nome cortado não se publica. A mensagem informa o tamanho dos nomes e o limite. Nada foi gerado."
+      ],
+      "comoResolver": [
+        "Reduza a lista de assinantes da fase por retificação e peça o documento de novo."
+      ],
+      "ondeAparece": [
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -14922,7 +14957,12 @@
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
         "Devolução de um cadastro para nova análise",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Agendamento de sessão da banca",
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca",
+        "Informação dos links das salas de uma sessão da banca",
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -14942,7 +14982,11 @@
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
         "Registro do parecer da banca sobre os documentos de um cadastro",
         "Devolução de um cadastro para nova análise",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Agendamento de sessão da banca",
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
       ]
     },
     {
@@ -15425,7 +15469,8 @@
         "Para consertar o que foi publicado no mesmo ciclo, publique um novo ato que **corrige** a\npublicação existente: uma errata ou uma retificação do ato, informando a publicação corrigida e o motivo.\nA correção é um ato novo ligado ao original e não conta como segunda publicação do item. Se a\npublicação repetida era só um reenvio do mesmo documento, não há o que fazer: a publicação\noriginal continua válida."
       ],
       "ondeAparece": [
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -15468,12 +15513,12 @@
         "UNI-REQ-0155"
       ],
       "oQueAconteceu": [
-        "O pedido traz mais de 20 anexos, sem contar o documento principal.",
+        "O pedido traz mais de 22 anexos, sem contar o documento principal.",
         "A recusa aponta o campo `anexos`. Com anexos demais, os documentos do pedido não são lidos,\ne as causas que dependem dessa leitura não aparecem na resposta.",
         "Na publicação de uma chamada, os dados do ato de convocação ficam em `ato`, e o campo da recusa começa por ele, como em `ato.anexos`."
       ],
       "comoResolver": [
-        "Reduza a lista para até 20 anexos. Se há mais documentos a publicar, reúna-os em um só\narquivo ou publique-os em outro ato."
+        "Reduza a lista para até 22 anexos. Se há mais documentos a publicar, reúna-os em um só\narquivo ou publique-os em outro ato."
       ],
       "ondeAparece": [
         "Publicação de documento avulso do processo",
@@ -15679,7 +15724,7 @@
       "codigo": "uniplus.selecao.avaliacao.nao_atribuida_a_voce",
       "requisitos": [],
       "oQueAconteceu": [
-        "O cadastro está com outra pessoa ou voltou para a lista da banca. O parecer não foi registrado."
+        "O cadastro está com outra pessoa ou na lista da banca. O parecer não foi registrado."
       ],
       "comoResolver": [
         "Atualize a lista de cadastros. Para registrar o parecer, o cadastro precisa estar com você."
@@ -15930,6 +15975,46 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_divergente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Bancas do mesmo tipo que avaliam o mesmo item e atendem os mesmos candidatos declaram julgamentos diferentes."
+      ],
+      "comoResolver": [
+        "Informe a mesma declaração em todas essas bancas."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca que julga o recurso foi informada com um valor desconhecido."
+      ],
+      "comoResolver": [
+        "Informe PROPRIA_BANCA ou OUTRA_BANCA_DA_ANALISE, ou retire a declaração."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A declaração da banca que julga o recurso não se aplica à banca informada."
+      ],
+      "comoResolver": [
+        "Retire a declaração ou ajuste as bancas que avaliam e julgam o item."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.candidatos_atendidos_em_banca_de_recursos",
       "requisitos": [
         "UNI-REQ-0274",
@@ -16058,6 +16143,33 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.criterio_de_atribuicao_do_recurso_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O critério de atribuição do recurso foi informado com um valor desconhecido."
+      ],
+      "comoResolver": [
+        "Informe QUEM_AVALIOU, SOMENTE_OUTRO_AVALIADOR ou SEM_PREFERENCIA, ou retire a declaração."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo",
+        "Painel de conformidade"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.criterio_de_atribuicao_do_recurso_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca não julga recurso, mas declara um critério de atribuição ligado a quem avaliou."
+      ],
+      "comoResolver": [
+        "Retire o critério ou declare sem preferência."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.criterio_obrigatorio",
       "requisitos": [
         "UNI-REQ-0275"
@@ -16073,6 +16185,19 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.criterios_de_atribuicao_do_recurso_diferentes",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Bancas que julgam o mesmo item e atendem os mesmos candidatos declaram critérios de atribuição diferentes."
+      ],
+      "comoResolver": [
+        "Informe o mesmo critério em todas essas bancas."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
       ]
     },
     {
@@ -16846,6 +16971,45 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_com_impedimento",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O critério atribui o recurso a quem avaliou, mas a banca declara que essa pessoa está impedida de julgá-lo."
+      ],
+      "comoResolver": [
+        "Altere o critério ou a declaração de impedimento conforme o edital."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_com_outra_banca",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O critério atribui o recurso a quem avaliou, mas a declaração prevê julgamento por outra banca da análise."
+      ],
+      "comoResolver": [
+        "Altere o critério ou a banca que julga o recurso conforme o edital."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_sem_decisao_de_uma_pessoa",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O critério atribui o recurso a quem avaliou, mas a decisão contestada foi tomada por votação."
+      ],
+      "comoResolver": [
+        "Escolha outro critério de atribuição para a banca."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
       "requisitos": [
         "UNI-REQ-0399"
@@ -16881,6 +17045,19 @@
       "ondeAparece": [
         "Definição do cronograma de fases do processo seletivo",
         "Definição de etapas do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.redesignacao_de_recurso_nao_se_aplica",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A banca não julga recurso, mas permite à presidência redesigná-lo."
+      ],
+      "comoResolver": [
+        "Retire a permissão de redesignar recurso nessa banca."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
       ]
     },
     {
@@ -17326,7 +17503,7 @@
       "codigo": "uniplus.selecao.cadastro_de_bancas.banca_encerrada",
       "requisitos": [],
       "oQueAconteceu": [
-        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, e ela não devolve cadastros para nova análise. O registro da banca permanece."
+        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, e ela não devolve cadastros para nova análise. Também não se marcam nem se alteram sessões dela, nem se incluem pessoas em sessão. O registro da banca e as sessões já marcadas continuam disponíveis para consulta."
       ],
       "comoResolver": [
         "Se a análise precisa de mais uma banca, cadastre outra."
@@ -17338,7 +17515,10 @@
         "Ao confirmar a composição da banca",
         "Ao revogar uma designação da banca",
         "Ao registrar uma substituição na banca ou antecipar o fim dela",
-        "Ao devolver um cadastro para nova análise"
+        "Ao devolver um cadastro para nova análise",
+        "Marcação de sessão da banca",
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
       ]
     },
     {
@@ -17551,16 +17731,21 @@
     {
       "codigo": "uniplus.selecao.cadastro_de_reserva.numero_da_chamada_invalido",
       "requisitos": [
-        "UNI-REQ-0354"
+        "UNI-REQ-0354",
+        "UNI-REQ-0503"
       ],
       "oQueAconteceu": [
-        "O número da chamada do cadastro de reserva não foi informado ou é menor que 1."
+        "O número da chamada não foi informado ou é menor que 1."
       ],
       "comoResolver": [
         "Informe o número da chamada como um inteiro a partir de 1."
       ],
       "ondeAparece": [
-        "Definição do cadastro de reserva por chamada do processo seletivo"
+        "Definição do cadastro de reserva por chamada do processo seletivo",
+        "Definição do prazo da manifestação de interesse de uma chamada",
+        "Consulta do prazo da manifestação de interesse de uma chamada",
+        "Lista das manifestações de interesse de uma chamada",
+        "Confirmação de interesse do candidato"
       ]
     },
     {
@@ -17836,6 +18021,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.chamada.nao_encontrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A chamada não foi encontrada nesta fase ou ainda não foi publicada."
+      ],
+      "comoResolver": [
+        "Confira a chamada e a fase informadas."
+      ],
+      "ondeAparece": [
+        "Verificação do vínculo dos convocados."
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.chave_local.invalida",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17852,13 +18050,15 @@
       "codigo": "uniplus.selecao.classificacao.calculo_ausente",
       "requisitos": [],
       "oQueAconteceu": [
-        "O resultado publicado é o do cálculo da classificação, e o item do edital ainda não tem cálculo no ciclo atual."
+        "O resultado publicado, e o documento dele, saem do cálculo da classificação, e o item do edital ainda não tem cálculo no ciclo atual."
       ],
       "comoResolver": [
         "Calcule a classificação do item e repita o pedido."
       ],
       "ondeAparece": [
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -17871,7 +18071,9 @@
         "Resolva as pendências informadas, calcule a classificação de novo e repita o pedido."
       ],
       "ondeAparece": [
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -17900,21 +18102,25 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
       "codigo": "uniplus.selecao.classificacao.calculo_nao_chegou_ao_fim",
       "requisitos": [],
       "oQueAconteceu": [
-        "O último cálculo da classificação parou num empate sem decisão na última vaga de um curso. Só um cálculo que chegou ao fim é publicado ou recebe parecer. Nada do pedido foi registrado."
+        "O último cálculo da classificação parou num empate sem decisão na última vaga de um curso. Só um cálculo que chegou ao fim é publicado, gera o documento do resultado ou recebe parecer. Nada do pedido foi registrado."
       ],
       "comoResolver": [
         "Confira o empate na consulta do cálculo, resolva a causa, calcule a classificação de novo e repita o pedido."
       ],
       "ondeAparece": [
         "Publicação de item do edital",
-        "Registro do parecer da banca sobre a classificação das inscrições"
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -17983,7 +18189,9 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18011,7 +18219,9 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18052,7 +18262,9 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18066,7 +18278,25 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.inscricoes_sem_parecer",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O processo tem banca avaliadora da classificação, e o resultado preliminar só é publicado quando há parecer dela sobre cada inscrição do último cálculo, inclusive de quem foi eliminado. O parecer dado num cálculo anterior não vale para o novo. A mensagem informa quantas inscrições estão sem parecer e, quando há, quantas delas não são atendidas por nenhuma banca."
+      ],
+      "comoResolver": [
+        "Peça a quem integra a banca que confira as pendentes na consulta dos pareceres da classificação, com o filtro das que ainda precisam de parecer. Depois, publique o resultado preliminar.",
+        "Se a mensagem disser que há inscrições não atendidas por nenhuma banca, corrija por retificação as modalidades que as bancas atendem, para que alguma banca possa dar o parecer."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18083,7 +18313,9 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18097,7 +18329,9 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18111,7 +18345,9 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -18139,7 +18375,9 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -21340,10 +21578,10 @@
       "codigo": "uniplus.selecao.documento_a_publicar.filtro_de_finalidade_invalido",
       "requisitos": [],
       "oQueAconteceu": [
-        "A lista de documentos a publicar foi pedida com a finalidade num valor que o sistema não conhece. Os valores aceitos são `DOCUMENTO_DO_EDITAL`, `ANEXO_DO_EDITAL` e `DOCUMENTO_DE_ATO`. O filtro é aplicado no servidor, e o valor desconhecido é recusado em vez de devolver uma lista vazia. Nenhum documento foi listado."
+        "A lista de documentos a publicar foi pedida com a finalidade num valor que a lista não aceita. Os valores aceitos são `DOCUMENTO_DO_EDITAL`, `ANEXO_DO_EDITAL` e `DOCUMENTO_DE_ATO`. O filtro é aplicado no servidor, e qualquer outro valor é recusado em vez de devolver uma lista vazia. Nenhum documento foi listado."
       ],
       "comoResolver": [
-        "Envie `finalidade` com um dos três valores, exatamente como escritos (maiúsculas e minúsculas contam), ou omita o parâmetro para listar os documentos de todas as finalidades."
+        "Envie `finalidade` com um dos três valores, exatamente como escritos (maiúsculas e minúsculas contam), ou omita o parâmetro para listar os documentos das três finalidades."
       ],
       "ondeAparece": [
         "Lista de documentos a publicar de um processo seletivo (`GET /api/selecao/processos-seletivos/{processoSeletivoId}/documentos-a-publicar`)"
@@ -21847,6 +22085,60 @@
       ],
       "ondeAparece": [
         "Início do envio de documento da inscrição"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_com_anexos_demais",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O documento do resultado teria mais arquivos do que um ato aceita como anexos. A mensagem informa as quantidades. Nada foi gerado."
+      ],
+      "comoResolver": [
+        "Procure a equipe responsável pelo sistema com a mensagem recebida. Não há o que corrigir na classificação, e repetir o pedido não resolve."
+      ],
+      "ondeAparece": [
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_desatualizado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O documento do resultado foi gerado de dados que não são mais os atuais, ou há uma emissão mais recente dele. Os arquivos não correspondem ao resultado de agora."
+      ],
+      "comoResolver": [
+        "Peça o documento do resultado de novo e use o documento devolvido."
+      ],
+      "ondeAparece": [
+        "Consulta do que impede publicar o resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_nao_gerado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O documento do resultado não está pronto para ser aberto nem publicado: não foi pedido, a geração está em andamento, falhou ou foi descartada porque os dados mudaram, ou, na abertura de um arquivo, o documento foi substituído por uma emissão mais recente."
+      ],
+      "comoResolver": [
+        "Se o documento ainda não foi pedido, peça-o. Se já foi, consulte a situação dele: com a geração em andamento, espere que ela termine; nos demais casos, peça o documento de novo, com outra `Idempotency-Key`, e abra o arquivo do documento devolvido."
+      ],
+      "ondeAparece": [
+        "Abertura de um arquivo do documento do resultado",
+        "Consulta do que impede publicar o resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.resultado_ja_publicado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O resultado do item já foi publicado neste ciclo, a partir de um cálculo da classificação. Nenhum documento novo foi gerado."
+      ],
+      "comoResolver": [
+        "Para corrigir o texto do ato, publique uma errata ou retificação. Um novo resultado só existe num novo ciclo, aberto por retificação do edital."
+      ],
+      "ondeAparece": [
+        "Geração do documento do resultado"
       ]
     },
     {
@@ -23732,7 +24024,8 @@
       "ondeAparece": [
         "Início do envio de documento da inscrição",
         "Gravação do rascunho do formulário de uma convocação",
-        "Envio do formulário de uma convocação"
+        "Envio do formulário de uma convocação",
+        "Verificação do vínculo ativo de graduação em uma convocação"
       ]
     },
     {
@@ -26175,6 +26468,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.chamada_nao_admitida",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "O processo seletivo declara que a pessoa manifesta interesse uma só vez (UMA_VEZ), e por isso só a 1ª chamada recebe a manifestação. O pedido tentou definir o primeiro prazo de outra chamada.",
+        "Esta recusa sai junto com as demais recusas do prazo; corrija todas antes de enviar de novo."
+      ],
+      "comoResolver": [
+        "Defina o prazo na 1ª chamada. Se o edital prevê a confirmação a cada chamada, publique antes uma retificação com essa declaração (CONFIRMA_A_CADA_CHAMADA)."
+      ],
+      "ondeAparece": [
+        "Definição do prazo da manifestação de interesse de uma chamada"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.manifestacao_de_interesse.codigo_desconhecido",
       "requisitos": [
         "UNI-REQ-0503"
@@ -26187,6 +26496,154 @@
       ],
       "ondeAparece": [
         "Definição da manifestação de interesse do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.fase_sem_chamadas",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "O prazo da manifestação de interesse é definido na fase que faz as chamadas, e é por ela que se consultam o prazo e as manifestações recebidas. A fase informada não é organizada em chamadas na configuração publicada do processo seletivo.",
+        "Esta recusa sai junto com as demais recusas do pedido; corrija todas antes de enviar de novo."
+      ],
+      "comoResolver": [
+        "Informe a fase do processo seletivo que é organizada em chamadas."
+      ],
+      "ondeAparece": [
+        "Definição do prazo da manifestação de interesse de uma chamada",
+        "Consulta do prazo da manifestação de interesse de uma chamada",
+        "Lista das manifestações de interesse de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.inscricao_ja_convocada",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "A pessoa candidata já foi convocada no processo seletivo, e este processo pede a confirmação de interesse uma só vez. Quem já foi convocado não precisa confirmar."
+      ],
+      "comoResolver": [
+        "Acompanhe a sua convocação. Nada precisa ser confirmado."
+      ],
+      "ondeAparece": [
+        "Confirmação de interesse do candidato"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.nao_prevista",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "A configuração publicada do processo seletivo não prevê manifestação de interesse. Por isso, a equipe não pode definir o primeiro prazo de uma chamada, e o candidato não tem o que confirmar.",
+        "O prazo já registrado continua valendo, mesmo que uma retificação posterior retire a manifestação de interesse."
+      ],
+      "comoResolver": [
+        "Para o candidato: não é preciso confirmar nada.",
+        "Para a equipe: se o edital prevê a manifestação de interesse, publique uma retificação que a declare e depois defina o prazo."
+      ],
+      "ondeAparece": [
+        "Definição do prazo da manifestação de interesse de uma chamada",
+        "Confirmação de interesse do candidato"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_ainda_nao_aberto",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "A confirmação de interesse chegou antes do início do prazo. O instante do início já faz parte do prazo.",
+        "A mensagem de detalhe informa quando o prazo começa e quando termina, no horário de Belém (PA)."
+      ],
+      "comoResolver": [
+        "Volte dentro do prazo informado e confirme o interesse."
+      ],
+      "ondeAparece": [
+        "Confirmação de interesse do candidato"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_com_fim_nao_posterior",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "O fim informado para o prazo da manifestação de interesse é igual ou anterior ao início.",
+        "Esta recusa sai junto com as demais recusas do prazo; corrija todas antes de enviar de novo."
+      ],
+      "comoResolver": [
+        "Corrija uma das duas datas, de modo que o fim seja posterior ao início."
+      ],
+      "ondeAparece": [
+        "Definição do prazo da manifestação de interesse de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_encerrado",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "A confirmação de interesse chegou depois do fim do prazo. O instante do fim ainda faz parte do prazo.",
+        "Quem não confirmou o interesse dentro do prazo perde o direito de concorrer às vagas remanescentes. A mensagem de detalhe informa a data-limite, no horário de Belém (PA).",
+        "Quem confirmou dentro do prazo não recebe esta recusa: o comprovante continua disponível depois do encerramento."
+      ],
+      "comoResolver": [
+        "Consulte no edital do processo seletivo as regras de recurso."
+      ],
+      "ondeAparece": [
+        "Confirmação de interesse do candidato"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_iniciado_so_pode_ser_adiado",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "O prazo da manifestação de interesse da chamada já começou, e o pedido muda o início ou antecipa o fim. Depois do início, com o prazo aberto ou encerrado, o início não muda e o fim só pode ser adiado.",
+        "A recusa aponta o campo: `inicio`, `fim` ou os dois. A mensagem de detalhe informa a data-limite atual, no horário de Belém (PA).",
+        "Esta recusa sai junto com as demais recusas do prazo; corrija todas antes de enviar de novo."
+      ],
+      "comoResolver": [
+        "Envie o mesmo início do prazo atual e um fim igual ou posterior ao atual. Adiar o fim de um prazo encerrado o reabre."
+      ],
+      "ondeAparece": [
+        "Definição do prazo da manifestação de interesse de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_nao_definido",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "O processo seletivo prevê a manifestação de interesse, mas a equipe ainda não definiu o prazo para confirmar na chamada informada."
+      ],
+      "comoResolver": [
+        "Acompanhe as publicações do processo seletivo e confirme o interesse quando o prazo for divulgado."
+      ],
+      "ondeAparece": [
+        "Confirmação de interesse do candidato"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0503"
+      ],
+      "oQueAconteceu": [
+        "A equipe consultou o prazo da manifestação de interesse de uma chamada que ainda não tem prazo definido.",
+        "Quando o processo ou a fase não existe, ou a pessoa não tem a permissão na unidade da fase, a resposta é a do processo não encontrado (`uniplus.selecao.processo_seletivo.nao_encontrado`), não esta."
+      ],
+      "comoResolver": [
+        "Defina o prazo da chamada, se o edital prevê a manifestação de interesse, ou confira o número da chamada informado."
+      ],
+      "ondeAparece": [
+        "Consulta do prazo da manifestação de interesse de uma chamada"
       ]
     },
     {
@@ -26432,17 +26889,19 @@
         "UNI-REQ-0338",
         "UNI-REQ-0501",
         "UNI-REQ-0123",
-        "UNI-REQ-0285"
+        "UNI-REQ-0285",
+        "UNI-REQ-0287"
       ],
       "oQueAconteceu": [
         "A fase ou etapa com banca que avalia a análise documental precisa escolher nela ao menos um motivo desfavorável de análise documental para justificar o indeferimento. O motivo de falta de envio dos documentos (`SEM_ENVIO`) não conta para isso.",
+        "Quando essa fase, ou a fase da etapa, é organizada em chamadas, precisa escolher nela também o motivo desfavorável de análise documental com a subclassificação `SEM_ENVIO`, o de quem não envia os documentos.",
         "Na isenção da taxa, cada fase ou etapa que declara essa decisão precisa ter, para cada fundamento habilitado quando há cobrança, pelo menos um motivo favorável e um desfavorável escolhidos nela. A falta aparece no ponteiro `/motivosDeDecisao`, com uma entrada para cada combinação de fase ou etapa, fundamento e sentido que falta (UNI-REQ-0123).",
         "Na homologação das inscrições, o deferimento exige ao menos um motivo favorável desse tipo escolhido na própria fase; a falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao`. Cada condição da regra de uma fase que declara essa decisão precisa informar o código de um motivo desfavorável desse tipo escolhido na própria fase. A falta aparece no ponteiro `/cronograma/fases/i/regraDeHomologacao/alternativas/a/condicoes/c/motivoDesfavoravelCodigo`, com uma entrada para cada condição descoberta, mesmo que várias apontem para o mesmo código.",
         "A cobertura é conferida antes de congelar a configuração, na publicação e na retificação em ato único. As faltas são reunidas com as demais pendências da conferência; a recusa sai com **422**. O painel de conformidade também indica cobertura pendente.",
         "Na retificação, a cobertura não é cobrada na fase ou etapa em que a avaliação já começou na versão publicada vigente, pelo mesmo critério da recusa `avaliacao_iniciada`; ali a ausência fica como está. Nas demais fases e etapas, e em toda fase ou etapa que a retificação inclui, a cobertura é conferida por inteiro (UNI-REQ-0285)."
       ],
       "comoResolver": [
-        "Declare o tipo `ANALISE_DOCUMENTAL` na fase ou etapa indicada e escolha nela um motivo desfavorável desse tipo, sem a subclassificação `SEM_ENVIO`.",
+        "Declare o tipo `ANALISE_DOCUMENTAL` na fase ou etapa indicada e escolha nela um motivo desfavorável desse tipo, sem a subclassificação `SEM_ENVIO`. Na fase organizada em chamadas, e na etapa dela, escolha também o motivo desfavorável desse tipo com essa subclassificação.",
         "Para a isenção, escolha na fase ou etapa indicada um motivo do tipo `ISENCAO_DA_TAXA` para cada fundamento e sentido que faltam. Para a homologação, escolha ao menos um motivo favorável na fase e informe em cada condição o código de um motivo desfavorável do tipo de homologação escolhido na mesma fase. Se necessário, peça a quem mantém o cadastro que crie o motivo e escolha-o no rascunho.",
         "Para escolher o motivo, use `PUT /api/selecao/processos-seletivos/{id}/fases/{tipoFaseOrigemId}/motivos-de-decisao/{motivoId}` ou, para a isenção ou a análise documental em uma etapa, `PUT /api/selecao/processos-seletivos/{id}/etapas/{etapaId}/motivos-de-decisao/{motivoId}`. Corrija as demais pendências e tente publicar ou retificar novamente."
       ],
@@ -27108,7 +27567,9 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -27142,7 +27603,9 @@
       "ondeAparece": [
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -27310,7 +27773,9 @@
         "Importação do arquivo de retorno do INEP",
         "Pendências do cálculo da classificação",
         "Cálculo da classificação",
-        "Confirmação da importação das notas"
+        "Confirmação da importação das notas",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -27385,7 +27850,9 @@
       ],
       "ondeAparece": [
         "Pendências do cálculo da classificação",
-        "Cálculo da classificação"
+        "Cálculo da classificação",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -28727,7 +29194,8 @@
         "Prévia dos documentos do formulário de uma convocação, sem gravar",
         "Envio do formulário de uma convocação",
         "Consulta do comprovante do formulário de uma convocação",
-        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação"
+        "Descarte dos arquivos alterados e não enviados do formulário de uma convocação",
+        "Verificação do vínculo ativo de graduação em uma convocação"
       ]
     },
     {
@@ -28796,6 +29264,21 @@
       ],
       "ondeAparece": [
         "Gravação do rascunho do formulário de uma convocação"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.vinculo_nao_verificado",
+      "requisitos": [
+        "UNI-REQ-0552"
+      ],
+      "oQueAconteceu": [
+        "Um documento só é exigido de quem tem vínculo ativo de graduação na Unifesspa, e a consulta ao sistema acadêmico ainda não respondeu se você tem esse vínculo. Por isso o formulário não foi enviado."
+      ],
+      "comoResolver": [
+        "Use «Verificar de novo» no formulário e envie depois da verificação, dentro do prazo. As respostas guardadas não se perdem."
+      ],
+      "ondeAparece": [
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -28966,7 +29449,9 @@
         "Declare o preenchimento das vagas: a ordem de ocupação e o quadro de remanejamento."
       ],
       "ondeAparece": [
-        "Configuração do preenchimento das vagas do processo seletivo."
+        "Configuração do preenchimento das vagas do processo seletivo.",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -29070,7 +29555,9 @@
         "Revise o preenchimento das vagas e corrija os dados indicados."
       ],
       "ondeAparece": [
-        "Configuração do preenchimento das vagas do processo seletivo."
+        "Configuração do preenchimento das vagas do processo seletivo.",
+        "Geração do documento do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -31236,7 +31723,8 @@
         "A recusa é **síncrona**: chega na própria resposta da publicação, antes de\nqualquer gravação. **Nada fica gravado**: nenhuma versão, nenhum ato,\nnenhuma divulgação. O rascunho é preservado, e a operação pode ser\nrepetida assim que o tipo tiver versão vigente.",
         "A recusa vale também para os **tipos de ato que o cronograma declara**. Ao\npublicar, e ao retificar com um tipo declarado pela primeira vez, a\nclassificação de cada tipo (se congela a configuração, se é único, se é\nresultado) é lida do catálogo na data de hoje e congelada na versão\npublicada. Tipo declarado sem versão vigente hoje não tem classificação a\ncongelar. O tipo que a versão atual do processo já congelou não é relido na\nretificação (UNI-REQ-0163). Para o tipo declarado no cronograma ou nas etapas, a recusa não traz nome nem código do tipo: o campo `/cronograma/fases/{i}/publicacoesPrevistas/{p}/atoCodigo` (fase) ou `/etapas/{i}/publicacoesPrevistas/{p}/atoCodigo` (etapa) aponta o item, e há uma recusa para cada item nessa condição, todas na mesma resposta.",
         "Na publicação de documento avulso, a recusa aponta o campo `tipoAtoCodigo`; na publicação de\nitem do edital, o tipo vem do item que a rota escolhe, e a recusa não tem campo.",
-        "Na publicação e na retificação do edital, a recusa do tipo do ato aponta o campo `ato.tipoAtoCodigo` e sai junto da recusa do documento do edital, quando ela também acontece no mesmo pedido."
+        "Na publicação e na retificação do edital, a recusa do tipo do ato aponta o campo `ato.tipoAtoCodigo` e sai junto da recusa do documento do edital, quando ela também acontece no mesmo pedido.",
+        "O tipo de ato de referência da análise também precisa ter versão vigente na publicação e quando é alterado na retificação. A recusa aponta `identificacao.tipoDeAtoDeReferenciaDaAnalise`."
       ],
       "comoResolver": [
         "Confirme, no catálogo de tipos de ato de Publicações, que o código tem uma\nversão vigente no dia da divulgação, que é hoje: tipos de ato têm vigência\nprópria. Cadastre uma versão vigente ou escolha outro tipo de ato. Para o\ntipo declarado no cronograma ou nas etapas pela primeira vez vale a mesma regra: vigente\nhoje, ou declare outro tipo. A mensagem desses itens não traz nome nem código; use o campo para achar o item.",
@@ -31247,7 +31735,8 @@
         "Retificação do processo seletivo",
         "Fechamento de retificação",
         "Publicação de documento avulso e de item do edital",
-        "Na publicação de uma chamada"
+        "Na publicação de uma chamada",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -31274,6 +31763,20 @@
       ],
       "ondeAparece": [
         "Publicação inicial do processo seletivo",
+        "Retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.processo_seletivo.tipo_de_referencia_congelante_diferente",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O tipo de ato indicado como referência da análise congela a configuração, mas é diferente do tipo do ato que criou a primeira versão do processo."
+      ],
+      "comoResolver": [
+        "Escolha o tipo do ato de abertura ou um tipo vigente que não congele a configuração."
+      ],
+      "ondeAparece": [
+        "Publicação do processo seletivo",
         "Retificação do processo seletivo"
       ]
     },
@@ -31812,10 +32315,12 @@
       ],
       "comoResolver": [
         "Confira se o calendário de dias úteis vigente declara um período que cobre todo o prazo. Se não, cadastre um calendário novo com esse período e marque-o como vigente.",
-        "Retifique o edital, para que ele copie esse calendário, e publique o resultado de novo. Trocar o calendário sem retificar o edital não basta."
+        "Retifique o edital, para que ele copie esse calendário, e publique o resultado de novo. Trocar o calendário sem retificar o edital não basta.",
+        "O resultado de uma chamada segue a versão do edital que a chamada fixou, e retificar o edital não muda essa versão. Nesse caso, procure a equipe técnica do Uni+."
       ],
       "ondeAparece": [
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -33509,6 +34014,242 @@
       ],
       "comoResolver": [
         "Informe um término igual ou posterior ao da versão publicada para a fase em andamento."
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.acesso_invalido",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "O local ou o link da sala não combina com a forma da sessão ou não é aceito. Nada foi gravado.",
+        "A sessão presencial exige o local, com até 300 caracteres, e não tem link de sala. A sessão por videoconferência não tem local, e cada link começa com `https://`, não traz usuário nem senha no endereço e tem até 2.048 caracteres."
+      ],
+      "comoResolver": [
+        "Informe o local da sessão presencial ou, na videoconferência, retire-o do pedido.",
+        "Ao informar os links, corrija os campos indicados na resposta. Na sessão presencial, não informe link."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Alteração de sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.antes_do_dia_permitido",
+      "requisitos": [
+        "UNI-REQ-0550",
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A sessão começa antes do dia seguinte ao fim do envio dos documentos da chamada. Até lá, a pessoa convocada ainda pode enviar documentos. Nada foi gravado.",
+        "Quando o envio é prorrogado, o primeiro dia permitido também muda, e a sessão já marcada pode ficar antes dele. Nesse caso, ela não recebe novas pessoas até ser remarcada."
+      ],
+      "comoResolver": [
+        "Marque o início no dia informado na mensagem ou depois dele. Para incluir pessoas em uma sessão que ficou antes desse dia, remarque-a primeiro."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.forma_nao_declarada",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A banca não declara, na configuração publicada que rege a chamada, se as sessões são presenciais ou por videoconferência. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Confira a banca e a chamada escolhidas. Se estiverem certas, a forma da sessão precisa ser declarada por retificação, que vale para as chamadas publicadas depois dela."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.ja_iniciada",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "O momento da sessão não permite a operação. A data, o horário e o local não mudam enquanto a sessão está em andamento, e não se incluem pessoas depois do início. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Para mudar a data, o horário ou o local, espere o término da sessão. Para incluir pessoas, use uma sessão que ainda não começou."
+      ],
+      "ondeAparece": [
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.links_da_mesma_sala",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "O link da entrevista e o da discussão levam à mesma sala, contando o que já estava gravado. Nada foi gravado.",
+        "No Google Meet (`meet.google.com`), a sala é a mesma quando o caminho do endereço é igual, ainda que mudem os parâmetros depois de `?` ou as maiúsculas. Nos demais serviços, quando o servidor, a porta, o caminho e os parâmetros são iguais. O trecho depois de `#` e a barra no fim não contam."
+      ],
+      "comoResolver": [
+        "Crie uma sala para a entrevista e outra para a discussão da banca, e informe o link de cada uma."
+      ],
+      "ondeAparece": [
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.nao_encontrada",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A sessão não existe ou é de outra banca."
+      ],
+      "comoResolver": [
+        "Atualize a agenda da banca e escolha uma das sessões da lista."
+      ],
+      "ondeAparece": [
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca",
+        "Abertura dos links de uma sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participacao_mudou",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A participação informada não é a que vale agora para a pessoa convocada. Isso acontece quando outra pessoa a pôs em uma sessão ou a trocou de sessão depois que a agenda foi aberta, ou quando o pedido não diz que ela já tem sessão. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Atualize a agenda, confira em que sessão a pessoa está e repita o pedido, se ele ainda for necessário.",
+        "Para quem integra: envie em `participacaoAnteriorId` o `participacaoId` que a agenda traz, e omita-o para quem não tem sessão."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participante_fora_da_chamada",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A convocação informada não é desta chamada ou não foi encaminhada a esta banca. A chamada que não existe recebe a mesma resposta. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Atualize a lista de pessoas sem sessão e escolha pessoas da chamada e da banca."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participante_indisponivel",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A pessoa não pode mudar de sessão agora: a sessão em que ela está marcada está em andamento, ou é a mesma para a qual o pedido a leva. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Espere o término da sessão em andamento. Se a pessoa já está na sessão escolhida, retire-a do pedido."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.periodo_invalido",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "O início da sessão não é posterior ao momento do pedido, ou o término não é posterior ao início. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Informe um início futuro e um término posterior a ele."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Alteração de sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.precondicao_falhou",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A sessão mudou depois que a agenda foi aberta: outra pessoa alterou os dados, incluiu alguém ou levou alguém para outra sessão. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Atualize a agenda, confira como a sessão ficou e refaça a operação.",
+        "Para quem integra: envie em `If-Match` a versão atual da sessão entre aspas, por exemplo `\"3\"`, lida de `versaoDaSessao` na agenda."
+      ],
+      "ondeAparece": [
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.precondicao_requerida",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "O pedido não informou a versão da sessão que serviu de base. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Atualize a agenda e tente de novo.",
+        "Para quem integra: envie em `If-Match` a versão da sessão entre aspas, por exemplo `\"3\"`, lida de `versaoDaSessao` na agenda."
+      ],
+      "ondeAparece": [
+        "Alteração de sessão da banca",
+        "Inclusão de pessoas em sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.sem_alteracao",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "A sessão já está como o pedido informa. Na alteração, a data, o horário e o local são os mesmos; ao informar os links, nenhum link foi enviado ou os enviados já estavam gravados. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Altere ao menos um dado da sessão."
+      ],
+      "ondeAparece": [
+        "Alteração de sessão da banca",
+        "Informação dos links das salas de uma sessão da banca"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.videoconferencia_com_varias_pessoas",
+      "requisitos": [
+        "UNI-REQ-0662"
+      ],
+      "oQueAconteceu": [
+        "Na videoconferência, cada pessoa convocada tem a própria sala. O pedido traz mais de uma pessoa, ou a sessão já é ou já foi de outra pessoa. Nada foi gravado."
+      ],
+      "comoResolver": [
+        "Marque uma sessão para cada pessoa."
+      ],
+      "ondeAparece": [
+        "Agendamento de sessão da banca",
+        "Inclusão de pessoas em sessão da banca"
       ]
     },
     {

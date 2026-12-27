@@ -4542,6 +4542,11 @@
       "titulo": "Sugestão do filtro da apuração inválida"
     },
     {
+      "codigo": "uniplus.selecao.assinantes.emissao_sem_assinantes",
+      "status": 422,
+      "titulo": "Ninguém da fase pode assinar o documento"
+    },
+    {
       "codigo": "uniplus.selecao.assinantes.hierarquia_com_ciclo",
       "status": 422,
       "titulo": "Hierarquia de unidades com ciclo"
@@ -4555,6 +4560,11 @@
       "codigo": "uniplus.selecao.assinantes.nao_cadastrado",
       "status": 422,
       "titulo": "Assinante sem aceite confirmado ou fora do cadastro"
+    },
+    {
+      "codigo": "uniplus.selecao.assinantes.nomes_acima_do_limite_do_ato",
+      "status": 422,
+      "titulo": "Os nomes de quem assina não cabem no ato"
     },
     {
       "codigo": "uniplus.selecao.assinantes.repetido",
@@ -4769,7 +4779,7 @@
     {
       "codigo": "uniplus.selecao.ato_do_processo.quantidade_de_anexos_excedida",
       "status": 422,
-      "titulo": "O ato aceita no máximo 20 anexos"
+      "titulo": "O ato aceita no máximo 22 anexos"
     },
     {
       "codigo": "uniplus.selecao.ato_do_processo.tipo_congela_configuracao",
@@ -4917,6 +4927,21 @@
       "titulo": "A pessoa substituta já atua em outra banca da mesma análise"
     },
     {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_divergente",
+      "status": 422,
+      "titulo": "As bancas declaram julgamentos diferentes"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_invalida",
+      "status": 422,
+      "titulo": "A banca que julga o recurso não é reconhecida"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.banca_que_julga_o_recurso_nao_se_aplica",
+      "status": 422,
+      "titulo": "A declaração da banca que julga o recurso não se aplica"
+    },
+    {
       "codigo": "uniplus.selecao.banca.candidatos_atendidos_em_banca_de_recursos",
       "status": 422,
       "titulo": "A banca que julga recurso não define candidatos atendidos"
@@ -4957,9 +4982,24 @@
       "titulo": "Conta não encontrada"
     },
     {
+      "codigo": "uniplus.selecao.banca.criterio_de_atribuicao_do_recurso_invalido",
+      "status": 422,
+      "titulo": "O critério de atribuição do recurso não é reconhecido"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.criterio_de_atribuicao_do_recurso_nao_se_aplica",
+      "status": 422,
+      "titulo": "O critério de atribuição não se aplica à banca"
+    },
+    {
       "codigo": "uniplus.selecao.banca.criterio_obrigatorio",
       "status": 422,
       "titulo": "A deliberação colegiada declara o critério de votação"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.criterios_de_atribuicao_do_recurso_diferentes",
+      "status": 422,
+      "titulo": "As bancas declaram critérios de atribuição diferentes"
     },
     {
       "codigo": "uniplus.selecao.banca.desempate_nao_se_aplica",
@@ -5202,6 +5242,21 @@
       "titulo": "A votação ainda não pode ser encerrada"
     },
     {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_com_impedimento",
+      "status": 422,
+      "titulo": "O critério de atribuição contraria o impedimento"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_com_outra_banca",
+      "status": 422,
+      "titulo": "O critério de atribuição contraria a banca julgadora"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.quem_avaliou_sem_decisao_de_uma_pessoa",
+      "status": 422,
+      "titulo": "A decisão contestada não foi tomada por uma pessoa"
+    },
+    {
       "codigo": "uniplus.selecao.banca.quorum_fora_do_intervalo",
       "status": 422,
       "titulo": "O quórum deve ficar entre um e o número de integrantes da banca"
@@ -5210,6 +5265,11 @@
       "codigo": "uniplus.selecao.banca.quorum_incoerente",
       "status": 422,
       "titulo": "Com o encerramento por todos os titulares, o quórum é o número de integrantes"
+    },
+    {
+      "codigo": "uniplus.selecao.banca.redesignacao_de_recurso_nao_se_aplica",
+      "status": 422,
+      "titulo": "A redesignação de recurso não se aplica à banca"
     },
     {
       "codigo": "uniplus.selecao.banca.regra_de_deliberacao_obrigatoria",
@@ -5429,7 +5489,7 @@
     {
       "codigo": "uniplus.selecao.cadastro_de_reserva.numero_da_chamada_invalido",
       "status": 422,
-      "titulo": "Número da chamada inválido no cadastro de reserva"
+      "titulo": "Número da chamada inválido"
     },
     {
       "codigo": "uniplus.selecao.cadastro_de_reserva.participacao_ausente",
@@ -5510,6 +5570,11 @@
       "codigo": "uniplus.selecao.certame_publicado.envelope_inesperado",
       "status": 422,
       "titulo": "A configuração congelada não tem a forma que a projeção pública espera"
+    },
+    {
+      "codigo": "uniplus.selecao.chamada.nao_encontrada",
+      "status": 404,
+      "titulo": "Chamada não encontrada"
     },
     {
       "codigo": "uniplus.selecao.chave_local.invalida",
@@ -5595,6 +5660,11 @@
       "codigo": "uniplus.selecao.classificacao.inscricao_sem_modalidade",
       "status": 422,
       "titulo": "Há inscrição sem modalidade de concorrência em um curso escolhido"
+    },
+    {
+      "codigo": "uniplus.selecao.classificacao.inscricoes_sem_parecer",
+      "status": 422,
+      "titulo": "Inscrições sem parecer da banca"
     },
     {
       "codigo": "uniplus.selecao.classificacao.item_sem_decisao_de_classificacao",
@@ -6610,6 +6680,26 @@
       "codigo": "uniplus.selecao.documento_da_inscricao.tamanho_excedido",
       "status": 422,
       "titulo": "O arquivo excede o tamanho máximo da exigência"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_com_anexos_demais",
+      "status": 422,
+      "titulo": "Documento com anexos demais"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_desatualizado",
+      "status": 422,
+      "titulo": "Documento do resultado desatualizado"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.documento_nao_gerado",
+      "status": 422,
+      "titulo": "Documento do resultado não gerado"
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.resultado_ja_publicado",
+      "status": 409,
+      "titulo": "Resultado já publicado"
     },
     {
       "codigo": "uniplus.selecao.documento_exigido.aplicabilidade_obrigatoria",
@@ -7862,9 +7952,59 @@
       "titulo": "Tipo do filtro de leiautes do INEP inválido"
     },
     {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.chamada_nao_admitida",
+      "status": 422,
+      "titulo": "A chamada não recebe manifestação de interesse"
+    },
+    {
       "codigo": "uniplus.selecao.manifestacao_de_interesse.codigo_desconhecido",
       "status": 422,
       "titulo": "Manifestação de interesse desconhecida"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.fase_sem_chamadas",
+      "status": 422,
+      "titulo": "A fase não é organizada em chamadas"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.inscricao_ja_convocada",
+      "status": 422,
+      "titulo": "A inscrição já foi convocada"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.nao_prevista",
+      "status": 422,
+      "titulo": "O processo seletivo não prevê manifestação de interesse"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_ainda_nao_aberto",
+      "status": 422,
+      "titulo": "O prazo da manifestação de interesse ainda não começou"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_com_fim_nao_posterior",
+      "status": 422,
+      "titulo": "O fim do prazo deve ser posterior ao início"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_encerrado",
+      "status": 422,
+      "titulo": "O prazo da manifestação de interesse terminou"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_iniciado_so_pode_ser_adiado",
+      "status": 422,
+      "titulo": "O prazo que já começou só pode ser adiado"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_nao_definido",
+      "status": 422,
+      "titulo": "Prazo da manifestação de interesse não definido"
+    },
+    {
+      "codigo": "uniplus.selecao.manifestacao_de_interesse.prazo_nao_encontrado",
+      "status": 404,
+      "titulo": "A chamada ainda não tem prazo de manifestação de interesse"
     },
     {
       "codigo": "uniplus.selecao.modalidade_selecionada.base_legal_obrigatoria",
@@ -8662,6 +8802,11 @@
       "titulo": "O formulário já foi enviado"
     },
     {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.vinculo_nao_verificado",
+      "status": 422,
+      "titulo": "Vínculo de graduação ainda não verificado"
+    },
+    {
       "codigo": "uniplus.selecao.preenchimento_das_vagas.alocacao_nao_combina_com_o_momento",
       "status": 422,
       "titulo": "A ordem de alocação e o momento do remanejamento não combinam"
@@ -9407,6 +9552,11 @@
       "titulo": "O tipo de ato que só pode ser publicado uma vez por processo está declarado em mais de um produto do cronograma"
     },
     {
+      "codigo": "uniplus.selecao.processo_seletivo.tipo_de_referencia_congelante_diferente",
+      "status": 422,
+      "titulo": "O tipo de ato de referência deve ser o mesmo do ato de abertura quando congela a configuração"
+    },
+    {
       "codigo": "uniplus.selecao.processo_seletivo.tipo_documento_com_protecao_pendente",
       "status": 422,
       "titulo": "O tipo de documento exigido pelo processo aguarda a aprovação do Representante do controlador"
@@ -10090,6 +10240,76 @@
       "codigo": "uniplus.selecao.retificacao.termino_de_fase_em_andamento_antecipado",
       "status": 422,
       "titulo": "O término de uma fase em andamento não é antecipado"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.acesso_invalido",
+      "status": 422,
+      "titulo": "Local ou link da sala inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.antes_do_dia_permitido",
+      "status": 422,
+      "titulo": "Sessão antes do dia permitido"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.forma_nao_declarada",
+      "status": 422,
+      "titulo": "A banca não declara a forma da sessão"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.ja_iniciada",
+      "status": 409,
+      "titulo": "A sessão já começou ou já terminou"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.links_da_mesma_sala",
+      "status": 422,
+      "titulo": "Os dois links levam à mesma sala"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.nao_encontrada",
+      "status": 404,
+      "titulo": "Sessão não encontrada"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participacao_mudou",
+      "status": 409,
+      "titulo": "A participação da pessoa mudou"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participante_fora_da_chamada",
+      "status": 422,
+      "titulo": "Pessoa de outra banca ou de outra chamada"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.participante_indisponivel",
+      "status": 422,
+      "titulo": "A pessoa não pode mudar de sessão agora"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.periodo_invalido",
+      "status": 422,
+      "titulo": "Data ou horário da sessão inválido"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.precondicao_falhou",
+      "status": 412,
+      "titulo": "A sessão foi alterada depois que você a abriu"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.precondicao_requerida",
+      "status": 428,
+      "titulo": "Não foi possível conferir se a sessão está atualizada"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.sem_alteracao",
+      "status": 422,
+      "titulo": "Nenhum dado da sessão mudou"
+    },
+    {
+      "codigo": "uniplus.selecao.sessao_da_banca.videoconferencia_com_varias_pessoas",
+      "status": 422,
+      "titulo": "Videoconferência com mais de uma pessoa"
     },
     {
       "codigo": "uniplus.selecao.snapshot.vigente_ausente",
