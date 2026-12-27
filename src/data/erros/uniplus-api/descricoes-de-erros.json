@@ -14962,7 +14962,9 @@
         "Alteração de sessão da banca",
         "Inclusão de pessoas em sessão da banca",
         "Informação dos links das salas de uma sessão da banca",
-        "Geração do documento do resultado"
+        "Geração do documento do resultado",
+        "Voto, encerramento da votação, devolução da proposta e decisão no julgamento de recurso",
+        "Assunção e atribuição de um recurso onde uma só pessoa decide"
       ]
     },
     {
@@ -14986,7 +14988,9 @@
         "Agendamento de sessão da banca",
         "Alteração de sessão da banca",
         "Inclusão de pessoas em sessão da banca",
-        "Informação dos links das salas de uma sessão da banca"
+        "Informação dos links das salas de uma sessão da banca",
+        "Voto, encerramento da votação, devolução da proposta e decisão no julgamento de recurso",
+        "Assunção e atribuição de um recurso onde uma só pessoa decide"
       ]
     },
     {
@@ -15530,6 +15534,23 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.ato_do_processo.recursos_sem_julgamento",
+      "requisitos": [
+        "UNI-REQ-0161"
+      ],
+      "oQueAconteceu": [
+        "O item é um resultado **definitivo**, e há recurso contra o resultado **preliminar** da mesma\nmatéria que ainda não foi julgado. O definitivo só pode ser publicado depois que todos os recursos\nforem julgados. A resposta informa apenas quantos faltam.",
+        "Contam os recursos de todos os ciclos do preliminar, inclusive os apresentados contra o\npreliminar substituído por retificação, e também o recurso que ainda não foi distribuído a uma\nbanca.",
+        "A correção de um definitivo já publicado não passa por esta recusa."
+      ],
+      "comoResolver": [
+        "Peça às bancas que concluam o julgamento dos recursos pendentes e depois publique o definitivo."
+      ],
+      "ondeAparece": [
+        "Publicação de item do edital"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.ato_do_processo.tipo_congela_configuracao",
       "requisitos": [
         "UNI-REQ-0155"
@@ -15614,13 +15635,14 @@
         "UNI-REQ-0647"
       ],
       "oQueAconteceu": [
-        "A pessoa escolhida para receber os cadastros não está em exercício nesta banca: a designação não é da banca, ainda não começou, terminou, foi revogada ou está substituída por outra pessoa."
+        "A pessoa escolhida para receber os cadastros ou o recurso não está em exercício nesta banca: a designação não é da banca, ainda não começou, terminou, foi revogada ou está substituída por outra pessoa."
       ],
       "comoResolver": [
         "Escolha uma pessoa que esteja em exercício na banca."
       ],
       "ondeAparece": [
-        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
       ]
     },
     {
@@ -15703,7 +15725,8 @@
       ],
       "ondeAparece": [
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Devolução de um cadastro para nova análise"
+        "Devolução de um cadastro para nova análise",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
       ]
     },
     {
@@ -16273,16 +16296,20 @@
     },
     {
       "codigo": "uniplus.selecao.banca.designacao_incompleta",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0276"
+      ],
       "oQueAconteceu": [
-        "A banca ainda não tem todos os titulares designados, e por isso não decide. A votação continua aberta."
+        "A banca tem menos titulares designados do que o edital exige, e só decide com a composição completa. A mensagem diz quantos faltam. Um titular que está sendo substituído continua contando. Nada foi registrado, e a votação continua aberta."
       ],
       "comoResolver": [
-        "Designe os titulares que faltam e encerre a votação."
+        "Peça a quem mantém a composição da banca que designe os titulares que faltam e repita a operação."
       ],
       "ondeAparece": [
         "Encerramento da votação de um cadastro",
-        "Consulta da votação de um cadastro"
+        "Consulta da votação de um cadastro",
+        "Voto na proposta do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)"
       ]
     },
     {
@@ -16606,7 +16633,7 @@
       "codigo": "uniplus.selecao.banca.impedida_por_inscricao_no_processo",
       "requisitos": [],
       "oQueAconteceu": [
-        "A pessoa tem uma inscrição enviada no processo seletivo e não pode ser incluída na banca desse processo nem receber cadastros dela."
+        "A pessoa tem uma inscrição enviada no processo seletivo e não pode ser incluída na banca desse processo nem receber cadastros ou recursos dela."
       ],
       "comoResolver": [
         "Escolha outra pessoa."
@@ -16615,7 +16642,8 @@
         "Ao incluir uma pessoa na composição da banca",
         "Ao confirmar a composição da banca",
         "Ao registrar a substituição na banca",
-        "Atribuição e redistribuição de cadastros da banca por quem a conduz"
+        "Atribuição e redistribuição de cadastros da banca por quem a conduz",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
       ]
     },
     {
@@ -16993,19 +17021,6 @@
       ]
     },
     {
-      "codigo": "uniplus.selecao.banca.presidente_sem_voto",
-      "requisitos": [],
-      "oQueAconteceu": [
-        "Com a quantidade de votos registrada, a votação ainda não pode ser encerrada. Ela continua aberta."
-      ],
-      "comoResolver": [
-        "Aguarde os votos que faltam e encerre a votação depois."
-      ],
-      "ondeAparece": [
-        "Encerramento da votação de um cadastro"
-      ]
-    },
-    {
       "codigo": "uniplus.selecao.banca.quem_avaliou_com_impedimento",
       "requisitos": [],
       "oQueAconteceu": [
@@ -17375,6 +17390,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.banca.votacao_do_recurso_ainda_nao_aceita",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "Um recurso contesta o **gabarito da prova** (`GABARITO_DA_PROVA`), e o recurso contra o gabarito ainda não é aceito.",
+        "A recusa acompanha as demais recusas da publicação ou da retificação: todas saem juntas, na mesma resposta."
+      ],
+      "comoResolver": [
+        "Retire `GABARITO_DA_PROVA` dos tipos de decisão que o recurso contesta."
+      ],
+      "ondeAparece": [
+        "Publicação e retificação do processo seletivo"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.banca.votacao_do_recurso_incompleta",
       "requisitos": [
         "UNI-REQ-0275",
@@ -17406,6 +17437,23 @@
       "ondeAparece": [
         "Publicação e retificação do processo seletivo",
         "Painel de conformidade"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.banca.votos_insuficientes_para_encerrar",
+      "requisitos": [
+        "UNI-REQ-0275",
+        "UNI-REQ-0276"
+      ],
+      "oQueAconteceu": [
+        "Com a quantidade de votos registrada, a votação ainda não pode ser encerrada. Ela continua aberta."
+      ],
+      "comoResolver": [
+        "Aguarde os votos que faltam e encerre a votação depois."
+      ],
+      "ondeAparece": [
+        "Encerramento da votação de um cadastro",
+        "Encerramento da votação do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)"
       ]
     },
     {
@@ -17539,11 +17587,11 @@
       "codigo": "uniplus.selecao.cadastro_de_bancas.banca_com_pendencias",
       "requisitos": [],
       "oQueAconteceu": [
-        "A banca recebeu pessoas que ainda não têm o resultado dela, e por isso não pode ser encerrada. Nada mudou.",
-        "A mensagem da resposta diz quantas são."
+        "A banca ainda tem trabalho por fazer: pessoas sem o resultado dela, julgamentos de recurso sem decisão ou reexames de recurso sem conclusão. Por isso não pode ser encerrada. Nada mudou.",
+        "A mensagem da resposta diz quantos são, em cada caso."
       ],
       "comoResolver": [
-        "Conclua a análise dessas pessoas na banca e tente encerrá-la de novo."
+        "Conclua na banca a análise das pessoas, decida os julgamentos de recurso e conclua os reexames; depois tente encerrá-la de novo. O reexame só se faz depois do fim do prazo do recurso."
       ],
       "ondeAparece": [
         "Ao encerrar uma banca"
@@ -17553,7 +17601,8 @@
       "codigo": "uniplus.selecao.cadastro_de_bancas.banca_encerrada",
       "requisitos": [],
       "oQueAconteceu": [
-        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, e ela não devolve cadastros para nova análise. Também não se marcam nem se alteram sessões dela, nem se incluem pessoas em sessão. O registro da banca e as sessões já marcadas continuam disponíveis para consulta."
+        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, e ela não devolve cadastros para nova análise. Também não se marcam nem se alteram sessões dela, nem se incluem pessoas em sessão. O registro da banca e as sessões já marcadas continuam disponíveis para consulta.",
+        "A banca já foi encerrada. O cadastro e a composição dela não mudam mais, ela não devolve cadastros para nova análise e não reexamina documento reenviado em recurso. O registro da banca permanece."
       ],
       "comoResolver": [
         "Se a análise precisa de mais uma banca, cadastre outra."
@@ -17568,7 +17617,8 @@
         "Ao devolver um cadastro para nova análise",
         "Marcação de sessão da banca",
         "Alteração de sessão da banca",
-        "Inclusão de pessoas em sessão da banca"
+        "Inclusão de pessoas em sessão da banca",
+        "Ao concluir o reexame de documento reenviado no recurso"
       ]
     },
     {
@@ -28834,7 +28884,7 @@
       "codigo": "uniplus.selecao.parecer_da_banca.item_do_edital_repetido",
       "requisitos": [],
       "oQueAconteceu": [
-        "O mesmo item do edital foi citado mais de uma vez na mesma lista, sem diferenciar acentos nem letras maiúsculas e minúsculas. O parecer não foi registrado."
+        "O mesmo item do edital foi citado mais de uma vez na mesma lista, sem diferenciar acentos nem letras maiúsculas e minúsculas. O parecer ou a decisão não foi registrado."
       ],
       "comoResolver": [
         "Cite cada item do edital uma só vez."
@@ -28842,7 +28892,8 @@
       "ondeAparece": [
         "Registro do parecer da banca sobre os documentos de um cadastro",
         "Registro do parecer da votação de um cadastro",
-        "Registro do parecer da banca sobre a classificação das inscrições"
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -28888,14 +28939,16 @@
       "codigo": "uniplus.selecao.parecer_da_banca.itens_do_edital_nao_admitidos",
       "requisitos": [],
       "oQueAconteceu": [
-        "O pedido traz itens do edital descumpridos com resultado favorável. Os itens só são permitidos no resultado desfavorável. Nenhum parecer foi registrado."
+        "O pedido traz itens do edital descumpridos com resultado favorável. Os itens só são permitidos no resultado desfavorável. Nenhum parecer ou decisão foi registrado."
       ],
       "comoResolver": [
-        "Retire os itens do edital do pedido e envie novamente. No parecer sobre a classificação, o motivo escolhido define o resultado: se as pessoas foram eliminadas, escolha um motivo desfavorável."
+        "Retire os itens do edital do pedido e envie novamente. No parecer sobre a classificação, o motivo escolhido define o resultado: se as pessoas foram eliminadas, escolha um motivo desfavorável.",
+        "Na decisão do recurso, o resultado é o apurado na votação ou, onde uma só pessoa decide, o do motivo escolhido. Os itens só entram quando ele é desfavorável."
       ],
       "ondeAparece": [
         "Registro do parecer da votação de um cadastro",
-        "Registro do parecer da banca sobre a classificação das inscrições"
+        "Registro do parecer da banca sobre a classificação das inscrições",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -28909,7 +28962,8 @@
         "Escolha um dos motivos que o cadastro apresenta para a decisão."
       ],
       "ondeAparece": [
-        "Registro do parecer da banca sobre os documentos de um cadastro"
+        "Registro do parecer da banca sobre os documentos de um cadastro",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -32579,6 +32633,68 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.arquivo_em_verificacao",
+      "requisitos": [
+        "UNI-REQ-0633"
+      ],
+      "oQueAconteceu": [
+        "O arquivo que a pessoa reenviou no recurso ainda está em verificação de segurança."
+      ],
+      "comoResolver": [
+        "Espere a verificação terminar e conclua o documento depois. Os demais documentos podem ser concluídos agora."
+      ],
+      "ondeAparece": [
+        "Conclusão do reexame do documento reenviado (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/reexames-de-recurso/{recursoId}/conclusao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.atribuicao_mudou",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "A pessoa com quem o recurso está mudou depois que ele foi consultado: alguém o assumiu ou o recebeu. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento, confira com quem o recurso está e, se a atribuição ainda for necessária, repita a operação informando a atribuição que a consulta mostra."
+      ],
+      "ondeAparece": [
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.banca_com_votacao",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "Nesta banca o recurso é decidido por votação, e não há o que assumir nem atribuir a uma só pessoa. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Registre a proposta e conduza a votação da banca."
+      ],
+      "ondeAparece": [
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.banca_sem_votacao",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "Nesta banca uma só pessoa decide o recurso: não há voto a dar nem votação a encerrar. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Registre a decisão do recurso, depois de registrada a proposta."
+      ],
+      "ondeAparece": [
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.calendario_sem_cobertura",
       "requisitos": [
         "UNI-REQ-0679",
@@ -32665,6 +32781,22 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.deferimento_sem_melhora",
+      "requisitos": [
+        "UNI-REQ-0385"
+      ],
+      "oQueAconteceu": [
+        "O recurso seria deferido, pelo resultado da votação ou pelo motivo escolhido por quem decide, mas o sistema ainda não registra a melhora do resultado. O sistema não grava um deferimento que nada mudaria.",
+        "A decisão não foi gravada: o recurso continua aberto, e o que já estava registrado continua como está."
+      ],
+      "comoResolver": [
+        "- **Para dar razão ao recurso:** deixe o julgamento aberto. Será preciso registrar uma nova proposta, com a correção, quando o sistema passar a aceitar essa correção. Antes de registrar a nova proposta, devolva a que está no julgamento.\n- **Para indeferir, na banca que vota:** devolva a proposta, registre outra e vote de novo.\n- **Para indeferir, na banca em que uma só pessoa decide:** decida com um motivo desfavorável."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.definitivo_com_bancas_diferentes_do_preliminar",
       "requisitos": [
         "UNI-REQ-0660",
@@ -32680,6 +32812,28 @@
       "ondeAparece": [
         "Publicação do processo seletivo",
         "Retificação do processo seletivo"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.deliberacao_nao_suportada",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "O edital declara, para esta banca, uma forma de decidir que o sistema ainda não sabe aplicar. Nada foi registrado.",
+        "Isso também acontece quando a banca impede quem avaliou de julgar o recurso e o sistema não tem o registro de quem avaliou, ou quando ela não consta da versão do edital que rege o julgamento."
+      ],
+      "comoResolver": [
+        "Avise a equipe técnica do Uni+, informando o processo seletivo e a banca. Repetir a operação não resolve."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)",
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
       ]
     },
     {
@@ -32711,6 +32865,19 @@
       "ondeAparece": [
         "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
         "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.filtro_de_situacao_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A situação escolhida para filtrar a lista de julgamentos da banca não é uma das situações que o sistema conhece."
+      ],
+      "comoResolver": [
+        "Use um dos códigos publicados para a situação do julgamento, como PRONTO_PARA_JULGAR ou DECIDIDO, ou retire o filtro."
+      ],
+      "ondeAparece": [
+        "Lista dos julgamentos de recurso da banca (`GET /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso`)"
       ]
     },
     {
@@ -32766,6 +32933,133 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.ja_atribuido",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "O recurso já está com uma pessoa da banca: na assunção, com qualquer pessoa, inclusive quem faz o pedido; na atribuição, com a própria pessoa escolhida. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento. Para passar o recurso a outra pessoa, quem conduz a banca faz a atribuição, com justificativa."
+      ],
+      "ondeAparece": [
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.julgamento_concluido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Este julgamento já tem decisão registrada, e uma decisão registrada não muda. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento. Não há nada a repetir."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)",
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.julgamento_nao_encontrado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O julgamento informado não existe neste processo ou não está com esta banca. Isso também acontece quando o recurso foi encaminhado depois a outra banca: só a última banca o consulta e o julga."
+      ],
+      "comoResolver": [
+        "Abra a lista de julgamentos da banca e escolha o julgamento por ela. Se ele não aparece mais, foi encaminhado a outra banca."
+      ],
+      "ondeAparece": [
+        "Consulta de um julgamento pela banca (`GET /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}`)",
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)",
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.justificativa_invalida",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A justificativa não foi informada ou passa de 2.000 caracteres. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Escreva a justificativa, com até 2.000 caracteres, e repita a operação."
+      ],
+      "ondeAparece": [
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.motivo_de_falta_de_envio_indisponivel",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O edital desta chamada não traz um único motivo de falta de envio; o recurso não pode ser negado. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Procure a unidade responsável pelo edital."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.motivo_incoerente",
+      "requisitos": [
+        "UNI-REQ-0285"
+      ],
+      "oQueAconteceu": [
+        "O motivo informado é de sentido diferente do apurado na votação, como um motivo de indeferimento em um recurso que a banca votou por deferir. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento, confira o sentido apurado e escolha um motivo aceito do mesmo sentido."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.motivo_nao_aceito",
+      "requisitos": [
+        "UNI-REQ-0285"
+      ],
+      "oQueAconteceu": [
+        "O motivo informado não está entre os que o edital escolheu para esta decisão, na versão que rege o julgamento. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento e escolha um dos motivos aceitos que ele mostra."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.motivo_nao_informado",
+      "requisitos": [
+        "UNI-REQ-0285"
+      ],
+      "oQueAconteceu": [
+        "A decisão foi enviada sem o motivo. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Escolha um dos motivos que a consulta do julgamento mostra e informe o identificador dele em `motivoId`."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.nao_apresentado",
       "requisitos": [
         "UNI-REQ-0272"
@@ -32779,6 +33073,23 @@
       "ondeAparece": [
         "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
         "Consulta do recurso, das versões e do comprovante"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.nao_esta_com_voce",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "Onde uma só pessoa decide o recurso, só quem está com ele registra a proposta, devolve a proposta e decide. O recurso está livre ou com outra pessoa. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Assuma o recurso, se o edital deixa o avaliador escolher, ou peça à presidência da banca que o atribua a você."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -32797,6 +33108,38 @@
         "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
         "Consulta do formulário do recurso",
         "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.nao_permite_assumir",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "O edital não declara, para esta banca, que o avaliador escolhe o que vai julgar: quem atribui o recurso é quem conduz a banca. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Peça à presidência da banca que atribua o recurso."
+      ],
+      "ondeAparece": [
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.prazo_em_curso",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O prazo para recorrer desta decisão ainda não terminou. A banca só julga depois dele, com todos os recursos reunidos. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento, confira o fim do prazo e repita a operação a partir dele."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -32869,6 +33212,71 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.proposta_mudou",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Depois que você consultou o julgamento, outra proposta foi registrada. A operação foi recusada para que ninguém vote, encerre a votação, devolva nem decida uma proposta que não leu. Os votos dados na proposta anterior não valem para a nova."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento, leia a proposta atual e repita a operação com ela."
+      ],
+      "ondeAparece": [
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.reexame_ja_concluido",
+      "requisitos": [
+        "UNI-REQ-0633"
+      ],
+      "oQueAconteceu": [
+        "O reexame deste documento já foi concluído, por você ou por outra pessoa da banca."
+      ],
+      "comoResolver": [
+        "Abra o recurso de novo para ver o que ainda está pendente."
+      ],
+      "ondeAparece": [
+        "Conclusão do reexame do documento reenviado (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/reexames-de-recurso/{recursoId}/conclusao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.reexame_nao_encontrado",
+      "requisitos": [
+        "UNI-REQ-0633"
+      ],
+      "oQueAconteceu": [
+        "Não há reexame deste recurso para a sua banca, ou o prazo do recurso ainda não terminou."
+      ],
+      "comoResolver": [
+        "Confira a lista de reexames da banca depois do fim do prazo do recurso."
+      ],
+      "ondeAparece": [
+        "Conclusão do reexame do documento reenviado (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/reexames-de-recurso/{recursoId}/conclusao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.reexame_pendente",
+      "requisitos": [
+        "UNI-REQ-0633"
+      ],
+      "oQueAconteceu": [
+        "O recurso tem documento anexado de novo que ainda não foi reexaminado pela banca que o analisa. O julgamento só começa depois do reexame. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Aguarde o reexame e repita a operação depois dele. O documento cujo arquivo ainda está na verificação de segurança só pode ser reexaminado quando ela terminar."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.resultado_ainda_nao_disponivel",
       "requisitos": [
         "UNI-REQ-0270"
@@ -32938,6 +33346,19 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.sentido_diverge_do_motivo",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O sentido informado é diferente do sentido do motivo escolhido. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Confira o sentido e escolha um motivo correspondente."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.versao_nao_encontrada",
       "requisitos": [
         "UNI-REQ-0272"
@@ -32950,6 +33371,68 @@
       ],
       "ondeAparece": [
         "Consulta do comprovante de uma versão do recurso"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.votacao_em_curso",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "A votação desta proposta ainda não foi encerrada, e o recurso só se decide pelo sentido que a votação apurar. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Encerre a votação da proposta, ou aguarde o último voto esperado, e registre a decisão depois."
+      ],
+      "ondeAparece": [
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.votacao_encerrada",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "A votação desta proposta já foi encerrada, por quem conduz o julgamento ou pelo último voto esperado. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Consulte o julgamento para ver o resultado da votação. Não há voto a dar nem votação a encerrar nesta proposta. Resta decidir o recurso. A proposta já votada só se devolve quando a votação foi favorável e a proposta não registra melhora do resultado, e só depois da devolução se registra outra."
+      ],
+      "ondeAparece": [
+        "Registro da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas`)",
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.votacao_sem_maioria",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "Os votos não bastaram para decidir e o edital manda votar de novo: houve empate, ou nenhum sentido alcançou a maioria exigida, ou, na decisão por unanimidade, os votos ficaram divididos. A votação não foi encerrada, e os votos continuam registrados."
+      ],
+      "comoResolver": [
+        "Quem já votou pode mudar o próprio voto, enquanto a votação está aberta, ou a banca pode registrar nova proposta e votar de novo. Encerre a votação quando houver a maioria ou, na decisão por unanimidade, quando todos os votos tiverem o mesmo sentido."
+      ],
+      "ondeAparece": [
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.voto_sem_proposta",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Ainda não há proposta em votação neste julgamento, ou a última foi devolvida, ou o recurso voltou à banca depois dela. Nada foi registrado."
+      ],
+      "comoResolver": [
+        "Aguarde quem conduz o julgamento registrar uma proposta e consulte o julgamento de novo."
+      ],
+      "ondeAparece": [
+        "Voto na proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)",
+        "Encerramento da votação (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)",
+        "Devolução da proposta (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/devolucao`)",
+        "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
       ]
     },
     {
@@ -34246,7 +34729,7 @@
         "UNI-REQ-0211"
       ],
       "oQueAconteceu": [
-        "A banca já decidiu a homologação de inscrições, gerou envio ao INEP ou publicou item do edital, ou houve envio ao INEP ou importação de nota na etapa que ela atende. Esses atos precisam continuar ligados à banca.",
+        "A banca já decidiu a homologação de inscrições, gerou envio ao INEP, publicou item do edital ou recebeu recurso para julgar, ou houve envio ao INEP ou importação de nota na etapa que ela atende. Esses atos precisam continuar ligados à banca.",
         "A recusa é **422**."
       ],
       "comoResolver": [
@@ -35208,30 +35691,36 @@
     },
     {
       "codigo": "uniplus.selecao.votacao.faltam_votos",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
       "oQueAconteceu": [
-        "A votação ainda não tem o número de votos que a banca exige, e não foi encerrada."
+        "A votação ainda não tem o número de votos que o edital exige, e não foi encerrada. A mensagem diz quantos faltam. Os votos já dados continuam registrados."
       ],
       "comoResolver": [
-        "Aguarde os votos que faltam e encerre de novo."
+        "Aguarde os votos que faltam e encerre de novo. No julgamento de recurso, a consulta do julgamento mostra em que funções da banca eles faltam."
       ],
       "ondeAparece": [
         "Encerramento da votação de um cadastro",
-        "Consulta da votação de um cadastro"
+        "Consulta da votação de um cadastro",
+        "Encerramento da votação do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/encerramento`)"
       ]
     },
     {
       "codigo": "uniplus.selecao.votacao.lugar_ja_votou",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0276"
+      ],
       "oQueAconteceu": [
-        "Outra pessoa já registrou o voto deste lugar da banca, por exemplo o integrante que você está substituindo. O seu voto não foi registrado."
+        "Outra pessoa já registrou o voto deste lugar da banca, por exemplo o integrante que você está substituindo ou o suplente que substituiu você. Cada lugar tem um voto só, e o que já foi dado continua valendo."
       ],
       "comoResolver": [
-        "Não é preciso fazer nada: o voto do lugar conta uma só vez."
+        "Não há o que repetir. No julgamento de recurso, se outra proposta for registrada, você poderá votar nela."
       ],
       "ondeAparece": [
         "Registro do voto em um cadastro da banca que decide por votação",
-        "Consulta da votação de um cadastro"
+        "Consulta da votação de um cadastro",
+        "Voto na proposta do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)"
       ]
     },
     {
@@ -35252,42 +35741,48 @@
     },
     {
       "codigo": "uniplus.selecao.votacao.sem_lugar",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0276",
+        "UNI-REQ-0648"
+      ],
       "oQueAconteceu": [
-        "Você não ocupa, neste momento, um lugar com voto nesta banca. O suplente só vota quando substitui um integrante."
+        "Você não ocupa, neste momento, um lugar com voto nesta banca. O suplente só vota quando substitui um integrante. Isso também acontece quando outra pessoa substitui você ou quando você já votou pelo lugar da presidência e a titular voltou. Nada foi registrado."
       ],
       "comoResolver": [
-        "Se deveria votar, confira com quem conduz a banca a sua designação e a substituição registrada."
+        "Se deveria votar, confira com quem conduz a banca a sua designação e as substituições em curso. Se estiverem certas, quem vota por esse lugar é a outra pessoa."
       ],
       "ondeAparece": [
         "Registro do voto em um cadastro da banca que decide por votação",
-        "Consulta da votação de um cadastro"
+        "Consulta da votação de um cadastro",
+        "Voto na proposta do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)"
       ]
     },
     {
       "codigo": "uniplus.selecao.votacao.sentido_invalido",
       "requisitos": [],
       "oQueAconteceu": [
-        "O voto não informa se é favorável ou desfavorável à pessoa avaliada, ou informa um valor que não existe."
+        "O voto não foi informado ou não é um dos dois aceitos: favorável ou desfavorável. Nada foi registrado."
       ],
       "comoResolver": [
-        "Envie o sentido do voto: `FAVORAVEL` ou `DESFAVORAVEL`."
+        "Envie em `sentido` o código `FAVORAVEL` ou `DESFAVORAVEL`."
       ],
       "ondeAparece": [
-        "Registro do voto em um cadastro da banca que decide por votação"
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Voto na proposta do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)"
       ]
     },
     {
       "codigo": "uniplus.selecao.votacao.voto_repetido",
       "requisitos": [],
       "oQueAconteceu": [
-        "O voto enviado é igual ao que você já registrou: o sentido, as marcações, a observação e os documentos lidos. Nada de novo foi registrado."
+        "O voto enviado é igual ao que você já registrou. No cadastro, são comparados o sentido, as marcações, a observação e os documentos lidos; na proposta do julgamento de recurso, o sentido. O voto anterior continua valendo, e nada mudou."
       ],
       "comoResolver": [
-        "Se não mudou de opinião, não é preciso fazer nada. Para mudar o voto, altere o que for preciso."
+        "Se não mudou de opinião, não é preciso fazer nada. Para mudar o voto, altere o que for preciso enquanto a votação estiver aberta."
       ],
       "ondeAparece": [
-        "Registro do voto em um cadastro da banca que decide por votação"
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Voto na proposta do julgamento de recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/propostas/{propostaId}/votos`)"
       ]
     },
     {
@@ -35520,7 +36015,8 @@
         "PUT /api/selecao/processos-seletivos/`{id}`/cronograma-fases",
         "Outras operações com validação da mesma categoria",
         "Atribuição e redistribuição de cadastros da banca por quem a conduz",
-        "Registro do voto em um cadastro da banca que decide por votação"
+        "Registro do voto em um cadastro da banca que decide por votação",
+        "Atribuição de um recurso a uma pessoa da banca"
       ]
     },
     {
