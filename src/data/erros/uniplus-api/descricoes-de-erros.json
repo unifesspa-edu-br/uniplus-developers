@@ -21095,6 +21095,97 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.confirmacao_do_email.aguarde_para_novo_codigo",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "Um novo código foi pedido antes do intervalo mínimo entre pedidos, ou o limite de\npedidos em 24 horas foi atingido."
+      ],
+      "comoResolver": [
+        "Espere o tempo informado no cabeçalho `Retry-After`, em segundos, e peça de novo. O\ncódigo já recebido continua valendo até o vencimento."
+      ],
+      "ondeAparece": [
+        "Pedido do código de confirmação do endereço (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email/codigo`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.confirmacao_do_email.campo_nao_pedido",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "O formulário desta chamada não pede o endereço usado na entrevista por\nvideoconferência."
+      ],
+      "comoResolver": [
+        "Não é preciso confirmar endereço neste formulário."
+      ],
+      "ondeAparece": [
+        "Pedido do código de confirmação do endereço (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email/codigo`)",
+        "Conferência do código digitado (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.confirmacao_do_email.codigo_incorreto",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "O código digitado não é o que foi enviado. Cada erro com oito algarismos gasta uma\ntentativa; a mensagem informa quantas restam."
+      ],
+      "comoResolver": [
+        "Confira o código no e-mail mais recente e digite de novo."
+      ],
+      "ondeAparece": [
+        "Conferência do código digitado (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.confirmacao_do_email.codigo_vencido",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "O código passou da validade, ou não há código pedido para este formulário."
+      ],
+      "comoResolver": [
+        "Peça um novo código."
+      ],
+      "ondeAparece": [
+        "Conferência do código digitado (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.confirmacao_do_email.indisponivel",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "O ambiente não está enviando o código de confirmação."
+      ],
+      "comoResolver": [
+        "Salve e envie o formulário sem a confirmação."
+      ],
+      "ondeAparece": [
+        "Pedido do código de confirmação do endereço (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email/codigo`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.confirmacao_do_email.tentativas_esgotadas",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "As tentativas de digitar este código acabaram."
+      ],
+      "comoResolver": [
+        "Peça um novo código."
+      ],
+      "ondeAparece": [
+        "Conferência do código digitado (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.consequencias_do_descumprimento.acrescimo_nao_oferecido",
       "requisitos": [
         "UNI-REQ-0519"
@@ -22235,6 +22326,45 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.documento_do_resultado.arquivo_apagado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O arquivo não está mais disponível. O PDF gerado deixa de estar disponível quando o documento é publicado."
+      ],
+      "comoResolver": [
+        "Consulte o ato publicado."
+      ],
+      "ondeAparece": [
+        "Abertura de um arquivo do documento do resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.arquivo_assinado_substituido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O arquivo assinado informado não é o último confirmado da parte."
+      ],
+      "comoResolver": [
+        "Consulte os arquivos do documento e informe o último assinado confirmado da parte."
+      ],
+      "ondeAparece": [
+        "Publicação do resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.arquivo_informado_invalido",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "O arquivo informado não é uma parte em PDF do documento ou foi informado mais de uma vez."
+      ],
+      "comoResolver": [
+        "Informe cada parte em PDF do documento uma única vez."
+      ],
+      "ondeAparece": [
+        "Publicação do resultado"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.documento_do_resultado.assinante_definido_na_geracao",
       "requisitos": [],
       "oQueAconteceu": [
@@ -22316,6 +22446,20 @@
       ],
       "ondeAparece": [
         "Geração do documento do resultado"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.documento_do_resultado.sem_arquivo_assinado",
+      "requisitos": [],
+      "oQueAconteceu": [
+        "Faltam arquivos assinados de partes do documento."
+      ],
+      "comoResolver": [
+        "Envie e informe um arquivo assinado para cada parte em PDF."
+      ],
+      "ondeAparece": [
+        "Publicação do resultado",
+        "Consulta do que impede publicar o resultado"
       ]
     },
     {
@@ -25851,7 +25995,8 @@
         "Gravação do rascunho da inscrição",
         "Envio da inscrição do candidato",
         "Gravação do rascunho do formulário de uma convocação",
-        "Envio do formulário de uma convocação"
+        "Envio do formulário de uma convocação",
+        "Pedido do código de confirmação do endereço (`POST /api/selecao/processos-seletivos/{id}/inscricao/convocacoes/{convocacaoId}/formularios/{codigo}/confirmacao-do-email/codigo`)"
       ]
     },
     {
@@ -29546,6 +29691,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.email_nao_confirmado",
+      "requisitos": [
+        "UNI-REQ-0667"
+      ],
+      "oQueAconteceu": [
+        "O formulário só é enviado com o endereço da entrevista por\nvideoconferência confirmado, e o endereço informado ainda não foi."
+      ],
+      "comoResolver": [
+        "Peça o código de confirmação, digite o que chegar no endereço informado e\nenvie o formulário de novo."
+      ],
+      "ondeAparece": [
+        "Envio do formulário de uma convocação"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.preenchimento_da_convocacao.enviado_em_outra_convocacao",
       "requisitos": [
         "UNI-REQ-0552"
@@ -32651,6 +32811,36 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.analise_automatica",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "O sistema escolhe a banca deste recurso, e há banca que pode julgá-lo agora. Por isso, a indicação não foi aceita."
+      ],
+      "comoResolver": [
+        "Encaminhe o recurso, e o sistema escolhe a banca. Para a unidade passar a escolher, mude o modo de distribuição da análise para manual."
+      ],
+      "ondeAparece": [
+        "Indicação da banca do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/indicacoes-de-banca`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.analise_manual",
+      "requisitos": [
+        "UNI-REQ-0651"
+      ],
+      "oQueAconteceu": [
+        "Nesta análise, é a unidade que escolhe a banca de cada pessoa, porque escolheu o modo manual ou ainda não definiu o modo de distribuição. O sistema não escolhe a banca do recurso."
+      ],
+      "comoResolver": [
+        "Indique a banca que vai julgar o recurso. Para o sistema passar a escolher, mude o modo de distribuição da análise para automático."
+      ],
+      "ondeAparece": [
+        "Encaminhamento do recurso à banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/encaminhamentos`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.arquivo_em_verificacao",
       "requisitos": [
         "UNI-REQ-0633"
@@ -32682,7 +32872,9 @@
     },
     {
       "codigo": "uniplus.selecao.recurso.avaliacao_sem_cinco_areas",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
       "oQueAconteceu": [
         "A edição ainda não tem avaliação e a proposta não informa as cinco áreas do ENEM."
       ],
@@ -32704,6 +32896,37 @@
       "ondeAparece": [
         "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
         "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.banca_encerrada",
+      "requisitos": [
+        "UNI-REQ-0474"
+      ],
+      "oQueAconteceu": [
+        "A banca indicada foi encerrada pela unidade e não recebe mais recursos."
+      ],
+      "comoResolver": [
+        "Indique outra banca da mesma análise que esteja aberta."
+      ],
+      "ondeAparece": [
+        "Indicação da banca do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/indicacoes-de-banca`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.banca_nao_apta",
+      "requisitos": [
+        "UNI-REQ-0474",
+        "UNI-REQ-0477"
+      ],
+      "oQueAconteceu": [
+        "A banca indicada não pode julgar este recurso. Ela pode ser de outra análise, não atender a modalidade da pessoa, estar sem todos os integrantes ou não poder julgar pelas regras do edital. O sistema não informa qual é o caso."
+      ],
+      "comoResolver": [
+        "Escolha entre as bancas que a relação dos recursos mostra como aptas a receber este recurso. Se nenhuma puder, confira a composição e a situação das bancas da análise."
+      ],
+      "ondeAparece": [
+        "Indicação da banca do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/indicacoes-de-banca`)"
       ]
     },
     {
@@ -32829,11 +33052,11 @@
         "UNI-REQ-0385"
       ],
       "oQueAconteceu": [
-        "O recurso seria deferido, pelo resultado da votação ou pelo motivo escolhido por quem decide, mas o sistema ainda não registra a melhora do resultado. O sistema não grava um deferimento que nada mudaria.",
-        "A decisão não foi gravada: o recurso continua aberto, e o que já estava registrado continua como está."
+        "O recurso seria deferido, pelo resultado da votação ou pelo motivo escolhido por quem decide, mas a proposta que está no julgamento não melhora o resultado. O sistema não grava um deferimento que nada mudaria.",
+        "A decisão não foi gravada, e o que já estava registrado continua como está."
       ],
       "comoResolver": [
-        "- **Para dar razão ao recurso:** deixe o julgamento aberto. Será preciso registrar uma nova proposta, com a correção, quando o sistema passar a aceitar essa correção. Antes de registrar a nova proposta, devolva a que está no julgamento.\n- **Para indeferir, na banca que vota:** devolva a proposta, registre outra e vote de novo.\n- **Para indeferir, na banca em que uma só pessoa decide:** decida com um motivo desfavorável."
+        "- **Para dar razão ao recurso:** devolva a proposta que está no julgamento e registre outra, com a correção que melhora o resultado. Se essa correção não puder ser informada na proposta, deixe o julgamento aberto.\n- **Para indeferir, na banca que vota:** devolva a proposta, registre outra e vote de novo.\n- **Para indeferir, na banca em que uma só pessoa decide:** decida com um motivo desfavorável."
       ],
       "ondeAparece": [
         "Decisão do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/decisao`)"
@@ -32880,6 +33103,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.destino_nao_definido",
+      "requisitos": [
+        "UNI-REQ-0474"
+      ],
+      "oQueAconteceu": [
+        "Mais de uma banca pode julgar o recurso, e as regras do edital não bastam para o sistema escolher uma. O recurso continua recebido."
+      ],
+      "comoResolver": [
+        "Se a relação dos recursos que aguardam banca oferecer a indicação para este recurso, indique a banca que vai julgá-lo. Se ela não oferecer nenhuma ação, não é preciso fazer nada agora: o recurso aguarda a definição da banca."
+      ],
+      "ondeAparece": [
+        "Encaminhamento do recurso à banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/encaminhamentos`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.documento_em_verificacao",
       "requisitos": [
         "UNI-REQ-0272"
@@ -32908,6 +33146,22 @@
       "ondeAparece": [
         "Apresentação do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
         "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.exige_outro_avaliador",
+      "requisitos": [
+        "UNI-REQ-0275"
+      ],
+      "oQueAconteceu": [
+        "O edital exige que este recurso seja julgado por outra pessoa, que não a que avaliou. O recurso continua como estava."
+      ],
+      "comoResolver": [
+        "Quem conduz a banca atribui o recurso a outra pessoa da banca."
+      ],
+      "ondeAparece": [
+        "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
       ]
     },
     {
@@ -32989,6 +33243,22 @@
       "ondeAparece": [
         "Assunção do recurso por quem julga (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/assuncao`)",
         "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.ja_encaminhado",
+      "requisitos": [
+        "UNI-REQ-0474"
+      ],
+      "oQueAconteceu": [
+        "O recurso já tem banca. Outra pessoa da unidade ou o próprio sistema pode tê-lo encaminhado enquanto a página estava aberta. Nada foi mudado."
+      ],
+      "comoResolver": [
+        "Atualize a lista dos recursos que aguardam banca. Não é preciso encaminhar de novo."
+      ],
+      "ondeAparece": [
+        "Encaminhamento do recurso à banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/encaminhamentos`)",
+        "Indicação da banca do recurso (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/indicacoes-de-banca`)"
       ]
     },
     {
@@ -33180,7 +33450,9 @@
     },
     {
       "codigo": "uniplus.selecao.recurso.nota_com_situacao_invalida",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
       "oQueAconteceu": [
         "A situação informada para a prova não é reconhecida."
       ],
@@ -33190,7 +33462,9 @@
     },
     {
       "codigo": "uniplus.selecao.recurso.nota_de_area_invalida",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
       "oQueAconteceu": [
         "A área informada não é uma das cinco áreas do ENEM."
       ],
@@ -33200,7 +33474,9 @@
     },
     {
       "codigo": "uniplus.selecao.recurso.nota_de_edicao_nao_indicada",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0439"
+      ],
       "oQueAconteceu": [
         "A edição informada não foi indicada na inscrição."
       ],
@@ -33210,7 +33486,9 @@
     },
     {
       "codigo": "uniplus.selecao.recurso.nota_de_prova_ausente",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0174"
+      ],
       "oQueAconteceu": [
         "A nota informada para uma prova sem comparecimento não é zero."
       ],
@@ -33351,6 +33629,21 @@
       ]
     },
     {
+      "codigo": "uniplus.selecao.recurso.redesignacao_nao_permitida",
+      "requisitos": [
+        "UNI-REQ-0647"
+      ],
+      "oQueAconteceu": [
+        "O edital não permite que a presidência passe a outra pessoa o recurso que já está com alguém ou reservado a alguém. O recurso continua como estava."
+      ],
+      "comoResolver": [
+        "O recurso é julgado por quem está com ele ou por quem o substitui. Se essa pessoa não puder atuar, a unidade responsável registra a substituição na banca."
+      ],
+      "ondeAparece": [
+        "Atribuição do recurso por quem conduz a banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/bancas/{bancaId}/julgamentos-de-recurso/{julgamentoId}/atribuicoes`)"
+      ]
+    },
+    {
       "codigo": "uniplus.selecao.recurso.reexame_ja_concluido",
       "requisitos": [
         "UNI-REQ-0633"
@@ -33434,6 +33727,22 @@
         "Alteração do recurso (`PUT /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}`)",
         "Consulta do formulário do recurso",
         "Início do envio de documento do recurso (`POST /api/selecao/processos-seletivos/{id}/inscricao/recursos/{prazoId}/documentos/envios`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.recurso.sem_banca_apta",
+      "requisitos": [
+        "UNI-REQ-0474",
+        "UNI-REQ-0477"
+      ],
+      "oQueAconteceu": [
+        "Nenhuma banca pode julgar o recurso agora. A banca pode estar encerrada, sem todos os integrantes ou impedida pelas regras do edital. O recurso continua recebido e não perde o prazo."
+      ],
+      "comoResolver": [
+        "Confira a composição e a situação das bancas da análise. Depois de regularizar, encaminhe o recurso de novo."
+      ],
+      "ondeAparece": [
+        "Encaminhamento do recurso à banca (`POST /api/selecao/processos-seletivos/{processoSeletivoId}/julgamentos-de-recurso/{julgamentoId}/encaminhamentos`)"
       ]
     },
     {
