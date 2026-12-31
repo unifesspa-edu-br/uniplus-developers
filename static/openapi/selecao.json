@@ -6472,7 +6472,7 @@
             "description": "OK",
             "headers": {
               "ETag": {
-                "description": "Selo da representa\u00E7\u00E3o servida, no formato \u0022{versaoDaProjecao}:{hashDaConfiguracao}:{situacao}:{resumoDosEditais}\u0022. Devolva-o no If-None-Match da pr\u00F3xima leitura: a resposta \u00E9 de revalida\u00E7\u00E3o obrigat\u00F3ria (Cache-Control: no-cache), e o selo \u00E9 o que permite receber 304 em vez do documento inteiro. Esta rota \u00E9 somente leitura e n\u00E3o aceita If-Match.",
+                "description": "Selo da representa\u00E7\u00E3o servida, no formato \u0022{versaoDaProjecao}:{hashDaConfiguracao}:{situacao}:{resumoDosEditais}:{resumoDosPapeis}\u0022. Devolva-o no If-None-Match da pr\u00F3xima leitura: a resposta \u00E9 de revalida\u00E7\u00E3o obrigat\u00F3ria (Cache-Control: no-cache), e o selo \u00E9 o que permite receber 304 em vez do documento inteiro. Esta rota \u00E9 somente leitura e n\u00E3o aceita If-Match.",
                 "schema": {
                   "type": "string"
                 }
@@ -6490,7 +6490,7 @@
             "description": "Not Modified",
             "headers": {
               "ETag": {
-                "description": "Selo da representa\u00E7\u00E3o servida, no formato \u0022{versaoDaProjecao}:{hashDaConfiguracao}:{situacao}:{resumoDosEditais}\u0022. Devolva-o no If-None-Match da pr\u00F3xima leitura: a resposta \u00E9 de revalida\u00E7\u00E3o obrigat\u00F3ria (Cache-Control: no-cache), e o selo \u00E9 o que permite receber 304 em vez do documento inteiro. Esta rota \u00E9 somente leitura e n\u00E3o aceita If-Match.",
+                "description": "Selo da representa\u00E7\u00E3o servida, no formato \u0022{versaoDaProjecao}:{hashDaConfiguracao}:{situacao}:{resumoDosEditais}:{resumoDosPapeis}\u0022. Devolva-o no If-None-Match da pr\u00F3xima leitura: a resposta \u00E9 de revalida\u00E7\u00E3o obrigat\u00F3ria (Cache-Control: no-cache), e o selo \u00E9 o que permite receber 304 em vez do documento inteiro. Esta rota \u00E9 somente leitura e n\u00E3o aceita If-Match.",
                 "schema": {
                   "type": "string"
                 }
@@ -36931,6 +36931,228 @@
         "x-uniplus-idempotent": true
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/sessoes/{sessaoId}/presencas": {
+      "post": {
+        "tags": [
+          "SessoesDaBanca"
+        ],
+        "operationId": "RegistrarPresencasNaSessaoDaBanca",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sessaoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "ETag": {
+                "description": "A vers\u00E3o da sess\u00E3o depois da grava\u00E7\u00E3o, para o If-Match da pr\u00F3xima mudan\u00E7a.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.sessao-da-banca-gravada.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessaoDaBancaGravadaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
     "/api/selecao/processos-seletivos/{id}/inscricao/sessoes-da-banca": {
       "get": {
         "tags": [
@@ -39385,6 +39607,27 @@
           }
         }
       },
+      "AcaoDeRemarcarDto": {
+        "required": [
+          "permitida",
+          "exigeMotivoDaRemarcacao"
+        ],
+        "type": "object",
+        "properties": {
+          "permitida": {
+            "type": "boolean"
+          },
+          "motivo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "exigeMotivoDaRemarcacao": {
+            "type": "boolean"
+          }
+        }
+      },
       "AceiteDeTermoInput": {
         "required": [
           "formularioCodigo",
@@ -39473,6 +39716,7 @@
       "AcoesDaSessaoDto": {
         "required": [
           "alterarDados",
+          "alterarHorario",
           "incluirParticipantes",
           "passarParticipantes"
         ],
@@ -39480,6 +39724,9 @@
         "properties": {
           "alterarDados": {
             "$ref": "#/components/schemas/AcaoDaSessaoDto"
+          },
+          "alterarHorario": {
+            "$ref": "#/components/schemas/AcaoDeRemarcarDto"
           },
           "incluirParticipantes": {
             "$ref": "#/components/schemas/AcaoDaSessaoDto"
@@ -39564,6 +39811,14 @@
             "items": {
               "$ref": "#/components/schemas/ParticipanteDaSessaoRequest"
             }
+          },
+          "motivoDaRemarcacao": {
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Informe o motivo da remarca\u00E7\u00E3o se houver pessoa com presen\u00E7a registrada e sem voto ou parecer vigente. A falta impede a remarca\u00E7\u00E3o. N\u00E3o envie o motivo quando ele n\u00E3o se aplicar. Limite de 500 caracteres."
           }
         }
       },
@@ -39694,6 +39949,14 @@
               "null",
               "string"
             ]
+          },
+          "motivoDaRemarcacao": {
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Informe o motivo da remarca\u00E7\u00E3o se houver pessoa com presen\u00E7a registrada e sem voto ou parecer vigente. A falta impede a remarca\u00E7\u00E3o. N\u00E3o envie o motivo quando ele n\u00E3o se aplicar. Limite de 500 caracteres. Se mudar apenas o local, omita o motivo."
           }
         }
       },
@@ -40994,7 +41257,8 @@
           "totalDePartes",
           "tamanhoEmBytes",
           "assinado",
-          "assinadoConfirmado"
+          "assinadoConfirmado",
+          "colunas"
         ],
         "type": "object",
         "properties": {
@@ -41042,6 +41306,16 @@
                 "$ref": "#/components/schemas/AssinadoConfirmadoDoResultadoDto"
               }
             ]
+          },
+          "colunas": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ColunaDoDocumentoDoResultadoDto"
+            },
+            "description": "As colunas do arquivo gerado, na ordem. Nulo quando o documento precisa ser gerado de novo porque o modelo mudou. O PDF assinado enviado segue o arquivo gerado de origem."
           }
         }
       },
@@ -44311,6 +44585,15 @@
             "items": {
               "$ref": "#/components/schemas/EditalPublicadoCertameDto"
             }
+          },
+          "papeisPorAto": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PapelDoAtoCertameDto"
+            }
           }
         }
       },
@@ -44318,7 +44601,8 @@
         "required": [
           "id",
           "numero",
-          "primeiroDiaPermitido"
+          "primeiroDiaPermitido",
+          "motivosDaFalta"
         ],
         "type": "object",
         "properties": {
@@ -44343,6 +44627,12 @@
           "primeiroDiaPermitido": {
             "type": "string",
             "format": "date"
+          },
+          "motivosDaFalta": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MotivoDaFaltaDto"
+            }
           }
         }
       },
@@ -44612,6 +44902,21 @@
           "colocacao": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ColunaDoDocumentoDoResultadoDto": {
+        "required": [
+          "cabecalho",
+          "identificaPessoa"
+        ],
+        "type": "object",
+        "properties": {
+          "cabecalho": {
+            "type": "string"
+          },
+          "identificaPessoa": {
+            "type": "boolean"
           }
         }
       },
@@ -58482,6 +58787,14 @@
             "items": {
               "$ref": "#/components/schemas/ParticipanteDaSessaoRequest"
             }
+          },
+          "motivoDaRemarcacao": {
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Informe o motivo da remarca\u00E7\u00E3o se houver pessoa com presen\u00E7a registrada e sem voto ou parecer vigente. A falta impede a remarca\u00E7\u00E3o. N\u00E3o envie o motivo quando ele n\u00E3o se aplicar. Limite de 500 caracteres."
           }
         }
       },
@@ -61878,6 +62191,26 @@
         "type": "string",
         "description": "- \u0060SO_UMA_EDICAO_VALIDA\u0060: S\u00F3 uma edi\u00E7\u00E3o v\u00E1lida\n- \u0060MAIOR_NOTA\u0060: Maior nota\n- \u0060DESEMPATE_POR_AREA\u0060: Desempate por \u00E1rea\n- \u0060EDICAO_MAIS_RECENTE\u0060: Edi\u00E7\u00E3o mais recente"
       },
+      "MotivoDaFaltaDto": {
+        "required": [
+          "id",
+          "codigo",
+          "descricao"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      },
       "MotivoDaIndicacaoDaNota": {
         "required": [
           "codigo",
@@ -61918,6 +62251,22 @@
           },
           "codigo": {
             "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDaPresencaDto": {
+        "required": [
+          "id",
+          "descricao"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
           },
           "descricao": {
             "type": "string"
@@ -63742,6 +64091,29 @@
         "type": "string",
         "description": "- \u0060PRELIMINAR\u0060: Preliminar \u2014 Abre o ciclo recursal da mat\u00E9ria: h\u00E1 um resultado definitivo depois dele.\n- \u0060DEFINITIVO\u0060: Definitivo \u2014 Encerra o ciclo recursal da mat\u00E9ria: n\u00E3o h\u00E1 outro resultado sobre ela."
       },
+      "PapelDoAtoCertameDto": {
+        "required": [
+          "atoId",
+          "papel"
+        ],
+        "type": "object",
+        "properties": {
+          "atoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "papel": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PapelDaPublicacaoPrevista"
+              }
+            ]
+          }
+        }
+      },
       "ParametrosDoCriterioDesempateDto": {
         "required": [
           "etapaRef",
@@ -64540,6 +64912,26 @@
             "type": [
               "null",
               "string"
+            ]
+          },
+          "presenca": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PresencaNaSessaoDto"
+              }
+            ]
+          },
+          "remarcar": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcaoDeRemarcarDto"
+              }
             ]
           }
         }
@@ -66122,6 +66514,59 @@
                 "$ref": "#/components/schemas/ReferenciaRegraDto"
               }
             ]
+          }
+        }
+      },
+      "PresencaNaSessaoDto": {
+        "required": [
+          "situacao",
+          "registradaEm",
+          "corrigida"
+        ],
+        "type": "object",
+        "properties": {
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDaPresenca"
+          },
+          "motivo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MotivoDaPresencaDto"
+              }
+            ]
+          },
+          "registradaEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "corrigida": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PresencaNaSessaoRequest": {
+        "required": [
+          "participacaoId",
+          "situacao"
+        ],
+        "type": "object",
+        "properties": {
+          "participacaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/SituacaoDaPresencaCodigo"
+          },
+          "motivoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -69084,6 +69529,26 @@
           }
         }
       },
+      "RegistrarPresencasRequest": {
+        "required": [
+          "registros"
+        ],
+        "type": "object",
+        "properties": {
+          "registros": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresencaNaSessaoRequest"
+            }
+          },
+          "justificativaDaCorrecao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "RegistrarPropostaDoJulgamentoRequest": {
         "type": "object",
         "properties": {
@@ -71271,6 +71736,33 @@
                 "$ref": "#/components/schemas/AcoesDaSessaoDto"
               }
             ]
+          },
+          "registrarPresenca": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcaoDaSessaoDto"
+              }
+            ]
+          },
+          "registrarFalta": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcaoDaSessaoDto"
+              }
+            ]
+          },
+          "toleranciaDeAtrasoDaPessoaCandidataEmMinutos": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -71735,6 +72227,29 @@
         ],
         "type": "string",
         "description": "- \u0060CONCLUIDA\u0060: Conclu\u00EDda\n- \u0060INTERROMPIDA_POR_EMPATE\u0060: Interrompida por empate\n- \u0060DEPENDE_DE_OUTRA_OFERTA\u0060: Depende de outra oferta"
+      },
+      "SituacaoDaPresenca": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDaPresencaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDaPresencaCodigo": {
+        "enum": [
+          "PRESENTE",
+          "FALTA"
+        ],
+        "type": "string",
+        "description": "- \u0060PRESENTE\u0060: Presente \u2014 A pessoa compareceu \u00E0 sess\u00E3o.\n- \u0060FALTA\u0060: Falta \u2014 A pessoa n\u00E3o compareceu \u00E0 sess\u00E3o."
       },
       "SituacaoDaProvaNoEnem": {
         "required": [
