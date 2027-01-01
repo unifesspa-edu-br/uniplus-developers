@@ -62,6 +62,194 @@
         ]
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/chamadas/{chamadaId}/presencas": {
+      "post": {
+        "tags": [
+          "AgendaDasBancas"
+        ],
+        "operationId": "RegistrarPresencasDaChamada",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "chamadaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasDaChamadaRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasDaChamadaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPresencasDaChamadaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.sessao-da-banca-gravada.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SessaoDaBancaGravadaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/resumo-das-sessoes": {
       "get": {
         "tags": [
@@ -7308,15 +7496,15 @@
         ]
       }
     },
-    "/api/selecao/processos-seletivos/{processoId}/fases/{faseId}/bancas/{bancaId}/consulta-de-conta": {
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/consulta-de-conta": {
       "post": {
         "tags": [
-          "ConsultaDeContaDaBanca"
+          "ConsultaDeContaDaPortaria"
         ],
-        "operationId": "ConsultarContaParaDesignacaoNaFase",
+        "operationId": "ConsultarContaParaPortaria",
         "parameters": [
           {
-            "name": "processoId",
+            "name": "processoSeletivoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -7325,16 +7513,7 @@
             }
           },
           {
-            "name": "faseId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "bancaId",
+            "name": "portariaId",
             "in": "path",
             "required": true,
             "schema": {
@@ -7378,202 +7557,9 @@
               }
             },
             "content": {
-              "application/vnd.uniplus.conta-para-designacao.v1\u002Bjson": {
+              "application/vnd.uniplus.conta-para-portaria.v1\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/ContaParaDesignacaoDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "406": {
-            "description": "Not Acceptable",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "O corpo passa de 1 KiB (uniplus.requisicao.corpo_acima_do_limite).",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessable Entity",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Segundos que faltam para o per\u00EDodo do limite terminar e a pessoa poder consultar de novo.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
-      }
-    },
-    "/api/selecao/processos-seletivos/{processoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/consulta-de-conta": {
-      "post": {
-        "tags": [
-          "ConsultaDeContaDaBanca"
-        ],
-        "operationId": "ConsultarContaParaDesignacaoNaEtapa",
-        "parameters": [
-          {
-            "name": "processoId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "faseId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "etapaId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "bancaId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "required": [
-                  "cpf"
-                ],
-                "type": "object",
-                "properties": {
-                  "cpf": {
-                    "pattern": "^\\d{11}$",
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "description": "CPF (apenas d\u00EDgitos, sem formata\u00E7\u00E3o). PII \u2014 sempre mascarar em logs (\u0027***.999.999-**\u0027, ADR-0011)."
-                  }
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "headers": {
-              "Cache-Control": {
-                "description": "Sempre no-store: a resposta mostra o CPF informado e dado da conta.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/vnd.uniplus.conta-para-designacao.v1\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ContaParaDesignacaoDto"
+                  "$ref": "#/components/schemas/ContaParaPortariaDto"
                 }
               }
             }
@@ -11973,26 +11959,6 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            },
-            "application/*\u002Bjson": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
           "204": {
             "description": "No Content"
@@ -12042,16 +12008,6 @@
           },
           "401": {
             "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -12125,26 +12081,6 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            },
-            "application/*\u002Bjson": {
-              "schema": {
-                "$ref": "#/components/schemas/PedidoDeConfirmacaoDaComposicao"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
           "204": {
             "description": "No Content"
@@ -12194,16 +12130,6 @@
           },
           "401": {
             "description": "Requisi\u00E7\u00E3o n\u00E3o autenticada \u2014 token ausente ou inv\u00E1lido (a rota exige autentica\u00E7\u00E3o). Tamb\u00E9m emitido quando o principal \u00E9 exigido e n\u00E3o est\u00E1 presente (uniplus.idempotency.principal_requerido).",
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -26074,6 +26000,878 @@
         "x-uniplus-idempotent": true
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/pessoas": {
+      "post": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "IncluirPessoaNaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncluirPessoaNaPortariaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/IncluirPessoaNaPortariaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.pessoa-da-portaria.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/PessoaIncluidaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos que faltam para o per\u00EDodo do limite terminar e a pessoa poder consultar de novo.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/pessoas/{pessoaId}/termo": {
+      "put": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "TrocarTermoDaPessoaDaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pessoaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TermoEnviadoRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/TermoEnviadoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      },
+      "get": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "ObterTermoDaPessoaDaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pessoaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.termo-da-banca.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnderecoDoTermoDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/pessoas/{pessoaId}/contato": {
+      "put": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "AlterarContatoDaPessoaDaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pessoaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContatoDaPessoaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/ContatoDaPessoaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/pessoas/{pessoaId}/email-institucional": {
+      "put": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "AtualizarEmailInstitucionalDaPessoaDaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pessoaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarEmailInstitucionalRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarEmailInstitucionalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Segundos que faltam para o per\u00EDodo do limite terminar e a pessoa poder consultar de novo.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/pessoas/{pessoaId}": {
+      "delete": {
+        "tags": [
+          "PessoasDaPortaria"
+        ],
+        "operationId": "RetirarPessoaDaPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pessoaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado: releia o estado do processo e envie de novo.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/produtos-previstos/{produtoId}/calculos-da-classificacao/{calculoId}/cursos/{ofertaCursoOrigemId}/pessoas": {
       "get": {
         "tags": [
@@ -26421,6 +27219,695 @@
             "bearerAuth": []
           }
         ]
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias": {
+      "get": {
+        "tags": [
+          "Portarias"
+        ],
+        "operationId": "ListarPortarias",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "analiseId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.uniplus.portarias-de-designacao.v1\u002Bjson": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PortariaNaListaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Portarias"
+        ],
+        "operationId": "CadastrarPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortariaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/PortariaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.portaria-de-designacao.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortariaCadastradaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}": {
+      "get": {
+        "tags": [
+          "Portarias"
+        ],
+        "operationId": "ObterPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o da portaria, a enviar no If-Match da altera\u00E7\u00E3o.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.portaria-de-designacao.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortariaDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Portarias"
+        ],
+        "operationId": "AlterarPortaria",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortariaRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/PortariaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "ETag": {
+                "description": "A revis\u00E3o da portaria depois da mudan\u00E7a, a enviar no If-Match da mudan\u00E7a seguinte.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/vnd.uniplus.portaria-de-designacao.v1\u002Bjson": {}
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Outra opera\u00E7\u00E3o ret\u00E9m o processo al\u00E9m do limite de espera (uniplus.concorrencia.espera_esgotada). Nada foi gravado, mas a recusa fica guardada pela Idempotency-Key: releia o estado do processo e envie com uma nova chave.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/portarias/{portariaId}/termos": {
+      "post": {
+        "tags": [
+          "Portarias"
+        ],
+        "operationId": "IniciarEnvioDoTermoDaBanca",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portariaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IniciarEnvioDoTermoRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/IniciarEnvioDoTermoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.uniplus.envio-do-termo-da-banca.v1\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvioDoTermoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "O corpo da requisi\u00E7\u00E3o passa do limite de tamanho aceito pela opera\u00E7\u00E3o (uniplus.requisicao.corpo_acima_do_limite). Com o tamanho declarado acima do limite, a recusa vem antes de verificar o acesso e de ler o conte\u00FAdo. Sem tamanho declarado, com o conte\u00FAdo enviado em partes, a leitura \u00E9 interrompida ao passar do limite, e a verifica\u00E7\u00E3o de acesso pode recusar antes disso.",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
       }
     },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/avaliacoes/{avaliacaoId}/conclusoes": {
@@ -31475,7 +32962,7 @@
             }
           },
           "503": {
-            "description": "N\u00E3o foi poss\u00EDvel conferir os munic\u00EDpios e endere\u00E7os agora. Tente de novo em alguns minutos.",
+            "description": "N\u00E3o foi poss\u00EDvel conferir os munic\u00EDpios e endere\u00E7os, os assinantes ou registrar a consulta agora. Tente de novo em alguns minutos.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -33538,6 +35025,16 @@
           },
           "422": {
             "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "N\u00E3o foi poss\u00EDvel registrar a consulta agora. Tente de novo em alguns minutos.",
             "content": {
               "application/problem\u002Bjson": {
                 "schema": {
@@ -36931,6 +38428,183 @@
         "x-uniplus-idempotent": true
       }
     },
+    "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/sessoes/{sessaoId}/salas/tentativas": {
+      "post": {
+        "tags": [
+          "SessoesDaBanca"
+        ],
+        "operationId": "TentarDeNovoAsSalasDaSessaoDaBanca",
+        "parameters": [
+          {
+            "name": "processoSeletivoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "etapaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bancaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sessaoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "Precondi\u00E7\u00E3o de concorr\u00EAncia (RFC 9110 \u00A713.1.1) \u2014 o ETag da revis\u00E3o lida. OBRIGAT\u00D3RIO nesta rota: sem a precondi\u00E7\u00E3o ela responde 428. Compara\u00E7\u00E3o FORTE: uma weak tag (W/\u0022...\u0022) nunca casa, e produz 412.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Chave opaca (1-255 ASCII printable, sem \u0027,\u0027 ou \u0027;\u0027) para retry seguro do comando. Replay com mesma key \u002B mesmo body retorna response cacheada (ADR-0027).",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x2B\\x2D-\\x3A\\x3C-\\x7E]\u002B$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition Required",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-uniplus-idempotent": true
+      }
+    },
     "/api/selecao/processos-seletivos/{processoSeletivoId}/fases/{faseId}/etapas/{etapaId}/bancas/{bancaId}/sessoes/{sessaoId}/presencas": {
       "post": {
         "tags": [
@@ -39734,6 +41408,16 @@
           "passarParticipantes": {
             "$ref": "#/components/schemas/AcaoDaSessaoDto"
           },
+          "tentarSalasDeNovo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcaoDaSessaoDto"
+              }
+            ]
+          },
           "informarLinkDaEntrevista": {
             "oneOf": [
               {
@@ -40193,6 +41877,7 @@
           "toleranciaDeAtrasoDaPessoaCandidataEmMinutos",
           "toleranciaDeAtrasoDaBancaEmMinutos",
           "antecedenciaMinimaDeAvisoEmHoras",
+          "discussaoGravada",
           "etagDosParametrosDaEntrevista",
           "listaDeConferencia",
           "etagDaListaDeConferencia",
@@ -40342,6 +42027,12 @@
             ],
             "format": "int32"
           },
+          "discussaoGravada": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
           "etagDosParametrosDaEntrevista": {
             "type": "string"
           },
@@ -40413,6 +42104,35 @@
           }
         }
       },
+      "AnaliseDaPortariaDto": {
+        "required": [
+          "analiseId",
+          "faseId",
+          "etapaId",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "analiseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "faseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "etapaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
       "AnaliseDaRetificacaoResponse": {
         "required": [
           "partesAlteradas",
@@ -40436,6 +42156,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ItemConformidadeDto"
+            }
+          },
+          "avisos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvisoConformidadeDto"
+            }
+          },
+          "assinantesDasFases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssinantesDaFaseNaRetificacaoDto"
             }
           }
         }
@@ -41491,6 +43223,68 @@
           }
         }
       },
+      "AssinanteNaRetificacaoDto": {
+        "required": [
+          "posicao",
+          "nome",
+          "unidade"
+        ],
+        "type": "object",
+        "properties": {
+          "posicao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "unidade": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UnidadeDoAssinanteDto"
+              }
+            ]
+          }
+        }
+      },
+      "AssinantesDaFaseNaRetificacaoDto": {
+        "required": [
+          "faseChave",
+          "faseNome",
+          "antes",
+          "agora"
+        ],
+        "type": "object",
+        "properties": {
+          "faseChave": {
+            "type": "string"
+          },
+          "faseNome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "antes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssinanteNaRetificacaoDto"
+            }
+          },
+          "agora": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssinanteNaRetificacaoDto"
+            }
+          }
+        }
+      },
       "AtendimentoCertameDto": {
         "required": [
           "condicoes",
@@ -41768,6 +43562,22 @@
           },
           "justificativa": {
             "type": "string"
+          }
+        }
+      },
+      "AtualizarEmailInstitucionalRequest": {
+        "required": [
+          "cpf"
+        ],
+        "type": "object",
+        "properties": {
+          "cpf": {
+            "pattern": "^\\d{11}$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "CPF (apenas d\u00EDgitos, sem formata\u00E7\u00E3o). PII \u2014 sempre mascarar em logs (\u0027***.999.999-**\u0027, ADR-0011)."
           }
         }
       },
@@ -42556,6 +44366,67 @@
               "$ref": "#/components/schemas/ItemDeConferenciaInput"
             },
             "description": "Itens de confer\u00EAncia da banca, na ordem. Omitir retira os itens; cada item tem chave \u00FAnica na banca e texto de at\u00E9 500 caracteres."
+          }
+        }
+      },
+      "BancaDaPessoaDto": {
+        "required": [
+          "bancaId",
+          "nome",
+          "portariaId",
+          "analiseId",
+          "faseId",
+          "etapaId",
+          "situacao",
+          "titularidade",
+          "funcao",
+          "periodosDeTrabalho"
+        ],
+        "type": "object",
+        "properties": {
+          "bancaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "portariaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "analiseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "faseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "etapaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/EstadoDaDesignacaoNaBanca"
+          },
+          "titularidade": {
+            "$ref": "#/components/schemas/TitularidadeNaBanca"
+          },
+          "funcao": {
+            "$ref": "#/components/schemas/FuncaoNaBanca"
+          },
+          "periodosDeTrabalho": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PeriodoDeTrabalhoDaBancaDto"
+            }
           }
         }
       },
@@ -44300,11 +46171,10 @@
           "NOTA_AUSENTE",
           "NOTA_DIVERGENTE",
           "DADO_DE_DESEMPATE_AUSENTE",
-          "LINHAS_DO_INEP_ELIMINADAS",
           "SEM_CURSO_DA_LISTA_DE_ESPERA"
         ],
         "type": "string",
-        "description": "- \u0060CONFLITO_DO_INEP\u0060: Conflito do INEP sem decis\u00E3o \u2014 O INEP devolveu linhas diferentes para a mesma pessoa, e a banca ainda n\u00E3o decidiu qual vale.\n- \u0060CONSULTA_AO_INEP_INCOMPLETA\u0060: Consulta ao INEP incompleta \u2014 A consulta ao INEP que alcan\u00E7a a inscri\u00E7\u00E3o ainda n\u00E3o foi gerada ou n\u00E3o foi toda respondida.\n- \u0060SEM_MODALIDADE\u0060: Sem modalidade de concorr\u00EAncia \u2014 A inscri\u00E7\u00E3o n\u00E3o tem modalidade de concorr\u00EAncia em um curso escolhido.\n- \u0060NOTA_AUSENTE\u0060: Nota ausente \u2014 A inscri\u00E7\u00E3o n\u00E3o tem nota em um curso escolhido, e nenhuma regra do edital a elimina por isso.\n- \u0060NOTA_DIVERGENTE\u0060: Nota diferente dos pesos atuais \u2014 A nota gravada n\u00E3o corresponde aos pesos que a vers\u00E3o vigente do edital d\u00E1 ao curso.\n- \u0060DADO_DE_DESEMPATE_AUSENTE\u0060: Dado de desempate ausente \u2014 H\u00E1 empate, e falta o dado que o crit\u00E9rio de desempate compara.\n- \u0060LINHAS_DO_INEP_ELIMINADAS\u0060: Linhas do INEP todas eliminadas \u2014 O INEP devolveu linhas diferentes para a mesma pessoa, e todas s\u00E3o eliminadas neste curso pelas regras do edital. O sistema ainda n\u00E3o calcula este caso.\n- \u0060SEM_CURSO_DA_LISTA_DE_ESPERA\u0060: Sem curso da lista de espera \u2014 A pessoa ficou sem vaga, e a inscri\u00E7\u00E3o n\u00E3o indica em qual curso ela fica na lista de espera."
+        "description": "- \u0060CONFLITO_DO_INEP\u0060: Conflito do INEP sem decis\u00E3o \u2014 O INEP devolveu linhas diferentes para a mesma pessoa, e a banca ainda n\u00E3o decidiu qual vale.\n- \u0060CONSULTA_AO_INEP_INCOMPLETA\u0060: Consulta ao INEP incompleta \u2014 A consulta ao INEP que alcan\u00E7a a inscri\u00E7\u00E3o ainda n\u00E3o foi gerada ou n\u00E3o foi toda respondida.\n- \u0060SEM_MODALIDADE\u0060: Sem modalidade de concorr\u00EAncia \u2014 A inscri\u00E7\u00E3o n\u00E3o tem modalidade de concorr\u00EAncia em um curso escolhido.\n- \u0060NOTA_AUSENTE\u0060: Nota ausente \u2014 A inscri\u00E7\u00E3o n\u00E3o tem nota em um curso escolhido, e nenhuma regra do edital a elimina por isso.\n- \u0060NOTA_DIVERGENTE\u0060: Nota diferente dos pesos atuais \u2014 A nota gravada n\u00E3o corresponde aos pesos que a vers\u00E3o vigente do edital d\u00E1 ao curso.\n- \u0060DADO_DE_DESEMPATE_AUSENTE\u0060: Dado de desempate ausente \u2014 H\u00E1 empate, e falta o dado que o crit\u00E9rio de desempate compara.\n- \u0060SEM_CURSO_DA_LISTA_DE_ESPERA\u0060: Sem curso da lista de espera \u2014 A pessoa ficou sem vaga, e a inscri\u00E7\u00E3o n\u00E3o indica em qual curso ela fica na lista de espera."
       },
       "CausaDaPendenciaDoCalculoComDescricao": {
         "required": [
@@ -46465,24 +48335,49 @@
           }
         }
       },
-      "ContaParaDesignacaoDto": {
+      "ContaParaPortariaDto": {
         "required": [
-          "contaId",
-          "nomeParaExibicao",
-          "cpf"
+          "nome",
+          "cpf",
+          "jaConstaNaPortaria",
+          "termoAproveitado"
         ],
         "type": "object",
         "properties": {
-          "contaId": {
-            "type": "string"
-          },
-          "nomeParaExibicao": {
+          "nome": {
             "type": "string"
           },
           "cpf": {
             "pattern": "^\\d{11}$",
             "type": "string",
             "description": "CPF (apenas d\u00EDgitos, sem formata\u00E7\u00E3o). PII \u2014 sempre mascarar em logs (\u0027***.999.999-**\u0027, ADR-0011)."
+          },
+          "jaConstaNaPortaria": {
+            "type": "boolean"
+          },
+          "termoAproveitado": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ContatoDaPessoaRequest": {
+        "required": [
+          "telefone",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "telefone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -46755,6 +48650,49 @@
             "type": "string"
           },
           "nome": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "modalidade": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ModalidadeNaAnaliseDto"
+              }
+            ]
+          },
+          "deficiencias": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TipoDeDeficienciaNaAnaliseDto"
+            }
+          },
+          "gmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gmailConfirmado": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "curso": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cidadeDoLocalDeOferta": {
             "type": [
               "null",
               "string"
@@ -48669,7 +50607,8 @@
           "duracaoEmMinutos",
           "toleranciaDeAtrasoDaPessoaCandidataEmMinutos",
           "toleranciaDeAtrasoDaBancaEmMinutos",
-          "antecedenciaMinimaDeAvisoEmHoras"
+          "antecedenciaMinimaDeAvisoEmHoras",
+          "discussaoGravada"
         ],
         "type": "object",
         "properties": {
@@ -48700,6 +50639,12 @@
               "integer"
             ],
             "format": "int32"
+          },
+          "discussaoGravada": {
+            "type": [
+              "null",
+              "boolean"
+            ]
           }
         }
       },
@@ -48978,6 +50923,8 @@
           "estado",
           "vigente",
           "portaria",
+          "portariaId",
+          "pessoaDaPortariaId",
           "designadaEm",
           "revogadaEm"
         ],
@@ -49021,6 +50968,20 @@
               "null",
               "string"
             ]
+          },
+          "portariaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "pessoaDaPortariaId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "designadaEm": {
             "type": [
@@ -55532,6 +57493,23 @@
           }
         }
       },
+      "EnderecoDoTermoDto": {
+        "required": [
+          "url",
+          "expiraEm"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expiraEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "EnvioDeFormulario": {
         "required": [
           "formularioCodigo",
@@ -55588,6 +57566,28 @@
         "type": "object",
         "properties": {
           "enviadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EnvioDoTermoDto": {
+        "required": [
+          "termoId",
+          "url",
+          "expiraEm"
+        ],
+        "type": "object",
+        "properties": {
+          "termoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expiraEm": {
             "type": "string",
             "format": "date-time"
           }
@@ -58114,7 +60114,8 @@
         "required": [
           "codigo",
           "rotulo",
-          "ocorrencias"
+          "ocorrencias",
+          "ordem"
         ],
         "type": "object",
         "properties": {
@@ -58129,6 +60130,11 @@
             "items": {
               "$ref": "#/components/schemas/OcorrenciaDaInscricaoDto"
             }
+          },
+          "ordem": {
+            "type": "integer",
+            "description": "A posi\u00E7\u00E3o do grupo no formul\u00E1rio, na mesma numera\u00E7\u00E3o das perguntas da se\u00E7\u00E3o.",
+            "format": "int32"
           }
         }
       },
@@ -58217,7 +60223,8 @@
         "required": [
           "codigo",
           "rotulo",
-          "ocorrencias"
+          "ocorrencias",
+          "ordem"
         ],
         "type": "object",
         "properties": {
@@ -58232,6 +60239,11 @@
             "items": {
               "$ref": "#/components/schemas/OcorrenciaDoComprovanteDto"
             }
+          },
+          "ordem": {
+            "type": "integer",
+            "description": "A posi\u00E7\u00E3o do grupo no formul\u00E1rio, na mesma numera\u00E7\u00E3o das perguntas da se\u00E7\u00E3o.",
+            "format": "int32"
           }
         }
       },
@@ -58798,6 +60810,47 @@
           }
         }
       },
+      "IncluirPessoaNaPortariaRequest": {
+        "required": [
+          "cpf",
+          "telefone",
+          "email",
+          "termo"
+        ],
+        "type": "object",
+        "properties": {
+          "cpf": {
+            "pattern": "^\\d{11}$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "CPF (apenas d\u00EDgitos, sem formata\u00E7\u00E3o). PII \u2014 sempre mascarar em logs (\u0027***.999.999-**\u0027, ADR-0011)."
+          },
+          "telefone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "termo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TermoEnviadoRequest"
+              }
+            ]
+          }
+        }
+      },
       "IndeferimentoDoDocumentoDto": {
         "required": [
           "obrigatorio",
@@ -59219,6 +61272,18 @@
           "tipoDeMidia": {
             "type": "string",
             "description": "Obrigat\u00F3rio; ausente ou nulo \u00E9 recusado (422)."
+          }
+        }
+      },
+      "IniciarEnvioDoTermoRequest": {
+        "required": [
+          "tamanhoBytes"
+        ],
+        "type": "object",
+        "properties": {
+          "tamanhoBytes": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -59960,6 +62025,14 @@
               }
             ]
           },
+          "ordem": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "A posi\u00E7\u00E3o da pergunta no formul\u00E1rio, na mesma numera\u00E7\u00E3o dos grupos da se\u00E7\u00E3o; dentro de um grupo, a posi\u00E7\u00E3o no grupo. Ausente no dado calculado pelo sistema.",
+            "format": "int32"
+          },
           "podeRevelar": {
             "type": "boolean"
           }
@@ -60104,6 +62177,14 @@
                 "$ref": "#/components/schemas/JsonElement"
               }
             ]
+          },
+          "ordem": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "A posi\u00E7\u00E3o da pergunta no formul\u00E1rio, na mesma numera\u00E7\u00E3o dos grupos da se\u00E7\u00E3o; dentro de um grupo, a posi\u00E7\u00E3o no grupo. Ausente no dado calculado pelo sistema.",
+            "format": "int32"
           }
         }
       },
@@ -62447,6 +64528,33 @@
         ],
         "type": "string",
         "description": "- \u0060CALCULO_REFEITO\u0060: A classifica\u00E7\u00E3o foi calculada de novo depois do parecer"
+      },
+      "MotivoDeRecusaDoArquivo": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/MotivoDeRecusaDoArquivoCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "MotivoDeRecusaDoArquivoCodigo": {
+        "enum": [
+          "TAMANHO_EXCEDIDO",
+          "FORMATO_NAO_CORRESPONDE",
+          "PDF_COM_SENHA",
+          "NAO_PASSOU_NA_VERIFICACAO_DE_SEGURANCA",
+          "NAO_E_O_ARQUIVO_GERADO",
+          "SEM_ASSINATURA"
+        ],
+        "type": "string",
+        "description": "- \u0060TAMANHO_EXCEDIDO\u0060: Tamanho excedido \u2014 O arquivo excede o tamanho permitido.\n- \u0060FORMATO_NAO_CORRESPONDE\u0060: Formato incompat\u00EDvel \u2014 O conte\u00FAdo n\u00E3o corresponde ao formato informado.\n- \u0060PDF_COM_SENHA\u0060: PDF com senha \u2014 O arquivo PDF est\u00E1 protegido por senha.\n- \u0060NAO_PASSOU_NA_VERIFICACAO_DE_SEGURANCA\u0060: N\u00E3o passou na verifica\u00E7\u00E3o de seguran\u00E7a \u2014 O arquivo n\u00E3o passou na verifica\u00E7\u00E3o de seguran\u00E7a.\n- \u0060NAO_E_O_ARQUIVO_GERADO\u0060: N\u00E3o \u00E9 o arquivo gerado \u2014 O arquivo n\u00E3o come\u00E7a com o que o sistema gerou.\n- \u0060SEM_ASSINATURA\u0060: Sem assinatura \u2014 O arquivo \u00E9 o que o sistema gerou, sem nada acrescentado."
       },
       "MotivoDoParecerDto": {
         "required": [
@@ -64914,6 +67022,49 @@
               "string"
             ]
           },
+          "gmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gmailConfirmado": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "curso": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cidadeDoLocalDeOferta": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "modalidade": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ModalidadeNaAnaliseDto"
+              }
+            ]
+          },
+          "deficiencias": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TipoDeDeficienciaNaAnaliseDto"
+            }
+          },
           "presenca": {
             "oneOf": [
               {
@@ -65061,20 +67212,6 @@
           }
         }
       },
-      "PedidoDeConfirmacaoDaComposicao": {
-        "required": [
-          "numeroDaPortaria"
-        ],
-        "type": "object",
-        "properties": {
-          "numeroDaPortaria": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        }
-      },
       "PedidoDeConfirmacaoDto": {
         "required": [
           "codigo",
@@ -65110,9 +67247,7 @@
       },
       "PedidoDeIntegrante": {
         "required": [
-          "emissor",
-          "contaId",
-          "nome",
+          "pessoaDaPortariaId",
           "titularidade",
           "funcao",
           "vigenteDe",
@@ -65120,23 +67255,12 @@
         ],
         "type": "object",
         "properties": {
-          "emissor": {
+          "pessoaDaPortariaId": {
             "type": [
               "null",
               "string"
-            ]
-          },
-          "contaId": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "nome": {
-            "type": [
-              "null",
-              "string"
-            ]
+            ],
+            "format": "uuid"
           },
           "titularidade": {
             "oneOf": [
@@ -65285,44 +67409,12 @@
               "string"
             ]
           },
-          "suplenteDaPortaria": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/PedidoDeSuplenteDaPortaria"
-              }
-            ]
-          }
-        }
-      },
-      "PedidoDeSuplenteDaPortaria": {
-        "required": [
-          "emissor",
-          "contaId",
-          "nome",
-          "numeroDaPortaria"
-        ],
-        "type": "object",
-        "properties": {
-          "emissor": {
-            "type": "string"
-          },
-          "contaId": {
-            "type": "string"
-          },
-          "nome": {
+          "pessoaDaPortariaId": {
             "type": [
               "null",
               "string"
-            ]
-          },
-          "numeroDaPortaria": {
-            "type": [
-              "null",
-              "string"
-            ]
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -65631,6 +67723,77 @@
           }
         }
       },
+      "PessoaDaPortariaDto": {
+        "required": [
+          "id",
+          "nome",
+          "telefone",
+          "email",
+          "situacaoDoTermo",
+          "motivoDaRecusaDoTermo",
+          "podeSerEscolhida",
+          "retiradaEm",
+          "bancas"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "situacaoDoTermo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDoTermoDto"
+              }
+            ]
+          },
+          "motivoDaRecusaDoTermo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MotivoDeRecusaDoArquivo"
+              }
+            ]
+          },
+          "podeSerEscolhida": {
+            "type": "boolean"
+          },
+          "retiradaEm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "bancas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BancaDaPessoaDto"
+            }
+          }
+        }
+      },
       "PessoaDoCalculoDto": {
         "required": [
           "inscricaoId",
@@ -65850,6 +68013,33 @@
           }
         }
       },
+      "PessoaIncluidaDto": {
+        "required": [
+          "id",
+          "nome",
+          "situacaoDoTermo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "situacaoDoTermo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDoTermoDto"
+              }
+            ]
+          }
+        }
+      },
       "PessoaQuePodeReceberORecursoDto": {
         "required": [
           "designacaoId",
@@ -65941,6 +68131,133 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "PortariaCadastradaDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "PortariaDto": {
+        "required": [
+          "id",
+          "numero",
+          "data",
+          "analises",
+          "numeroEDataPodemMudar",
+          "pessoas"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numero": {
+            "type": "string"
+          },
+          "data": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "analises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnaliseDaPortariaDto"
+            }
+          },
+          "numeroEDataPodemMudar": {
+            "type": "boolean"
+          },
+          "pessoas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PessoaDaPortariaDto"
+            }
+          }
+        }
+      },
+      "PortariaNaListaDto": {
+        "required": [
+          "id",
+          "numero",
+          "data",
+          "analises",
+          "quantidadeDePessoas",
+          "numeroEDataPodemMudar"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numero": {
+            "type": "string"
+          },
+          "data": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "analises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnaliseDaPortariaDto"
+            }
+          },
+          "quantidadeDePessoas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numeroEDataPodemMudar": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PortariaRequest": {
+        "required": [
+          "numero",
+          "data",
+          "analises"
+        ],
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "analises": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         }
       },
@@ -66567,6 +68884,30 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "PresencasDaSessaoRequest": {
+        "required": [
+          "sessaoId",
+          "versaoDaSessao",
+          "registros"
+        ],
+        "type": "object",
+        "properties": {
+          "sessaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versaoDaSessao": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "registros": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresencaNaSessaoRequest"
+            }
           }
         }
       },
@@ -69529,6 +71870,26 @@
           }
         }
       },
+      "RegistrarPresencasDaChamadaRequest": {
+        "required": [
+          "sessoes"
+        ],
+        "type": "object",
+        "properties": {
+          "sessoes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresencasDaSessaoRequest"
+            }
+          },
+          "justificativaDaCorrecao": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "RegistrarPresencasRequest": {
         "required": [
           "registros"
@@ -71718,6 +74079,46 @@
               "boolean"
             ]
           },
+          "salaDaEntrevista": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDaSala"
+              }
+            ]
+          },
+          "salaDaDiscussao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDaSala"
+              }
+            ]
+          },
+          "convitesDaEntrevista": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDosConvites"
+              }
+            ]
+          },
+          "convitesDaDiscussao": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SituacaoDosConvites"
+              }
+            ]
+          },
           "precisaRemarcar": {
             "type": "boolean"
           },
@@ -72274,6 +74675,35 @@
         "type": "string",
         "description": "- \u0060PRESENTE\u0060: Presente \u2014 O candidato fez a prova da \u00E1rea.\n- \u0060AUSENTE\u0060: Ausente \u2014 O candidato faltou \u00E0 prova da \u00E1rea."
       },
+      "SituacaoDaSala": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDaSalaCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDaSalaCodigo": {
+        "enum": [
+          "POR_CRIAR",
+          "AGUARDANDO_CONFERENCIA",
+          "CONFIGURANDO",
+          "PRONTA",
+          "NAO_CRIADA",
+          "POR_CANCELAR",
+          "CANCELADA",
+          "LINK_INFORMADO"
+        ],
+        "type": "string",
+        "description": "- \u0060POR_CRIAR\u0060: Sala por criar\n- \u0060AGUARDANDO_CONFERENCIA\u0060: Aguardando o link da sala\n- \u0060CONFIGURANDO\u0060: Sala em configura\u00E7\u00E3o\n- \u0060PRONTA\u0060: Sala pronta\n- \u0060NAO_CRIADA\u0060: Sala n\u00E3o criada\n- \u0060POR_CANCELAR\u0060: Sala por cancelar\n- \u0060CANCELADA\u0060: Sala cancelada\n- \u0060LINK_INFORMADO\u0060: Link informado \u00E0 m\u00E3o"
+      },
       "SituacaoDasModalidades": {
         "required": [
           "codigo",
@@ -72808,10 +75238,11 @@
           "PARECER",
           "SEM_ENVIO",
           "SEM_CALCULO",
-          "SEM_PARECER"
+          "SEM_PARECER",
+          "FALTA"
         ],
         "type": "string",
-        "description": "- \u0060PARECER\u0060: Parecer da banca\n- \u0060SEM_ENVIO\u0060: N\u00E3o concluiu o envio dos documentos no prazo\n- \u0060SEM_CALCULO\u0060: Sem c\u00E1lculo da classifica\u00E7\u00E3o para a inscri\u00E7\u00E3o\n- \u0060SEM_PARECER\u0060: C\u00E1lculo publicado sem parecer da banca"
+        "description": "- \u0060PARECER\u0060: Parecer da banca\n- \u0060SEM_ENVIO\u0060: N\u00E3o concluiu o envio dos documentos no prazo\n- \u0060SEM_CALCULO\u0060: Sem c\u00E1lculo da classifica\u00E7\u00E3o para a inscri\u00E7\u00E3o\n- \u0060SEM_PARECER\u0060: C\u00E1lculo publicado sem parecer da banca\n- \u0060FALTA\u0060: Falta \u00E0 sess\u00E3o"
       },
       "SituacaoDoResultadoPreliminar": {
         "required": [
@@ -72836,6 +75267,31 @@
         ],
         "type": "string",
         "description": "- \u0060EM_ENVIO\u0060: Em envio \u2014 O per\u00EDodo de envio da chamada, ou o de um formul\u00E1rio dela, ainda n\u00E3o terminou.\n- \u0060EM_AVALIACAO\u0060: Em avalia\u00E7\u00E3o \u2014 O per\u00EDodo de envio terminou, e o resultado do ciclo ainda n\u00E3o foi publicado.\n- \u0060PUBLICADO\u0060: Publicado \u2014 O resultado preliminar da chamada foi publicado no ciclo vigente."
+      },
+      "SituacaoDosConvites": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "$ref": "#/components/schemas/SituacaoDosConvitesCodigo"
+          },
+          "rotulo": {
+            "type": "string"
+          }
+        }
+      },
+      "SituacaoDosConvitesCodigo": {
+        "enum": [
+          "POR_ENVIAR",
+          "ENVIADOS",
+          "ENVIADOS_SEM_TODA_A_BANCA",
+          "NAO_ENVIADOS"
+        ],
+        "type": "string",
+        "description": "- \u0060POR_ENVIAR\u0060: Convites por enviar\n- \u0060ENVIADOS\u0060: Convites enviados\n- \u0060ENVIADOS_SEM_TODA_A_BANCA\u0060: Convites enviados; falta o e-mail institucional de integrante da banca\n- \u0060NAO_ENVIADOS\u0060: Convites n\u00E3o enviados"
       },
       "SituacaoDosPareceresDto": {
         "required": [
@@ -72924,6 +75380,21 @@
             "items": {
               "$ref": "#/components/schemas/MotivoDoParecerDto"
             }
+          }
+        }
+      },
+      "SituacaoDoTermoDto": {
+        "required": [
+          "codigo",
+          "rotulo"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "rotulo": {
+            "type": "string"
           }
         }
       },
@@ -73361,6 +75832,25 @@
           },
           "conteudo": {
             "$ref": "#/components/schemas/ConteudoDoTermoDto"
+          }
+        }
+      },
+      "TermoEnviadoRequest": {
+        "required": [
+          "id",
+          "eTag"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eTag": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -75025,7 +77515,7 @@
       "name": "ConflitosDoRetornoDoInep"
     },
     {
-      "name": "ConsultaDeContaDaBanca"
+      "name": "ConsultaDeContaDaPortaria"
     },
     {
       "name": "ConsultaDosPareceresDaClassificacao"
@@ -75133,7 +77623,13 @@
       "name": "PareceresDaBanca"
     },
     {
+      "name": "PessoasDaPortaria"
+    },
+    {
       "name": "PessoasDoCalculoDaClassificacao"
+    },
+    {
+      "name": "Portarias"
     },
     {
       "name": "PreAnaliseDaBanca"
