@@ -15478,7 +15478,8 @@
       ],
       "ondeAparece": [
         "Publicação de item do edital",
-        "Conferência do resultado preliminar de uma chamada"
+        "Conferência do resultado preliminar de uma chamada",
+        "Publicação do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -17561,12 +17562,14 @@
     },
     {
       "codigo": "uniplus.selecao.cadastro_de_bancas.analise_nao_aceita_outra_banca",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0454"
+      ],
       "oQueAconteceu": [
-        "A análise escolhida é a importação das notas do INEP, feita só pela banca que o edital declara. Nada foi gravado."
+        "A análise escolhida tem uma só banca: a importação das notas do INEP, feita só pela banca que o edital declara, ou a 2ª instância de recurso, que tem uma só banca em cada fase ou etapa. Nada foi gravado."
       ],
       "comoResolver": [
-        "Use a banca que o edital declara para importar as notas. As outras análises aceitam mais de uma banca."
+        "Use a banca que já existe. Se precisar, mude os dados ou os integrantes dela. As outras análises aceitam mais de uma banca."
       ],
       "ondeAparece": [
         "Ao cadastrar uma banca"
@@ -22345,13 +22348,17 @@
       "codigo": "uniplus.selecao.documento_do_resultado.arquivo_apagado",
       "requisitos": [],
       "oQueAconteceu": [
-        "O arquivo não está mais disponível. O PDF gerado deixa de estar disponível quando o documento é publicado."
+        "O arquivo não está mais disponível. O PDF gerado deixa de estar disponível quando o documento é publicado.",
+        "Na publicação, a recusa indica que um arquivo do documento do resultado foi apagado."
       ],
       "comoResolver": [
-        "Consulte o ato publicado."
+        "Se o resultado já foi publicado, consulte o ato publicado. Se ainda não foi, peça o documento de novo, colha novas assinaturas e publique com o documento devolvido."
       ],
       "ondeAparece": [
-        "Abertura de um arquivo do documento do resultado"
+        "Abertura de um arquivo do documento do resultado",
+        "Publicação de item do edital",
+        "Publicação do resultado preliminar de uma chamada",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -22419,7 +22426,9 @@
       ],
       "ondeAparece": [
         "Consulta do que impede publicar o resultado",
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Publicação do resultado preliminar de uma chamada",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -22434,7 +22443,9 @@
       "ondeAparece": [
         "Abertura de um arquivo do documento do resultado",
         "Consulta do que impede publicar o resultado",
-        "Publicação de item do edital"
+        "Publicação de item do edital",
+        "Publicação do resultado preliminar de uma chamada",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -22475,7 +22486,8 @@
       ],
       "ondeAparece": [
         "Publicação do resultado",
-        "Consulta do que impede publicar o resultado"
+        "Consulta do que impede publicar o resultado",
+        "Conferência do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -25855,7 +25867,7 @@
         "UNI-REQ-0028"
       ],
       "oQueAconteceu": [
-        "O processo exige documentos na fase de inscrição, e a exigência vale para esta\ninscrição, conforme as respostas dadas. Falta o arquivo de um desses\ndocumentos (UNI-REQ-0028). Quando a exigência admite alternativas, como \"um ou\noutro\", só falta documento se nenhuma das alternativas foi apresentada. Cada\ndocumento que falta é uma recusa, indicada no campo da exigência e, no grupo\nrepetível, na ocorrência que falta, e todas vêm juntas com as demais recusas\ndo envio. O rascunho pode ser salvo sem documentos; a recusa vem no envio.",
+        "O processo exige documentos na fase de inscrição, e a exigência vale para esta\ninscrição, conforme as respostas dadas. Falta o arquivo de um desses\ndocumentos (UNI-REQ-0028). Quando a exigência admite alternativas, como \"um ou\noutro\", só falta documento quando a quantidade de itens que o edital pede não foi atingida. Cada\ndocumento que falta é uma recusa, indicada no campo da exigência e, no grupo\nrepetível, na ocorrência que falta, e todas vêm juntas com as demais recusas\ndo envio. O rascunho pode ser salvo sem documentos; a recusa vem no envio.",
         "O mesmo vale no envio do formulário de uma convocação, para o que esse formulário e a fase da chamada pedem, dentro do prazo de envio da convocação."
       ],
       "comoResolver": [
@@ -29157,7 +29169,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.deferimento_sem_sugestao",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O sistema não tem sugestão favorável de deferimento para a inscrição. A banca não pode deferi-la sem essa sugestão. Nenhum parecer do pedido foi registrado."
       ],
@@ -29170,7 +29184,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.fase_anterior_nao_concluida",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "A fase anterior do cronograma ainda não terminou. Nenhum parecer do pedido foi registrado."
       ],
@@ -29183,7 +29199,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.indeferimento_em_lote",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O pedido de indeferimento contém mais de uma inscrição. Cada pedido de indeferimento aceita apenas uma inscrição. Nenhum parecer do pedido foi registrado."
       ],
@@ -29196,7 +29214,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.inscricao_nao_disponivel",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "Não foi possível usar a inscrição neste pedido. Nada do pedido foi registrado. No apontamento de erro, o motivo é o mesmo para a inscrição que a banca não alcança e para a que não participa do cálculo no curso informado."
       ],
@@ -29211,7 +29231,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.inscricoes_repetidas",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "A mesma inscrição foi informada mais de uma vez na lista de inscrições. Nenhum parecer do pedido foi registrado."
       ],
@@ -29225,7 +29247,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.lote_acima_do_limite",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "A lista contém mais de 1.000 inscrições, acima do limite por pedido. Nenhum parecer do pedido foi registrado."
       ],
@@ -29239,7 +29263,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_com_sentido_incompativel",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O motivo não corresponde ao resultado. O motivo favorável serve para o deferimento e para quem não foi eliminado na classificação; o desfavorável, para o indeferimento e para quem foi eliminado em todas as opções de curso. Nenhum parecer do pedido foi registrado."
       ],
@@ -29253,7 +29279,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_nao_aceito",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O motivo informado não está entre os que o edital escolheu para esta decisão na fase ou na etapa. Nenhum parecer do pedido foi registrado."
       ],
@@ -29267,7 +29295,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.motivo_nao_informado",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O pedido não informou o motivo do parecer. Nenhum parecer do pedido foi registrado."
       ],
@@ -29281,7 +29311,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.parecer_repetido",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "A inscrição já tem este parecer, com o mesmo conteúdo: o resultado, o motivo, o texto complementar e, na classificação, os itens do edital. Nenhum parecer do pedido foi registrado."
       ],
@@ -29295,7 +29327,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.resultado_invalido",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O resultado informado não é válido. O pedido aceita DEFERIDA ou INDEFERIDA. Nenhum parecer do pedido foi registrado."
       ],
@@ -29308,7 +29342,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.resultado_ja_publicado",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "A lista de resultado desta etapa já foi publicada e o parecer não pode mais ser registrado. Nenhum parecer do pedido foi registrado."
       ],
@@ -29323,7 +29359,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.sem_inscricoes",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O pedido não contém inscrições. É necessário informar ao menos uma inscrição. Nenhum parecer do pedido foi registrado."
       ],
@@ -29337,7 +29375,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.texto_invalido",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O texto complementar informado está vazio ou ultrapassa 500 caracteres. Nenhum parecer do pedido foi registrado."
       ],
@@ -29351,7 +29391,9 @@
     },
     {
       "codigo": "uniplus.selecao.parecer_da_inscricao.texto_nao_admitido_no_deferimento",
-      "requisitos": [],
+      "requisitos": [
+        "UNI-REQ-0338"
+      ],
       "oQueAconteceu": [
         "O pedido tem texto complementar, que só é permitido no parecer desfavorável. Nenhum parecer do pedido foi registrado."
       ],
@@ -30010,17 +30052,35 @@
     {
       "codigo": "uniplus.selecao.pre_analise.prazo_encerrado",
       "requisitos": [
-        "UNI-REQ-0643"
+        "UNI-REQ-0643",
+        "UNI-REQ-0647"
       ],
       "oQueAconteceu": [
-        "O prazo de envio do formulário em que os documentos foram pedidos terminou. A banca que confere e pede reenvio só trabalha enquanto a pessoa convocada ainda pode reenviar."
+        "O prazo de envio terminou. A banca que confere e pede reenvio só trabalha, pede e revê o reenvio enquanto a pessoa convocada ainda pode enviar o formulário.",
+        "Na devolução de uma pré-análise concluída, a recusa só acontece quando terminou o prazo de todos os formulários que ela confere."
       ],
       "comoResolver": [
-        "Não é mais possível assumir este cadastro para conferência. A análise segue com o que a pessoa enviou.",
+        "O que dependia do prazo encerrado não pode mais ser feito: assumir o cadastro para conferência, pedir ou rever o reenvio ou, com o prazo de todos os formulários encerrado, devolver a pré-análise. A análise segue com o que a pessoa enviou.",
         "Se o prazo do formulário foi prorrogado antes de terminar, atualize a lista e repita."
       ],
       "ondeAparece": [
-        "Assunção de um cadastro da banca por quem avalia"
+        "Assunção de um cadastro da banca por quem avalia",
+        "Devolução da pré-análise pela presidência da banca de análise"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.pre_analise.quem_concluiu_fora_de_exercicio",
+      "requisitos": [
+        "UNI-REQ-0647"
+      ],
+      "oQueAconteceu": [
+        "A pré-análise devolvida volta para quem a concluiu, e essa pessoa não está mais em exercício na banca de pré-análise com a designação que tinha: a designação terminou, foi substituída ou está suspensa por uma substituição, mesmo que a pessoa siga na banca com outra designação."
+      ],
+      "comoResolver": [
+        "A pré-análise não pode ser devolvida. A análise segue com o que a pessoa convocada enviou e com o que a pré-análise registrou."
+      ],
+      "ondeAparece": [
+        "Devolução da pré-análise pela presidência da banca de análise"
       ]
     },
     {
@@ -30110,6 +30170,23 @@
         "Exclusão do rascunho (`DELETE /api/selecao/rascunhos-de-processos-seletivos/{id}`)",
         "Publicação do rascunho (`POST /api/selecao/rascunhos-de-processos-seletivos/{id}/publicacao`)",
         "Retificação do processo publicado (`POST /api/selecao/processos-seletivos/{id}/retificacoes`)"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.cadastro_em_analise",
+      "requisitos": [
+        "UNI-REQ-0625"
+      ],
+      "oQueAconteceu": [
+        "O formulário não aceita novo envio enquanto alguém está analisando o seu cadastro\nnesta convocação. O primeiro envio e o envio depois de a análise terminar continuam\naceitos."
+      ],
+      "comoResolver": [
+        "Aguarde a conclusão da análise do seu cadastro e envie o formulário de novo, dentro\ndo prazo. Se precisar de orientação, procure o atendimento do processo seletivo."
+      ],
+      "ondeAparece": [
+        "Lista das convocações da inscrição",
+        "Abertura do formulário de uma convocação",
+        "Envio do formulário de uma convocação"
       ]
     },
     {
@@ -35528,7 +35605,23 @@
         "Conclua os pareceres nas bancas e confira o resultado de novo."
       ],
       "ondeAparece": [
-        "Conferência do resultado preliminar de uma chamada"
+        "Conferência do resultado preliminar de uma chamada",
+        "Publicação do resultado preliminar de uma chamada"
+      ]
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.correcao_nao_disponivel",
+      "requisitos": [
+        "UNI-REQ-0381"
+      ],
+      "oQueAconteceu": [
+        "O resultado desta chamada já foi publicado. Pedir a lista novamente não serve para corrigir o resultado publicado."
+      ],
+      "comoResolver": [
+        "Para corrigir só um erro do documento, publique de novo o item e indique o ato corrigido."
+      ],
+      "ondeAparece": [
+        "Pedido da lista do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -35545,7 +35638,8 @@
         "Se o sistema não determinou a banca de alguém, confira no edital as modalidades que cada banca atende."
       ],
       "ondeAparece": [
-        "Conferência do resultado preliminar de uma chamada"
+        "Conferência do resultado preliminar de uma chamada",
+        "Publicação do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -35561,7 +35655,8 @@
         "Espere o fim do prazo de envio e confira o resultado de novo."
       ],
       "ondeAparece": [
-        "Conferência do resultado preliminar de uma chamada"
+        "Conferência do resultado preliminar de uma chamada",
+        "Publicação do resultado preliminar de uma chamada"
       ]
     },
     {
@@ -35580,7 +35675,8 @@
       "ondeAparece": [
         "Lista dos resultados preliminares por chamada do processo",
         "Conferência do resultado preliminar de uma chamada",
-        "Lista das pessoas do resultado preliminar de uma chamada"
+        "Lista das pessoas do resultado preliminar de uma chamada",
+        "Publicação do resultado preliminar de uma chamada"
       ]
     },
     {

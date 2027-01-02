@@ -9047,6 +9047,11 @@
       "titulo": "Prazo de envio encerrado"
     },
     {
+      "codigo": "uniplus.selecao.pre_analise.quem_concluiu_fora_de_exercicio",
+      "status": 409,
+      "titulo": "Quem pré-analisou não está em exercício"
+    },
+    {
       "codigo": "uniplus.selecao.pre_analise.sem_reenvio_para_rever",
       "status": 409,
       "titulo": "Não há reenvio para rever"
@@ -9065,6 +9070,11 @@
       "codigo": "uniplus.selecao.precondicao_requerida",
       "status": 428,
       "titulo": "Não foi possível conferir se o processo seletivo está atualizado"
+    },
+    {
+      "codigo": "uniplus.selecao.preenchimento_da_convocacao.cadastro_em_analise",
+      "status": 422,
+      "titulo": "Cadastro em análise"
     },
     {
       "codigo": "uniplus.selecao.preenchimento_da_convocacao.convocacao_nao_encontrada",
@@ -10715,6 +10725,11 @@
       "codigo": "uniplus.selecao.resultado_da_chamada.avaliacao_pendente",
       "status": 422,
       "titulo": "Faltam avaliações"
+    },
+    {
+      "codigo": "uniplus.selecao.resultado_da_chamada.correcao_nao_disponivel",
+      "status": 422,
+      "titulo": "O resultado já foi publicado"
     },
     {
       "codigo": "uniplus.selecao.resultado_da_chamada.encaminhamento_pendente",
